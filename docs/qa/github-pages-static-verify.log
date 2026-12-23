@@ -1,0 +1,25 @@
+GRABOX-ARENA - GitHub Pages static dist verification (2026-12-23)
+
+dist/index.html references:
+  /GRABOX-ARENA/favicon.svg
+  /GRABOX-ARENA/assets/index-BvcNz4jp.js
+  /GRABOX-ARENA/assets/index-B3jv8tLN.css
+
+Runtime files scanned (JS/CSS/HTML, excluding .map): 3
+  raw occurrences of /models/: 0
+  raw occurrences of /audio/: 0
+  raw occurrences of /textures/: 0
+  root-absolute asset literals (quote + /models|audio|textures|assets/): 0
+
+Built JS: index-BvcNz4jp.js (1074107 bytes)
+  contains Vite base literal /GRABOX-ARENA/: True
+  contains relative model path models/weapons/rx7-scope.glb: True
+  contains relative audio path audio/weapons/carbine-shot.wav: True
+  contains relative texture prefix textures/: True
+  contains texture filename concrete_wall_008_diff_1k.jpg: True
+
+Copied public assets in dist:
+  models/: 18 files
+  audio/: 29 files
+  textures/: 15 files
+  favicon.svg present: True

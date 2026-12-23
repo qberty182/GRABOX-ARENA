@@ -74,13 +74,19 @@ Bilderna 01–10 och 15–23 är tagna mot det byggda spelet i Chrome (1440×900
 
 Krav: **Node.js 22.12 eller nyare** (utvecklat och verifierat med Node 24).
 
+Spelet publiceras på **https://qberty182.github.io/GRABOX-ARENA/** via GitHub Pages. Vite `base` är `/GRABOX-ARENA/`, så både byggda och lokala adresser ligger under den sökvägen.
+
 ```bash
 npm install
-npm run dev       # http://127.0.0.1:5180
+npm run dev       # http://127.0.0.1:5180/GRABOX-ARENA/
 npm run build     # typkontroll + produktionsbygge i dist/
-npm run preview   # förhandsvisa det byggda spelet
+npm run preview   # http://127.0.0.1:4173/GRABOX-ARENA/
 npm test          # enhets- och invarianttester
 ```
+
+### Publicering (GitHub Pages)
+
+Push till `main` eller en manuell `workflow_dispatch` kör [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): `npm ci`, `npm run build`, `actions/upload-pages-artifact@v3` av `./dist` och `actions/deploy-pages@v4`. I repots **Settings → Pages → Build and deployment** måste **Source** vara **GitHub Actions** innan första körningen. Publika resurser laddas via `assetUrl()` i `src/core/asset-url.ts`, som följer `import.meta.env.BASE_URL`; faviconen använder `%BASE_URL%` i `index.html`.
 
 ### Blender-pipeline (headless)
 
@@ -255,8 +261,8 @@ match:ended → game:phase 'ended' → input.exitLock() → slutskärm → "Spel
 
 ### Automatiska tester och bygge
 
-- **`npm run build`**: typkontroll (`tsc --noEmit`) + Vite-produktionsbygge – **grönt utan varningar** (171 moduler, JS 1 074,08 kB / 290,01 kB gzip, CSS 55,42 kB, byggtid 912 ms i slutkörningen; `chunkSizeWarningLimit` satt till 1 200 kB för den samlade spellastningen). Logg: [`docs/qa/visual-upgrade-build.log`](docs/qa/visual-upgrade-build.log).
-- **`npm test`**: **16 testfiler / 110 tester – alla gröna.** Testerna täcker bl.a.:
+- **`npm run build`**: typkontroll (`tsc --noEmit`) + Vite-produktionsbygge – **grönt utan varningar** (171 moduler, JS 1 074,10 kB / 290,04 kB gzip, CSS 55,42 kB, byggtid 210 ms i slutkörningen; `chunkSizeWarningLimit` satt till 1 200 kB för den samlade spellastningen). Logg: [`docs/qa/github-pages-build.log`](docs/qa/github-pages-build.log).
+- **`npm test`**: **17 testfiler / 113 tester – alla gröna.** Testerna täcker bl.a.:
   - rörelse, kollision, coyote/jump-buffer, crouch, ADS-broms, sprintboost, trappklättring;
   - tre vapens eldhastighet, magasin, omladdning, torrklick/auto-omladdning, ADS, spridning, vapenbyte;
   - ray-AABB, hitscan, line-of-sight, träffzoner och säker spawn;
@@ -266,11 +272,14 @@ match:ended → game:phase 'ended' → input.exitLock() → slutskärm → "Spel
   - tillgångsinventering: att alla **18 GLB-modeller** (11 Quaternius varav 3 statiska vapenreserver + 3 Blender-sikten + 4 Blender-hamnprops), **29 ljudfiler** (inkl. 4 måsar) och 15 texturer finns på disk, har rätt filformat, är dokumenterade i `public/CREDITS.md` och att inga tunga base64-data-URI:er finns i källkoden;
   - **Blender-pipelinen** (`tests/blender-assets.test.ts`, 4 tester): giltig glTF 2.0-container, triangelbudget, materialprefix, mått, siktlinjeorigon, frånvaro av inbäddade texturer/bilder och att varje hamnprops matchar sin layout-specifikation;
   - **hamnproplagret** (`tests/harbor-prop-layout.test.ts`, 2 tester): alla fyra typer och minst 24 instanser, samt maskinell clearance mot solida kartboxar, spawns, waypoint-noder och -korridorer, kompassrosen, andra props och startkorridoren;
+  - **asset-URL:er** (`tests/asset-url.test.ts`, 3 tester): `assetUrl()` respekterar Vite-basen `/GRABOX-ARENA/` (även bas utan avslutande slash), hanterar inledande `/` och `./` samt behåller relativ bas;
   - den gamla arenans rörelse-, kollisions- och kartinvariants (oförändrade).
 
 ### Browser-QA (Playwright + Chrome, mot produktionsbygget)
 
-Körningarna gjordes mot `vite preview` på `http://127.0.0.1:4173` med hårdvaruaccelererad Chrome (headless, AMD/ANGLE, 300 FPS) på det slutliga produktionsbygget:
+GitHub Pages-undermappen verifierades i denna leverans med Playwright mot `vite preview` på `http://127.0.0.1:4199/GRABOX-ARENA/` (Chrome headless/GPU, `?kills=1&time=300&bots=1`): sidan laddade script, CSS och favicon under `/GRABOX-ARENA/`; alla 35 tillgångsstatusar blev `ready`; 59 publika assetanrop (15 GLB + 29 ljud + 15 texturer) gick till undermappen; 0 svar ≥400, 0 misslyckade anrop, 0 konsol-/pageerror och fasen blev `playing` med pointer lock. Resultat: [`docs/qa/github-pages-subpath-qa.json`](docs/qa/github-pages-subpath-qa.json). Statisk dist-kontroll (JS/CSS/HTML utan source maps) gav 0 root-absoluta `/models/`, `/audio/` eller `/textures/`-strängar: [`docs/qa/github-pages-static-verify.log`](docs/qa/github-pages-static-verify.log).
+
+Funktions- och regressionskörningarna nedan gjordes före base-bytet mot `vite preview` på `http://127.0.0.1:4173` med hårdvaruaccelererad Chrome (headless, AMD/ANGLE, 300 FPS) på det dåvarande produktionsbygget:
 
 - **Regressions-QA: 40/40 PASS, 0 konsol-/pageerror** – [`docs/qa/final-regression-qa.log`](docs/qa/final-regression-qa.log). Täcker meny → Spela → pointer lock/HUD; W/Shift-sprint, C-crouch, Space-hopp; fri väg genom nya kartan in i Lotsutkiken och ut igen; vapenbyte 1–3; karbin- och marksman-ADS/scope; skytte; R-omladdning med `LADDAR…`; TAB-scoreboard; bot som patrullerar/engagerar; hitmarker, ELIMINERAD, killfeed och poäng; död → nedräkning → respawn med 100 HP; poänggräns → slutskärm; Spela igen med nollställd poäng/tid; Esc-paus och Fortsätt.
 - **Feature-QA: 33/33 PASS, 0 konsol-/pageerror, 0 misslyckade anrop** – [`docs/qa/final-feature-qa.log`](docs/qa/final-feature-qa.log) och [`docs/qa/final-feature-qa.json`](docs/qa/final-feature-qa.json). Verifierade de nya delarna:
@@ -283,7 +292,7 @@ Körningarna gjordes mot `vite preview` på `http://127.0.0.1:4173` med hårdvar
 - **Visuell uppgraderings-QA: 16/16 PASS, 0 konsol-/pageerror, 0 misslyckade anrop/404** – [`docs/qa/visual-upgrade-qa.log`](docs/qa/visual-upgrade-qa.log) och [`docs/qa/visual-upgrade-qa.json`](docs/qa/visual-upgrade-qa.json). Verifierar alla sju nya GLB-statusar (`model:viewmodel-sight:*` + `model:harbor-prop:*`) och 15 modellnycklar `ready`, `getViewModel().sights`, karbinens nya ghost-ring-sikte i ADS, RX-7-kikaren och HUD-scopets 810 px-lins, alla reloadfaser (`mag-out → mag-in → rack`) för karbin, SMG och marksman, mobil 390×844 utan horisontell scroll, samt FPS med standardmatch (6 botar): **839 bildrutor, 3,34 ms = 299,5 fps**, p95 3,4 ms.
 - **Blender- och komponent-QA:** [`docs/qa/blender-glb-verify.log`](docs/qa/blender-glb-verify.log) (4 props: 5 400 tris, 0 texturer, giltiga GLB:er), [`docs/qa/harbor-layout-clearance.log`](docs/qa/harbor-layout-clearance.log) (0 anmärkningar: min solid 0,28 m, botrutt 1,16 m, spawn 1,74 m, kompasskant 0,72 m, prop-gap 0,34 m), [`docs/qa/harbor-props-qa.log`](docs/qa/harbor-props-qa.log) (8/8 PASS; 0 konsol-/404-fel; 6 botar: **297,7 fps**, p95 3,5 ms; alla 35 resurser ready), [`docs/qa/weapon-rig-qa.json`](docs/qa/weapon-rig-qa.json) (18 spelmätningar, 0 konsol-/pageerror, 0 misslyckade anrop; fallback utan GLB-filer ger 0 pageerrors och centrerad reservsikt) och [`docs/qa/scope-hud-qa.json`](docs/qa/scope-hud-qa.json) (stor lins, crosshair dold, reload-ring ovanpå scopet; första ADS-inpaint 7–30 ms efter att gradient-ringen bytts mot border-bågar).
 
-Tidigare QA-loggar (före denna uppgradering) finns kvar i [`docs/qa/`](docs/qa/): `full-qa-assets.log`, `asset-upgrade-qa.log` m.fl. QA-skripten ligger i `%TEMP%\grabox-qa` (inte i repot; `final-regression-qa.mjs`, `final-feature-qa.mjs`, `visual-upgrade-qa.mjs`, `final-visual-shots.mjs` m.fl.) och resultaten är kopierade till `docs/qa/`. Bygg- och testloggar för slutkörningen: [`docs/qa/visual-upgrade-build.log`](docs/qa/visual-upgrade-build.log), [`docs/qa/visual-upgrade-test.log`](docs/qa/visual-upgrade-test.log).
+Tidigare QA-loggar (före denna uppgradering) finns kvar i [`docs/qa/`](docs/qa/): `full-qa-assets.log`, `asset-upgrade-qa.log` m.fl. QA-skripten ligger i `%TEMP%\grabox-qa` (inte i repot; `final-regression-qa.mjs`, `final-feature-qa.mjs`, `visual-upgrade-qa.mjs`, `final-visual-shots.mjs`, `pages-subpath-smoke.mjs` m.fl.) och resultaten är kopierade till `docs/qa/`. Bygg- och testloggar för denna slutkörning: [`docs/qa/github-pages-build.log`](docs/qa/github-pages-build.log), [`docs/qa/github-pages-test.log`](docs/qa/github-pages-test.log); loggar från föregående visuella slutbygge: `docs/qa/visual-upgrade-build.log`, `docs/qa/visual-upgrade-test.log`.
 
 #### Kortare QA-matcher
 
@@ -332,4 +341,5 @@ Den tidigare procedurella/syntetiska basen har uppgraderats: i huvudflödet anv�
 - **Steg 1 (bevarat):** Vite + TypeScript + Three.js, gråboxarena, fast tidssteg, pointer lock, WASD/hopp, HUD. Den gamla kartan `ARENA_01` och dess tester ligger kvar för regressionskontroll.
 - **Föregående steg (bevarat):** CC0-assetuppgraderingen med animerade SWAT-botar, riktiga utomhusprops, Poly Haven-texturer och inspelade ljudeffekter. De tre statiska Quaternius-vapen-GLB:erna finns kvar som reserv.
 - **Föregående steg (bevarat):** **AAA-lyftet** – ledad modulär förstapersonsrigg med handskar/ärmar och tidsstyrda animationer för idle, walk/sprint, ADS, fire, reload, equip/swap; reload-ring med procent och "KLAR"; hylsor, spår och decals; tätare Hamnfront 01 med 2 749 boxar (853 solida), 73 Quaternius-props, 10 fordon, 76 fönsterpartier, balkonger, brandtrappa, 9 övergångsställen, flaggor/vimplar, rök, gnistor, aska, varningsljus, fåglar och 29 CC0-ljudfiler.
-- **Nuvarande steg:** **Visuellt lyft med Blender-pipeline** – tre fasad/ren Blender-GLB:er för VK-72:s tunna ghost-ring + främre korn och RX-7:s kikarsikte, inladdade via `GLTFLoader` med status och fallback; mjukare, rundade handskar/fingrar och tätare vänsterhandsstöd på VK-72, magasinföljande omladdningsgrepp och synlig mantelrörelse på alla tre vapen; större, ljusare RX-7 HUD-scope med skarpt duplex-hårkors, mil-dots och lätt metallring; fyra nya Blender-hamnprops (28 instanser; 5 400 tris, 16 instansierade mesh-delar) kring en nött kompassros med slitna gångstråk, oljefläckar, sprickor och tvålagers kontaktskuggor. Verifierat med **16 testfiler / 110 tester**, **40/40 regressions-QA**, **33/33 feature-QA** och **16/16 visuell uppgraderings-QA**, 0 konsol-/pageerror, 0 misslyckade anrop/404, **299,5–299,9 fps** (6 botar, 300 Hz-tak) och oförändrad mobil layout.
+- **Föregående steg (bevarat):** **Visuellt lyft med Blender-pipeline** – tre fasad/ren Blender-GLB:er för VK-72:s tunna ghost-ring + främre korn och RX-7:s kikarsikte, inladdade via `GLTFLoader` med status och fallback; mjukare, rundade handskar/fingrar och tätare vänsterhandsstöd på VK-72, magasinföljande omladdningsgrepp och synlig mantelrörelse på alla tre vapen; större, ljusare RX-7 HUD-scope med skarpt duplex-hårkors, mil-dots och lätt metallring; fyra nya Blender-hamnprops (28 instanser; 5 400 tris, 16 instansierade mesh-delar) kring en nött kompassros med slitna gångstråk, oljefläckar, sprickor och tvålagers kontaktskuggor. Verifierat då med **16 testfiler / 110 tester**, **40/40 regressions-QA**, **33/33 feature-QA** och **16/16 visuell uppgraderings-QA**, 0 konsol-/pageerror, 0 misslyckade anrop/404, **299,5–299,9 fps** (6 botar, 300 Hz-tak) och oförändrad mobil layout.
+- **Nuvarande steg:** **GitHub Pages-deploy** – `base: '/GRABOX-ARENA/'` i Vite, `BASE_URL`-baserad `assetUrl()` för samtliga GLB-, ljud- och texturladdningar, `%BASE_URL%`-favicon, GitHub Actions-workflow för Pages (Node 22, `npm ci`, `npm run build`, `upload-pages-artifact@v3`, `deploy-pages@v4`) och verifierad subpath-körning. **17 testfiler / 113 tester**, 0 404/konsol-/pageerror under `/GRABOX-ARENA/`; alla tidigare funktioner och visuella lyft är bevarade.

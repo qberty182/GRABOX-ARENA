@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: './',
+  // GitHub Pages project site: https://qberty182.github.io/GRABOX-ARENA/.
+  // Keep the trailing slash so Vite emits URLs inside the repository sub-path.
+  base: '/GRABOX-ARENA/',
   server: {
     host: '127.0.0.1',
     // 5173 is the Vite default and is often already taken; 5180 keeps
