@@ -1,0 +1,39 @@
+GitHub Pages – live workflow-verifiering (2026-12-23, Europe/Stockholm)
+
+Repo: qberty182/GRABOX-ARENA · public=True · has_pages=True
+URL: https://qberty182.github.io/GRABOX-ARENA/
+Källa: GitHub REST API (api.github.com), hämtad efter avslutad deploy.
+
+WORKFLOW-KÖRNING
+Run: https://github.com/qberty182/GRABOX-ARENA/actions/runs/51405323850
+Run id: 51405323850 · attempt=2 · event=push · resultat=completed/success
+Commit: 14eeb02f907d2545fa4ca76a8d32e657640fafce
+Tider (UTC): skapad 12/23/2026 18:20:35, startad 12/23/2026 18:25:23, uppdaterad 12/23/2026 18:26:07
+
+JOBB I SENASTE FÖRSÖKET
+• Build: completed/success · start 12/23/2026 18:25:34 · klar 12/23/2026 18:25:46 · https://github.com/qberty182/GRABOX-ARENA/actions/runs/51405323850/job/158838578027
+    1. Set up job: completed/success
+    2. Checkout: completed/success
+    3. Set up Node.js: completed/success
+    4. Configure Pages: completed/success
+    5. Install dependencies: completed/success
+    6. Build: completed/success
+    7. Upload Pages artifact: completed/success
+    13. Post Set up Node.js: completed/success
+    14. Post Checkout: completed/success
+    15. Complete job: completed/success
+• Deploy: completed/success · start 12/23/2026 18:25:56 · klar 12/23/2026 18:26:07 · https://github.com/qberty182/GRABOX-ARENA/actions/runs/51405323850/job/158838822209
+    1. Set up job: completed/success
+    2. Deploy to GitHub Pages: completed/success
+    3. Complete job: completed/success
+
+DEPLOYMENT
+Deployment id: 8799868554 · environment=github-pages · ref=main · sha=14eeb02f907d2545fa4ca76a8d32e657640fafce
+Status (senaste): success · environment_url=https://qberty182.github.io/GRABOX-ARENA/ · skapad 2026-12-23 18:26:07 UTC
+
+PUBLIKA HTTP-KONTROLLER
+GET https://qberty182.github.io/GRABOX-ARENA/ → HTTP 200, Content-Type=text/html; charset=utf-8, 940 tecken
+GET https://qberty182.github.io/GRABOX-ARENA/favicon.svg → HTTP 200, Content-Type=image/svg+xml
+
+FÖRLOPP
+Första körningen (attempt 1) föll i steget Configure Pages: GitHub Pages var inte aktiverat (GET /pages gav 404). Efter att Pages-källan satts till GitHub Actions i repoinställningarna (Settings → Pages → Build and deployment → Source) kördes alla jobb om; attempt 2 gick igenom Build (Configure Pages, npm ci, npm run build, Upload Pages artifact) och Deploy.
