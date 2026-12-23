@@ -1,6 +1,6 @@
 /*
  * GRÅBOX — slutskärmen: segerskärm/resultatskärm med vinnare, siffror,
- * anledning, hela tabellen och "Spela igen" / "Till startskärmen".
+ * anledning, hela tabellen och "Play again" / "Back to menu".
  */
 
 .overlay[data-view="ended"] {

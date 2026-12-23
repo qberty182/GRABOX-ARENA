@@ -178,7 +178,7 @@ export function paintFloor(theme: ArenaTheme, centerX: number, centerZ: number, 
   }
   // Varningsband och text framför KRAFTCELL 01.
   hazard(-5.8, 2.25, 5.8, 2.9, 0.42, 0.84);
-  text('HÅLL AVSTÅND', 0, 3.62, 0.44, warm, 0.9, 0.16);
+  text('KEEP CLEAR', 0, 3.62, 0.44, warm, 0.9, 0.16);
   // Varningsring runt landmärkets plint (plinten x -7.5..-2.9, z -4.1..0.5).
   hazard(-8.0, -4.6, -2.4, -4.26, 0.32);
   hazard(-8.0, 0.66, -2.4, 1.0, 0.32);
@@ -199,7 +199,7 @@ export function paintFloor(theme: ArenaTheme, centerX: number, centerZ: number, 
   line([[-13.7, 8.4], [-13.7, -8.0]], 0.11, warm, 0.4, [0.85, 0.65]);
   line([[13.7, 8.4], [13.7, -8.0]], 0.11, warm, 0.4, [0.85, 0.65]);
   // Norr: MÅL, chevroner, mållinje och varningsband vid grinden.
-  text('MÅL', 0, -12.15, 0.92, warm, 0.9, 0.34);
+  text('FINISH', 0, -12.15, 0.72, warm, 0.9, 0.26);
   for (const az of [-13.25, -14.05]) {
     line([[-0.58, az + 0.26], [0, az - 0.22], [0.58, az + 0.26]], 0.18, warm, 0.72);
   }

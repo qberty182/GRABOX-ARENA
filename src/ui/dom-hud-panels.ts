@@ -11,12 +11,12 @@ export function buildHealth(doc: Document): {
   state: HTMLElement;
 } {
   const panel = setTestId(el(doc, 'section', 'hud__panel health'), 'health');
-  panel.setAttribute('aria-label', 'Hälsa');
+  panel.setAttribute('aria-label', 'Health');
   const head = el(doc, 'div', 'health__head');
   const cross = el(doc, 'span', 'health__cross');
   cross.setAttribute('aria-hidden', 'true');
-  const state = setTestId(el(doc, 'span', 'health__state', 'STABIL'), 'health-state');
-  head.append(cross, el(doc, 'span', 'health__label', 'HÄLSA'), state);
+  const state = setTestId(el(doc, 'span', 'health__state', 'STABLE'), 'health-state');
+  head.append(cross, el(doc, 'span', 'health__label', 'HEALTH'), state);
   const row = el(doc, 'div', 'health__row');
   const value = setTestId(el(doc, 'span', 'health__value', '100'), 'health-value');
   const max = setTestId(el(doc, 'span', 'health__max', '100'), 'health-max');
@@ -25,7 +25,7 @@ export function buildHealth(doc: Document): {
   row.append(value, slash, max);
   const bar = setTestId(el(doc, 'div', 'health__bar'), 'health-bar');
   bar.setAttribute('role', 'progressbar');
-  bar.setAttribute('aria-label', 'Hälsa');
+  bar.setAttribute('aria-label', 'Health');
   bar.setAttribute('aria-valuemin', '0');
   bar.setAttribute('aria-valuemax', '100');
   bar.setAttribute('aria-valuenow', '100');
@@ -50,15 +50,15 @@ export function buildWeapon(doc: Document): {
   slots: HTMLOListElement;
 } {
   const panel = setTestId(el(doc, 'section', 'hud__panel weapon'), 'weapon');
-  panel.setAttribute('aria-label', 'Vapen');
+  panel.setAttribute('aria-label', 'Weapon');
   const head = el(doc, 'div', 'weapon__head');
   const ident = el(doc, 'div', 'weapon__ident');
-  const name = setTestId(el(doc, 'span', 'weapon__name', 'VK-72 Karbin'), 'weapon-name');
+  const name = setTestId(el(doc, 'span', 'weapon__name', 'VK-72 Carbine'), 'weapon-name');
   const role = el(doc, 'span', 'weapon__role');
-  const roleText = setTestId(el(doc, 'span', 'weapon__role-text', 'Automatkarbin'), 'weapon-role');
+  const roleText = setTestId(el(doc, 'span', 'weapon__role-text', 'Assault Rifle'), 'weapon-role');
   const sep = el(doc, 'span', 'weapon__sep', '·');
   sep.setAttribute('aria-hidden', 'true');
-  const mode = setTestId(el(doc, 'span', 'weapon__mode', 'HELAUTO'), 'weapon-mode');
+  const mode = setTestId(el(doc, 'span', 'weapon__mode', 'FULL AUTO'), 'weapon-mode');
   role.append(roleText, sep, mode);
   ident.append(name, role);
   const ammo = el(doc, 'div', 'weapon__ammo');
@@ -70,7 +70,7 @@ export function buildWeapon(doc: Document): {
   head.append(ident, ammo);
 
   const status = el(doc, 'div', 'weapon__status');
-  const magLabel = el(doc, 'span', 'weapon__maglabel', 'MAGASIN ');
+  const magLabel = el(doc, 'span', 'weapon__maglabel', 'MAG ');
   const magazineSize = setTestId(el(doc, 'b', 'weapon__magsize', '30'), 'magazine-size');
   magLabel.append(magazineSize);
   const ammoState = setTestId(el(doc, 'span', 'weapon__state'), 'ammo-state');
@@ -81,7 +81,7 @@ export function buildWeapon(doc: Document): {
   reloadWrap.hidden = true;
   const reloadTrack = el(doc, 'span', 'weapon__reload-track');
   reloadTrack.setAttribute('role', 'progressbar');
-  reloadTrack.setAttribute('aria-label', 'Omladdning');
+  reloadTrack.setAttribute('aria-label', 'Reload');
   reloadTrack.setAttribute('aria-valuemin', '0');
   reloadTrack.setAttribute('aria-valuemax', '100');
   reloadTrack.setAttribute('aria-valuenow', '0');
@@ -91,7 +91,7 @@ export function buildWeapon(doc: Document): {
 
   const slots = setTestId(doc.createElement('ol'), 'weapon-slots');
   slots.className = 'weapon__slots';
-  slots.setAttribute('aria-label', 'Vapenplatser');
+  slots.setAttribute('aria-label', 'Weapon slots');
   panel.append(head, status, reloadWrap, slots);
   return {
     panel,
@@ -122,17 +122,16 @@ export function buildDeath(doc: Document): {
   const lineR = el(doc, 'span', 'death__line');
   lineL.setAttribute('aria-hidden', 'true');
   lineR.setAttribute('aria-hidden', 'true');
-  kicker.append(lineL, 'DU ÄR NERE', lineR);
-  const by = el(doc, 'p', 'death__by', 'TAGEN AV ');
-  const byName = setTestId(el(doc, 'strong', 'death__by-name', 'OKÄND'), 'death-by');
+  kicker.append(lineL, 'YOU\'RE DOWN', lineR);
+  const by = el(doc, 'p', 'death__by', 'KILLED BY ');
+  const byName = setTestId(el(doc, 'strong', 'death__by-name', 'UNKNOWN'), 'death-by');
   by.append(byName);
   const count = el(doc, 'p', 'death__count');
   const timer = setTestId(el(doc, 'span', 'death__num', '3'), 'respawn-timer');
   const unit = el(doc, 'span', 'death__unit', 's');
   count.append(timer, unit);
-  const label = el(doc, 'p', 'death__label', 'ÅTERUPPSTÅR…');
+  const label = el(doc, 'p', 'death__label', 'RESPAWNING…');
   inner.append(kicker, by, count, label);
   screen.append(inner);
   return { screen, by: byName, timer };
 }
-

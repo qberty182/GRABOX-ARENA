@@ -33,7 +33,7 @@ import './responsive.css';
 import './settings.css';
 
 const DEFAULT_FPS = 60;
-const FALLBACK_LOCK_ERROR = 'Muspekaren kunde inte låsas. Klicka i fönstret och försök igen.';
+const FALLBACK_LOCK_ERROR = 'The mouse could not be locked. Click in the window and try again.';
 
 /**
  * Presentationscontroller för GRÅBOX UI: startmeny, paus, slutskärm, HUD,

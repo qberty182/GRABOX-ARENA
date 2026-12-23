@@ -72,8 +72,8 @@ function buildHitmarker(doc: Document): HTMLElement {
   for (const corner of CORNERS) {
     hitmarker.append(el(doc, 'span', `hitmarker__bar hitmarker__bar--${corner}`));
   }
-  // Liten fast svensk etikett vid sidan av X:et – aldrig över siktpunkten.
-  hitmarker.append(el(doc, 'span', 'hitmarker__tag', 'HUVUD'));
+  // Liten fast etikett vid sidan av X:et – aldrig över siktpunkten.
+  hitmarker.append(el(doc, 'span', 'hitmarker__tag', 'HEAD'));
   return hitmarker;
 }
 
@@ -91,8 +91,8 @@ function buildKillConfirm(doc: Document): {
   killConfirm.append(el(doc, 'span', 'kill-confirm__ring'));
   killConfirm.append(el(doc, 'span', 'kill-confirm__ring--outer'));
   const text = el(doc, 'span', 'kill-confirm__text');
-  const label = setTestId(el(doc, 'span', 'kill-confirm__label', 'ELIMINERAD'), 'kill-confirm-label');
-  const sub = setTestId(el(doc, 'span', 'kill-confirm__sub', 'HUVUDSKYTT'), 'kill-confirm-sub');
+  const label = setTestId(el(doc, 'span', 'kill-confirm__label', 'ELIMINATED'), 'kill-confirm-label');
+  const sub = setTestId(el(doc, 'span', 'kill-confirm__sub', 'HEADSHOT'), 'kill-confirm-sub');
   sub.hidden = true;
   text.append(label, sub);
   killConfirm.append(text);
@@ -115,10 +115,10 @@ function buildTop(doc: Document): {
   const beacon = el(doc, 'span', 'hud__beacon');
   beacon.setAttribute('aria-hidden', 'true');
   const placeText = el(doc, 'span', 'hud__place-text');
-  const placeSub = el(doc, 'span', 'hud__place-sub', 'DEATHMATCH · PLATS ');
+  const placeSub = el(doc, 'span', 'hud__place-sub', 'DEATHMATCH · RANK ');
   const rank = setTestId(el(doc, 'span', 'hud__rank', '#1'), 'hud-rank');
   placeSub.append(rank);
-  placeText.append(el(doc, 'span', 'hud__place-map', 'HAMNFRONT 01'), placeSub);
+  placeText.append(el(doc, 'span', 'hud__place-map', 'HARBORFRONT 01'), placeSub);
   place.append(beacon, placeText);
 
   const objectiveWrap = el(doc, 'div', 'hud__objective');
@@ -130,7 +130,7 @@ function buildTop(doc: Document): {
   const kills = setTestId(el(doc, 'span', 'hud__kills', '0 / 25 KILLS'), 'objective');
   const killBar = setTestId(el(doc, 'span', 'hud__killbar'), 'kill-progress');
   killBar.setAttribute('role', 'progressbar');
-  killBar.setAttribute('aria-label', 'Kills mot poänggräns');
+  killBar.setAttribute('aria-label', 'Kills toward the score limit');
   killBar.setAttribute('aria-valuemin', '0');
   killBar.setAttribute('aria-valuemax', '25');
   killBar.setAttribute('aria-valuenow', '0');
@@ -146,7 +146,7 @@ function buildTop(doc: Document): {
   perf.append(perfDot, fps);
   const killfeed = setTestId(doc.createElement('ol'), 'killfeed');
   killfeed.className = 'killfeed';
-  killfeed.setAttribute('aria-label', 'Killflöde');
+  killfeed.setAttribute('aria-label', 'Kill feed');
   killfeed.setAttribute('aria-live', 'off');
   right.append(perf, killfeed);
 

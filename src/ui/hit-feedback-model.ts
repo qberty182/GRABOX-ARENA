@@ -14,7 +14,7 @@ export interface HitFeedbackInput {
 
 export interface HitFeedbackState {
   readonly variant: HitFeedbackVariant;
-  /** Ska X:et vara guld och HUVUD-markören visas? */
+  /** Ska X:et vara guld och HEAD-markören visas? */
   readonly headshot: boolean;
   /** Var träffen dödande (kill- eller headshot-kill-variant)? */
   readonly kill: boolean;
@@ -33,7 +33,7 @@ export const HIT_DURATIONS_MS: Readonly<Record<HitFeedbackVariant, number>> = {
   'headshot-kill': 380,
 };
 
-/** Kill-confirm (ELIMINERAD + ev. HUVUDSKYTT) tonar ut och döljs efter denna tid. */
+/** Kill-confirm (ELIMINATED + ev. HEADSHOT) tonar ut och döljs efter denna tid. */
 export const KILL_CONFIRM_MS = 1100;
 
 /** Killflödet: nya rader överst, max 4 rader, auto-bort efter 4 s. */

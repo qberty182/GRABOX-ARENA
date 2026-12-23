@@ -31,23 +31,23 @@ export interface OverlayRefs {
 }
 
 const MENU_CONTROLS: readonly ControlItem[] = [
-  { keys: ['WASD'], label: 'Rörelse' },
-  { keys: ['Mus'], label: 'Sikta' },
-  { keys: ['Vänster mus'], label: 'Skjut' },
-  { keys: ['Höger mus'], label: 'ADS' },
-  { keys: ['R'], label: 'Ladda om' },
-  { keys: ['1–3'], label: 'Vapen', trailing: '/ scroll' },
+  { keys: ['WASD'], label: 'Movement' },
+  { keys: ['Mouse'], label: 'Aim' },
+  { keys: ['Left mouse'], label: 'Fire' },
+  { keys: ['Right mouse'], label: 'ADS' },
+  { keys: ['R'], label: 'Reload' },
+  { keys: ['1–3'], label: 'Weapons', trailing: '/ scroll' },
   { keys: ['Shift'], label: 'Sprint' },
   { keys: ['C/Ctrl'], label: 'Crouch' },
-  { keys: ['Space'], label: 'Hopp' },
-  { keys: ['Tab'], label: 'Poängtavla' },
-  { keys: ['Esc'], label: 'Paus' },
+  { keys: ['Space'], label: 'Jump' },
+  { keys: ['Tab'], label: 'Scoreboard' },
+  { keys: ['Esc'], label: 'Pause' },
 ];
 
 const PAUSE_TIPS: readonly ControlItem[] = [
-  { keys: ['Tab'], label: 'Poängtavla' },
-  { keys: ['R'], label: 'Ladda om' },
-  { keys: ['1–3'], label: 'Byt vapen' },
+  { keys: ['Tab'], label: 'Scoreboard' },
+  { keys: ['R'], label: 'Reload' },
+  { keys: ['1–3'], label: 'Switch weapons' },
 ];
 
 function buildTopbar(doc: Document): HTMLElement {
@@ -59,13 +59,13 @@ function buildTopbar(doc: Document): HTMLElement {
     mark,
     el(doc, 'span', 'brand__name', 'GRÅBOX'),
     el(doc, 'span', 'brand__rule'),
-    el(doc, 'span', 'brand__map', 'Hamnfront 01'),
+    el(doc, 'span', 'brand__map', 'Harborfront 01'),
   );
   const right = el(doc, 'div', 'overlay__top-right');
   const chip = el(doc, 'span', 'overlay__chip');
   chip.append(el(doc, 'span', 'overlay__chip-dot'), 'DEATHMATCH');
   (chip.firstElementChild as HTMLElement).setAttribute('aria-hidden', 'true');
-  right.append(chip, el(doc, 'span', 'overlay__top-note', '6 botar · FFA'));
+  right.append(chip, el(doc, 'span', 'overlay__top-note', '6 bots · FFA'));
   top.append(brand, right);
   return top;
 }
@@ -74,8 +74,8 @@ function buildFooter(doc: Document): HTMLElement {
   const foot = el(doc, 'footer', 'overlay__foot');
   foot.append(
     el(doc, 'span', 'overlay__foot-left', 'GRÅBOX · Deathmatch'),
-    el(doc, 'span', 'overlay__foot-mid', 'Hamnfront 01'),
-    el(doc, 'span', 'overlay__foot-right', 'Först till 25 kills'),
+    el(doc, 'span', 'overlay__foot-mid', 'Harborfront 01'),
+    el(doc, 'span', 'overlay__foot-right', 'First to 25 kills'),
   );
   return foot;
 }
@@ -94,7 +94,7 @@ function buildMenu(doc: Document): {
   const badgeDot = el(doc, 'span', 'badge__dot');
   badgeDot.setAttribute('aria-hidden', 'true');
   badge.append(badgeDot, 'DEATHMATCH');
-  kicker.append(badge, el(doc, 'span', 'menu__map', 'Hamnfront 01'));
+  kicker.append(badge, el(doc, 'span', 'menu__map', 'Harborfront 01'));
 
   const title = el(doc, 'h1', 'title');
   title.id = 'gb-title';
@@ -103,21 +103,21 @@ function buildMenu(doc: Document): {
   const tagline = el(doc, 'p', 'menu__tagline');
   tagline.id = 'gb-tagline';
   tagline.append(
-    el(doc, 'strong', 'menu__tagline-main', 'Ingen lagkamrat. Ingen ursäkt.'),
-    el(doc, 'span', 'menu__tagline-sub', 'Först till 25 kills. Sista man står.'),
+    el(doc, 'strong', 'menu__tagline-main', 'No squadmates. No excuses.'),
+    el(doc, 'span', 'menu__tagline-sub', 'First to 25 kills. Last one standing.'),
   );
-  head.append(kicker, title, tagline, el(doc, 'p', 'menu__rules', 'Först till 25 kills · 10:00 · 6 botar'));
+  head.append(kicker, title, tagline, el(doc, 'p', 'menu__rules', 'First to 25 kills · 10:00 · 6 bots'));
 
   const actions = el(doc, 'div', 'view__actions menu__actions');
-  const note = el(doc, 'p', 'view__note', 'Musen låses när passet startar. ');
+  const note = el(doc, 'p', 'view__note', 'The mouse locks when the match starts. ');
   note.id = 'gb-menu-note';
-  note.append(el(doc, 'kbd', undefined, 'Esc'), ' pausar.');
+  note.append(el(doc, 'kbd', undefined, 'Esc'), ' pauses.');
   const controls = setTestId(el(doc, 'section', 'controls'), 'controls');
-  controls.setAttribute('aria-label', 'Kontroller');
+  controls.setAttribute('aria-label', 'Controls');
   const controlsHead = el(doc, 'header', 'controls__head');
   controlsHead.append(
-    el(doc, 'h2', 'controls__title', 'Kontroller'),
-    el(doc, 'span', 'controls__meta', 'Tangentbord + mus'),
+    el(doc, 'h2', 'controls__title', 'Controls'),
+    el(doc, 'span', 'controls__meta', 'Keyboard + mouse'),
   );
   controls.append(controlsHead, buildControlList(doc, MENU_CONTROLS, 'controls__list'));
 
@@ -134,17 +134,17 @@ function buildPause(doc: Document): { view: HTMLElement; actions: HTMLElement; s
   const kicker = el(doc, 'p', 'pause__kicker');
   const dot = el(doc, 'span', 'pause__dot');
   dot.setAttribute('aria-hidden', 'true');
-  kicker.append(dot, 'PASSET STÅR STILL');
-  const title = el(doc, 'h1', 'pause__title', 'PAUSAD');
+  kicker.append(dot, 'MATCH PAUSED');
+  const title = el(doc, 'h1', 'pause__title', 'PAUSED');
   title.id = 'gb-pause-title';
-  const lede = el(doc, 'p', 'pause__lede', 'Arenan står kvar. Ta ett andetag – kliv in igen när du är redo.');
+  const lede = el(doc, 'p', 'pause__lede', 'The arena waits. Take a breath — step back in when you\'re ready.');
   lede.id = 'gb-pause-lede';
   const actions = el(doc, 'div', 'view__actions pause__actions');
-  const note = el(doc, 'p', 'view__note', 'Musen låses igen när du fortsätter. ');
+  const note = el(doc, 'p', 'view__note', 'The mouse locks again when you resume. ');
   note.id = 'gb-pause-note';
-  note.append(el(doc, 'kbd', undefined, 'Esc'), ' släpper musen.');
+  note.append(el(doc, 'kbd', undefined, 'Esc'), ' releases the mouse.');
   const tips = buildControlList(doc, PAUSE_TIPS, 'tips');
-  tips.setAttribute('aria-label', 'Snabbtips');
+  tips.setAttribute('aria-label', 'Quick tips');
   const settings = el(doc, 'div', 'overlay__settings-slot');
   settings.dataset.settingsSlot = 'pause';
   card.append(kicker, title, lede, actions, note, settings, tips);
@@ -183,7 +183,7 @@ export function buildOverlay(doc: Document): OverlayRefs {
   const pause = buildPause(doc);
   const ended = buildEnded(doc);
 
-  const startLabel = el(doc, 'span', 'btn__label', 'Spela');
+  const startLabel = el(doc, 'span', 'btn__label', 'Play');
   const startButton = setTestId(el(doc, 'button', 'btn btn--primary btn--start'), 'start-button');
   startButton.type = 'button';
   startButton.dataset.action = 'start';
@@ -192,12 +192,12 @@ export function buildOverlay(doc: Document): OverlayRefs {
   const restartButton = setTestId(el(doc, 'button', 'btn btn--primary'), 'restart-button');
   restartButton.type = 'button';
   restartButton.dataset.action = 'restart';
-  restartButton.append(el(doc, 'span', 'btn__label', 'Spela igen'));
+  restartButton.append(el(doc, 'span', 'btn__label', 'Play again'));
 
   const menuButton = setTestId(el(doc, 'button', 'btn btn--ghost'), 'menu-button');
   menuButton.type = 'button';
   menuButton.dataset.action = 'menu';
-  menuButton.append(el(doc, 'span', 'btn__label', 'Till startskärmen'));
+  menuButton.append(el(doc, 'span', 'btn__label', 'Back to menu'));
 
   menu.actions.append(startButton);
   body.append(menu.view, pause.view, ended.view);

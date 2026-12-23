@@ -4,7 +4,7 @@
  * mjuk stroke-transition), med etikett och procent i en mörk plakett under.
  * Ligger i .hud__center (z-index 20) så den syns ovanpå kikarsiktesoverlayn
  * (z-index 14) i ADS/scope. Ringen döljs av hud-view när laddningen är klar
- * eller avbruten; "KLAR" visas då som en kort separat puls.
+ * eller avbruten; "READY" visas då som en kort separat puls.
  */
 
 .reload-ring {
@@ -105,7 +105,7 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
-/* ---------- KLAR-kvittens (ringen är redan borttagen) ---------- */
+/* ---------- READY-kvittens (ringen är redan borttagen) ---------- */
 
 .reload-complete {
   --done-y: 44px;

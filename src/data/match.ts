@@ -22,7 +22,7 @@ export const MATCH_RULES: MatchRules = {
   botCount: 6,
   respawnDelay: 2.2,
   botRespawnDelay: 3.6,
-  playerName: 'DU',
+  playerName: 'YOU',
   maxHealth: 100,
   regenDelay: 3.0,
   regenRate: 28,
@@ -39,12 +39,12 @@ export interface BotProfile {
 }
 
 export const BOT_ROSTER: readonly BotProfile[] = [
-  { id: 'bot-korpen', name: 'KORPEN', accent: 0xff5a2a, weaponId: 'carbine' },
-  { id: 'bot-blixten', name: 'BLIXTEN', accent: 0x4fd6ff, weaponId: 'smg' },
-  { id: 'bot-skuggan', name: 'SKUGGAN', accent: 0xb77cff, weaponId: 'marksman' },
-  { id: 'bot-vargen', name: 'VARGEN', accent: 0xffcf3f, weaponId: 'carbine' },
-  { id: 'bot-raven', name: 'RÄVEN', accent: 0xff7d9c, weaponId: 'smg' },
-  { id: 'bot-orren', name: 'ORREN', accent: 0x8cf06a, weaponId: 'carbine' },
+  { id: 'bot-korpen', name: 'RAVEN', accent: 0xff5a2a, weaponId: 'carbine' },
+  { id: 'bot-blixten', name: 'BOLT', accent: 0x4fd6ff, weaponId: 'smg' },
+  { id: 'bot-skuggan', name: 'SHADOW', accent: 0xb77cff, weaponId: 'marksman' },
+  { id: 'bot-vargen', name: 'WOLF', accent: 0xffcf3f, weaponId: 'carbine' },
+  { id: 'bot-raven', name: 'FOX', accent: 0xff7d9c, weaponId: 'smg' },
+  { id: 'bot-orren', name: 'GROUSE', accent: 0x8cf06a, weaponId: 'carbine' },
 ];
 
 export const PLAYER_ID = 'player';
@@ -76,5 +76,5 @@ export function resolveMatchRules(search: string, base: MatchRules = MATCH_RULES
 export function ruleSummary(rules: MatchRules): string {
   const minutes = Math.floor(rules.durationSeconds / 60);
   const seconds = rules.durationSeconds % 60;
-  return `Först till ${rules.killLimit} kills · ${minutes}:${String(seconds).padStart(2, '0')}`;
+  return `First to ${rules.killLimit} kills · ${minutes}:${String(seconds).padStart(2, '0')}`;
 }

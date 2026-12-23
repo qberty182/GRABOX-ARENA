@@ -95,7 +95,7 @@ describe('SettingsStore – säker persistens', () => {
       announcerVolume: 0.8,
       reticleColor: 'amber',
     });
-    expect(formatSettingValue(store.current.announcerVolume)).toBe('80 %');
+    expect(formatSettingValue(store.current.announcerVolume)).toBe('80%');
     expect([...storage.data.keys()]).toEqual([SETTINGS_STORAGE_KEY]);
   });
 
@@ -122,7 +122,7 @@ describe('SettingsStore – säker persistens', () => {
     expect(store.persistent).toBe(true);
   });
 
-  it('klämmer announcerVolume vid inläsning och bevarar 0 (Av)', () => {
+  it('klämmer announcerVolume vid inläsning och bevarar 0 (Off)', () => {
     const cases: readonly (readonly [number, number])[] = [
       [7, 1],
       [-2, 0],
@@ -235,20 +235,20 @@ describe('SettingsStore – säker persistens', () => {
     expect(new SettingsStore(storage).current.announcerVolume).toBe(0.6);
   });
 
-  it('persisterar announcerVolume: 0 (Av) och läser tillbaka exakt 0 – ingen falsy-fallback', () => {
+  it('persisterar announcerVolume: 0 (Off) och läser tillbaka exakt 0 – ingen falsy-fallback', () => {
     const storage = new MemoryStorage();
     const store = new SettingsStore(storage);
     store.update({ announcerVolume: 0.45 });
     store.update({ announcerVolume: 0 });
     expect(store.current.announcerVolume).toBe(0);
     expect(storage.stored()).toMatchObject({ announcerVolume: 0 });
-    expect(formatSettingValue(store.current.announcerVolume)).toBe('Av');
+    expect(formatSettingValue(store.current.announcerVolume)).toBe('Off');
 
     const reloaded = new SettingsStore(storage);
     expect(reloaded.current.announcerVolume).toBe(0);
-    expect(formatSettingValue(reloaded.current.announcerVolume)).toBe('Av');
+    expect(formatSettingValue(reloaded.current.announcerVolume)).toBe('Off');
 
-    // En partiell uppdatering av ett annat fält bevarar Av.
+    // En partiell uppdatering av ett annat fält bevarar Off.
     reloaded.update({ hipSensitivity: 1.2 });
     expect(reloaded.current.hipSensitivity).toBe(1.2);
     expect(reloaded.current.announcerVolume).toBe(0);
@@ -258,7 +258,7 @@ describe('SettingsStore – säker persistens', () => {
     expect(DEFAULT_SETTINGS.announcerVolume).toBe(0.8);
     reloaded.reset();
     expect(reloaded.current.announcerVolume).toBe(0.8);
-    expect(formatSettingValue(reloaded.current.announcerVolume)).toBe('80 %');
+    expect(formatSettingValue(reloaded.current.announcerVolume)).toBe('80%');
     expect(storage.stored()).toMatchObject({ announcerVolume: 0.8 });
     expect([...storage.data.keys()]).toEqual([SETTINGS_STORAGE_KEY]);
   });
@@ -318,7 +318,7 @@ describe('SettingsStore – säker persistens', () => {
     expect(store.current.adsSensitivity).toBe(PLAYER.adsLookScale);
     expect(store.current.hipSensitivity).toBe(2.5);
 
-    // Announcer-volymen kläms, faller tillbaka på 0.8 och bevarar 0 (Av).
+    // Announcer-volymen kläms, faller tillbaka på 0.8 och bevarar 0 (Off).
     store.update({ announcerVolume: 9 });
     expect(store.current.announcerVolume).toBe(1);
     store.update({ announcerVolume: -3 });

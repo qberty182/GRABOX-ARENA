@@ -163,8 +163,8 @@ export function paintHarborFloor(theme: ArenaTheme, centerX: number, centerZ: nu
     line([[0, z + 0.6], [0, z - 0.2]], 0.16, warm, 0.78);
     line([[-0.42, z + 0.2], [0, z - 0.2], [0.42, z + 0.2]], 0.16, warm, 0.78);
   }
-  text('HAMNFRONT 01', 0, 21.6, 1.05, cream, 0.72, 0.2);
-  text('SÖDRA TORGET', 14.8, 40.35, 0.58, warm, 0.84, 0.24);
+  text('HARBORFRONT 01', 0, 21.6, 1.0, cream, 0.72, 0.18);
+  text('SOUTH PLAZA', 14.8, 40.35, 0.58, warm, 0.84, 0.24);
   // Övergångsställe framför södra porten.
   for (let i = -4; i <= 4; i++) {
     mc.fillStyle = 'rgba(242,234,215,0.72)';
@@ -182,14 +182,14 @@ export function paintHarborFloor(theme: ArenaTheme, centerX: number, centerZ: nu
     line([[Math.cos(ang) * 9.5, Math.sin(ang) * 9.5], [Math.cos(ang) * 13.6, Math.sin(ang) * 13.6]], 0.2, warm, 0.62);
   }
   // Kajtext och pilar mot vattnet.
-  text('NORRA KAJEN', 0, -42.2, 0.9, cream, 0.68, 0.26);
+  text('NORTH QUAY', 0, -42.2, 0.9, cream, 0.68, 0.26);
   for (const x of [-12, 12]) {
     for (const z of [-44.5, -46.1]) {
       line([[x - 0.6, z + 0.3], [x, z - 0.25], [x + 0.6, z + 0.3]], 0.18, warm, 0.7);
     }
   }
-  text('VÄSTGATAN', -43.4, 4, 0.58, cream, 0.52, 0.22);
-  text('ÖSTGATAN', 43.4, 4, 0.58, cream, 0.52, 0.22);
+  text('WEST STREET', -43.4, 4, 0.58, cream, 0.52, 0.1);
+  text('EAST STREET', 43.4, 4, 0.58, cream, 0.52, 0.1);
 
   // --- Ny gatudetalj: zebra, parkering, brunnar, uteservering, löv, skräp ---
   paintHarborExtras(mc, px, pz, ppm, rnd);

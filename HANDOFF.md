@@ -1,10 +1,90 @@
 # HANDOFF — GRÅBOX
 
-**Status:** Klart och verifierat på branchen `feat/elevenlabs-audio-pack` (skapad från `feat/audio-overhaul-voices`; det tidigare ocommittade ljudoverhaul-arbetet ligger i samma arbetsträd och ingår i branchens leverans). Senaste leveransen: **ElevenLabs-ljudpaket – engelska announcer-röster & torra vapenskott**. Nio engelska tactical callouts (TTS) och tre torra vapen-SFX-tagningar per vapen (VK-72, M9, RX-7) genereras av `tools/fetch-elevenlabs.mjs` och laddas av announcer/sample-bank utan 404:or; saknade röstfiler ger tyst fallback i spelet. Den begärda Voice Library-rösten (Jacob L.) avvisas av gratisplanen (`402 paid_plan_required`) → filerna är genererade med fallback-rösten Adam; verktygets standardvärde är fortfarande den begärda rösten. Tidigare leveranser: Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
+**Status:** Klart och verifierat på branchen `feat/english-game-text` (skapad från `feat/elevenlabs-audio-pack`). Senaste leveransen: **Engelsk spellokalisering – all spelartext på engelska**. Meny, HUD, inställningar, paus/slutskärm, stridsfeedback, felmeddelanden, vapen- och botnamn, kartnamn samt skyltar, golvmålningar, crate/flaggor och nameplates är engelska; varumärket GRÅBOX och utvecklardokumentationen är oförändrade. Regeln är bindande i [`AGENTS.md`](AGENTS.md) och bevakas av [`tests/english-copy.test.ts`](tests/english-copy.test.ts). Tidigare leveranser: ElevenLabs-ljudpaket, Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
 **Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-23
-**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-DOfty_RX.js` 1 115,58 kB / 302,28 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip, ~0,2 s) · `npm test` **29 filer / 273 tester gröna** · HTTP-kontroll mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, nytt `dist/`): **22 PASS, 0 FAIL** – index, bundle, CSS, manifest (9 filer), 9 MP3 och 9 WAV svarade 200; inga svar ≥400. Ingen browser-/lyssnar-QA i detta pass (Chrome kunde inte användas; röstinnehållet är inte transkriberat). Loggar: [`docs/qa/elevenlabs-pack-generation.log`](docs/qa/elevenlabs-pack-generation.log), [`elevenlabs-pack-generation.json`](docs/qa/elevenlabs-pack-generation.json), [`elevenlabs-pack-build.log`](docs/qa/elevenlabs-pack-build.log), [`elevenlabs-pack-test.log`](docs/qa/elevenlabs-pack-test.log), [`elevenlabs-pack-http-check.log`](docs/qa/elevenlabs-pack-http-check.log), [`elevenlabs-pack-git-check.log`](docs/qa/elevenlabs-pack-git-check.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
+**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-DZSfn9mW.js` 1 115,61 kB / 301,99 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **30 filer / 279 tester gröna** · fokuserad English browser-QA **104 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 1440×900 + 390×844): 0 konsol-/pageerror/warning, 0 misslyckade anrop, 0 HTTP≥400 och 35/35 tillgångar `ready`; källscan av 165 TS/JS + 23 CSS + `index.html` (7 621 strängliteraler) gav 0 svenska spelartexter. Loggar: [`docs/qa/english-game-text-qa.log`](docs/qa/english-game-text-qa.log), [`english-game-text-qa.json`](docs/qa/english-game-text-qa.json), [`english-game-text-build.log`](docs/qa/english-game-text-build.log), [`english-game-text-test.log`](docs/qa/english-game-text-test.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
 
-## ElevenLabs-ljudpaket – engelska announcer-röster & torra vapenskott (senaste leveransen)
+## Engelsk spellokalisering – all spelartext på engelska (senaste leveransen)
+
+Avgränsat lokaliseringspass på branchen `feat/english-game-text` (skapad från
+`feat/elevenlabs-audio-pack`). **Ingen ändrad vapenbalans, karta, bot-AI, fysik,
+ljud eller rendering** utöver text/skyltar och de små storleksjusteringar som
+krävdes för att engelska målningar ska rymmas. `src/sim/` är bara ändrad för
+två fallback-namn (`Okänd`→`Unknown`); `src/data/` för textdata; `src/ui/` för
+DOM-copy. Varumärket **GRÅBOX** och alla tekniska id:n (t.ex. `bot-korpen`,
+`bot-raven`, `sign-*`, `data-testid`) är oförändrade.
+
+### Omfattning
+
+- **Meny, HUD, inställningar, paus, slutskärm, dödsöverlägg, reload-ring,
+  hitmarker/kill-confirm, killfeed, TAB-tavla, aria-label/aria-valuetext,
+  title och felmeddelanden** är engelska. 0-värdet i inställningarna visas som
+  `Off`; procent utan mellanslag (`80%`).
+- **Vapen:** `VK-72 Carbine` / `Assault Rifle` / `FULL AUTO`; `M9 Weasel` /
+  `Submachine Gun` / `FULL AUTO`; `RX-7 Marksman` / `Marksman Rifle` /
+  `SEMI-AUTO`.
+- **Botnamn** (id behålls): KORPEN→RAVEN, BLIXTEN→BOLT, SKUGGAN→SHADOW,
+  VARGEN→WOLF, RÄVEN→FOX, ORREN→GROUSE. Spelaren heter `YOU` i HUD, tavla
+  och slutresultat.
+- **Karta och skyltar:** `Harborfront 01` / `HARBORFRONT 01`; byggnadsskyltar
+  `QUAY HOTEL`, `SHIPYARD WORKSHOP`, `BEACH PAVILION`, `PILOT LOOKOUT`;
+  gator/zoner `WEST STREET`, `EAST STREET`, `NORTH QUAY`, `SOUTH PLAZA`,
+  `LOADING ZONE`, `KEEP CLEAR`, `FINISH`; café/glass `CAFÉ`/`ICE CREAM`;
+  crate `EQUIPMENT · 01`; flaggor `HARBOR 01`/`HARBORFRONT · 01`; nameplate-
+  fallback `ENEMY`. Även den pensionerade `arena-01`-kartans skyltar och
+  metadata är översatta för konsekvens.
+- **Tekniska/meddelanden:** WebGL-/renderfel, pointer-lock-fel, waypoint-fel,
+  städnings- och fallbackvarningar, `index.html`-titel/meta/canvas-aria/
+  noscript och `<html lang="en">`.
+
+### Layout och skydd
+
+Längre engelska strängar krävde små justeringar av målad text: `HARBORFRONT 01`
+(cap 1,05→1,0, tracking 0,2→0,18), `WEST/EAST STREET` (tracking 0,22→0,10),
+`ICE CREAM` (cap 0,36→0,33, tracking 0,26→0,16), `HARBORFRONT 01` på paviljongen
+(tracking 0,24→0,18), `LOADING ZONE` (tracking 0,22→0,18), `LOADING ZONE 02`
+(cap 0,56→0,48, tracking 0,28→0,18), `FINISH` (cap 0,92→0,72, tracking
+0,34→0,26); `HARBOR 01`-flaggan autoskalas 64→46 px. Skyltplattor och crate
+använder befintlig auto-fit. Layouten kontrollerades med faktiska paintfunktioner
+och i browser-QA; inga klippta etiketter hittades.
+
+Nya **`tests/english-copy.test.ts`** (6 tester) importerar den rena textdatan och
+skannar guarded källor (kommentarer borträknade) efter svenska tecken/ord samt
+kontrollerar dokumenthylsa, data, skyltar och AGENTS-regeln. Regeln är bindande i
+[`AGENTS.md`](AGENTS.md): all text spelaren ser ska vara engelsk, även i framtida
+ändringar. Negativ kontroll: byte av `Play`→`Spela` i en temporär kopia får
+testet att falla.
+
+### Verifiering
+
+- `npm test`: **30 filer / 279 tester gröna** (sex nya tester i guard-testet).
+- `npm run build`: 0 fel/varningar, 191 moduler; JS `index-DZSfn9mW.js`
+  1 115,61 kB (301,99 kB gzip), CSS `index-BplyqgFI.css` 68,72 kB.
+- **Browser-QA 104/104 PASS, 0 FAIL** mot `http://127.0.0.1:4173/GRABOX-ARENA/`
+  (Chrome headless/GPU, Playwright); 0 console errors/warnings, 0 pageerrors,
+  0 failed requests, 0 HTTP≥400; 35/35 assets ready. Täcker meny, 11
+  kontrollrader, alla inställningar/persistens/reset, Play+pointer lock, HUD
+  med vapenbyte, paus, TAB-tavla, reload→READY, ELIMINATED/killfeed,
+  dödsöverlägg→respawn, vinst/tidslut/förlust, mobil 390×844 och skylt/golvtext.
+  Notera: `Controls` ligger under första vikningen i overlay-scrollern (befintlig
+  layout), och `?kills=1` ger böjningsformen "first to 1 kills" (bara QA-override).
+- **Källscan:** 165 TS/JS + 23 CSS + `index.html`, 7 621 strängliteraler → 0
+  svenska spelartexter. Kvar är endast varumärket `GRÅBOX`/`GRÅ`, typografiska
+  tecken och två icke-renderade GLSL-kommentarer i `sky-shader.ts`.
+- Loggar: [`docs/qa/english-game-text-qa.log`](docs/qa/english-game-text-qa.log),
+  [`.json`](docs/qa/english-game-text-qa.json),
+  [`english-game-text-build.log`](docs/qa/english-game-text-build.log),
+  [`english-game-text-test.log`](docs/qa/english-game-text-test.log).
+  Skärmdumpar: `docs/screenshots/50-…`–`67-…` (20 st; meny, kontroller,
+  inställningar, HUD, paus, tavla, vinst/tid/förlust, mobil, reload, kill,
+  död, respawn, golv och gate).
+- **Inte verifierat:** lyssning (volym `Off` bara via UI/aria/localStorage),
+  live huvudskott (kroppsskott live; HEADSHOT/aria via källa/enhetstest), riktig
+  mobiltelefon och samtliga skyltar på nära håll (källgranskade). Äldre
+  skärmdumpar/dokumentavsnitt visar historisk svensk UI; utvecklardokumentation
+  och kommentarer är avsiktligt kvar på svenska.
+
+## ElevenLabs-ljudpaket – engelska announcer-röster & torra vapenskott (föregående leverans)
 
 Avgränsat ljud-, verktygs- och dokumentationspass på branchen
 `feat/elevenlabs-audio-pack` (skapad från `feat/audio-overhaul-voices`). **Ingen
@@ -20,7 +100,7 @@ Node-beroende för verktyget; SDK:t importeras lazy och finns inte i webbundlen.
 `docs/voice-lines.md`, `src/audio/announcer-lines.ts` (`ANNOUNCER_LINES[...].text`)
 och `tools/elevenlabs-spec.mjs` (`ANNOUNCER_VOICE_LINES`) har samma nio engelska
 texter; nya `tests/elevenlabs-tool.test.mjs` vaktar likheten. Alla är korta, torra
-CoD-callouts på engelska (svenska UI-etiketter är oförändrade).
+CoD-callouts på engelska (UI-etiketterna var svenska då; de blev engelska i nästa leverans).
 
 | Fil (`public/audio/voice/`) | Engelsk replik | Tecken |
 | --- | --- | --- |
@@ -609,12 +689,12 @@ Branchen `feat/combat-feel` ovanpå `main` @ `297e34a`: ett avgränsat känslopa
 - **Ljudoverhaul (nytt, branchen `feat/audio-overhaul-voices`):** VK-72/M9/RX-7 spelar hela sin attack/kropp/svans (endast inbakad tyst `leadIn` hoppas över) med 9/9/10 fylligare lager, lägre highpass, starkare low-shelf och oförändrad variation/casing/automateld-duckning/master/limiter. `SHOT_SOURCES` i `sample-bank.ts` är den centrala bytespunkten för nya WAV/MP3/OGG (`dry`/`close-mic` = attack→slut; `roomy` = gamla fönstret). Den fristående announcern ger svenska callouts (matchstart, ledning, 3/5-streak, sista 60 s, låg ammo, vinst/förlust) med prioritetskö, cooldown, preemption utan överlapp, egen kanal, 0,72-duckning, manifest/radio-fallback utan 404 och inställningen Röst-/Announcer-volym (0 = Av) i `grabox.settings.v1`. Inga röstfiler ingår; egna klipp läggs in enligt [`docs/voice-lines.md`](docs/voice-lines.md). Detaljer i [Ljudoverhaul](#ljudoverhaul--torra-vapenljud--taktiska-röster-senaste-leveransen).
 - **Närfältsljudpass (föregående):** spelarens VK-72/M9/RX-7-skott blev torra närfältsröster med beskuret CC0-fönster, syntetiska attack-/mekaniklager, hip↔ADS-EQ, bibehållen variation/cooldown/automateld-duckning och oförändrad limiter/master; hit-sampeln ×2,78 och pinget ×5,1. Den klippta fönsterpolicyn är nu ersatt av close-mic/dry-vägen ovan. Detaljer i [Närfältsljudpass](#närfältsljudpass-föregående-leverans).
 - **Combat-feel (föregående, branchen `feat/combat-feel`):** fyra hitmarker-varianter (body/headshot/kill/headshot-kill), renare kill-confirm med ringpulsar, killfeed max 4 rader / 4 s, kontrollerad ljudvariation + syntetisk hylsklang med cooldown, samt inställningspanel i meny/paus för hipfire-, ADS- och scope-känslighet + fem riktmedelsfärger med säker `localStorage`-lagring. Detaljer i [Combat-feel-pass](#combat-feel-pass-föregående-leverans).
-- Fullt spelbar Deathmatch-FPS (Vite + TypeScript + Three.js) med svensk UI. Hamnfront 01: tre vapen, sex botar, 25 kills / 10:00. Kartans 2 749 boxar/853 solida, 74 waypoints och 16 spawns är oförändrade.
+- Fullt spelbar Deathmatch-FPS (Vite + TypeScript + Three.js) med engelsk UI. Harborfront 01: tre vapen, sex botar, 25 kills / 10:00. Kartans 2 749 boxar/853 solida, 74 waypoints och 16 spawns är oförändrade.
 - **Sikten:** VK-72:s bakre ghost-ring och främre korn samt RX-7:s kikarsikte är nu **Blender-GLB:er** i `public/models/weapons/` (3 st, 34 772 tris / 882 kB totalt). De laddas asynkront med `GLTFLoader` via `src/render/viewmodel-sights.ts`, rapporterar `model:viewmodel-sight:*` till `getAssets()` och monteras på siktlinjen. Procedurgeometrin för de gamla siktena är borttagen; en liten reserv byggs bara om en GLB saknas/felar eller tar >8 s.
 - **Förstapersonsarmar & omladdning:** fingertoppar/tummar är rundade kapslar med sfäriska leder (`softRod` i `viewmodel-kit.ts`), handflator/knogskydd/ärmar är mjukare, och vänsterhanden följer magasinets rotation + translation under hela magasin ut/in. VK-72:s vänsterhand trycker tätare mot framstocken; karbin/SMG greppar laddhandtaget uppifrån vid rack. RX-7:s slutstycke ligger på **vänster sida** så att mantelrörelsen syns i FPS-kameran (visuell designändring; påverkar inte ammo/träfflogik).
 - **RX-7 HUD-scope:** ny DOM-reticle i `scope-reticle.ts` + omskriven `scope.css`; lins 810×810 px @1440×900 (tidigare 738), mjuk yttre falloff (max alpha 0,90 istället för 0,985), tunn metallisk ring, 1 px duplex-hårkors, tick + två nivåer mil-dots, orange mittpunkt, 190 ms fade-in. Inga `filter`/`backdrop-filter`; glansringen är fyra border-bågar efter prestandafix (första ADS-inpaint 7–30 ms istället för 120–153 ms).
 - **Hamnfront 01:** **28 nya Blenderprops** (5 korrugerade barriärer, 10 trälådor varav 2 staplade par, 8 kabeltrummor, 5 skrot-/bråtehögar) kring torget/kompassrosen. Instansierade i 16 `InstancedMesh` (4 materialdelar × 4 typer). Marken kring kompassrosen har slitna gångstråk, blek gammal målning, sprickor, oljespill och patina; kontaktskuggorna är två instansierade lager (75 kärnor + 32 mjuka penumbror). Inga nya ljus, ingen tätare skuggkarta; FPS oförändrad vid 300 Hz-taket.
-- **Övrigt bevarat:** ledad modulär arm-/vapenrigg, reload-ring med procent/KLAR, hylsor/decals/spår, 73 Quaternius-props, Poly Haven-texturer, 29 CC0-ljudfiler och alla tidigare tester.
+- **Övrigt bevarat:** ledad modulär arm-/vapenrigg, reload-ring med procent/READY, hylsor/decals/spår, 73 Quaternius-props, Poly Haven-texturer, 29 CC0-ljudfiler och alla tidigare tester.
 
 ## Blender-pipeline (headless)
 

@@ -61,7 +61,7 @@ function roundRect(
 
 export function createNameplate(rawName: string, accent: number): Nameplate {
   const name =
-    (typeof rawName === 'string' && rawName.trim() !== '' ? rawName.trim() : 'FIENDE')
+    (typeof rawName === 'string' && rawName.trim() !== '' ? rawName.trim() : 'ENEMY')
       .toUpperCase()
       .slice(0, 12);
   const color = cssColor(accent);

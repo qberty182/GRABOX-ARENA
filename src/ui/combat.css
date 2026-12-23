@@ -82,7 +82,7 @@
 .hitmarker[data-variant="body"] .hitmarker__ring { display: none; }
 .hitmarker:is([data-variant="kill"], [data-variant="headshot-kill"]) .hitmarker__ring--outer { display: block; }
 
-/* Liten HUVUD-etikett till höger om X:et – aldrig ovanpå siktpunkten. */
+/* Liten HEAD-etikett till höger om X:et – aldrig ovanpå siktpunkten. */
 .hitmarker__tag {
   display: none; position: absolute; left: calc(100% + 8px); top: 50%;
   align-items: center; transform: translateY(-50%);

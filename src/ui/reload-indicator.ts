@@ -6,7 +6,7 @@ function setText(node: HTMLElement, value: string): void {
 
 /**
  * Presentationslogik för laddningsringen vid siktet. Håller ringens DOM i takt
- * med reloadProgress (20 Hz-snapshot), aria-värden och en kort "KLAR"-puls när
+ * med reloadProgress (20 Hz-snapshot), aria-värden och en kort "READY"-puls när
  * weapon:reload-end kommer. Ringen döljs vid klar/avbruten laddning och
  * vapenbyte. HudView delegerar hit så att vyn förblir liten och fokuserad.
  */
@@ -33,13 +33,13 @@ export class ReloadIndicator {
     r.reloadRing.dataset.progress = progress.toFixed(3);
     if (weaponId) r.reloadRing.dataset.weapon = weaponId;
     r.reloadRing.setAttribute('aria-valuenow', String(pct));
-    r.reloadRing.setAttribute('aria-valuetext', `Omladdning ${pct} procent`);
+    r.reloadRing.setAttribute('aria-valuetext', `Reload ${pct} percent`);
     r.reloadRingFill.style.strokeDashoffset = (
       RELOAD_RING_CIRCUMFERENCE * (1 - progress)
     ).toFixed(2);
     r.reloadRing.style.setProperty('--reload-progress', progress.toFixed(3));
-    setText(r.reloadRingLabel, pct >= 100 ? 'KLAR' : 'LADDAR OM');
-    setText(r.reloadRingValue, `${pct} %`);
+    setText(r.reloadRingLabel, pct >= 100 ? 'READY' : 'RELOADING');
+    setText(r.reloadRingValue, `${pct}%`);
     this.ringVisible = true;
   }
 
@@ -49,7 +49,7 @@ export class ReloadIndicator {
     this.update(true, 0, weaponId);
   }
 
-  /** weapon:reload-end: ringen bort och KLAR-pulsen en kort stund. */
+  /** weapon:reload-end: ringen bort och READY-pulsen en kort stund. */
   end(): void {
     this.hide();
     const badge = this.refs.reloadComplete;
@@ -71,14 +71,14 @@ export class ReloadIndicator {
     if (!r.reloadRing.hidden || this.ringVisible) {
       r.reloadRing.hidden = true;
       r.reloadRing.setAttribute('aria-valuenow', '0');
-      r.reloadRing.setAttribute('aria-valuetext', 'Omladdning 0 procent');
+      r.reloadRing.setAttribute('aria-valuetext', 'Reload 0 percent');
       r.reloadRing.dataset.progress = '0';
       r.reloadRingFill.style.strokeDashoffset = RELOAD_RING_CIRCUMFERENCE.toFixed(2);
     }
     this.ringVisible = false;
   }
 
-  /** Dölj KLAR-kvittensen (ny laddning, paus, död, ny match). */
+  /** Dölj READY-kvittensen (ny laddning, paus, död, ny match). */
   clearComplete(): void {
     if (this.flashTimer !== null) {
       this.win.clearTimeout(this.flashTimer);

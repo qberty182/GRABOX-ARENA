@@ -25,16 +25,16 @@ export function buildEnded(doc: Document): EndedRefs {
   const kicker = el(doc, 'p', 'end__kicker');
   const kickerBar = el(doc, 'span', 'end__kicker-bar');
   kickerBar.setAttribute('aria-hidden', 'true');
-  const kickerText = setTestId(el(doc, 'span', undefined, 'MATCHEN ÄR ÖVER'), 'end-kicker');
+  const kickerText = setTestId(el(doc, 'span', undefined, 'MATCH OVER'), 'end-kicker');
   kicker.append(kickerBar, kickerText);
-  const title = setTestId(el(doc, 'h1', 'end__title', 'DU VANN'), 'end-title');
+  const title = setTestId(el(doc, 'h1', 'end__title', 'YOU WON'), 'end-title');
   title.id = 'gb-end-title';
   const meta = el(doc, 'p', 'end__meta');
   const winner = el(doc, 'span', 'end__winner');
-  winner.append(el(doc, 'span', 'end__meta-label', 'VINNARE'), ' ');
+  winner.append(el(doc, 'span', 'end__meta-label', 'WINNER'), ' ');
   const winnerName = setTestId(el(doc, 'strong', 'end__winner-name', '–'), 'end-winner');
   winner.append(winnerName);
-  const reason = setTestId(el(doc, 'span', 'end__reason', 'Poänggräns · först till 25 kills'), 'end-reason');
+  const reason = setTestId(el(doc, 'span', 'end__reason', 'Score limit · first to 25 kills'), 'end-reason');
   reason.id = 'gb-end-reason';
   meta.append(winner, reason);
   hero.append(kicker, title, meta);
@@ -52,18 +52,18 @@ export function buildEnded(doc: Document): EndedRefs {
     return { wrap, value };
   };
   const killStat = stat('KILLS', 'end-kills', '0');
-  const deathStat = stat('DÖDSFALL', 'end-deaths', '0');
-  const rankStat = stat('PLACERING', 'end-rank', '#1');
+  const deathStat = stat('DEATHS', 'end-deaths', '0');
+  const rankStat = stat('RANK', 'end-rank', '#1');
   stats.append(killStat.wrap, deathStat.wrap, rankStat.wrap);
   const actions = el(doc, 'div', 'view__actions end__actions');
   summary.append(stats, actions);
 
   const board = el(doc, 'section', 'end__board');
-  board.setAttribute('aria-label', 'Slutresultat');
+  board.setAttribute('aria-label', 'Final results');
   const boardHead = el(doc, 'header', 'end__board-head');
   boardHead.append(
-    el(doc, 'h2', 'end__board-title', 'SLUTRESULTAT'),
-    el(doc, 'span', 'end__board-sub', 'DEATHMATCH · HAMNFRONT 01'),
+    el(doc, 'h2', 'end__board-title', 'FINAL RESULTS'),
+    el(doc, 'span', 'end__board-sub', 'DEATHMATCH · HARBORFRONT 01'),
   );
   const tableWrap = el(doc, 'div', 'end__table-wrap');
   const table = setTestId(el(doc, 'table', 'standings standings--end'), 'end-standings');
@@ -71,10 +71,10 @@ export function buildEnded(doc: Document): EndedRefs {
   const headRow = el(doc, 'tr');
   const headings: ReadonlyArray<readonly [string, string]> = [
     ['#', 'standings__col-rank'],
-    ['SPELARE', 'standings__col-player'],
+    ['PLAYER', 'standings__col-player'],
     ['KILLS', 'standings__col-num'],
-    ['DÖDSFALL', 'standings__col-num'],
-    ['POÄNG', 'standings__col-num'],
+    ['DEATHS', 'standings__col-num'],
+    ['SCORE', 'standings__col-num'],
   ];
   for (const [label, className] of headings) {
     const th = el(doc, 'th', className, label);

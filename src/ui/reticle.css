@@ -1,7 +1,7 @@
 /*
  * GRÅBOX — riktmedelsfärger för crosshair och RX-7-scope (data-reticle på .hud).
  *
- * Klassisk = oförändrade basregler i combat.css/scope.css (benvita streck och
+ * Classic = oförändrade basregler i combat.css/scope.css (benvita streck och
  * orange mittprick). Övriga paletter sätter CSS-variabler och vinner genom
  * högre specificitet, utan att basfilerna ändras. Mörk kontur behålls alltid så
  * strecken syns mot både himmel och skugga; mittpricken får palettens accent

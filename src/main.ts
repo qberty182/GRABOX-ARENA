@@ -52,10 +52,10 @@ function showFatalPanel(uiRoot: HTMLElement, message: string): void {
 }
 
 function showFatalError(uiRoot: HTMLElement, error: unknown): void {
-  console.error('[GRÅBOX] Kunde inte starta 3D-renderaren.', error);
+  console.error('[GRÅBOX] Could not start the 3D renderer.', error);
   showFatalPanel(
     uiRoot,
-    '3D-vyn kunde inte startas. Kontrollera att webbläsaren stöder WebGL och ladda om sidan.',
+    'The 3D view could not be started. Check that your browser supports WebGL and reload the page.',
   );
 }
 
@@ -63,7 +63,7 @@ function boot(): void {
   const canvas = document.querySelector<HTMLCanvasElement>('#viewport');
   const uiRoot = document.querySelector<HTMLElement>('#ui-root');
   if (!canvas || !uiRoot) {
-    throw new Error('GRÅBOX: #viewport eller #ui-root saknas i index.html.');
+    throw new Error('GRÅBOX: #viewport or #ui-root is missing from index.html.');
   }
 
   let renderer: GameRenderer;
@@ -189,13 +189,13 @@ function boot(): void {
     const detail = (event as CustomEvent<{ message?: unknown }>).detail;
     const reason =
       detail && typeof detail.message === 'string' && detail.message.trim().length > 0
-        ? ` Teknisk information: ${detail.message.trim().slice(0, 180)}`
+        ? ` Technical details: ${detail.message.trim().slice(0, 180)}`
         : '';
     if (document.pointerLockElement === canvas) document.exitPointerLock();
     cleanup();
     showFatalPanel(
       uiRoot,
-      `3D-vyn stötte på ett fel och ritningen stoppades. Ladda om sidan för att starta om.${reason}`,
+      `The 3D view encountered an error and drawing was stopped. Reload the page to restart.${reason}`,
     );
   };
   window.addEventListener('grabox:render-error', onRenderError);

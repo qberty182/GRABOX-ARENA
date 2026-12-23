@@ -129,8 +129,8 @@ export class MatchController extends MatchBase {
     if (this.ended || attackerId === victimId) return;
     const killer = attackerId === PLAYER_ID ? null : this.botRecords.find((r) => r.bot.id === attackerId) ?? null;
     const victim = victimId === PLAYER_ID ? null : this.botRecords.find((r) => r.bot.id === victimId) ?? null;
-    const killerName = attackerId === PLAYER_ID ? this.rules.playerName : killer?.bot.name ?? 'Okänd';
-    const victimName = victimId === PLAYER_ID ? this.rules.playerName : victim?.bot.name ?? 'Okänd';
+    const killerName = attackerId === PLAYER_ID ? this.rules.playerName : killer?.bot.name ?? 'Unknown';
+    const victimName = victimId === PLAYER_ID ? this.rules.playerName : victim?.bot.name ?? 'Unknown';
     if (attackerId === PLAYER_ID) this.playerKills += 1;
     else if (killer) killer.kills += 1;
     const playerDied = victimId === PLAYER_ID;

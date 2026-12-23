@@ -69,7 +69,7 @@ export function paintCrate(): HTMLCanvasElement {
   ctx.fillText('GRÅBOX', S / 2, 238);
   ctx.font = '700 24px "Consolas","Courier New",monospace';
   ctx.fillStyle = '#f0b56a';
-  ctx.fillText('UTRUSTNING · 01', S / 2, 304);
+  ctx.fillText('EQUIPMENT · 01', S / 2, 304);
   ctx.font = '700 23px "Consolas","Courier New",monospace';
   ctx.textAlign = 'left';
   ctx.fillStyle = 'rgba(238,232,214,0.72)';

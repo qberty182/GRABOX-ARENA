@@ -23,7 +23,7 @@ const HANDLED_CODES = new Set([
 const MAX_MOUSE_STEP = 220;
 
 export const LOCK_ERROR_MESSAGE =
-  'Muspekaren kunde inte låsas. Klicka igen och tillåt muslås för sidan.';
+  'The mouse could not be locked. Click again and allow mouse lock for this page.';
 
 /**
  * Owns pointer lock and all raw browser input.

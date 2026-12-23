@@ -4,7 +4,7 @@ import { el, setTestId } from './dom-util';
  * Laddningsindikatorn vid siktet: en ring runt crosshair som fylls med
  * reloadProgress, med etikett och procent. Byggs med DOM/SVG-API och är
  * dekorativ för skärmläsare via role="progressbar" + aria-valuenow.
- * "KLAR"-kvittensen är ett separat element så att ringen kan försvinna direkt.
+ * "READY"-kvittensen är ett separat element så att ringen kan försvinna direkt.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -37,11 +37,11 @@ export function buildReloadRing(doc: Document): ReloadRingRefs {
   const ring = setTestId(el(doc, 'div', 'reload-ring'), 'reload-ring');
   ring.hidden = true;
   ring.setAttribute('role', 'progressbar');
-  ring.setAttribute('aria-label', 'Omladdning');
+  ring.setAttribute('aria-label', 'Reload');
   ring.setAttribute('aria-valuemin', '0');
   ring.setAttribute('aria-valuemax', '100');
   ring.setAttribute('aria-valuenow', '0');
-  ring.setAttribute('aria-valuetext', 'Omladdning 0 procent');
+  ring.setAttribute('aria-valuetext', 'Reload 0 percent');
   ring.dataset.progress = '0';
 
   const svg = doc.createElementNS(SVG_NS, 'svg');
@@ -66,14 +66,14 @@ export function buildReloadRing(doc: Document): ReloadRingRefs {
   svg.append(halo, outer, track, inner, fill);
 
   const info = el(doc, 'div', 'reload-ring__info');
-  const label = setTestId(el(doc, 'span', 'reload-ring__label', 'LADDAR OM'), 'reload-ring-label');
-  const value = setTestId(el(doc, 'span', 'reload-ring__value', '0 %'), 'reload-ring-value');
+  const label = setTestId(el(doc, 'span', 'reload-ring__label', 'RELOADING'), 'reload-ring-label');
+  const value = setTestId(el(doc, 'span', 'reload-ring__value', '0%'), 'reload-ring-value');
   value.setAttribute('aria-hidden', 'true');
   info.append(label, value);
 
   ring.append(svg, info);
 
-  const complete = setTestId(el(doc, 'div', 'reload-complete', 'KLAR'), 'reload-complete');
+  const complete = setTestId(el(doc, 'div', 'reload-complete', 'READY'), 'reload-complete');
   complete.hidden = true;
   complete.setAttribute('aria-hidden', 'true');
 

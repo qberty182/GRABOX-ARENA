@@ -49,7 +49,7 @@ export class OverlayView {
     r.endedView.hidden = true;
     r.menuActions.replaceChildren(r.startButton);
     if (this.settingsPanel) r.menuSettings.replaceChildren(this.settingsPanel);
-    r.startLabel.textContent = 'Spela';
+    r.startLabel.textContent = 'Play';
     r.startButton.dataset.action = 'start';
     r.startButton.setAttribute('aria-describedby', 'gb-menu-note');
     r.menuButton.remove();
@@ -71,7 +71,7 @@ export class OverlayView {
     r.endedView.hidden = true;
     r.pauseActions.replaceChildren(r.startButton, r.menuButton);
     if (this.settingsPanel) r.pauseSettings.replaceChildren(this.settingsPanel);
-    r.startLabel.textContent = 'Fortsätt';
+    r.startLabel.textContent = 'Resume';
     r.startButton.dataset.action = 'resume';
     r.startButton.setAttribute('aria-describedby', 'gb-pause-note');
     r.restartButton.remove();

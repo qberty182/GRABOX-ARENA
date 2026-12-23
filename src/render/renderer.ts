@@ -64,7 +64,7 @@ export class GameRenderer {
     } catch (error) {
       canvas.removeEventListener('webglcontextcreationerror', onCreateError);
       const detail = creationMessage || (error instanceof Error ? error.message : String(error));
-      throw new Error(`WebGL kunde inte startas i den här webbläsaren. ${detail}`.trim());
+      throw new Error(`WebGL could not be started in this browser. ${detail}`.trim());
     }
     canvas.removeEventListener('webglcontextcreationerror', onCreateError);
     this.renderer = renderer;
@@ -179,7 +179,7 @@ export class GameRenderer {
       this.world.forgetEnvironment();
       this.view.setEnvironment(null);
     } catch (error) {
-      console.warn('[GRÅBOX] Kunde inte släppa renderingsresurser vid context loss.', error);
+      console.warn('[GRÅBOX] Could not release rendering resources on context loss.', error);
     }
   };
 
@@ -193,7 +193,7 @@ export class GameRenderer {
       this.world.refreshEnvironment(this.renderer);
       this.view.setEnvironment(this.world.scene.environment);
     } catch (error) {
-      console.warn('[GRÅBOX] Kunde inte återställa renderingsresurser efter context restore.', error);
+      console.warn('[GRÅBOX] Could not restore rendering resources after context restore.', error);
     }
   };
 
@@ -215,7 +215,7 @@ export class GameRenderer {
     if (this.failed) return;
     this.failed = true;
     const message = error instanceof Error ? error.message : String(error);
-    console.error('[GRÅBOX] Renderingsfel — ritningen stoppades.', error);
+    console.error('[GRÅBOX] Render error — drawing was stopped.', error);
     try {
       window.dispatchEvent(new CustomEvent('grabox:render-error', { detail: { message } }));
     } catch {
@@ -322,14 +322,14 @@ export class GameRenderer {
     this.motionQuery?.removeEventListener('change', this.onMotionPreference);
 
     const release = (label: string, fn: () => void): void => {
-      try { fn(); } catch (error) { console.warn(`[GRÅBOX] Kunde inte städa ${label}.`, error); }
+      try { fn(); } catch (error) { console.warn(`[GRÅBOX] Could not clean up ${label}.`, error); }
     };
     // Effects and bots first (they leave the world scene), then viewmodel,
     // world (which clears the scene) and finally WebGL.
-    release('effekter', () => this.effects.dispose());
-    release('botar', () => this.stage.dispose());
-    release('vapenvyn', () => this.view.dispose());
-    release('världen', () => this.world.dispose());
+    release('effects', () => this.effects.dispose());
+    release('bots', () => this.stage.dispose());
+    release('viewmodel', () => this.view.dispose());
+    release('world', () => this.world.dispose());
     release('WebGL', () => this.renderer.dispose());
   }
 }

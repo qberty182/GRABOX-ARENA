@@ -82,12 +82,12 @@ export class HudView {
     this.reload.clearComplete();
     if (this.playing && !this.dead) this.reload.start(weaponId);
   }
-  /** weapon:reload-end – ringen bort + kort KLAR-puls; annars bara bort. */
+  /** weapon:reload-end – ringen bort + kort READY-puls; annars bara bort. */
   onReloadEnd(): void {
     if (this.playing && !this.dead) this.reload.end();
     else this.reload.hide();
   }
-  /** Avbruten laddning (vapenbyte, död, paus): ringen bort direkt, ingen KLAR-puls. */
+  /** Avbruten laddning (vapenbyte, död, paus): ringen bort direkt, ingen READY-puls. */
   onReloadAborted(): void { this.reload.hide(); }
   /** player:damaged – omedelbar röd kant + lätt skak; hud.hurt fortsätter sedan blekna. */
   onDamaged(health: number, maxHealth: number): void {
@@ -136,7 +136,7 @@ export class HudView {
     setText(r.healthValue, String(max));
     setText(r.healthMax, String(max));
     setWidth(r.healthFill, 1);
-    setText(r.healthState, 'STABIL');
+    setText(r.healthState, 'STABLE');
     this.applyDeath();
     this.applyAliveVisibility();
     this.applyVignette();
@@ -159,7 +159,7 @@ export class HudView {
     const visible = this.playing && !alive && !this.suppressDeath;
     r.deathScreen.hidden = !visible;
     r.hud.dataset.alive = alive ? 'true' : 'false';
-    setText(r.deathBy, this.deadBy.length > 0 ? this.deadBy : 'OKÄND');
+    setText(r.deathBy, this.deadBy.length > 0 ? this.deadBy : 'UNKNOWN');
     setText(r.respawnTimer, formatRespawn(this.respawnIn));
   }
 
@@ -197,10 +197,10 @@ export class HudView {
     r.hud.classList.toggle('is-low', low);
     this.hurt = clamp01(s.hurt);
     r.hud.style.setProperty('--hurt', this.hurt.toFixed(2));
-    let healthState = 'STABIL';
-    if (!alive) healthState = 'NERE';
-    else if (low) healthState = 'KRITISK';
-    else if (s.health < s.maxHealth) healthState = s.hurt <= 0.12 ? 'REGENERERAR' : 'SKADAD';
+    let healthState = 'STABLE';
+    if (!alive) healthState = 'DOWN';
+    else if (low) healthState = 'CRITICAL';
+    else if (s.health < s.maxHealth) healthState = s.hurt <= 0.12 ? 'REGENERATING' : 'DAMAGED';
     setText(r.healthState, healthState);
 
     // --- Mål & timer ---
@@ -226,7 +226,7 @@ export class HudView {
     setText(r.magazineSize, String(Math.max(0, Math.trunc(s.magazineSize))));
     const reloading = s.reloading === true;
     const empty = mag <= 0 && !reloading;
-    const ammoState = reloading ? 'LADDAR…' : empty ? 'TOMT · R' : '';
+    const ammoState = reloading ? 'RELOADING…' : empty ? 'EMPTY · R' : '';
     setText(r.ammoState, ammoState);
     r.ammoState.hidden = ammoState.length === 0;
     r.ammoState.classList.toggle('is-reload', reloading);

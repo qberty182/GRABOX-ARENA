@@ -28,8 +28,8 @@ import { windowDressing } from './harbor-01/window-dress';
  */
 export const HARBOR_01: MapDefinition = {
   id: 'harbor-01',
-  name: 'Hamnfront 01',
-  subtitle: 'GRÅBOX · kuststad i eftermiddagsljus',
+  name: 'Harborfront 01',
+  subtitle: 'GRÅBOX · coastal town in the afternoon light',
   spawn: spawns[0]!,
   theme: HARBOR_THEME,
   boxes: [

@@ -141,11 +141,11 @@ describe('sanitizeSettings – ren modell', () => {
     expect(sanitizeSettings({ announcerVolume: 1 }).announcerVolume).toBe(1);
   });
 
-  it('bevarar announcerVolume 0 (Av) och ger 0.8 för äldre objekt utan fältet', () => {
+  it('bevarar announcerVolume 0 (Off) och ger 0.8 för äldre objekt utan fältet', () => {
     const off = sanitizeSettings({ announcerVolume: 0 });
     expect(off.announcerVolume).toBe(0);
     expect(off).toEqual({ ...DEFAULT_SETTINGS, announcerVolume: 0 });
-    expect(formatSettingValue(off.announcerVolume)).toBe('Av');
+    expect(formatSettingValue(off.announcerVolume)).toBe('Off');
 
     // Äldre sparad form: alla tidigare fält finns, men announcerVolume saknas.
     const legacy = sanitizeSettings({
@@ -155,7 +155,7 @@ describe('sanitizeSettings – ren modell', () => {
       reticleColor: 'green',
     });
     expect(legacy.announcerVolume).toBe(0.8);
-    expect(formatSettingValue(legacy.announcerVolume)).toBe('80 %');
+    expect(formatSettingValue(legacy.announcerVolume)).toBe('80%');
     expect(legacy).toEqual({
       hipSensitivity: 1.25,
       adsSensitivity: 0.6,
@@ -188,7 +188,7 @@ describe('sanitizeSettings – ren modell', () => {
       ).toEqual({ ...DEFAULT_SETTINGS, reticleColor: 'green' });
     }
 
-    // Röstvolymen har samma fallback: NaN, Infinity och fel typ → 0.8 (inte 0/Av).
+    // Röstvolymen har samma fallback: NaN, Infinity och fel typ → 0.8 (inte 0/Off).
     for (const bad of [Number.NaN, Infinity, -Infinity, '0', null, true, {}, [], () => 0.8]) {
       expect(sanitizeSettings({ announcerVolume: bad }).announcerVolume).toBe(0.8);
     }
@@ -236,10 +236,10 @@ describe('sanitizeSettings – ren modell', () => {
     expect(isReticleColorId(undefined)).toBe(false);
   });
 
-  it('exponerar en svensk palett med fem unika swatchfärger och tydlig mittprick', () => {
+  it('exponerar en engelsk palett med fem unika swatchfärger och tydlig mittprick', () => {
     expect(RETICLE_PALETTE.map((entry) => entry.id)).toEqual(RETICLE_COLOR_IDS);
     expect(RETICLE_COLOR_IDS).toEqual(['classic', 'green', 'amber', 'cyan', 'magenta']);
-    expect(RETICLE_PALETTE.map((entry) => entry.label)).toEqual(['Klassisk', 'Grön', 'Bärnsten', 'Cyan', 'Magenta']);
+    expect(RETICLE_PALETTE.map((entry) => entry.label)).toEqual(['Classic', 'Green', 'Amber', 'Cyan', 'Magenta']);
     expect(new Set(RETICLE_PALETTE.map((entry) => entry.swatch)).size).toBe(5);
     for (const entry of RETICLE_PALETTE) {
       expect(entry.swatch).toMatch(/^#[0-9a-f]{6}$/i);
@@ -294,13 +294,13 @@ describe('sanitizeSettings – ren modell', () => {
 });
 
 describe('formatering, panel och patchning', () => {
-  it('formaterar 0 som Av och övriga värden som hela procent', () => {
-    expect(formatSettingValue(0)).toBe('Av');
-    expect(formatSettingValue(-0)).toBe('Av');
-    expect(formatSettingValue(0.8)).toBe('80 %');
-    expect(formatSettingValue(0.05)).toBe('5 %');
-    expect(formatSettingValue(0.72)).toBe('72 %');
-    expect(formatSettingValue(1)).toBe('100 %');
+  it('formaterar 0 som Off och övriga värden som hela procent', () => {
+    expect(formatSettingValue(0)).toBe('Off');
+    expect(formatSettingValue(-0)).toBe('Off');
+    expect(formatSettingValue(0.8)).toBe('80%');
+    expect(formatSettingValue(0.05)).toBe('5%');
+    expect(formatSettingValue(0.72)).toBe('72%');
+    expect(formatSettingValue(1)).toBe('100%');
   });
 
   it('har fyra reglage i tab-ordning: hip → ADS → scope → announcer', () => {
@@ -311,9 +311,9 @@ describe('formatering, panel och patchning', () => {
       ['announcerVolume', 'setting-announcer', 'setting-announcer-value'],
     ]);
     const announcer = SETTING_SLIDERS.find((slider) => slider.key === 'announcerVolume');
-    expect(announcer?.label).toBe('Röst-/Announcer-volym');
-    expect(announcer?.hint).toBe('Taktiska röst-callouts. 0 % = Av.');
-    expect(SETTINGS_PANEL_META).toBe('Mus, ljud & riktmedel');
+    expect(announcer?.label).toBe('Announcer volume');
+    expect(announcer?.hint).toBe('Tactical voice callouts. 0% = Off.');
+    expect(SETTINGS_PANEL_META).toBe('Mouse, audio & reticle');
   });
 
   it('patchFor mappar varje reglage till rätt fält och bevarar 0', () => {

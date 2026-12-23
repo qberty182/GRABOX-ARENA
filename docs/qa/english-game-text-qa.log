@@ -1,0 +1,386 @@
+GRÅBOX — English localization: independent browser QA
+==========================================================
+Started:  2026-12-23T22:09:48.743Z
+Finished: 2026-12-23T22:15:58.811Z
+Base URL: http://127.0.0.1:4173/GRABOX-ARENA/ (vite preview at http://127.0.0.1:4173, left running)
+Branch:   feat/english-game-text (uncommitted localization changes; verifier did not edit src/tests/docs/README/HANDOFF or commit)
+Browser:  Chrome (channel chrome), headless, --enable-gpu --ignore-gpu-blocklist; Playwright + scripts in %TEMP%\grabox-qa
+Served build: /GRABOX-ARENA/assets/index-DZSfn9mW.js + /GRABOX-ARENA/assets/index-BplyqgFI.css
+  JS  HTTP 200  1115610 bytes  sha256 e1b813f0d0498f2ffa92f0b01a9c2660e7b74c6556d577ef1c59ff8e478f5009
+  JS  disk index-DZSfn9mW.js  1115610 bytes  sha256 e1b813f0d0498f2ffa92f0b01a9c2660e7b74c6556d577ef1c59ff8e478f5009  -> MATCH
+  CSS HTTP 200  68720 bytes  sha256 42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab
+  CSS disk index-BplyqgFI.css  68720 bytes  sha256 42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab  -> MATCH
+
+RESULT: 104/104 checks passed; 0 failed
+
+CHECKS (PASS/FAIL with evidence)
+--------------------------------
+PASS [DOC-1] Document responds HTTP 200
+     evidence: {"status":200,"url":"http://127.0.0.1:4173/GRABOX-ARENA/"}
+PASS [DOC-2] html lang="en"
+     evidence: {"lang":"en"}
+PASS [DOC-3] title is "GRÅBOX — Deathmatch · Harborfront 01"
+     evidence: {"title":"GRÅBOX — Deathmatch · Harborfront 01"}
+PASS [DOC-4] English meta description
+     evidence: {"description":"GRÅBOX — tactical deathmatch on Harborfront 01. First to 25 kills. No squadmates, no excuses."}
+PASS [DOC-5] English canvas aria-label
+     evidence: {"canvasAria":"3D view of the Harborfront 01 map"}
+PASS [DOC-6] English noscript message present
+     evidence: {"noscript":"This game requires JavaScript to run."}
+PASS [DOC-7] Document shell has no Swedish letters / lang="sv"
+     evidence: {"reason":null}
+PASS [DOC-8] Served JS/CSS are the fresh dist build (index-DZSfn9mW.js / index-BplyqgFI.css)
+     evidence: {"servedJs":["index-DZSfn9mW.js"],"servedCss":["index-BplyqgFI.css"],"diskAssets":["index-BplyqgFI.css","index-DZSfn9mW.js"]}
+PASS [DOC-9] HTTP 200 + byte-identical JS/CSS vs dist on disk
+     evidence: {"js":{"status":200,"bytes":1115610,"sha":"e1b813f0d0498f2ffa92f0b01a9c2660e7b74c6556d577ef1c59ff8e478f5009","diskSha":"e1b813f0d0498f2ffa92f0b01a9c2660e7b74c6556d577ef1c59ff8e478f5009"},"css":{"status":200,"bytes":68720,"sha":"42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab","diskSha":"42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab"}}
+PASS [MENU-1] Menu phase is visible with the overlay, HUD hidden
+     evidence: {"phase":"menu","overlayHidden":false,"hudHidden":true}
+PASS [MENU-2] All expected English menu copy present (30 strings, case-insensitive against CSS-uppercased rendering)
+     evidence: {"missing":[],"note":"section titles/settings labels are rendered uppercase via CSS text-transform; DOM textContent is title-case English"}
+PASS [MENU-3] All 11 control rows use the exact English labels/keys
+     evidence: {"got":[{"keys":["WASD"],"alt":"","label":"Movement"},{"keys":["Mouse"],"alt":"","label":"Aim"},{"keys":["Left mouse"],"alt":"","label":"Fire"},{"keys":["Right mouse"],"alt":"","label":"ADS"},{"keys":["R"],"alt":"","label":"Reload"},{"keys":["1–3"],"alt":"/ scroll","label":"Weapons"},{"keys":["Shift"],"alt":"","label":"Sprint"},{"keys":["C/Ctrl"],"alt":"","label":"Crouch"},{"keys":["Space"],"alt":"","label":"Jump"},{"keys":["Tab"],"alt":"","label":"Scoreboard"},{"keys":["Esc"],"alt":"","label":"Pause"}],"expected":[{"keys":["WASD"],"alt":"","label":"Movement"},{"keys":["Mouse"],"alt":"","label":"Aim"},{"keys":["Left mouse"],"alt":"","label":"Fire"},{"keys":["Right mouse"],"alt":"","label":"ADS"},{"keys":["R"],"alt":"","label":"Reload"},{"keys":["1–3"],"alt":"/ scroll","label":"Weapons"},{"keys":["Shift"],"alt":"","label":"Sprint"},{"keys":["C/Ctrl"],"alt":"","label":"Crouch"},{"keys":["Space"],"alt":"","label":"Jump"},{"keys":["Tab"],"alt":"","label":"Scoreboard"},{"keys":["Esc"],"alt":"","label":"Pause"}]}
+PASS [MENU-4] No Swedish words/letters in menu text or aria/title (brand GRÅBOX allowed)
+     evidence: {"reason":null,"textLength":795,"sample":"GRÅBOX Harborfront 01 DEATHMATCH 6 BOTS · FFA DEATHMATCH Harborfront 01 GRÅBOX No squadmates. No excuses. First to 25 kills. Last one standing. First to 25 kills · 10:00 · 6 bots Play The mouse locks when the match starts. Esc pauses. SETTI"}
+PASS [MENU-5] Brand GRÅBOX and map name Harborfront 01 shown
+PASS [MENU-6] No horizontal document/body overflow at 1440×900
+     evidence: {"innerWidth":1440,"innerHeight":900,"docScrollWidth":1440,"bodyScrollWidth":1440,"docOverflow":0,"bodyOverflow":0}
+PASS [MENU-7] Menu copy, control labels and settings have no clipping/overflow (1440×900)
+     evidence: {"issues":[],"count":0}
+PASS [MENU-8] Controls list is reachable in the menu scroll container and all 11 rows fit when scrolled into view
+     evidence: {"scrollTop":172,"scrollHeight":952,"clientHeight":780,"rowsInView":11,"rows":11}
+PASS [SET-1] Settings title/meta are English
+     evidence: {"title":"Settings","meta":"Mouse, audio & reticle"}
+PASS [SET-2] Slider labels are exact English
+     evidence: {"labels":["Hipfire sensitivity","ADS sensitivity","Scope multiplier","Announcer volume"]}
+PASS [SET-3] Default values render 100% / 72% / 100% / 80%
+     evidence: {"values":["100%","72%","100%","80%"],"sliderValues":["1","0.72","1","0.8"]}
+PASS [SET-4] Slider aria-valuetext mirrors rendered values
+     evidence: {"aria":["100%","72%","100%","80%"],"raw":["1","0.72","1","0.8"]}
+PASS [SET-5] Announcer/scope hints are English and exact
+     evidence: {"hints":["Extra sensitivity multiplier for the RX-7 scope in ADS.","Tactical voice callouts. 0% = Off."]}
+PASS [SET-6] Reticle legend and option labels are exact English
+     evidence: {"legend":"Reticle color","reticles":[{"value":"classic","aria":"Reticle color: Classic","checked":true},{"value":"green","aria":"Reticle color: Green","checked":false},{"value":"amber","aria":"Reticle color: Amber","checked":false},{"value":"cyan","aria":"Reticle color: Cyan","checked":false},{"value":"magenta","aria":"Reticle color: Magenta","checked":false}]}
+PASS [SET-7] Classic selected by default, reset button + note English
+     evidence: {"classicChecked":true,"reset":"Reset to defaults","note":"Settings are saved locally in this browser."}
+PASS [SET-8] Announcer at 0 renders "Off" and is applied
+     evidence: {"rendered":"Off","aria":"Off","raw":"0","getSettings":{"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"announcerVolume":0,"reticleColor":"classic"}}
+PASS [SET-9] Announcer 0 persisted under grabox.settings.v1
+     evidence: {"storedKeys":["hipSensitivity","adsSensitivity","scopeMultiplier","announcerVolume","reticleColor"],"stored":{"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"announcerVolume":0,"reticleColor":"classic"}}
+PASS [SET-10] After reload the menu shows "Off" for announcer and other values unchanged
+     evidence: {"phase":"menu","ann":"Off","annRaw":"0","hip":"100%","ads":"72%","scope":"100%","note":"Settings are saved locally in this browser.","getSettings":{"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"announcerVolume":0,"reticleColor":"classic"}}
+PASS [SET-11] Reset to defaults restores 100% / 72% / 100% / 80% and Classic
+     evidence: {"rendered":{"hip":"100%","ads":"72%","scope":"100%","ann":"80%","classic":true,"stored":"{\"hipSensitivity\":1,\"adsSensitivity\":0.72,\"scopeMultiplier\":1,\"announcerVolume\":0.8,\"reticleColor\":\"classic\"}"},"getSettings":{"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"announcerVolume":0.8,"reticleColor":"classic"},"stored":{"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"announcerVolume":0.8,"reticleColor":"classic"}}
+PASS [SET-12] Reset defaults survive a reload
+     evidence: {"ann":"80%","hip":"100%","ads":"72%"}
+PASS [PLAY-1] Clicking Play enters playing phase and captures the pointer
+     evidence: {"started":true,"phase":"playing","locked":"viewport","startLabelBefore":"Play"}
+PASS [PLAY-2] HUD visible and overlay hidden while playing
+     evidence: {"hudHidden":false,"overlayHidden":true,"menuHiddenProp":false}
+PASS [HUD-1] Map / rank header is English: HARBORFRONT 01 + DEATHMATCH · RANK #1
+     evidence: {"placeMap":"HARBORFRONT 01","placeSub":"DEATHMATCH · RANK #1","mode":"DEATHMATCH"}
+PASS [HUD-2] Objective is "0 / 25 KILLS", timer is m:ss, rank #1
+     evidence: {"objective":"0 / 25 KILLS","timerEarly":"10:00","timerLater":"9:59","rank":"#1"}
+PASS [HUD-3] Initial health block is English: HEALTH / STABLE / 100 / 100 (later state still an English label)
+     evidence: {"initial":{"label":"HEALTH","state":"STABLE","value":"100","max":"100"},"later":{"state":"REGENERATING","value":"92"}}
+PASS [HUD-4] Weapon block: VK-72 Carbine / Assault Rifle / FULL AUTO / MAG 30 / 30 / 120
+     evidence: {"name":"VK-72 Carbine","role":"Assault Rifle","mode":"FULL AUTO","magLabel":"MAG 30","mag":"30","reserve":"120"}
+PASS [HUD-5] Weapon slots show VK-72 / M9 / RX-7 with slot 1 active
+     evidence: {"slots":[{"text":"1 VK-72","active":"true"},{"text":"2 M9","active":"false"},{"text":"3 RX-7","active":"false"}]}
+PASS [HUD-6] HUD aria labels are English: kill progress, kill feed, reload, health, weapon slots
+     evidence: {"killProgress":"Kills toward the score limit","killfeed":"Kill feed","reloadTrack":"Reload","reloadRing":"Reload","health":"Health","weapon":"Weapon","slots":"Weapon slots"}
+PASS [HUD-7] No Swedish words/letters in visible HUD text or HUD aria/title
+     evidence: {"reason":null,"hudText":"HARBORFRONT 01 DEATHMATCH · RANK #1 DEATHMATCH 9:59 0 / 25 KILLS 300 FPS HEALTH REGENERATING 92 / 100 VK-72 CARBINE ASSAULT RIFLE · FULL AUTO 30 / 120 MAG 30 1 VK-72 2 M9 3 RX-7"}
+PASS [HUD-8] Switch to slot 2: M9 Weasel / Submachine Gun / FULL AUTO
+     evidence: {"name":"M9 Weasel","role":"Submachine Gun","mode":"FULL AUTO"}
+PASS [HUD-9] Switch to slot 3: RX-7 Marksman / Marksman Rifle / SEMI-AUTO
+     evidence: {"name":"RX-7 Marksman","role":"Marksman Rifle","mode":"SEMI-AUTO"}
+PASS [HUD-10] 51-english-hud.png is a clean default-rule capture: STABLE / 100 / 10:00 / 0 / 25 KILLS, HUD entry animations completed
+     evidence: {"source":"dedicated fresh default match (6 bots, 25 kills, 10:00), screenshot taken with animations=\"disabled\" so the CSS HUD entry animations finish in the shot","before":{"phase":"playing","healthState":"STABLE","health":"100","timer":"10:00","objective":"0 / 25 KILLS","weapon":"VK-72 Carbine","fps":"60 FPS"},"after":{"healthState":"STABLE","health":"100","timer":"10:00"},"bytes":1458636,"consoleOrPageErrors":[],"attempts":1}
+PASS [AS-1] All reported assets reach "ready" with no failed/pending
+     evidence: {"total":35,"ready":35,"pending":0,"failed":0,"failedKeys":[]}
+PASS [PAUSE-1] Esc pauses: phase paused, pointer released, pause panel shown
+     evidence: {"paused":true,"phase":"paused","locked":null,"hidden":false}
+PASS [PAUSE-2] Pause copy: MATCH PAUSED / PAUSED / "The arena waits..." / Resume / Back to menu
+     evidence: {"startLabel":"Resume","menuButton":"Back to menu","text":"MATCH PAUSED PAUSED The arena waits. Take a breath — step back in when you're ready. Resume Back to menu The mouse locks again when you resume. Esc releases the mouse. SETTINGS MOUSE, AUDIO & RETICLE HIPFIRE SENSITIVITY 100% ADS SENSITIVITY 72% SCOPE MULTIPLIER 100% Extra sensitivity multiplier for the RX-7 scope in ADS. ANNOUNCER VOLUME 80% Tactical voice c"}
+PASS [PAUSE-3] Pause quick tips are English: Tab Scoreboard / R Reload / 1–3 Switch weapons
+     evidence: {"tips":[{"keys":["Tab"],"label":"Scoreboard"},{"keys":["R"],"label":"Reload"},{"keys":["1–3"],"label":"Switch weapons"}]}
+PASS [PAUSE-4] Shared settings panel is moved into the pause view with English title
+     evidence: {"settingsInPause":true,"title":"Settings"}
+PASS [PAUSE-5] No Swedish words/letters in pause text or its aria/title
+     evidence: {"reason":null,"ariaReason":null}
+PASS [PAUSE-6] No horizontal overflow on the pause screen
+     evidence: {"innerWidth":1440,"innerHeight":900,"docScrollWidth":1440,"bodyScrollWidth":1440,"docOverflow":0,"bodyOverflow":0}
+PASS [PAUSE-7] Resume returns to the same running match with pointer lock
+     evidence: {"resumed":true,"phase":"playing","locked":"viewport","timeRemaining":597.075,"kills":0}
+PASS [TAB-1] Holding Tab shows the scoreboard with 6 bots + YOU
+     evidence: {"hidden":false,"rows":7,"phase":"playing","locked":"viewport"}
+PASS [TAB-2] Scoreboard header copy: SCOREBOARD / DEATHMATCH · HARBORFRONT 01
+     evidence: {"text":"SCOREBOARD DEATHMATCH · HARBORFRONT 01 TIME 9:57 SCORE LIMIT 25 kills YOUR KILLS 0 / 25 # PLAYER KILLS DEATHS SCORE 1 YOU LEADER 0 0 0 2 RAVEN 0 0 0 3 BOLT 0 0 0 4 SHADOW 0 0 0 5 WOLF 0 0 0 6 FOX 0 0 "}
+PASS [TAB-3] Scoreboard metadata labels TIME / SCORE LIMIT / YOUR KILLS with values
+     evidence: {"timer":"9:57","limit":"25 kills","kills":"0 / 25"}
+PASS [TAB-4] Scoreboard table headings: # / PLAYER / KILLS / DEATHS / SCORE
+     evidence: {"headings":["#","PLAYER","KILLS","DEATHS","SCORE"]}
+PASS [TAB-5] All six English bot callsigns and YOU appear as rows
+     evidence: {"missing":[],"rows":["1 YOU LEADER 0 0 0","2 RAVEN 0 0 0","3 BOLT 0 0 0","4 SHADOW 0 0 0","5 WOLF 0 0 0","6 FOX 0 0 0","7 GROUSE 0 0 0"]}
+PASS [TAB-6] Scoreboard footer copy is English
+     evidence: {"foot":"RELEASE TAB TO RETURN TO THE FIGHT FIRST TO THE SCORE LIMIT WINS"}
+PASS [TAB-7] No Swedish words/letters on the scoreboard
+     evidence: {"reason":null}
+PASS [TAB-8] No horizontal overflow with the scoreboard open
+     evidence: {"innerWidth":1440,"innerHeight":900,"docScrollWidth":1440,"bodyScrollWidth":1440,"docOverflow":0,"bodyOverflow":0}
+PASS [TAB-9] Releasing Tab hides the scoreboard and keeps playing/locked
+     evidence: {"hidden":true,"phase":"playing","locked":"viewport"}
+PASS [CMB-0] Combat session starts and locks the pointer
+     evidence: {"locked":"viewport"}
+PASS [RELOAD-0] Firing reduces the magazine before reloading
+     evidence: {"ammoMag":28}
+PASS [RELOAD-1] Reload ring appears with RELOADING label and a percent value
+     evidence: {"hidden":false,"label":"RELOADING","value":"0%","ariaNow":"0","ariaText":"Reload 0 percent","aria":"Reload"}
+PASS [RELOAD-2] Reload ring aria-valuetext is English "Reload N percent", numeric progress, HUD shows RELOADING…
+     evidence: {"ringAriaText":"Reload 0 percent","ringAriaNow":"0","midAmmoState":"RELOADING…","midHudReloading":"true","midRingLabel":"RELOADING","midRingValue":"14%"}
+PASS [RELOAD-3] Reload reaches READY (English), ring clears and magazine refills
+     evidence: {"ready":{"label":"READY","badgeHidden":true,"badge":"READY"},"complete":{"ringHidden":true,"ammoMag":"30","hudReloading":"false"}}
+PASS [RELOAD-4] After READY: ring hidden, HUD not reloading, magazine 30 and reserve reduced by shots fired
+     evidence: {"ringHidden":true,"hudReloading":"false","ammo":"30","reserve":"118","expectedReserve":"118","ammoBeforeReload":28}
+PASS [CMB-1] Bot patrols and reaches line-of-sight (engage/strafe/cover)
+     evidence: {"bot":{"name":"RAVEN","mode":"engage","health":100,"alive":true,"x":44,"z":5}}
+PASS [CMB-2] Live kill produces the ELIMINATED kill-confirm in English
+     evidence: {"sawKill":true,"kill":{"text":"ELIMINATED","label":"ELIMINATED","sub":"HEADSHOT","headshot":"false","subVisible":false}}
+PASS [CMB-3] Killfeed shows English entry (YOU + weapon + bot) and HUD objective increments
+     evidence: {"killfeed":"YOU VK-72 Carbine RAVEN","count":1,"objective":"1 / 5 KILLS","ariaNow":"1"}
+PASS [CMB-4] Killfeed / kill-confirm headshot aria is English when present and killfeed text has no Swedish
+     evidence: {"headshotArias":[],"killHeadshot":"false","killSubVisible":false,"reason":null}
+PASS [CMB-5] Kill-confirm HEADSHOT sub-label/aria and headshot-only gating verified (live headshot NOT observed; source-verified)
+     evidence: {"bodyKillSubText":"HEADSHOT","bodyKillSubVisible":false,"liveHeadshotObserved":false,"liveHeadshot":null,"hsAttempt":{"attempted":true,"botBack":true,"gotKill":false,"headshot":null,"subVisible":null},"source":{"domHudHeadshot":true,"combatFeedbackAria":true,"combatFeedbackTitle":true,"subHiddenToggle":true}}
+PASS [DEATH-1] Death overlay in English: YOU'RE DOWN / KILLED BY <bot> / RESPAWNING…
+     evidence: {"text":"YOU'RE DOWN KILLED BY RAVEN 2 s RESPAWNING…","phase":"playing","alive":false,"deaths":1}
+PASS [DEATH-2] Death overlay has no Swedish text and still keeps HUD/phase playing
+     evidence: {"reason":null,"phase":"playing"}
+PASS [DEATH-3] Respawn returns to playing with full health and death overlay hidden
+     evidence: {"respawned":true,"alive":true,"health":100,"deathHidden":true,"phase":"playing","locked":"viewport","deaths":1}
+PASS [ENDW-1] Reaching the kill limit ends the match and releases pointer lock
+     evidence: {"phase":"ended","hidden":false,"locked":null,"ended":true,"kills":1}
+PASS [ENDW-2] Win screen: VICTORY · MATCH OVER / YOU WON / WINNER YOU / Score limit reason
+     evidence: {"kicker":"VICTORY · MATCH OVER","title":"YOU WON","winner":"YOU","reason":"Score limit · first to 1 kills","outcome":"win"}
+PASS [ENDW-3] Win screen stats labels/values + FINAL RESULTS table in English
+     evidence: {"stats":{"kills":"1","deaths":"0","rank":"#1"},"boardTitle":"FINAL RESULTS","boardSub":"DEATHMATCH · HARBORFRONT 01","headings":["#","PLAYER","KILLS","DEATHS","SCORE"],"rows":["1 YOU WINNER 1 0 1","2 RAVEN 0 1 0"]}
+PASS [ENDW-4] End-screen buttons and aria are English; no Swedish text
+     evidence: {"playAgain":"Play again","backToMenu":"Back to menu","reason":null,"ariaReason":null}
+PASS [ENDW-5] No horizontal overflow on the end screen
+     evidence: {"docOverflow":0}
+PASS [ENDW-6] Back to menu returns to the English main menu
+     evidence: {"phase":"menu","menuHidden":false,"endHidden":true,"hudHidden":true,"overlayHidden":false,"startLabel":"Play","locked":null}
+PASS [ENDT-1] Time limit ends the match; end overlay shown and pointer released
+     evidence: {"ended":true,"phase":"ended","hidden":false,"locked":null}
+PASS [ENDT-2] Time-based reason is English ("Time's up · 0:10")
+     evidence: {"reason":"Time's up · 0:10"}
+PASS [ENDT-3] Time-based end screen shows either VICTORY · MATCH OVER / YOU WON or MATCH OVER / RANK #n, plus WINNER and FINAL RESULTS
+     evidence: {"kicker":"VICTORY · MATCH OVER","title":"YOU WON","winner":"YOU","reason":"Time's up · 0:10","rows":["1 YOU WINNER 0 0 0","2 RAVEN 0 0 0"]}
+PASS [ENDT-4] Time-based end screen has no Swedish text, English buttons, no horizontal overflow
+     evidence: {"reason":null,"playAgain":"Play again","backToMenu":"Back to menu","docOverflow":0}
+PASS [ENDL-1] Live loss end screen: MATCH OVER / RANK #5 / WINNER SHADOW / Time's up · 0:10; pointer released
+     evidence: {"kicker":"MATCH OVER","title":"RANK #5","winner":"SHADOW","reason":"Time's up · 0:10","outcome":"loss","locked":null,"kills":"0","deaths":"1","playerKills":0,"playerDeaths":1,"docOverflow":0,"attempts":1}
+PASS [ENDL-2] Loss end screen is fully English: FINAL RESULTS, 7 standings rows with WINNER/SHADOW and YOU, English buttons, no overflow
+     evidence: {"reason":null,"rows":["1 SHADOW WINNER 1 0 1","2 FOX 1 0 1","3 GROUSE 1 0 1","4 RAVEN 0 0 0","5 YOU 0 1 0","6 BOLT 0 1 0","7 WOLF 0 1 0"],"text":"MATCH OVER RANK #5 WINNER SHADOW Time's up · 0:10 KILLS 0 DEATHS 1 RANK #5 Play again Back to menu FINAL RESULTS DEATHMATCH · HARBORFRONT 01 # PLAYER KILLS DEATHS SCORE 1 SHADOW WINNER 1 0 1 2 FOX 1 0 1 3 GROUSE 1 0 1 4 RAVEN 0 0 0 5 YOU 0 1 0 6 BOLT 0 1 0 7 WOLF 0 1 0","shot":"56b-english-end-loss.png"}
+PASS [MOB-1] Mobile 390×844 menu renders with no horizontal document/body overflow
+     evidence: {"phase":"menu","innerWidth":390,"innerHeight":844,"docScrollWidth":390,"bodyScrollWidth":390,"docOverflow":0,"bodyOverflow":0}
+PASS [MOB-2] Mobile menu keeps all English control labels and settings visible (11 rows, 4 labels)
+     evidence: {"controls":["WASD Movement","Mouse Aim","Left mouse Fire","Right mouse ADS","R Reload","1–3 / scroll Weapons","Shift Sprint","C/Ctrl Crouch","Space Jump","Tab Scoreboard","Esc Pause"],"settingLabels":["Hipfire sensitivity","ADS sensitivity","Scope multiplier","Announcer volume"],"settingValues":["100%","72%","100%","80%"]}
+PASS [MOB-3] Mobile menu has no Swedish words/letters
+     evidence: {"reason":null,"sample":"GRÅBOX Harborfront 01 DEATHMATCH DEATHMATCH Harborfront 01 GRÅBOX No squadmates. No excuses. First to 25 kills. Last one standing. First to 25 kills · 10:00 · 6 bots Play The mouse locks when the match starts. Esc pauses. SETTINGS MOUSE, AU"}
+PASS [MOB-4] Mobile controls, settings rows and labels are not clipped / off-screen
+     evidence: {"issues":[],"count":0}
+PASS [MOB-5] Mobile Play reaches playing phase (pointer lock: viewport) with HUD visible
+     evidence: {"started":true,"phase":"playing","locked":"viewport"}
+PASS [MOB-6] Mobile HUD has no horizontal overflow and text is English
+     evidence: {"docOverflow":0,"bodyOverflow":0,"reason":null,"text":"HARBORFRONT 01 DEATHMATCH 9:59 0 / 25 KILLS 300 FPS HEALTH STABLE 100 / 100 VK-72 CARBINE ASSAULT RIFLE · FULL AUTO 30 / 120 MAG 30 1 VK-72 2 M9 3 RX-7"}
+PASS [MOB-7] Mobile HUD panels/text are within the viewport (no clipping)
+     evidence: {"issues":[],"rects":{"top":{"left":0,"right":390,"top":0,"bottom":77},"bottom":{"left":0,"right":390,"top":761,"bottom":844},"place":{"left":8,"right":136,"top":8,"bottom":31},"objective":{"left":151,"right":239,"top":8,"bottom":77},"health":{"left":8,"right":154,"top":773,"bottom":836},"weapon":{"left":178,"right":382,"top":761,"bottom":836}}}
+PASS [WORLD-1] In-world floor stencil "HARBORFRONT 01" captured from gameplay view
+     evidence: {"shot":"64-english-world-floor.png"}
+PASS [WORLD-2] In-world harbor gate sign captured from gameplay near the gate: HARBORFRONT 01 / GRÅBOX · DEATHMATCH · HARBOR
+     evidence: {"screenshot":"65-english-world-gate.png","attempts":[{"attempt":1,"shot":false,"pos":{"x":1.7,"z":-10.2,"health":0,"alive":false},"health":0,"fail":"player died during the walk"},{"attempt":2,"shot":true,"pos":{"x":0.4,"z":-10.8,"health":100,"alive":true},"health":100,"fail":null}],"success":{"view":{"x":-0.4,"z":-11.2,"yaw":0,"pitch":0.3,"alive":true,"health":100},"healthAfterShot":100,"bytes":1383994,"consoleOrPageErrors":[]},"note":"attempt 1: the patrolling RAVEN killed the player at (1.7, -10.2) before the shot; attempt 2 succeeded at (-0.4, -11.2), yaw 0, pitch 0.30, 100 HP. The sign was visually checked: fully inside the gate beam, readable, no clipping."}
+PASS [NET-1] Zero console errors across all sessions
+     evidence: {"count":0,"items":[]}
+PASS [NET-2] Zero console warnings across all sessions
+     evidence: {"count":0,"items":[]}
+PASS [NET-3] Zero page errors across all sessions
+     evidence: {"count":0,"items":[]}
+PASS [NET-4] Zero failed requests / aborted loads across all sessions
+     evidence: {"count":0,"items":[]}
+PASS [NET-5] Zero HTTP responses >= 400 across all sessions
+     evidence: {"count":0,"items":[]}
+PASS [NET-6] All navigation requests returned HTTP 200
+     evidence: {"docStatuses":[{"session":"A: desktop default match","status":200},{"session":"B: 1-bot combat match (?kills=5&time=300&bots=1)","status":200},{"session":"C1: score-limit end (?kills=1&time=120&bots=1)","status":200},{"session":"D: time-based end (?kills=100&time=10&bots=1)","status":200},{"session":"E: mobile 390x844","status":200},{"session":"F: in-world text walk (?bots=1&time=3600&kills=25)","status":200}]}
+PASS [GUARD-1] tests/english-copy.test.ts (6 tests) and tests/combat-feedback.test.ts (12 tests) independently re-run: 18/18 pass
+     evidence: {"command":"node node_modules/vitest/vitest.mjs run tests/english-copy.test.ts tests/combat-feedback.test.ts","englishCopy":"✓ tests/english-copy.test.ts (6 tests) 20ms\r","combatFeedback":"✓ tests/combat-feedback.test.ts (12 tests) 4ms\r","summary":["Test Files  2 passed (2)","Tests  18 passed (18)","Duration  464ms (transform 48%, import 44%, tests 6%, worker 2%)"]}
+PASS [GUARD-2] Negative control: seeding "Spela" into a TEMP copy of src/ui/dom-overlay.ts makes the English guard fail on that literal (baseline passes)
+     evidence: {"method":"Copied src/, index.html, AGENTS.md, package.json and tests/english-copy.test.ts to %TEMP%\\grabox-qa\\english-negative-control (repo untouched); replaced the Play label with Spela; ran the copied test file.","baseline":"repo: 6/6 english-copy tests pass","seeded":"AssertionError: expected [ 'src\\ui\\dom-overlay.ts:186 \"Spela\"' ] to deeply equal []","summary":["❯ English-only player copy (6)","✓ detects Swedish copy while allowing the GRÅBOX brand 3ms","✓ keeps the document shell, title and metadata in English 4ms","✓ keeps weapon, bot, settings and reticle data in English 1ms","✓ keeps map names and painted signage in English 0ms","× contains no Swedish player-facing string literals in guarded sources 258ms","✓ keeps the English-only rule binding for future changes 11ms","⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯","FAIL  tests/english-copy.test.ts > English-only player copy > contains no Swedish player-facing string literals in guarded sources","AssertionError: expected [ 'src\\ui\\dom-overlay.ts:186 \"Spela\"' ] to deeply equal []","+   \"src\\\\ui\\\\dom-overlay.ts:186 \\\"Spela\\\"\",","267|   it('contains no Swedish player-facing string literals in guarded sou…","Test Files  1 failed (1)","Tests  1 failed | 5 passed (6)"]}
+PASS [GUARD-3] Independent scan of ALL src/**/*.ts + CSS + index.html + dist bundle: no Swedish player-facing literals; only 2 Swedish GLSL shader comments
+     evidence: {"scope":{"tsFiles":165,"cssFiles":23,"stringLiterals":7621,"allSrcNotOnlyGuardedScopes":true},"sourceHits":[],"cssHits":[],"htmlHits":[],"dist":{"files":[{"name":"index-DZSfn9mW.js","bytes":1115533}],"playerFacingSwedishHits":[],"wordHits":[],"developerShaderComments":[" // Varm, ljus horisont som snabbt går över i klarblå eftermiddagshimmel."," // Lätta, solbelysta molnbankar långt borta."]},"nonAsciiInventory":"Only Å in GRÅBOX/GRÅ, plus · — – … ↔ É (CAFÉ), – (1–3), … (RESPAWNING…/RELOADING…); 2 lines are Swedish GLSL comments inside a shader template literal, not rendered text.","mapSignsChecked":20,"signTextsEnglish":true,"scanScript":"%TEMP%\\grabox-qa\\english-scan.mjs","scanReport":"%TEMP%\\grabox-qa\\english-scan-report.json"}
+PASS [GUARD-4] Source/data spot-check: weapon names/roles/fire modes, bot callsigns, map name, all 20 painted map sign strings, settings formatting
+     evidence: {"weaponNames":["VK-72 Carbine","M9 Weasel","RX-7 Marksman"],"weaponShortNames":["VK-72","M9","RX-7"],"weaponRoles":["Assault Rifle","Submachine Gun","Marksman Rifle"],"fireModeLabels":["FULL AUTO","FULL AUTO","SEMI-AUTO"],"botCallsigns":["RAVEN","BOLT","SHADOW","WOLF","FOX","GROUSE"],"mapName":["Harborfront 01"],"mapSubtitle":["GRÅBOX · coastal town in the afternoon light"],"mapSigns":[{"file":"src/data/maps/harbor-01/signs.ts","text":"HARBORFRONT 01"},{"file":"src/data/maps/harbor-01/signs.ts","text":"QUAY HOTEL"},{"file":"src/data/maps/harbor-01/signs.ts","text":"QUAY HOTEL"},{"file":"src/data/maps/harbor-01/signs.ts","text":"SHIPYARD WORKSHOP"},{"file":"src/data/maps/harbor-01/signs.ts","text":"BEACH PAVILION"},{"file":"src/data/maps/harbor-01/signs.ts","text":"PILOT LOOKOUT"},{"file":"src/data/maps/harbor-01/signs.ts","text":"NORTH QUAY"},{"file":"src/data/maps/harbor-01/signs.ts","text":"GRÅBOX"},{"file":"src/data/maps/harbor-01/signs.ts","text":"WEST STREET"},{"file":"src/data/maps/harbor-01/signs.ts","text":"EAST STREET"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"GRÅBOX · DEATHMATCH · HARBOR"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"RECEPTION · CAFÉ · VIEW"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"ENTRANCE · RECEPTION"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"BOATBUILDING · REPAIR · HARBOR 02"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"COFFEE · ICE CREAM · VIEW"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"HARBOR CONTROL · VIEW · 1954"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"GRÅBOX · HARBORFRONT 01 · LOADING ZONE"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"HARBORFRONT 01 · SOUTH PLAZA"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"TO THE QUAY AND LIGHTHOUSE"},{"file":"src/data/maps/harbor-01/signs.ts","subtext":"TO THE SILOS AND SHIPYARD"}],"mapSignsSwedish":[],"formatting":"formatSettingValue(0)=\"Off\", 0.8=\"80%\" asserted in english-copy.test.ts; live UI confirmed 100%/72%/100%/80% -> Off -> reset (SET-3/8/11).","note":"The exact weapon/bot/sign/settings assertions in tests/english-copy.test.ts pass (GUARD-1); the arrays above were re-extracted directly from the source files."}
+PASS [GUARD-5] HEADSHOT sub-label, "Headshot" aria-label/title and headshot-only gating verified in source + unit tests (live headshot not observed)
+     evidence: {"domHud":"src/ui/dom-hud.ts: kill-confirm__sub initial text 'HEADSHOT'","combatFeedback":"src/ui/combat-feedback.ts: killConfirmSub.hidden = !hs; killfeed badge aria-label/title = 'Headshot'","unit":"✓ tests/combat-feedback.test.ts (12 tests) 4ms\r","live":{"pass":true,"detail":{"liveHeadshotObserved":false,"bodyKillSubText":"HEADSHOT","bodyKillSubVisible":false}},"note":"Two live kills were observed (body kill: ELIMINATED, headshot=false, HEADSHOT sub hidden; a second head-aimed attempt did not land within 16 s). No live HEADSHOT frame/screenshot is claimed (66-english-headshot.png was not created)."}
+
+ADDITIONAL VERIFICATION EVIDENCE
+--------------------------------
+[Unit guard — repo]  node node_modules/vitest/vitest.mjs run tests/english-copy.test.ts tests/combat-feedback.test.ts
+  ✓ tests/combat-feedback.test.ts (12 tests) 4ms
+  ✓ tests/english-copy.test.ts (6 tests) 20ms
+  Test Files  2 passed (2)
+  Tests  18 passed (18)
+  Duration  464ms (transform 48%, import 44%, tests 6%, worker 2%)
+
+[Negative control — seeded Swedish in a TEMP copy only]
+  Copied src/, index.html, AGENTS.md, package.json, tests/english-copy.test.ts to %TEMP%\grabox-qa\english-negative-control;
+  replaced the Play label in the copy with "Spela" and ran the copied guard. The repo was not modified.
+  ❯ tests/english-copy.test.ts (6 tests | 1 failed) 277ms
+  ❯ English-only player copy (6)
+  ✓ detects Swedish copy while allowing the GRÅBOX brand 3ms
+  ✓ keeps the document shell, title and metadata in English 4ms
+  ✓ keeps weapon, bot, settings and reticle data in English 1ms
+  ✓ keeps map names and painted signage in English 0ms
+  × contains no Swedish player-facing string literals in guarded sources 258ms
+  ✓ keeps the English-only rule binding for future changes 11ms
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  FAIL  tests/english-copy.test.ts > English-only player copy > contains no Swedish player-facing string literals in guarded sources
+  AssertionError: expected [ 'src\ui\dom-overlay.ts:186 "Spela"' ] to deeply equal []
+  +   "src\\ui\\dom-overlay.ts:186 \"Spela\"",
+  ❯ tests/english-copy.test.ts:268:30
+  Test Files  1 failed (1)
+  Tests  1 failed | 5 passed (6)
+
+[Independent source / bundle scan — beyond the unit-test scopes]
+  165 TS/JS files, 23 CSS files, 7621 string literals under src/; index.html; dist JS bundle.
+  Swedish hits: source=0, CSS=0, HTML=0, bundle-player-facing=0, bundle-wordlist=0.
+  The only Swedish in the bundle is 2 developer GLSL comments inside the sky-shader template literal (not rendered text):
+    // Varm, ljus horisont som snabbt går över i klarblå eftermiddagshimmel.
+    // Lätta, solbelysta molnbankar långt borta.
+  Non-ASCII characters in all string literals: only Å in GRÅBOX/GRÅ, plus · — – … ↔ É (CAFÉ) and the en dash in 1–3.
+  Map signs checked (20 strings, all English):
+    HARBORFRONT 01
+    QUAY HOTEL
+    QUAY HOTEL
+    SHIPYARD WORKSHOP
+    BEACH PAVILION
+    PILOT LOOKOUT
+    NORTH QUAY
+    GRÅBOX
+    WEST STREET
+    EAST STREET
+      /  GRÅBOX · DEATHMATCH · HARBOR
+      /  RECEPTION · CAFÉ · VIEW
+      /  ENTRANCE · RECEPTION
+      /  BOATBUILDING · REPAIR · HARBOR 02
+      /  COFFEE · ICE CREAM · VIEW
+      /  HARBOR CONTROL · VIEW · 1954
+      /  GRÅBOX · HARBORFRONT 01 · LOADING ZONE
+      /  HARBORFRONT 01 · SOUTH PLAZA
+      /  TO THE QUAY AND LIGHTHOUSE
+      /  TO THE SILOS AND SHIPYARD
+  Scan artifacts: %TEMP%\grabox-qa\english-scan.mjs + english-scan-report.json
+
+[HUD clean capture — 51-english-hud.png]
+  Dedicated fresh default match (6 bots, 25 kills, 10:00), screenshot with animations="disabled" so HUD entry CSS animations complete.
+  {"before":{"phase":"playing","healthState":"STABLE","health":"100","timer":"10:00","objective":"0 / 25 KILLS","weapon":"VK-72 Carbine","fps":"60 FPS"},"after":{"healthState":"STABLE","health":"100","timer":"10:00"},"bytes":1458636,"errors":[],"attempts":1}
+  Artifacts: %TEMP%\grabox-qa\english-hud-shot.mjs + english-hud-shot-result.json
+
+[Harbor gate walk — 65-english-world-gate.png]
+  {"attempt":1,"reached":false,"aliveAtEnd":false,"shot":false,"errors":[],"start":{"x":0,"z":37,"bot":"RAVEN","botMode":"engage"},"died":true,"pos":{"x":1.7,"z":-10.2,"health":0,"alive":false},"health":0,"botMode":"patrol","fail":"player died during the walk"}
+  {"attempt":2,"reached":true,"aliveAtEnd":true,"shot":true,"errors":[],"start":{"x":0,"z":37,"bot":"RAVEN","botMode":"engage"},"died":false,"pos":{"x":0.4,"z":-10.8,"health":100,"alive":true},"health":100,"botMode":"patrol","view":{"x":-0.4,"z":-11.2,"yaw":0,"pitch":0.3,"alive":true,"health":100},"shotBytes":1383994,"aliveAfterShot":true,"healthAfterShot":100,"consoleOrPageErrors":[]}
+  Artifacts: %TEMP%\grabox-qa\english-world-gate.mjs + english-world-gate-result.json
+
+[Live loss end screen — 56b-english-end-loss.png, ?kills=100&time=10&bots=6]
+  {"kicker":"MATCH OVER","title":"RANK #5","winner":"SHADOW","reason":"Time's up · 0:10","kills":"0","deaths":"1","playerKills":0,"playerDeaths":1,"outcome":"loss","locked":null,"docOverflow":0,"rows":["1 SHADOW WINNER 1 0 1","2 FOX 1 0 1","3 GROUSE 1 0 1","4 RAVEN 0 0 0","5 YOU 0 1 0","6 BOLT 0 1 0","7 WOLF 0 1 0"],"errs":[]}
+  Artifacts: %TEMP%\grabox-qa\english-end-loss.mjs + english-end-loss-result.json
+
+NOTES / OBSERVATIONS
+--------------------
+- Session A final: {"phase":"playing","locked":"viewport","title":"GRÅBOX — Deathmatch · Harborfront 01"}
+- Combat session bot: [{"name":"RAVEN","mode":"engage","x":44,"z":-7}]
+- Headshot attempt: bot back in line of sight = true
+- Second (head-aimed) kill attempt did not produce a kill within timeout; live HEADSHOT not observed. Static/source coverage is added by the finalize step (GUARD-4).
+- World floor walk end: {"x":0,"z":29.5,"alive":true,"health":100}
+- CSS text-transform renders menu section titles/settings labels uppercase (e.g. SETTINGS, HIPFIRE SENSITIVITY, CONTROLS); DOM textContent is title-case English. Copy-presence was checked case-insensitively against rendered innerText and exactly against source textContent (SET-1/2/5/6/7, MENU-3). No localization issue.
+- At 1440×900 the menu overlay scrolls: the Controls list sits below the initial fold (.overlay__scroll scrollHeight 952 vs clientHeight 780). MENU-8 scrolled it into view; all 11 rows fit (50b-english-menu-controls.png). Pre-existing layout, not clipping and not a localization regression.
+- 51-english-hud.png is a clean default-6-bot capture re-taken in a dedicated fresh match with animations="disabled" (HUD entry animations fast-forwarded only for the shot): STABLE / 100 / 10:00 / 0 / 25 KILLS before and after. In the main session the first sample at ~120 ms was also STABLE/100 and 10:00, but the HUD was mid entry-animation; at +1.2 s a bot had already hit the player, which confirmed the English labels DAMAGED (run 1) and REGENERATING (run 2) as well. DOWN appeared in the death screen.
+- 61-english-reload-ready.png shows the ring READY 100% while the 20 Hz weapon-row snapshot still reads RELOADING… and 28/120 for a frame; the settled state a moment later is 30/118 and hud.dataset.reloading="false" (RELOAD-3/4). Transient snapshot lag, not a copy bug.
+- 62-english-kill-confirm.png: ELIMINATED is English and readable but partly overlapped by the ADS viewmodel/optic area; killfeed top-right shows "YOU  VK-72 Carbine  RAVEN". Pre-existing visual composition, not a localization issue.
+- 64-english-world-floor.png: the big worn floor stencil reads HARBORFRONT 01; in this gameplay angle the leading H is not clearly legible (worn paint plus viewpoint/viewmodel), visible letters read "ARBORFRONT 01" — no claim is made that the H was seen. The full HARBORFRONT 01 is clearly legible on the harbor gate sign in 65-english-world-gate.png (also shows small QUAY HOTEL / NORTH QUAY signs).
+- The score-limit win was captured in a QA-shortened ?kills=1 match, so its reason reads "Score limit · first to 1 kills"; the default menu/scoreboard show "First to 25 kills"/"25 kills". The time end used ?time=10 ("Time's up · 0:10"), and the live loss end used ?time=10&bots=6 ("MATCH OVER / RANK #5 / WINNER SHADOW"). These are QA-param artifacts of the rendered strings, not default copy.
+- 57-59 mobile: 390×844 CSS viewport emulated in a mobile Chrome context (isMobile/hasTouch, DPR 2). Pointer lock worked and the HUD rendered; at that width the place sub-line "DEATHMATCH · RANK #1" is hidden by responsive CSS (no clipping; place box is 23 logical px tall). All visible copy is English.
+- Gate walk: attempt 1 was killed by RAVEN at (1.7, -10.2) before the shot; attempt 2 reached (-0.4, -11.2), yaw 0, pitch 0.30, 100 HP, and the screenshot was taken while alive (100 HP after). No console/page errors in the gate session.
+- The loss and gate/world sessions are separate from the main QA flow; their single-page sessions are included in the aggregate console/network stats: see perSession for F (world floor walk), and the extra session logs are recorded in the GUARD/WORLD/ENDL evidence.
+
+SCREENSHOTS (new files under docs/screenshots; no pre-existing file overwritten)
+------------------------------------------------------------------------------
+- docs/screenshots/50-english-menu.png  1204894 bytes  sha256 e50dbc65cb7db2cb…
+- docs/screenshots/50b-english-menu-controls.png  1208140 bytes  sha256 4639893c0c9599ac…
+- docs/screenshots/51-english-hud.png  1458636 bytes  sha256 bbd64e11fba96f47…
+- docs/screenshots/52-english-settings.png  1207930 bytes  sha256 7612b855df866d10…
+- docs/screenshots/53-english-pause.png  452183 bytes  sha256 0de43ab50649abc0…
+- docs/screenshots/54-english-scoreboard.png  1262105 bytes  sha256 275138bff9a16a72…
+- docs/screenshots/55-english-end-win.png  304792 bytes  sha256 c3c2d44e549a09b7…
+- docs/screenshots/56-english-end-time.png  297517 bytes  sha256 e42c2cdc35f77d22…
+- docs/screenshots/56b-english-end-loss.png  268865 bytes  sha256 d6ec48a11a347cb9…
+- docs/screenshots/57-english-mobile-menu.png  870246 bytes  sha256 5ff7e402c3daa483…
+- docs/screenshots/57b-english-mobile-controls.png  827566 bytes  sha256 9fc3a41d7c87d599…
+- docs/screenshots/58-english-mobile-settings.png  835236 bytes  sha256 1dde0cce6cb2c416…
+- docs/screenshots/59-english-mobile-hud.png  1269720 bytes  sha256 e5bc317c7d411683…
+- docs/screenshots/60-english-reload.png  1341492 bytes  sha256 fa689b793225f4a9…
+- docs/screenshots/61-english-reload-ready.png  1378597 bytes  sha256 4ac707edf20d4ef6…
+- docs/screenshots/62-english-kill-confirm.png  1460251 bytes  sha256 06d0432e1b6cedc4…
+- docs/screenshots/63-english-death.png  1458711 bytes  sha256 12207ebd1f8abc0c…
+- docs/screenshots/64-english-world-floor.png  1426989 bytes  sha256 1ec051638bd1ae36…
+- docs/screenshots/65-english-world-gate.png  1383994 bytes  sha256 93f6d16f93eea8de…
+- docs/screenshots/67-english-respawn.png  1301459 bytes  sha256 9ba27bf8268762af…
+
+VISUAL REVIEW (verifier inspected each captured image)
+------------------------------------------------------
+- 50-english-menu.png: Top of the menu at 1440×900: GRÅBOX / Harborfront 01 / DEATHMATCH, taglines, rules, Play, SETTINGS block and reticle colors; all English, no clipped text. Controls list is below the fold (see 50b).
+- 50b-english-menu-controls.png: Menu scrolled to the Controls section: all 11 rows readable (WASD Movement … Esc Pause), English, nothing clipped; settings above also fully readable.
+- 51-english-hud.png: Clean default-rule HUD: HARBORFRONT 01 / DEATHMATCH · RANK #1, 10:00, 0 / 25 KILLS, HEALTH STABLE 100/100, VK-72 CARBINE / ASSAULT RIFLE · FULL AUTO, 30/120, MAG 30, slots 1 VK-72 / 2 M9 / 3 RX-7. No Swedish.
+- 52-english-settings.png: SETTINGS 100% / 72% / 100% / 80%, hints, RETICLE COLOR Classic/Green/Amber/Cyan/Magenta, "Settings are saved locally in this browser." / RESET TO DEFAULTS and the full CONTROLS list; English, fits.
+- 53-english-pause.png: MATCH PAUSED / PAUSED / "The arena waits. Take a breath — step back in when you're ready." / Resume / Back to menu / settings (same defaults) / tips Tab Scoreboard, R Reload, 1–3 Switch weapons; English.
+- 54-english-scoreboard.png: SCOREBOARD / DEATHMATCH · HARBORFRONT 01, TIME 9:57, SCORE LIMIT 25 kills, YOUR KILLS 0 / 25; rows YOU LEADER + RAVEN, BOLT, SHADOW, WOLF, FOX, GROUSE; headings PLAYER/KILLS/DEATHS/SCORE; footers RELEASE TAB… / FIRST TO THE SCORE LIMIT WINS. English.
+- 55-english-end-win.png: Win: VICTORY · MATCH OVER / YOU WON / WINNER YOU / Score limit · first to 1 kills (QA ?kills=1) / KILLS 1 DEATHS 0 RANK #1 / FINAL RESULTS with YOU WINNER + RAVEN / Play again + Back to menu. English.
+- 56-english-end-time.png: Time end: VICTORY · MATCH OVER / YOU WON / WINNER YOU / Time's up · 0:10 / FINAL RESULTS / rows YOU WINNER, RAVEN. English.
+- 56b-english-end-loss.png: Loss end: MATCH OVER / RANK #5 / WINNER SHADOW / Time's up · 0:10 / KILLS 0 DEATHS 1 RANK #5 / FINAL RESULTS with 7 rows (SHADOW WINNER, FOX, GROUSE, RAVEN, YOU, BOLT, WOLF) / Play again + Back to menu. English, no overflow.
+- 57-english-mobile-menu.png: 390×844 (DPR2) mobile menu: brand, taglines, rules, Play, settings (100/72/100/80), reticle colors, reset; all English, fits width, no horizontal scroll.
+- 57b-english-mobile-controls.png: Mobile scrolled view: settings + all 11 controls in two columns, English, fully readable within 390 logical px.
+- 58-english-mobile-settings.png: Mobile settings + controls (DPR2); values/hints/labels English, within viewport.
+- 59-english-mobile-hud.png: Mobile HUD: HARBORFRONT 01, DEATHMATCH, 10:00 (9:59), 0 / 25 KILLS, HEALTH STABLE 100/100, VK-72 CARBINE / ASSAULT RIFLE · FULL AUTO, 30 / 120, slots; English, panels inside the viewport (place sub-line hidden by responsive CSS, not clipped).
+- 60-english-reload.png: Reload ring with RELOADING 14%, weapon row "RELOADING…", 28/120; English.
+- 61-english-reload-ready.png: Reload ring READY 100%; weapon row still shows RELOADING…/28 for that snapshot frame (settles to 30/118, see RELOAD-4); English.
+- 62-english-kill-confirm.png: ELIMINATED kill-confirm + killfeed "YOU VK-72 Carbine RAVEN"; objective 1 / 5 KILLS; English. ELIMINATED is partly overlapped by the ADS viewmodel (pre-existing composition).
+- 63-english-death.png: YOU'RE DOWN / KILLED BY RAVEN / 2 s / RESPAWNING…; HEALTH DOWN 0/100; killfeed RAVEN VK-72 Carbine YOU; English.
+- 64-english-world-floor.png: In-world floor stencil: worn English text HARBORFRONT 01, visible letters read "ARBORFRONT 01" (leading H not clearly legible at this angle/wear); HUD over it is English.
+- 65-english-world-gate.png: In-world harbor gate sign fully visible/legible: HARBORFRONT 01 with subtext GRÅBOX · DEATHMATCH · HARBOR; fits within the gate beam, no clipping. Small QUAY HOTEL and NORTH QUAY signs also visible. HUD English, 100 HP.
+- 67-english-respawn.png: After respawn: HUD restored (STABLE 100, 4:30, 1 / 5 KILLS, 30/120), English; small in-world GRÅBOX sign visible; no death overlay.
+
+CONSOLE / NETWORK (main QA sessions A-F; extra runs recorded separately above)
+-------------------------------------------------------------------------------
+Sessions: 6; responses observed: 644; navigation documents: [{"session":"A: desktop default match","status":200},{"session":"B: 1-bot combat match (?kills=5&time=300&bots=1)","status":200},{"session":"C1: score-limit end (?kills=1&time=120&bots=1)","status":200},{"session":"D: time-based end (?kills=100&time=10&bots=1)","status":200},{"session":"E: mobile 390x844","status":200},{"session":"F: in-world text walk (?bots=1&time=3600&kills=25)","status":200}]
+console errors: 0; console warnings: 0; pageerrors: 0; failed requests: 0; HTTP >= 400: 0
+- A: desktop default match: doc=200 responses=229 consoleErrors=0 warnings=0 pageErrors=0 failedRequests=0 http>=400=0
+- B: 1-bot combat match (?kills=5&time=300&bots=1): doc=200 responses=83 consoleErrors=0 warnings=0 pageErrors=0 failedRequests=0 http>=400=0
+- C1: score-limit end (?kills=1&time=120&bots=1): doc=200 responses=83 consoleErrors=0 warnings=0 pageErrors=0 failedRequests=0 http>=400=0
+- D: time-based end (?kills=100&time=10&bots=1): doc=200 responses=83 consoleErrors=0 warnings=0 pageErrors=0 failedRequests=0 http>=400=0
+- E: mobile 390x844: doc=200 responses=83 consoleErrors=0 warnings=0 pageErrors=0 failedRequests=0 http>=400=0
+- F: in-world text walk (?bots=1&time=3600&kills=25): doc=200 responses=83 consoleErrors=0 warnings=0 pageErrors=0 failedRequests=0 http>=400=0
+Assets: default session reported 35/35 assets "ready" (pending 0, failed 0) via window.__GRABOX__.getAssets().
+
+NOT VERIFIED / LIMITS
+---------------------
+- Audio was not listened to: "Off" was verified via the rendered value/aria, the persisted grabox.settings.v1 value and __GRABOX__.getSettings() (0), not by hearing silence.
+- In-world painted text was visually inspected only for the floor stencil HARBORFRONT 01 (64; leading H worn/not legible in that shot) and the harbor gate sign HARBORFRONT 01 / GRÅBOX · DEATHMATCH · HARBOR (65; fully legible, fits inside the beam). QUAY HOTEL and NORTH QUAY appear small in 65 but were not inspected at close range; all map sign strings were audited from source/data (GUARD-3/4), not visually.
+- Real mobile/touch hardware was not tested; 390×844 was emulated in desktop Chrome with isMobile/hasTouch/DPR2. Pointer lock worked there and the HUD fit; the mobile HUD hides the "DEATHMATCH · RANK #1" sub-line by responsive design.
+- A live HEADSHOT kill was not observed. The body kill (ELIMINATED, headshot=false, HEADSHOT sub hidden) was live; HEADSHOT sub-label, "Headshot" aria-label/title, headshot-only gating and the headshot variant logic were verified from source and tests (CMB-5, GUARD-5).
+- The full 30-file / 279-test suite and the build were NOT re-run by the verifier (lead logs: docs/qa/english-game-text-test.log and docs/qa/english-game-text-build.log). The verifier independently re-ran tests/english-copy.test.ts + tests/combat-feedback.test.ts (18 tests passed) and confirmed the served JS/CSS are byte-identical to dist on disk (SHA-256). The preview server was left running; nothing was rebuilt and nothing was committed.
+- The score-limit win (?kills=1), time end (?time=10) and loss end (?time=10&bots=6) use QA-only URL overrides; default rules (25 kills / 10:00 / 6 bots) were verified in the menu, HUD and 6-bot scoreboard. The win screen thus reads "first to 1 kills".
+- Screenshots were reviewed visually at full-image/preview resolution by the verifier; no automated OCR or pixel-diff was used. In-world sign text was checked by reading the captured screenshots, not by OCR.
+
+VERDICT
+-------
+PASS — all recorded checks passed. No missed Swedish player-facing text, no layout/clipping failure and no console/network error was found. The explicit limits above (audio listening, live headshot, non-inspected signs, real mobile hardware) remain unverified.

@@ -84,9 +84,9 @@ export function paintHarborDressing(t: MarkTools, rnd: () => number): void {
   terrace(-13.9, 31.3, 4.6, 3.8);
   terrace(17.7, 28.6, 4.0, 3.4);
   terrace(4.6, 20.4, 2.2, 2.2);
-  label('KAFFÉ', -13.9, 29.1, 0.36, WARM, 0.74, 0, 0.26);
-  label('GLASS', 17.7, 26.7, 0.36, WARM, 0.74, 0, 0.26);
-  label('HAMNFRONT 01', -30.8, 27.2, 0.5, CREAM, 0.34, 0, 0.24);
+  label('CAFÉ', -13.9, 29.1, 0.36, WARM, 0.74, 0, 0.26);
+  label('ICE CREAM', 17.7, 26.7, 0.33, WARM, 0.74, 0, 0.16);
+  label('HARBORFRONT 01', -30.8, 27.2, 0.5, CREAM, 0.34, 0, 0.18);
 
   // --- 3. Oljefläckar, skidspår, löv och pappersskräp -------------------------
   const stain = (x: number, z: number, r: number, alpha: number): void => {
@@ -157,6 +157,6 @@ export function paintHarborDressing(t: MarkTools, rnd: () => number): void {
     }
   }
   // Gatutext längs ringvägarna.
-  label('SÖDRA RINGVÄGEN', 34.0, 41.2, 0.34, CREAM, 0.4, 0, 0.26);
-  label('KAJEN', -42.4, -40.5, 0.5, CREAM, 0.42, Math.PI / 2, 0.3);
+  label('SOUTH RING ROAD', 34.0, 41.2, 0.34, CREAM, 0.4, 0, 0.26);
+  label('QUAY', -42.4, -40.5, 0.5, CREAM, 0.42, Math.PI / 2, 0.3);
 }

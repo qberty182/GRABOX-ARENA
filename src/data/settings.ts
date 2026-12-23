@@ -34,7 +34,7 @@ export interface SettingBounds {
 
 export interface ReticlePalette {
   readonly id: ReticleColorId;
-  /** Svensk etikett för färgvalet. */
+  /** Label shown for the colour option. */
   readonly label: string;
   /** Accentfärg till färgprovet i inställningspanelen. */
   readonly swatch: string;
@@ -63,11 +63,11 @@ export const SETTINGS_BOUNDS: Readonly<Record<NumericSettingKey, SettingBounds>>
   announcerVolume: { min: 0, max: 1, step: 0.05, defaultValue: 0.8 },
 };
 
-/** Riktmedelsfärger. Klassisk = nuvarande benvita streck + orange prick. */
+/** Reticle colours. Classic = the current off-white ticks + orange dot. */
 export const RETICLE_PALETTE: readonly ReticlePalette[] = [
   {
     id: 'classic',
-    label: 'Klassisk',
+    label: 'Classic',
     swatch: '#ff5b24',
     tick: '#fbf7ee',
     dot: '#ff5b24',
@@ -78,7 +78,7 @@ export const RETICLE_PALETTE: readonly ReticlePalette[] = [
   },
   {
     id: 'green',
-    label: 'Grön',
+    label: 'Green',
     swatch: '#39ff88',
     tick: '#9dffbe',
     dot: '#39ff88',
@@ -89,7 +89,7 @@ export const RETICLE_PALETTE: readonly ReticlePalette[] = [
   },
   {
     id: 'amber',
-    label: 'Bärnsten',
+    label: 'Amber',
     swatch: '#ffb52e',
     tick: '#ffe2a0',
     dot: '#ffb52e',
@@ -146,11 +146,11 @@ export function toPercent(value: number): number {
 }
 
 /**
- * Visningstext för ett reglagevärde: 0 → "Av", annars hela procent.
+ * Visningstext för ett reglagevärde: 0 → "Off", annars hela procent.
  * Gäller alla reglage; bara röstvolymen har 0 i sitt intervall.
  */
 export function formatSettingValue(value: number): string {
-  return value === 0 ? 'Av' : `${toPercent(value)} %`;
+  return value === 0 ? 'Off' : `${toPercent(value)}%`;
 }
 
 function readField(raw: object, key: string): unknown {
@@ -174,7 +174,7 @@ function sanitizeNumber(value: unknown, bounds: SettingBounds): number {
  * Gör vilken okänd indata som helst till en komplett, giltig inställning.
  * Null, arrayer, fel typer, saknade/extra fält och korrupta värden kastar aldrig:
  * ogiltiga eller icke-finita tal → standard, ändliga tal utanför intervallet kläms,
- * 0 är ett giltigt värde (röstvolym Av), okänd riktmedelsfärg → 'classic'.
+ * 0 är ett giltigt värde (röstvolym Off), okänd riktmedelsfärg → 'classic'.
  */
 export function sanitizeSettings(raw: unknown): GameSettings {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {

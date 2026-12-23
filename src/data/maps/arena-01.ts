@@ -29,7 +29,7 @@ import { ARENA_THEME } from './arena-01/theme';
 export const ARENA_01: MapDefinition = {
   id: 'arena-01',
   name: 'Arena 01',
-  subtitle: 'Gråbox · svensk industriträning i skymning',
+  subtitle: 'GRÅBOX · Swedish industrial training ground at dusk',
   spawn: { position: [0, 0, 13.5], yaw: 0 },
   theme: ARENA_THEME,
   boxes: [

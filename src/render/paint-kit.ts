@@ -11,7 +11,7 @@ export function makeCanvas(width: number, height: number): HTMLCanvasElement {
 
 export function ctx2d(canvas: HTMLCanvasElement): Ctx {
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('2D-canvas kunde inte skapas för procedurella texturer.');
+  if (!ctx) throw new Error('Could not create a 2D canvas for procedural textures.');
   return ctx;
 }
 

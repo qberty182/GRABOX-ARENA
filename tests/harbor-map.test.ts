@@ -88,7 +88,7 @@ describe('HAMNFRONT 01 — kartdata', () => {
     }
     // Fyra unika byggnadsytor.
     const signs = HARBOR_01.signs ?? [];
-    for (const text of ['KAJHOTELLET', 'VARVSVERKSTADEN', 'STRANDPAVILJONGEN', 'LOTSUTKIKEN']) {
+    for (const text of ['QUAY HOTEL', 'SHIPYARD WORKSHOP', 'BEACH PAVILION', 'PILOT LOOKOUT']) {
       expect(signs.some((s) => s.text === text), `skylt ${text}`).toBe(true);
     }
     expect(signs.length).toBeGreaterThanOrEqual(8);

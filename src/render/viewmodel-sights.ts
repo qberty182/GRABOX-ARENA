@@ -167,14 +167,14 @@ export function attachSight(id: SightAssetId, mount: THREE.Object3D, kit: VMKit)
     try {
       buildSightFallback(kit, id, root);
     } catch (error) {
-      console.warn(`[GRÅBOX] Kunde inte bygga reservsikte för ${id}.`, error);
+      console.warn(`[GRÅBOX] Could not build the fallback sight for ${id}.`, error);
     }
   };
 
   const timer = setTimeout(() => {
     if (settled || disposed) return;
     settled = true;
-    console.warn(`[GRÅBOX] Siktet ${id} tog för lång tid; använder procedurell reserv.`);
+    console.warn(`[GRÅBOX] Sight ${id} took too long; using the procedural fallback.`);
     fallback();
   }, LOAD_TIMEOUT_MS);
 
@@ -203,7 +203,7 @@ export function attachSight(id: SightAssetId, mount: THREE.Object3D, kit: VMKit)
       if (settled || disposed) return;
       settled = true;
       clearTimeout(timer);
-      console.warn(`[GRÅBOX] Siktet ${id} kunde inte laddas (${SIGHT_FILES[id]}); använder procedurell reserv.`, error);
+      console.warn(`[GRÅBOX] Sight ${id} could not be loaded (${SIGHT_FILES[id]}); using the procedural fallback.`, error);
       fallback();
     },
   );

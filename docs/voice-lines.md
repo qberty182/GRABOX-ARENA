@@ -1,6 +1,6 @@
 # Taktiska röster – engelska ElevenLabs-repliker
 
-GRÅBOX har svenskt gränssnitt men **engelska taktiska röst-repliker** i kort, torr
+GRÅBOX har ett engelskt gränssnitt och **engelska taktiska röst-repliker** i kort, torr
 CoD-stil. Nio röstklipp ingår i `public/audio/voice/` och listas i det genererade
 `public/audio/voice/manifest.json`. De är genererade med ElevenLabs och krediteras i
 [credits-audio.md](credits-audio.md) och [public/CREDITS.md](../public/CREDITS.md).

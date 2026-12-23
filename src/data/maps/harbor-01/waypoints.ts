@@ -138,7 +138,7 @@ const addLink = (a: string, b: string): void => {
 };
 for (const [a, b] of EDGES) {
   if (!POSITIONS[a] || !POSITIONS[b]) {
-    throw new Error(`Okänd waypoint i kant: ${a} ↔ ${b}`);
+    throw new Error(`Unknown waypoint in edge: ${a} ↔ ${b}`);
   }
   addLink(a, b);
 }

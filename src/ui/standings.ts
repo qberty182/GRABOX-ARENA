@@ -3,7 +3,7 @@ import { accentCss, formatCount } from './format';
 import { el } from './dom-util';
 
 export interface StandingsOptions {
-  /** live = TAB-tavlan (LEDER), end = slutresultat (VINNARE). */
+  /** live = TAB-tavlan (LEADER), end = slutresultat (WINNER). */
   variant: 'live' | 'end';
   winnerId?: string | null;
 }
@@ -70,10 +70,10 @@ function buildRow(
 
   const tags = el(doc, 'span', 'standings__tags');
   if (isLeader || isWinner) {
-    tags.append(tag(doc, opts.variant === 'end' ? 'VINNARE' : 'LEDER', 'leader'));
+    tags.append(tag(doc, opts.variant === 'end' ? 'WINNER' : 'LEADER', 'leader'));
   }
-  if (row.isPlayer && row.name.trim().toUpperCase() !== 'DU') {
-    tags.append(tag(doc, 'DU', 'you'));
+  if (row.isPlayer && row.name.trim().toUpperCase() !== 'YOU') {
+    tags.append(tag(doc, 'YOU', 'you'));
   }
   if (tags.childElementCount > 0) inner.append(tags);
   player.append(inner);

@@ -64,7 +64,7 @@ const RULES: MatchRules = {
   botCount: 2,
   respawnDelay: 0.45,
   botRespawnDelay: 0.5,
-  playerName: 'DU',
+  playerName: 'YOU',
   maxHealth: 100,
   regenDelay: 1.8,
   regenRate: 26,
@@ -190,7 +190,7 @@ describe('Deathmatch – matchflöde', () => {
     const end = t.ends[0]!;
     expect(end.reason).toBe('time');
     expect(end.playerWon).toBe(true);
-    expect(end.winnerName).toBe('DU');
+    expect(end.winnerName).toBe('YOU');
     expect(end.standings).toHaveLength(1);
     expect(m.getHudState().timeRemaining).toBe(0);
     expect(m.getDebugState().ended).toBe(true);
@@ -243,7 +243,7 @@ describe('Deathmatch – matchflöde', () => {
       }
     }
     expect(diedTick).toBeGreaterThanOrEqual(0);
-    expect(t.died[0]!.byName).toBe('KORPEN');
+    expect(t.died[0]!.byName).toBe('RAVEN');
     const dead = m.getDebugState().player;
     expect(dead.alive).toBe(false);
     expect(dead.respawnIn).toBeGreaterThan(0);

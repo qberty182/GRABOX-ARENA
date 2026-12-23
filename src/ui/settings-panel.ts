@@ -8,10 +8,10 @@ import {
 import { el, setTestId } from './dom-util';
 
 /** Texterna till den lilla lagringsnotisen (delas av byggaren och vyn). */
-export const SETTINGS_PERSISTED_NOTE = 'Inställningarna sparas lokalt i den här webbläsaren.';
+export const SETTINGS_PERSISTED_NOTE = 'Settings are saved locally in this browser.';
 export const SETTINGS_FALLBACK_NOTE =
-  'Lokalt sparande är otillgängligt – inställningarna gäller bara den här gången.';
-export const SETTINGS_PANEL_META = 'Mus, ljud & riktmedel';
+  'Local storage is unavailable — settings apply only for this session.';
+export const SETTINGS_PANEL_META = 'Mouse, audio & reticle';
 
 export interface SettingSliderRefs {
   key: NumericSettingKey;
@@ -47,27 +47,27 @@ export const SETTING_SLIDERS: readonly SettingSliderSpec[] = [
     key: 'hipSensitivity',
     testId: 'setting-hip',
     valueTestId: 'setting-hip-value',
-    label: 'Hipfire-känslighet',
+    label: 'Hipfire sensitivity',
   },
   {
     key: 'adsSensitivity',
     testId: 'setting-ads',
     valueTestId: 'setting-ads-value',
-    label: 'ADS-känslighet',
+    label: 'ADS sensitivity',
   },
   {
     key: 'scopeMultiplier',
     testId: 'setting-scope',
     valueTestId: 'setting-scope-value',
-    label: 'Kikarsikte',
-    hint: 'Scope-multiplikator för RX-7 i ADS.',
+    label: 'Scope multiplier',
+    hint: 'Extra sensitivity multiplier for the RX-7 scope in ADS.',
   },
   {
     key: 'announcerVolume',
     testId: 'setting-announcer',
     valueTestId: 'setting-announcer-value',
-    label: 'Röst-/Announcer-volym',
-    hint: 'Taktiska röst-callouts. 0 % = Av.',
+    label: 'Announcer volume',
+    hint: 'Tactical voice callouts. 0% = Off.',
   },
 ];
 
@@ -125,7 +125,7 @@ function buildReticleOption(
   input.type = 'radio';
   input.name = 'reticle-color';
   input.value = palette.id;
-  input.setAttribute('aria-label', `Riktmedelsfärg: ${palette.label}`);
+  input.setAttribute('aria-label', `Reticle color: ${palette.label}`);
 
   const swatch = el(doc, 'span', 'reticle-option__swatch');
   swatch.setAttribute('aria-hidden', 'true');
@@ -142,7 +142,7 @@ export function buildSettingsPanel(doc: Document): SettingsPanelRefs {
   const panel = setTestId(el(doc, 'section', 'settings'), 'settings-panel');
 
   const head = el(doc, 'header', 'settings__head');
-  const title = el(doc, 'h2', 'settings__title', 'Inställningar');
+  const title = el(doc, 'h2', 'settings__title', 'Settings');
   title.id = 'gb-settings-title';
   head.append(title, el(doc, 'span', 'settings__meta', SETTINGS_PANEL_META));
   panel.setAttribute('aria-labelledby', title.id);
@@ -157,7 +157,7 @@ export function buildSettingsPanel(doc: Document): SettingsPanelRefs {
 
   const colors = setTestId(el(doc, 'fieldset', 'settings__colors'), 'settings-colors');
   colors.setAttribute('role', 'radiogroup');
-  const legend = el(doc, 'legend', 'settings__legend', 'Riktmedelsfärg');
+  const legend = el(doc, 'legend', 'settings__legend', 'Reticle color');
   legend.id = 'gb-reticle-legend';
   colors.setAttribute('aria-labelledby', legend.id);
   colors.append(legend);
@@ -172,7 +172,7 @@ export function buildSettingsPanel(doc: Document): SettingsPanelRefs {
 
   const foot = el(doc, 'footer', 'settings__foot');
   const note = setTestId(el(doc, 'p', 'settings__note', SETTINGS_PERSISTED_NOTE), 'settings-note');
-  const reset = setTestId(el(doc, 'button', 'settings__reset', 'Återställ standard'), 'setting-reset');
+  const reset = setTestId(el(doc, 'button', 'settings__reset', 'Reset to defaults'), 'setting-reset');
   reset.type = 'button';
   foot.append(note, reset);
 

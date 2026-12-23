@@ -77,9 +77,9 @@ export function paintHarborMarkings(t: MarkTools): void {
   label('P', -46.16, 9.0, 0.52, CREAM, 0.74);
   label('P', 9.0, 46.6, 0.46, CREAM, 0.7);
   label('P', -25.0, 46.6, 0.46, CREAM, 0.7);
-  label('PARKERING', 46.26, 11.0, 0.4, CREAM, 0.44, Math.PI / 2, 0.28);
-  label('PARKERING', 46.26, 24.6, 0.4, CREAM, 0.44, Math.PI / 2, 0.28);
-  label('PARKERING', -46.26, 15.6, 0.4, CREAM, 0.4, -Math.PI / 2, 0.28);
+  label('PARKING', 46.26, 11.0, 0.4, CREAM, 0.44, Math.PI / 2, 0.28);
+  label('PARKING', 46.26, 24.6, 0.4, CREAM, 0.44, Math.PI / 2, 0.28);
+  label('PARKING', -46.26, 15.6, 0.4, CREAM, 0.4, -Math.PI / 2, 0.28);
 
   // --- 4. Lastzon framför varvet och vid kajen -------------------------------
   mc.save();
@@ -100,8 +100,8 @@ export function paintHarborMarkings(t: MarkTools): void {
     mc.fill();
   }
   mc.restore();
-  label('LASTZON', 32.0, -22.0, 0.48, CREAM, 0.62);
-  label('LASTZON 02', 0.0, -39.1, 0.56, CREAM, 0.5, 0, 0.28);
+  label('LOADING ZONE', 32.0, -22.0, 0.48, CREAM, 0.62, 0, 0.18);
+  label('LOADING ZONE 02', 0.0, -39.1, 0.48, CREAM, 0.5, 0, 0.18);
 
   // --- 5. Kompassros i marken framför starten --------------------------------
   {

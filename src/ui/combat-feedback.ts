@@ -34,7 +34,7 @@ export class CombatFeedback {
   }
 
   /**
-   * Hitmarker: vitt X för kropp, guld X + ring + HUVUD för huvudskott,
+   * Hitmarker: vitt X för kropp, guld X + ring + HEAD för huvudskott,
    * orange puls för kill och guld + starkast ring för huvudskott-kill.
    * Spelarens dödande träff kommer före combat:kill och syns därför även
    * innan/parallellt med kill-confirm. Endast för spelarens träffar.
@@ -62,8 +62,8 @@ export class CombatFeedback {
   }
 
   /**
-   * Kill-confirm: dubbla pulserande ringar kring siktpunkten och ELIMINERAD
-   * (plus HUVUDSKYTT vid huvudskott) strax under. Guldvariant vid huvudskott.
+   * Kill-confirm: dubbla pulserande ringar kring siktpunkten och ELIMINATED
+   * (plus HEADSHOT vid huvudskott) strax under. Guldvariant vid huvudskott.
    */
   showKill(headshot: boolean): void {
     const { killConfirm, killConfirmSub } = this.refs;
@@ -112,8 +112,8 @@ export class CombatFeedback {
     if (headshot) {
       const badge = el(doc, 'span', 'killfeed__hs');
       badge.setAttribute('role', 'img');
-      badge.setAttribute('aria-label', 'Huvudskott');
-      badge.title = 'Huvudskott';
+      badge.setAttribute('aria-label', 'Headshot');
+      badge.title = 'Headshot';
       badge.append(headshotIcon(doc));
       row.append(badge);
     }

@@ -1,0 +1,2187 @@
+{
+  "title": "GRÅBOX English localization — independent browser QA",
+  "startedAt": "2026-12-23T22:09:48.743Z",
+  "finishedAt": "2026-12-23T22:15:58.811Z",
+  "baseUrl": "http://127.0.0.1:4173/GRABOX-ARENA/",
+  "branch": "feat/english-game-text",
+  "environment": {
+    "chrome": "channel chrome (headless, --enable-gpu)",
+    "playwrightFrom": "%TEMP%\\grabox-qa"
+  },
+  "servedBuild": {
+    "js": "index-DZSfn9mW.js",
+    "css": "index-BplyqgFI.css",
+    "fetch": {
+      "js": {
+        "url": "/GRABOX-ARENA/assets/index-DZSfn9mW.js",
+        "status": 200,
+        "bytes": 1115610,
+        "sha256": "e1b813f0d0498f2ffa92f0b01a9c2660e7b74c6556d577ef1c59ff8e478f5009"
+      },
+      "css": {
+        "url": "/GRABOX-ARENA/assets/index-BplyqgFI.css",
+        "status": 200,
+        "bytes": 68720,
+        "sha256": "42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab"
+      }
+    },
+    "disk": {
+      "js": {
+        "file": "index-DZSfn9mW.js",
+        "bytes": 1115610,
+        "sha256": "e1b813f0d0498f2ffa92f0b01a9c2660e7b74c6556d577ef1c59ff8e478f5009"
+      },
+      "css": {
+        "file": "index-BplyqgFI.css",
+        "bytes": 68720,
+        "sha256": "42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab"
+      }
+    }
+  },
+  "summary": {
+    "total": 104,
+    "passed": 104,
+    "failed": 0,
+    "failedIds": [],
+    "failedNames": []
+  },
+  "checks": [
+    {
+      "id": "DOC-1",
+      "name": "Document responds HTTP 200",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/"
+      }
+    },
+    {
+      "id": "DOC-2",
+      "name": "html lang=\"en\"",
+      "pass": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "id": "DOC-3",
+      "name": "title is \"GRÅBOX — Deathmatch · Harborfront 01\"",
+      "pass": true,
+      "detail": {
+        "title": "GRÅBOX — Deathmatch · Harborfront 01"
+      }
+    },
+    {
+      "id": "DOC-4",
+      "name": "English meta description",
+      "pass": true,
+      "detail": {
+        "description": "GRÅBOX — tactical deathmatch on Harborfront 01. First to 25 kills. No squadmates, no excuses."
+      }
+    },
+    {
+      "id": "DOC-5",
+      "name": "English canvas aria-label",
+      "pass": true,
+      "detail": {
+        "canvasAria": "3D view of the Harborfront 01 map"
+      }
+    },
+    {
+      "id": "DOC-6",
+      "name": "English noscript message present",
+      "pass": true,
+      "detail": {
+        "noscript": "This game requires JavaScript to run."
+      }
+    },
+    {
+      "id": "DOC-7",
+      "name": "Document shell has no Swedish letters / lang=\"sv\"",
+      "pass": true,
+      "detail": {
+        "reason": null
+      }
+    },
+    {
+      "id": "DOC-8",
+      "name": "Served JS/CSS are the fresh dist build (index-DZSfn9mW.js / index-BplyqgFI.css)",
+      "pass": true,
+      "detail": {
+        "servedJs": [
+          "index-DZSfn9mW.js"
+        ],
+        "servedCss": [
+          "index-BplyqgFI.css"
+        ],
+        "diskAssets": [
+          "index-BplyqgFI.css",
+          "index-DZSfn9mW.js"
+        ]
+      }
+    },
+    {
+      "id": "DOC-9",
+      "name": "HTTP 200 + byte-identical JS/CSS vs dist on disk",
+      "pass": true,
+      "detail": {
+        "js": {
+          "status": 200,
+          "bytes": 1115610,
+          "sha": "e1b813f0d0498f2ffa92f0b01a9c2660e7b74c6556d577ef1c59ff8e478f5009",
+          "diskSha": "e1b813f0d0498f2ffa92f0b01a9c2660e7b74c6556d577ef1c59ff8e478f5009"
+        },
+        "css": {
+          "status": 200,
+          "bytes": 68720,
+          "sha": "42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab",
+          "diskSha": "42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab"
+        }
+      }
+    },
+    {
+      "id": "MENU-1",
+      "name": "Menu phase is visible with the overlay, HUD hidden",
+      "pass": true,
+      "detail": {
+        "phase": "menu",
+        "overlayHidden": false,
+        "hudHidden": true
+      }
+    },
+    {
+      "id": "MENU-2",
+      "name": "All expected English menu copy present (30 strings, case-insensitive against CSS-uppercased rendering)",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "note": "section titles/settings labels are rendered uppercase via CSS text-transform; DOM textContent is title-case English"
+      }
+    },
+    {
+      "id": "MENU-3",
+      "name": "All 11 control rows use the exact English labels/keys",
+      "pass": true,
+      "detail": {
+        "got": [
+          {
+            "keys": [
+              "WASD"
+            ],
+            "alt": "",
+            "label": "Movement"
+          },
+          {
+            "keys": [
+              "Mouse"
+            ],
+            "alt": "",
+            "label": "Aim"
+          },
+          {
+            "keys": [
+              "Left mouse"
+            ],
+            "alt": "",
+            "label": "Fire"
+          },
+          {
+            "keys": [
+              "Right mouse"
+            ],
+            "alt": "",
+            "label": "ADS"
+          },
+          {
+            "keys": [
+              "R"
+            ],
+            "alt": "",
+            "label": "Reload"
+          },
+          {
+            "keys": [
+              "1–3"
+            ],
+            "alt": "/ scroll",
+            "label": "Weapons"
+          },
+          {
+            "keys": [
+              "Shift"
+            ],
+            "alt": "",
+            "label": "Sprint"
+          },
+          {
+            "keys": [
+              "C/Ctrl"
+            ],
+            "alt": "",
+            "label": "Crouch"
+          },
+          {
+            "keys": [
+              "Space"
+            ],
+            "alt": "",
+            "label": "Jump"
+          },
+          {
+            "keys": [
+              "Tab"
+            ],
+            "alt": "",
+            "label": "Scoreboard"
+          },
+          {
+            "keys": [
+              "Esc"
+            ],
+            "alt": "",
+            "label": "Pause"
+          }
+        ],
+        "expected": [
+          {
+            "keys": [
+              "WASD"
+            ],
+            "alt": "",
+            "label": "Movement"
+          },
+          {
+            "keys": [
+              "Mouse"
+            ],
+            "alt": "",
+            "label": "Aim"
+          },
+          {
+            "keys": [
+              "Left mouse"
+            ],
+            "alt": "",
+            "label": "Fire"
+          },
+          {
+            "keys": [
+              "Right mouse"
+            ],
+            "alt": "",
+            "label": "ADS"
+          },
+          {
+            "keys": [
+              "R"
+            ],
+            "alt": "",
+            "label": "Reload"
+          },
+          {
+            "keys": [
+              "1–3"
+            ],
+            "alt": "/ scroll",
+            "label": "Weapons"
+          },
+          {
+            "keys": [
+              "Shift"
+            ],
+            "alt": "",
+            "label": "Sprint"
+          },
+          {
+            "keys": [
+              "C/Ctrl"
+            ],
+            "alt": "",
+            "label": "Crouch"
+          },
+          {
+            "keys": [
+              "Space"
+            ],
+            "alt": "",
+            "label": "Jump"
+          },
+          {
+            "keys": [
+              "Tab"
+            ],
+            "alt": "",
+            "label": "Scoreboard"
+          },
+          {
+            "keys": [
+              "Esc"
+            ],
+            "alt": "",
+            "label": "Pause"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MENU-4",
+      "name": "No Swedish words/letters in menu text or aria/title (brand GRÅBOX allowed)",
+      "pass": true,
+      "detail": {
+        "reason": null,
+        "textLength": 795,
+        "sample": "GRÅBOX Harborfront 01 DEATHMATCH 6 BOTS · FFA DEATHMATCH Harborfront 01 GRÅBOX No squadmates. No excuses. First to 25 kills. Last one standing. First to 25 kills · 10:00 · 6 bots Play The mouse locks when the match starts. Esc pauses. SETTI"
+      }
+    },
+    {
+      "id": "MENU-5",
+      "name": "Brand GRÅBOX and map name Harborfront 01 shown",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "MENU-6",
+      "name": "No horizontal document/body overflow at 1440×900",
+      "pass": true,
+      "detail": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "docOverflow": 0,
+        "bodyOverflow": 0
+      }
+    },
+    {
+      "id": "MENU-7",
+      "name": "Menu copy, control labels and settings have no clipping/overflow (1440×900)",
+      "pass": true,
+      "detail": {
+        "issues": [],
+        "count": 0
+      }
+    },
+    {
+      "id": "MENU-8",
+      "name": "Controls list is reachable in the menu scroll container and all 11 rows fit when scrolled into view",
+      "pass": true,
+      "detail": {
+        "scrollTop": 172,
+        "scrollHeight": 952,
+        "clientHeight": 780,
+        "rowsInView": 11,
+        "rows": 11
+      }
+    },
+    {
+      "id": "SET-1",
+      "name": "Settings title/meta are English",
+      "pass": true,
+      "detail": {
+        "title": "Settings",
+        "meta": "Mouse, audio & reticle"
+      }
+    },
+    {
+      "id": "SET-2",
+      "name": "Slider labels are exact English",
+      "pass": true,
+      "detail": {
+        "labels": [
+          "Hipfire sensitivity",
+          "ADS sensitivity",
+          "Scope multiplier",
+          "Announcer volume"
+        ]
+      }
+    },
+    {
+      "id": "SET-3",
+      "name": "Default values render 100% / 72% / 100% / 80%",
+      "pass": true,
+      "detail": {
+        "values": [
+          "100%",
+          "72%",
+          "100%",
+          "80%"
+        ],
+        "sliderValues": [
+          "1",
+          "0.72",
+          "1",
+          "0.8"
+        ]
+      }
+    },
+    {
+      "id": "SET-4",
+      "name": "Slider aria-valuetext mirrors rendered values",
+      "pass": true,
+      "detail": {
+        "aria": [
+          "100%",
+          "72%",
+          "100%",
+          "80%"
+        ],
+        "raw": [
+          "1",
+          "0.72",
+          "1",
+          "0.8"
+        ]
+      }
+    },
+    {
+      "id": "SET-5",
+      "name": "Announcer/scope hints are English and exact",
+      "pass": true,
+      "detail": {
+        "hints": [
+          "Extra sensitivity multiplier for the RX-7 scope in ADS.",
+          "Tactical voice callouts. 0% = Off."
+        ]
+      }
+    },
+    {
+      "id": "SET-6",
+      "name": "Reticle legend and option labels are exact English",
+      "pass": true,
+      "detail": {
+        "legend": "Reticle color",
+        "reticles": [
+          {
+            "value": "classic",
+            "aria": "Reticle color: Classic",
+            "checked": true
+          },
+          {
+            "value": "green",
+            "aria": "Reticle color: Green",
+            "checked": false
+          },
+          {
+            "value": "amber",
+            "aria": "Reticle color: Amber",
+            "checked": false
+          },
+          {
+            "value": "cyan",
+            "aria": "Reticle color: Cyan",
+            "checked": false
+          },
+          {
+            "value": "magenta",
+            "aria": "Reticle color: Magenta",
+            "checked": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "SET-7",
+      "name": "Classic selected by default, reset button + note English",
+      "pass": true,
+      "detail": {
+        "classicChecked": true,
+        "reset": "Reset to defaults",
+        "note": "Settings are saved locally in this browser."
+      }
+    },
+    {
+      "id": "SET-8",
+      "name": "Announcer at 0 renders \"Off\" and is applied",
+      "pass": true,
+      "detail": {
+        "rendered": "Off",
+        "aria": "Off",
+        "raw": "0",
+        "getSettings": {
+          "hipSensitivity": 1,
+          "adsSensitivity": 0.72,
+          "scopeMultiplier": 1,
+          "announcerVolume": 0,
+          "reticleColor": "classic"
+        }
+      }
+    },
+    {
+      "id": "SET-9",
+      "name": "Announcer 0 persisted under grabox.settings.v1",
+      "pass": true,
+      "detail": {
+        "storedKeys": [
+          "hipSensitivity",
+          "adsSensitivity",
+          "scopeMultiplier",
+          "announcerVolume",
+          "reticleColor"
+        ],
+        "stored": {
+          "hipSensitivity": 1,
+          "adsSensitivity": 0.72,
+          "scopeMultiplier": 1,
+          "announcerVolume": 0,
+          "reticleColor": "classic"
+        }
+      }
+    },
+    {
+      "id": "SET-10",
+      "name": "After reload the menu shows \"Off\" for announcer and other values unchanged",
+      "pass": true,
+      "detail": {
+        "phase": "menu",
+        "ann": "Off",
+        "annRaw": "0",
+        "hip": "100%",
+        "ads": "72%",
+        "scope": "100%",
+        "note": "Settings are saved locally in this browser.",
+        "getSettings": {
+          "hipSensitivity": 1,
+          "adsSensitivity": 0.72,
+          "scopeMultiplier": 1,
+          "announcerVolume": 0,
+          "reticleColor": "classic"
+        }
+      }
+    },
+    {
+      "id": "SET-11",
+      "name": "Reset to defaults restores 100% / 72% / 100% / 80% and Classic",
+      "pass": true,
+      "detail": {
+        "rendered": {
+          "hip": "100%",
+          "ads": "72%",
+          "scope": "100%",
+          "ann": "80%",
+          "classic": true,
+          "stored": "{\"hipSensitivity\":1,\"adsSensitivity\":0.72,\"scopeMultiplier\":1,\"announcerVolume\":0.8,\"reticleColor\":\"classic\"}"
+        },
+        "getSettings": {
+          "hipSensitivity": 1,
+          "adsSensitivity": 0.72,
+          "scopeMultiplier": 1,
+          "announcerVolume": 0.8,
+          "reticleColor": "classic"
+        },
+        "stored": {
+          "hipSensitivity": 1,
+          "adsSensitivity": 0.72,
+          "scopeMultiplier": 1,
+          "announcerVolume": 0.8,
+          "reticleColor": "classic"
+        }
+      }
+    },
+    {
+      "id": "SET-12",
+      "name": "Reset defaults survive a reload",
+      "pass": true,
+      "detail": {
+        "ann": "80%",
+        "hip": "100%",
+        "ads": "72%"
+      }
+    },
+    {
+      "id": "PLAY-1",
+      "name": "Clicking Play enters playing phase and captures the pointer",
+      "pass": true,
+      "detail": {
+        "started": true,
+        "phase": "playing",
+        "locked": "viewport",
+        "startLabelBefore": "Play"
+      }
+    },
+    {
+      "id": "PLAY-2",
+      "name": "HUD visible and overlay hidden while playing",
+      "pass": true,
+      "detail": {
+        "hudHidden": false,
+        "overlayHidden": true,
+        "menuHiddenProp": false
+      }
+    },
+    {
+      "id": "HUD-1",
+      "name": "Map / rank header is English: HARBORFRONT 01 + DEATHMATCH · RANK #1",
+      "pass": true,
+      "detail": {
+        "placeMap": "HARBORFRONT 01",
+        "placeSub": "DEATHMATCH · RANK #1",
+        "mode": "DEATHMATCH"
+      }
+    },
+    {
+      "id": "HUD-2",
+      "name": "Objective is \"0 / 25 KILLS\", timer is m:ss, rank #1",
+      "pass": true,
+      "detail": {
+        "objective": "0 / 25 KILLS",
+        "timerEarly": "10:00",
+        "timerLater": "9:59",
+        "rank": "#1"
+      }
+    },
+    {
+      "id": "HUD-3",
+      "name": "Initial health block is English: HEALTH / STABLE / 100 / 100 (later state still an English label)",
+      "pass": true,
+      "detail": {
+        "initial": {
+          "label": "HEALTH",
+          "state": "STABLE",
+          "value": "100",
+          "max": "100"
+        },
+        "later": {
+          "state": "REGENERATING",
+          "value": "92"
+        }
+      }
+    },
+    {
+      "id": "HUD-4",
+      "name": "Weapon block: VK-72 Carbine / Assault Rifle / FULL AUTO / MAG 30 / 30 / 120",
+      "pass": true,
+      "detail": {
+        "name": "VK-72 Carbine",
+        "role": "Assault Rifle",
+        "mode": "FULL AUTO",
+        "magLabel": "MAG 30",
+        "mag": "30",
+        "reserve": "120"
+      }
+    },
+    {
+      "id": "HUD-5",
+      "name": "Weapon slots show VK-72 / M9 / RX-7 with slot 1 active",
+      "pass": true,
+      "detail": {
+        "slots": [
+          {
+            "text": "1 VK-72",
+            "active": "true"
+          },
+          {
+            "text": "2 M9",
+            "active": "false"
+          },
+          {
+            "text": "3 RX-7",
+            "active": "false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HUD-6",
+      "name": "HUD aria labels are English: kill progress, kill feed, reload, health, weapon slots",
+      "pass": true,
+      "detail": {
+        "killProgress": "Kills toward the score limit",
+        "killfeed": "Kill feed",
+        "reloadTrack": "Reload",
+        "reloadRing": "Reload",
+        "health": "Health",
+        "weapon": "Weapon",
+        "slots": "Weapon slots"
+      }
+    },
+    {
+      "id": "HUD-7",
+      "name": "No Swedish words/letters in visible HUD text or HUD aria/title",
+      "pass": true,
+      "detail": {
+        "reason": null,
+        "hudText": "HARBORFRONT 01 DEATHMATCH · RANK #1 DEATHMATCH 9:59 0 / 25 KILLS 300 FPS HEALTH REGENERATING 92 / 100 VK-72 CARBINE ASSAULT RIFLE · FULL AUTO 30 / 120 MAG 30 1 VK-72 2 M9 3 RX-7"
+      }
+    },
+    {
+      "id": "HUD-8",
+      "name": "Switch to slot 2: M9 Weasel / Submachine Gun / FULL AUTO",
+      "pass": true,
+      "detail": {
+        "name": "M9 Weasel",
+        "role": "Submachine Gun",
+        "mode": "FULL AUTO"
+      }
+    },
+    {
+      "id": "HUD-9",
+      "name": "Switch to slot 3: RX-7 Marksman / Marksman Rifle / SEMI-AUTO",
+      "pass": true,
+      "detail": {
+        "name": "RX-7 Marksman",
+        "role": "Marksman Rifle",
+        "mode": "SEMI-AUTO"
+      }
+    },
+    {
+      "id": "HUD-10",
+      "name": "51-english-hud.png is a clean default-rule capture: STABLE / 100 / 10:00 / 0 / 25 KILLS, HUD entry animations completed",
+      "pass": true,
+      "detail": {
+        "source": "dedicated fresh default match (6 bots, 25 kills, 10:00), screenshot taken with animations=\"disabled\" so the CSS HUD entry animations finish in the shot",
+        "before": {
+          "phase": "playing",
+          "healthState": "STABLE",
+          "health": "100",
+          "timer": "10:00",
+          "objective": "0 / 25 KILLS",
+          "weapon": "VK-72 Carbine",
+          "fps": "60 FPS"
+        },
+        "after": {
+          "healthState": "STABLE",
+          "health": "100",
+          "timer": "10:00"
+        },
+        "bytes": 1458636,
+        "consoleOrPageErrors": [],
+        "attempts": 1
+      }
+    },
+    {
+      "id": "AS-1",
+      "name": "All reported assets reach \"ready\" with no failed/pending",
+      "pass": true,
+      "detail": {
+        "total": 35,
+        "ready": 35,
+        "pending": 0,
+        "failed": 0,
+        "failedKeys": []
+      }
+    },
+    {
+      "id": "PAUSE-1",
+      "name": "Esc pauses: phase paused, pointer released, pause panel shown",
+      "pass": true,
+      "detail": {
+        "paused": true,
+        "phase": "paused",
+        "locked": null,
+        "hidden": false
+      }
+    },
+    {
+      "id": "PAUSE-2",
+      "name": "Pause copy: MATCH PAUSED / PAUSED / \"The arena waits...\" / Resume / Back to menu",
+      "pass": true,
+      "detail": {
+        "startLabel": "Resume",
+        "menuButton": "Back to menu",
+        "text": "MATCH PAUSED PAUSED The arena waits. Take a breath — step back in when you're ready. Resume Back to menu The mouse locks again when you resume. Esc releases the mouse. SETTINGS MOUSE, AUDIO & RETICLE HIPFIRE SENSITIVITY 100% ADS SENSITIVITY 72% SCOPE MULTIPLIER 100% Extra sensitivity multiplier for the RX-7 scope in ADS. ANNOUNCER VOLUME 80% Tactical voice c"
+      }
+    },
+    {
+      "id": "PAUSE-3",
+      "name": "Pause quick tips are English: Tab Scoreboard / R Reload / 1–3 Switch weapons",
+      "pass": true,
+      "detail": {
+        "tips": [
+          {
+            "keys": [
+              "Tab"
+            ],
+            "label": "Scoreboard"
+          },
+          {
+            "keys": [
+              "R"
+            ],
+            "label": "Reload"
+          },
+          {
+            "keys": [
+              "1–3"
+            ],
+            "label": "Switch weapons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAUSE-4",
+      "name": "Shared settings panel is moved into the pause view with English title",
+      "pass": true,
+      "detail": {
+        "settingsInPause": true,
+        "title": "Settings"
+      }
+    },
+    {
+      "id": "PAUSE-5",
+      "name": "No Swedish words/letters in pause text or its aria/title",
+      "pass": true,
+      "detail": {
+        "reason": null,
+        "ariaReason": null
+      }
+    },
+    {
+      "id": "PAUSE-6",
+      "name": "No horizontal overflow on the pause screen",
+      "pass": true,
+      "detail": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "docOverflow": 0,
+        "bodyOverflow": 0
+      }
+    },
+    {
+      "id": "PAUSE-7",
+      "name": "Resume returns to the same running match with pointer lock",
+      "pass": true,
+      "detail": {
+        "resumed": true,
+        "phase": "playing",
+        "locked": "viewport",
+        "timeRemaining": 597.075,
+        "kills": 0
+      }
+    },
+    {
+      "id": "TAB-1",
+      "name": "Holding Tab shows the scoreboard with 6 bots + YOU",
+      "pass": true,
+      "detail": {
+        "hidden": false,
+        "rows": 7,
+        "phase": "playing",
+        "locked": "viewport"
+      }
+    },
+    {
+      "id": "TAB-2",
+      "name": "Scoreboard header copy: SCOREBOARD / DEATHMATCH · HARBORFRONT 01",
+      "pass": true,
+      "detail": {
+        "text": "SCOREBOARD DEATHMATCH · HARBORFRONT 01 TIME 9:57 SCORE LIMIT 25 kills YOUR KILLS 0 / 25 # PLAYER KILLS DEATHS SCORE 1 YOU LEADER 0 0 0 2 RAVEN 0 0 0 3 BOLT 0 0 0 4 SHADOW 0 0 0 5 WOLF 0 0 0 6 FOX 0 0 "
+      }
+    },
+    {
+      "id": "TAB-3",
+      "name": "Scoreboard metadata labels TIME / SCORE LIMIT / YOUR KILLS with values",
+      "pass": true,
+      "detail": {
+        "timer": "9:57",
+        "limit": "25 kills",
+        "kills": "0 / 25"
+      }
+    },
+    {
+      "id": "TAB-4",
+      "name": "Scoreboard table headings: # / PLAYER / KILLS / DEATHS / SCORE",
+      "pass": true,
+      "detail": {
+        "headings": [
+          "#",
+          "PLAYER",
+          "KILLS",
+          "DEATHS",
+          "SCORE"
+        ]
+      }
+    },
+    {
+      "id": "TAB-5",
+      "name": "All six English bot callsigns and YOU appear as rows",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "rows": [
+          "1 YOU LEADER 0 0 0",
+          "2 RAVEN 0 0 0",
+          "3 BOLT 0 0 0",
+          "4 SHADOW 0 0 0",
+          "5 WOLF 0 0 0",
+          "6 FOX 0 0 0",
+          "7 GROUSE 0 0 0"
+        ]
+      }
+    },
+    {
+      "id": "TAB-6",
+      "name": "Scoreboard footer copy is English",
+      "pass": true,
+      "detail": {
+        "foot": "RELEASE TAB TO RETURN TO THE FIGHT FIRST TO THE SCORE LIMIT WINS"
+      }
+    },
+    {
+      "id": "TAB-7",
+      "name": "No Swedish words/letters on the scoreboard",
+      "pass": true,
+      "detail": {
+        "reason": null
+      }
+    },
+    {
+      "id": "TAB-8",
+      "name": "No horizontal overflow with the scoreboard open",
+      "pass": true,
+      "detail": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "docOverflow": 0,
+        "bodyOverflow": 0
+      }
+    },
+    {
+      "id": "TAB-9",
+      "name": "Releasing Tab hides the scoreboard and keeps playing/locked",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "phase": "playing",
+        "locked": "viewport"
+      }
+    },
+    {
+      "id": "CMB-0",
+      "name": "Combat session starts and locks the pointer",
+      "pass": true,
+      "detail": {
+        "locked": "viewport"
+      }
+    },
+    {
+      "id": "RELOAD-0",
+      "name": "Firing reduces the magazine before reloading",
+      "pass": true,
+      "detail": {
+        "ammoMag": 28
+      }
+    },
+    {
+      "id": "RELOAD-1",
+      "name": "Reload ring appears with RELOADING label and a percent value",
+      "pass": true,
+      "detail": {
+        "hidden": false,
+        "label": "RELOADING",
+        "value": "0%",
+        "ariaNow": "0",
+        "ariaText": "Reload 0 percent",
+        "aria": "Reload"
+      }
+    },
+    {
+      "id": "RELOAD-2",
+      "name": "Reload ring aria-valuetext is English \"Reload N percent\", numeric progress, HUD shows RELOADING…",
+      "pass": true,
+      "detail": {
+        "ringAriaText": "Reload 0 percent",
+        "ringAriaNow": "0",
+        "midAmmoState": "RELOADING…",
+        "midHudReloading": "true",
+        "midRingLabel": "RELOADING",
+        "midRingValue": "14%"
+      }
+    },
+    {
+      "id": "RELOAD-3",
+      "name": "Reload reaches READY (English), ring clears and magazine refills",
+      "pass": true,
+      "detail": {
+        "ready": {
+          "label": "READY",
+          "badgeHidden": true,
+          "badge": "READY"
+        },
+        "complete": {
+          "ringHidden": true,
+          "ammoMag": "30",
+          "hudReloading": "false"
+        }
+      }
+    },
+    {
+      "id": "RELOAD-4",
+      "name": "After READY: ring hidden, HUD not reloading, magazine 30 and reserve reduced by shots fired",
+      "pass": true,
+      "detail": {
+        "ringHidden": true,
+        "hudReloading": "false",
+        "ammo": "30",
+        "reserve": "118",
+        "expectedReserve": "118",
+        "ammoBeforeReload": 28
+      }
+    },
+    {
+      "id": "CMB-1",
+      "name": "Bot patrols and reaches line-of-sight (engage/strafe/cover)",
+      "pass": true,
+      "detail": {
+        "bot": {
+          "name": "RAVEN",
+          "mode": "engage",
+          "health": 100,
+          "alive": true,
+          "x": 44,
+          "z": 5
+        }
+      }
+    },
+    {
+      "id": "CMB-2",
+      "name": "Live kill produces the ELIMINATED kill-confirm in English",
+      "pass": true,
+      "detail": {
+        "sawKill": true,
+        "kill": {
+          "text": "ELIMINATED",
+          "label": "ELIMINATED",
+          "sub": "HEADSHOT",
+          "headshot": "false",
+          "subVisible": false
+        }
+      }
+    },
+    {
+      "id": "CMB-3",
+      "name": "Killfeed shows English entry (YOU + weapon + bot) and HUD objective increments",
+      "pass": true,
+      "detail": {
+        "killfeed": "YOU VK-72 Carbine RAVEN",
+        "count": 1,
+        "objective": "1 / 5 KILLS",
+        "ariaNow": "1"
+      }
+    },
+    {
+      "id": "CMB-4",
+      "name": "Killfeed / kill-confirm headshot aria is English when present and killfeed text has no Swedish",
+      "pass": true,
+      "detail": {
+        "headshotArias": [],
+        "killHeadshot": "false",
+        "killSubVisible": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "CMB-5",
+      "name": "Kill-confirm HEADSHOT sub-label/aria and headshot-only gating verified (live headshot NOT observed; source-verified)",
+      "pass": true,
+      "detail": {
+        "bodyKillSubText": "HEADSHOT",
+        "bodyKillSubVisible": false,
+        "liveHeadshotObserved": false,
+        "liveHeadshot": null,
+        "hsAttempt": {
+          "attempted": true,
+          "botBack": true,
+          "gotKill": false,
+          "headshot": null,
+          "subVisible": null
+        },
+        "source": {
+          "domHudHeadshot": true,
+          "combatFeedbackAria": true,
+          "combatFeedbackTitle": true,
+          "subHiddenToggle": true
+        }
+      }
+    },
+    {
+      "id": "DEATH-1",
+      "name": "Death overlay in English: YOU'RE DOWN / KILLED BY <bot> / RESPAWNING…",
+      "pass": true,
+      "detail": {
+        "text": "YOU'RE DOWN KILLED BY RAVEN 2 s RESPAWNING…",
+        "phase": "playing",
+        "alive": false,
+        "deaths": 1
+      }
+    },
+    {
+      "id": "DEATH-2",
+      "name": "Death overlay has no Swedish text and still keeps HUD/phase playing",
+      "pass": true,
+      "detail": {
+        "reason": null,
+        "phase": "playing"
+      }
+    },
+    {
+      "id": "DEATH-3",
+      "name": "Respawn returns to playing with full health and death overlay hidden",
+      "pass": true,
+      "detail": {
+        "respawned": true,
+        "alive": true,
+        "health": 100,
+        "deathHidden": true,
+        "phase": "playing",
+        "locked": "viewport",
+        "deaths": 1
+      }
+    },
+    {
+      "id": "ENDW-1",
+      "name": "Reaching the kill limit ends the match and releases pointer lock",
+      "pass": true,
+      "detail": {
+        "phase": "ended",
+        "hidden": false,
+        "locked": null,
+        "ended": true,
+        "kills": 1
+      }
+    },
+    {
+      "id": "ENDW-2",
+      "name": "Win screen: VICTORY · MATCH OVER / YOU WON / WINNER YOU / Score limit reason",
+      "pass": true,
+      "detail": {
+        "kicker": "VICTORY · MATCH OVER",
+        "title": "YOU WON",
+        "winner": "YOU",
+        "reason": "Score limit · first to 1 kills",
+        "outcome": "win"
+      }
+    },
+    {
+      "id": "ENDW-3",
+      "name": "Win screen stats labels/values + FINAL RESULTS table in English",
+      "pass": true,
+      "detail": {
+        "stats": {
+          "kills": "1",
+          "deaths": "0",
+          "rank": "#1"
+        },
+        "boardTitle": "FINAL RESULTS",
+        "boardSub": "DEATHMATCH · HARBORFRONT 01",
+        "headings": [
+          "#",
+          "PLAYER",
+          "KILLS",
+          "DEATHS",
+          "SCORE"
+        ],
+        "rows": [
+          "1 YOU WINNER 1 0 1",
+          "2 RAVEN 0 1 0"
+        ]
+      }
+    },
+    {
+      "id": "ENDW-4",
+      "name": "End-screen buttons and aria are English; no Swedish text",
+      "pass": true,
+      "detail": {
+        "playAgain": "Play again",
+        "backToMenu": "Back to menu",
+        "reason": null,
+        "ariaReason": null
+      }
+    },
+    {
+      "id": "ENDW-5",
+      "name": "No horizontal overflow on the end screen",
+      "pass": true,
+      "detail": {
+        "docOverflow": 0
+      }
+    },
+    {
+      "id": "ENDW-6",
+      "name": "Back to menu returns to the English main menu",
+      "pass": true,
+      "detail": {
+        "phase": "menu",
+        "menuHidden": false,
+        "endHidden": true,
+        "hudHidden": true,
+        "overlayHidden": false,
+        "startLabel": "Play",
+        "locked": null
+      }
+    },
+    {
+      "id": "ENDT-1",
+      "name": "Time limit ends the match; end overlay shown and pointer released",
+      "pass": true,
+      "detail": {
+        "ended": true,
+        "phase": "ended",
+        "hidden": false,
+        "locked": null
+      }
+    },
+    {
+      "id": "ENDT-2",
+      "name": "Time-based reason is English (\"Time's up · 0:10\")",
+      "pass": true,
+      "detail": {
+        "reason": "Time's up · 0:10"
+      }
+    },
+    {
+      "id": "ENDT-3",
+      "name": "Time-based end screen shows either VICTORY · MATCH OVER / YOU WON or MATCH OVER / RANK #n, plus WINNER and FINAL RESULTS",
+      "pass": true,
+      "detail": {
+        "kicker": "VICTORY · MATCH OVER",
+        "title": "YOU WON",
+        "winner": "YOU",
+        "reason": "Time's up · 0:10",
+        "rows": [
+          "1 YOU WINNER 0 0 0",
+          "2 RAVEN 0 0 0"
+        ]
+      }
+    },
+    {
+      "id": "ENDT-4",
+      "name": "Time-based end screen has no Swedish text, English buttons, no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "reason": null,
+        "playAgain": "Play again",
+        "backToMenu": "Back to menu",
+        "docOverflow": 0
+      }
+    },
+    {
+      "id": "ENDL-1",
+      "name": "Live loss end screen: MATCH OVER / RANK #5 / WINNER SHADOW / Time's up · 0:10; pointer released",
+      "pass": true,
+      "detail": {
+        "kicker": "MATCH OVER",
+        "title": "RANK #5",
+        "winner": "SHADOW",
+        "reason": "Time's up · 0:10",
+        "outcome": "loss",
+        "locked": null,
+        "kills": "0",
+        "deaths": "1",
+        "playerKills": 0,
+        "playerDeaths": 1,
+        "docOverflow": 0,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "ENDL-2",
+      "name": "Loss end screen is fully English: FINAL RESULTS, 7 standings rows with WINNER/SHADOW and YOU, English buttons, no overflow",
+      "pass": true,
+      "detail": {
+        "reason": null,
+        "rows": [
+          "1 SHADOW WINNER 1 0 1",
+          "2 FOX 1 0 1",
+          "3 GROUSE 1 0 1",
+          "4 RAVEN 0 0 0",
+          "5 YOU 0 1 0",
+          "6 BOLT 0 1 0",
+          "7 WOLF 0 1 0"
+        ],
+        "text": "MATCH OVER RANK #5 WINNER SHADOW Time's up · 0:10 KILLS 0 DEATHS 1 RANK #5 Play again Back to menu FINAL RESULTS DEATHMATCH · HARBORFRONT 01 # PLAYER KILLS DEATHS SCORE 1 SHADOW WINNER 1 0 1 2 FOX 1 0 1 3 GROUSE 1 0 1 4 RAVEN 0 0 0 5 YOU 0 1 0 6 BOLT 0 1 0 7 WOLF 0 1 0",
+        "shot": "56b-english-end-loss.png"
+      }
+    },
+    {
+      "id": "MOB-1",
+      "name": "Mobile 390×844 menu renders with no horizontal document/body overflow",
+      "pass": true,
+      "detail": {
+        "phase": "menu",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "docOverflow": 0,
+        "bodyOverflow": 0
+      }
+    },
+    {
+      "id": "MOB-2",
+      "name": "Mobile menu keeps all English control labels and settings visible (11 rows, 4 labels)",
+      "pass": true,
+      "detail": {
+        "controls": [
+          "WASD Movement",
+          "Mouse Aim",
+          "Left mouse Fire",
+          "Right mouse ADS",
+          "R Reload",
+          "1–3 / scroll Weapons",
+          "Shift Sprint",
+          "C/Ctrl Crouch",
+          "Space Jump",
+          "Tab Scoreboard",
+          "Esc Pause"
+        ],
+        "settingLabels": [
+          "Hipfire sensitivity",
+          "ADS sensitivity",
+          "Scope multiplier",
+          "Announcer volume"
+        ],
+        "settingValues": [
+          "100%",
+          "72%",
+          "100%",
+          "80%"
+        ]
+      }
+    },
+    {
+      "id": "MOB-3",
+      "name": "Mobile menu has no Swedish words/letters",
+      "pass": true,
+      "detail": {
+        "reason": null,
+        "sample": "GRÅBOX Harborfront 01 DEATHMATCH DEATHMATCH Harborfront 01 GRÅBOX No squadmates. No excuses. First to 25 kills. Last one standing. First to 25 kills · 10:00 · 6 bots Play The mouse locks when the match starts. Esc pauses. SETTINGS MOUSE, AU"
+      }
+    },
+    {
+      "id": "MOB-4",
+      "name": "Mobile controls, settings rows and labels are not clipped / off-screen",
+      "pass": true,
+      "detail": {
+        "issues": [],
+        "count": 0
+      }
+    },
+    {
+      "id": "MOB-5",
+      "name": "Mobile Play reaches playing phase (pointer lock: viewport) with HUD visible",
+      "pass": true,
+      "detail": {
+        "started": true,
+        "phase": "playing",
+        "locked": "viewport"
+      }
+    },
+    {
+      "id": "MOB-6",
+      "name": "Mobile HUD has no horizontal overflow and text is English",
+      "pass": true,
+      "detail": {
+        "docOverflow": 0,
+        "bodyOverflow": 0,
+        "reason": null,
+        "text": "HARBORFRONT 01 DEATHMATCH 9:59 0 / 25 KILLS 300 FPS HEALTH STABLE 100 / 100 VK-72 CARBINE ASSAULT RIFLE · FULL AUTO 30 / 120 MAG 30 1 VK-72 2 M9 3 RX-7"
+      }
+    },
+    {
+      "id": "MOB-7",
+      "name": "Mobile HUD panels/text are within the viewport (no clipping)",
+      "pass": true,
+      "detail": {
+        "issues": [],
+        "rects": {
+          "top": {
+            "left": 0,
+            "right": 390,
+            "top": 0,
+            "bottom": 77
+          },
+          "bottom": {
+            "left": 0,
+            "right": 390,
+            "top": 761,
+            "bottom": 844
+          },
+          "place": {
+            "left": 8,
+            "right": 136,
+            "top": 8,
+            "bottom": 31
+          },
+          "objective": {
+            "left": 151,
+            "right": 239,
+            "top": 8,
+            "bottom": 77
+          },
+          "health": {
+            "left": 8,
+            "right": 154,
+            "top": 773,
+            "bottom": 836
+          },
+          "weapon": {
+            "left": 178,
+            "right": 382,
+            "top": 761,
+            "bottom": 836
+          }
+        }
+      }
+    },
+    {
+      "id": "WORLD-1",
+      "name": "In-world floor stencil \"HARBORFRONT 01\" captured from gameplay view",
+      "pass": true,
+      "detail": {
+        "shot": "64-english-world-floor.png"
+      }
+    },
+    {
+      "id": "WORLD-2",
+      "name": "In-world harbor gate sign captured from gameplay near the gate: HARBORFRONT 01 / GRÅBOX · DEATHMATCH · HARBOR",
+      "pass": true,
+      "detail": {
+        "screenshot": "65-english-world-gate.png",
+        "attempts": [
+          {
+            "attempt": 1,
+            "shot": false,
+            "pos": {
+              "x": 1.7,
+              "z": -10.2,
+              "health": 0,
+              "alive": false
+            },
+            "health": 0,
+            "fail": "player died during the walk"
+          },
+          {
+            "attempt": 2,
+            "shot": true,
+            "pos": {
+              "x": 0.4,
+              "z": -10.8,
+              "health": 100,
+              "alive": true
+            },
+            "health": 100,
+            "fail": null
+          }
+        ],
+        "success": {
+          "view": {
+            "x": -0.4,
+            "z": -11.2,
+            "yaw": 0,
+            "pitch": 0.3,
+            "alive": true,
+            "health": 100
+          },
+          "healthAfterShot": 100,
+          "bytes": 1383994,
+          "consoleOrPageErrors": []
+        },
+        "note": "attempt 1: the patrolling RAVEN killed the player at (1.7, -10.2) before the shot; attempt 2 succeeded at (-0.4, -11.2), yaw 0, pitch 0.30, 100 HP. The sign was visually checked: fully inside the gate beam, readable, no clipping."
+      }
+    },
+    {
+      "id": "NET-1",
+      "name": "Zero console errors across all sessions",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "id": "NET-2",
+      "name": "Zero console warnings across all sessions",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "id": "NET-3",
+      "name": "Zero page errors across all sessions",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "id": "NET-4",
+      "name": "Zero failed requests / aborted loads across all sessions",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "id": "NET-5",
+      "name": "Zero HTTP responses >= 400 across all sessions",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "id": "NET-6",
+      "name": "All navigation requests returned HTTP 200",
+      "pass": true,
+      "detail": {
+        "docStatuses": [
+          {
+            "session": "A: desktop default match",
+            "status": 200
+          },
+          {
+            "session": "B: 1-bot combat match (?kills=5&time=300&bots=1)",
+            "status": 200
+          },
+          {
+            "session": "C1: score-limit end (?kills=1&time=120&bots=1)",
+            "status": 200
+          },
+          {
+            "session": "D: time-based end (?kills=100&time=10&bots=1)",
+            "status": 200
+          },
+          {
+            "session": "E: mobile 390x844",
+            "status": 200
+          },
+          {
+            "session": "F: in-world text walk (?bots=1&time=3600&kills=25)",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "GUARD-1",
+      "name": "tests/english-copy.test.ts (6 tests) and tests/combat-feedback.test.ts (12 tests) independently re-run: 18/18 pass",
+      "pass": true,
+      "detail": {
+        "command": "node node_modules/vitest/vitest.mjs run tests/english-copy.test.ts tests/combat-feedback.test.ts",
+        "englishCopy": "✓ tests/english-copy.test.ts (6 tests) 20ms\r",
+        "combatFeedback": "✓ tests/combat-feedback.test.ts (12 tests) 4ms\r",
+        "summary": [
+          "Test Files  2 passed (2)",
+          "Tests  18 passed (18)",
+          "Duration  464ms (transform 48%, import 44%, tests 6%, worker 2%)"
+        ]
+      }
+    },
+    {
+      "id": "GUARD-2",
+      "name": "Negative control: seeding \"Spela\" into a TEMP copy of src/ui/dom-overlay.ts makes the English guard fail on that literal (baseline passes)",
+      "pass": true,
+      "detail": {
+        "method": "Copied src/, index.html, AGENTS.md, package.json and tests/english-copy.test.ts to %TEMP%\\grabox-qa\\english-negative-control (repo untouched); replaced the Play label with Spela; ran the copied test file.",
+        "baseline": "repo: 6/6 english-copy tests pass",
+        "seeded": "AssertionError: expected [ 'src\\ui\\dom-overlay.ts:186 \"Spela\"' ] to deeply equal []",
+        "summary": [
+          "❯ English-only player copy (6)",
+          "✓ detects Swedish copy while allowing the GRÅBOX brand 3ms",
+          "✓ keeps the document shell, title and metadata in English 4ms",
+          "✓ keeps weapon, bot, settings and reticle data in English 1ms",
+          "✓ keeps map names and painted signage in English 0ms",
+          "× contains no Swedish player-facing string literals in guarded sources 258ms",
+          "✓ keeps the English-only rule binding for future changes 11ms",
+          "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+          "FAIL  tests/english-copy.test.ts > English-only player copy > contains no Swedish player-facing string literals in guarded sources",
+          "AssertionError: expected [ 'src\\ui\\dom-overlay.ts:186 \"Spela\"' ] to deeply equal []",
+          "+   \"src\\\\ui\\\\dom-overlay.ts:186 \\\"Spela\\\"\",",
+          "267|   it('contains no Swedish player-facing string literals in guarded sou…",
+          "Test Files  1 failed (1)",
+          "Tests  1 failed | 5 passed (6)"
+        ]
+      }
+    },
+    {
+      "id": "GUARD-3",
+      "name": "Independent scan of ALL src/**/*.ts + CSS + index.html + dist bundle: no Swedish player-facing literals; only 2 Swedish GLSL shader comments",
+      "pass": true,
+      "detail": {
+        "scope": {
+          "tsFiles": 165,
+          "cssFiles": 23,
+          "stringLiterals": 7621,
+          "allSrcNotOnlyGuardedScopes": true
+        },
+        "sourceHits": [],
+        "cssHits": [],
+        "htmlHits": [],
+        "dist": {
+          "files": [
+            {
+              "name": "index-DZSfn9mW.js",
+              "bytes": 1115533
+            }
+          ],
+          "playerFacingSwedishHits": [],
+          "wordHits": [],
+          "developerShaderComments": [
+            " // Varm, ljus horisont som snabbt går över i klarblå eftermiddagshimmel.",
+            " // Lätta, solbelysta molnbankar långt borta."
+          ]
+        },
+        "nonAsciiInventory": "Only Å in GRÅBOX/GRÅ, plus · — – … ↔ É (CAFÉ), – (1–3), … (RESPAWNING…/RELOADING…); 2 lines are Swedish GLSL comments inside a shader template literal, not rendered text.",
+        "mapSignsChecked": 20,
+        "signTextsEnglish": true,
+        "scanScript": "%TEMP%\\grabox-qa\\english-scan.mjs",
+        "scanReport": "%TEMP%\\grabox-qa\\english-scan-report.json"
+      }
+    },
+    {
+      "id": "GUARD-4",
+      "name": "Source/data spot-check: weapon names/roles/fire modes, bot callsigns, map name, all 20 painted map sign strings, settings formatting",
+      "pass": true,
+      "detail": {
+        "weaponNames": [
+          "VK-72 Carbine",
+          "M9 Weasel",
+          "RX-7 Marksman"
+        ],
+        "weaponShortNames": [
+          "VK-72",
+          "M9",
+          "RX-7"
+        ],
+        "weaponRoles": [
+          "Assault Rifle",
+          "Submachine Gun",
+          "Marksman Rifle"
+        ],
+        "fireModeLabels": [
+          "FULL AUTO",
+          "FULL AUTO",
+          "SEMI-AUTO"
+        ],
+        "botCallsigns": [
+          "RAVEN",
+          "BOLT",
+          "SHADOW",
+          "WOLF",
+          "FOX",
+          "GROUSE"
+        ],
+        "mapName": [
+          "Harborfront 01"
+        ],
+        "mapSubtitle": [
+          "GRÅBOX · coastal town in the afternoon light"
+        ],
+        "mapSigns": [
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "HARBORFRONT 01"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "QUAY HOTEL"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "QUAY HOTEL"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "SHIPYARD WORKSHOP"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "BEACH PAVILION"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "PILOT LOOKOUT"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "NORTH QUAY"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "GRÅBOX"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "WEST STREET"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "text": "EAST STREET"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "GRÅBOX · DEATHMATCH · HARBOR"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "RECEPTION · CAFÉ · VIEW"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "ENTRANCE · RECEPTION"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "BOATBUILDING · REPAIR · HARBOR 02"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "COFFEE · ICE CREAM · VIEW"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "HARBOR CONTROL · VIEW · 1954"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "GRÅBOX · HARBORFRONT 01 · LOADING ZONE"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "HARBORFRONT 01 · SOUTH PLAZA"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "TO THE QUAY AND LIGHTHOUSE"
+          },
+          {
+            "file": "src/data/maps/harbor-01/signs.ts",
+            "subtext": "TO THE SILOS AND SHIPYARD"
+          }
+        ],
+        "mapSignsSwedish": [],
+        "formatting": "formatSettingValue(0)=\"Off\", 0.8=\"80%\" asserted in english-copy.test.ts; live UI confirmed 100%/72%/100%/80% -> Off -> reset (SET-3/8/11).",
+        "note": "The exact weapon/bot/sign/settings assertions in tests/english-copy.test.ts pass (GUARD-1); the arrays above were re-extracted directly from the source files."
+      }
+    },
+    {
+      "id": "GUARD-5",
+      "name": "HEADSHOT sub-label, \"Headshot\" aria-label/title and headshot-only gating verified in source + unit tests (live headshot not observed)",
+      "pass": true,
+      "detail": {
+        "domHud": "src/ui/dom-hud.ts: kill-confirm__sub initial text 'HEADSHOT'",
+        "combatFeedback": "src/ui/combat-feedback.ts: killConfirmSub.hidden = !hs; killfeed badge aria-label/title = 'Headshot'",
+        "unit": "✓ tests/combat-feedback.test.ts (12 tests) 4ms\r",
+        "live": {
+          "pass": true,
+          "detail": {
+            "liveHeadshotObserved": false,
+            "bodyKillSubText": "HEADSHOT",
+            "bodyKillSubVisible": false
+          }
+        },
+        "note": "Two live kills were observed (body kill: ELIMINATED, headshot=false, HEADSHOT sub hidden; a second head-aimed attempt did not land within 16 s). No live HEADSHOT frame/screenshot is claimed (66-english-headshot.png was not created)."
+      }
+    }
+  ],
+  "notes": [
+    "Session A final: {\"phase\":\"playing\",\"locked\":\"viewport\",\"title\":\"GRÅBOX — Deathmatch · Harborfront 01\"}",
+    "Combat session bot: [{\"name\":\"RAVEN\",\"mode\":\"engage\",\"x\":44,\"z\":-7}]",
+    "Headshot attempt: bot back in line of sight = true",
+    "Second (head-aimed) kill attempt did not produce a kill within timeout; live HEADSHOT not observed. Static/source coverage is added by the finalize step (GUARD-4).",
+    "World floor walk end: {\"x\":0,\"z\":29.5,\"alive\":true,\"health\":100}",
+    "CSS text-transform renders menu section titles/settings labels uppercase (e.g. SETTINGS, HIPFIRE SENSITIVITY, CONTROLS); DOM textContent is title-case English. Copy-presence was checked case-insensitively against rendered innerText and exactly against source textContent (SET-1/2/5/6/7, MENU-3). No localization issue.",
+    "At 1440×900 the menu overlay scrolls: the Controls list sits below the initial fold (.overlay__scroll scrollHeight 952 vs clientHeight 780). MENU-8 scrolled it into view; all 11 rows fit (50b-english-menu-controls.png). Pre-existing layout, not clipping and not a localization regression.",
+    "51-english-hud.png is a clean default-6-bot capture re-taken in a dedicated fresh match with animations=\"disabled\" (HUD entry animations fast-forwarded only for the shot): STABLE / 100 / 10:00 / 0 / 25 KILLS before and after. In the main session the first sample at ~120 ms was also STABLE/100 and 10:00, but the HUD was mid entry-animation; at +1.2 s a bot had already hit the player, which confirmed the English labels DAMAGED (run 1) and REGENERATING (run 2) as well. DOWN appeared in the death screen.",
+    "61-english-reload-ready.png shows the ring READY 100% while the 20 Hz weapon-row snapshot still reads RELOADING… and 28/120 for a frame; the settled state a moment later is 30/118 and hud.dataset.reloading=\"false\" (RELOAD-3/4). Transient snapshot lag, not a copy bug.",
+    "62-english-kill-confirm.png: ELIMINATED is English and readable but partly overlapped by the ADS viewmodel/optic area; killfeed top-right shows \"YOU  VK-72 Carbine  RAVEN\". Pre-existing visual composition, not a localization issue.",
+    "64-english-world-floor.png: the big worn floor stencil reads HARBORFRONT 01; in this gameplay angle the leading H is not clearly legible (worn paint plus viewpoint/viewmodel), visible letters read \"ARBORFRONT 01\" — no claim is made that the H was seen. The full HARBORFRONT 01 is clearly legible on the harbor gate sign in 65-english-world-gate.png (also shows small QUAY HOTEL / NORTH QUAY signs).",
+    "The score-limit win was captured in a QA-shortened ?kills=1 match, so its reason reads \"Score limit · first to 1 kills\"; the default menu/scoreboard show \"First to 25 kills\"/\"25 kills\". The time end used ?time=10 (\"Time's up · 0:10\"), and the live loss end used ?time=10&bots=6 (\"MATCH OVER / RANK #5 / WINNER SHADOW\"). These are QA-param artifacts of the rendered strings, not default copy.",
+    "57-59 mobile: 390×844 CSS viewport emulated in a mobile Chrome context (isMobile/hasTouch, DPR 2). Pointer lock worked and the HUD rendered; at that width the place sub-line \"DEATHMATCH · RANK #1\" is hidden by responsive CSS (no clipping; place box is 23 logical px tall). All visible copy is English.",
+    "Gate walk: attempt 1 was killed by RAVEN at (1.7, -10.2) before the shot; attempt 2 reached (-0.4, -11.2), yaw 0, pitch 0.30, 100 HP, and the screenshot was taken while alive (100 HP after). No console/page errors in the gate session.",
+    "The loss and gate/world sessions are separate from the main QA flow; their single-page sessions are included in the aggregate console/network stats: see perSession for F (world floor walk), and the extra session logs are recorded in the GUARD/WORLD/ENDL evidence."
+  ],
+  "screenshots": [
+    {
+      "name": "50-english-menu.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\50-english-menu.png",
+      "bytes": 1204894,
+      "sha256": "e50dbc65cb7db2cb58f130d69b64d9f63c0438befe9554183c6b0fa844a5ccc2"
+    },
+    {
+      "name": "50b-english-menu-controls.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\50b-english-menu-controls.png",
+      "bytes": 1208140,
+      "sha256": "4639893c0c9599ac4760be3fe1e8e83cb6108f91922dae03c2de0b26f69e4d93"
+    },
+    {
+      "name": "51-english-hud.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\51-english-hud.png",
+      "bytes": 1458636,
+      "sha256": "bbd64e11fba96f4764d5023a6e93d51f718bfac4bdc38a4f171ed65ad7430f14"
+    },
+    {
+      "name": "52-english-settings.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\52-english-settings.png",
+      "bytes": 1207930,
+      "sha256": "7612b855df866d10008a94367e8cf16f0d42fd68a0b10fc52bd60643d2d6f159"
+    },
+    {
+      "name": "53-english-pause.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\53-english-pause.png",
+      "bytes": 452183,
+      "sha256": "0de43ab50649abc0f54450dbae85ab289ab91628c677cae73c7112e90185d045"
+    },
+    {
+      "name": "54-english-scoreboard.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\54-english-scoreboard.png",
+      "bytes": 1262105,
+      "sha256": "275138bff9a16a72ac17826f00d3bab5ed0134aee16149434f4e7fea34bdd1d6"
+    },
+    {
+      "name": "55-english-end-win.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\55-english-end-win.png",
+      "bytes": 304792,
+      "sha256": "c3c2d44e549a09b7233740ac55c06ddcfa122b4058d528a2bfc631aaab92c2dd"
+    },
+    {
+      "name": "56-english-end-time.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\56-english-end-time.png",
+      "bytes": 297517,
+      "sha256": "e42c2cdc35f77d221e83866bfb057f00cf9dd60e689a689018742b05e71ef5ef"
+    },
+    {
+      "name": "56b-english-end-loss.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\56b-english-end-loss.png",
+      "bytes": 268865,
+      "sha256": "d6ec48a11a347cb964d6c7037fe3f74394f833b4e404ef7fa1cd1c625c88a8c3"
+    },
+    {
+      "name": "57-english-mobile-menu.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\57-english-mobile-menu.png",
+      "bytes": 870246,
+      "sha256": "5ff7e402c3daa483c5aed02d9646c1b37591e317c59360d52894fffc9d706ee5"
+    },
+    {
+      "name": "57b-english-mobile-controls.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\57b-english-mobile-controls.png",
+      "bytes": 827566,
+      "sha256": "9fc3a41d7c87d599f6d6157487d0d24cba6143117a1ee096165c24271f39a045"
+    },
+    {
+      "name": "58-english-mobile-settings.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\58-english-mobile-settings.png",
+      "bytes": 835236,
+      "sha256": "1dde0cce6cb2c416e139be59e5b285dc03309b6baef6c7b1f995170b19ba5451"
+    },
+    {
+      "name": "59-english-mobile-hud.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\59-english-mobile-hud.png",
+      "bytes": 1269720,
+      "sha256": "e5bc317c7d411683965772f9fd5f1b791d02fd3da0d6d61ca7f9952b336bbbcb"
+    },
+    {
+      "name": "60-english-reload.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\60-english-reload.png",
+      "bytes": 1341492,
+      "sha256": "fa689b793225f4a9948d6d2428e478221f5094df50e673c8a3767d6111925705"
+    },
+    {
+      "name": "61-english-reload-ready.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\61-english-reload-ready.png",
+      "bytes": 1378597,
+      "sha256": "4ac707edf20d4ef6b4f903e216ab63ff434a10ffef568fdbbf8c14042ba96131"
+    },
+    {
+      "name": "62-english-kill-confirm.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\62-english-kill-confirm.png",
+      "bytes": 1460251,
+      "sha256": "06d0432e1b6cedc4d58b7d4629cbad5dfdaac5642a20f600afec8baa932a336c"
+    },
+    {
+      "name": "63-english-death.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\63-english-death.png",
+      "bytes": 1458711,
+      "sha256": "12207ebd1f8abc0c8e89ee96ac3c8d0eaf3d816a5191db7ffd65e0a5eece2c57"
+    },
+    {
+      "name": "64-english-world-floor.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\64-english-world-floor.png",
+      "bytes": 1426989,
+      "sha256": "1ec051638bd1ae36804ea4bba00f5b86c5b9c9a3691a13ef7935ced2e6327a4d"
+    },
+    {
+      "name": "65-english-world-gate.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\65-english-world-gate.png",
+      "bytes": 1383994,
+      "sha256": "93f6d16f93eea8dea94324db0bf18877856f508f9b829ef14dd2f9bd96f2633d"
+    },
+    {
+      "name": "67-english-respawn.png",
+      "path": "C:\\Users\\ade2_\\Desktop\\FPS spel\\docs\\screenshots\\67-english-respawn.png",
+      "bytes": 1301459,
+      "sha256": "9ba27bf8268762af0c9c4d309c2b7956ae6bbc8bc712a5809ab8f1bc47bada83"
+    }
+  ],
+  "consoleNetwork": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "docStatuses": [
+      {
+        "session": "A: desktop default match",
+        "status": 200
+      },
+      {
+        "session": "B: 1-bot combat match (?kills=5&time=300&bots=1)",
+        "status": 200
+      },
+      {
+        "session": "C1: score-limit end (?kills=1&time=120&bots=1)",
+        "status": 200
+      },
+      {
+        "session": "D: time-based end (?kills=100&time=10&bots=1)",
+        "status": 200
+      },
+      {
+        "session": "E: mobile 390x844",
+        "status": 200
+      },
+      {
+        "session": "F: in-world text walk (?bots=1&time=3600&kills=25)",
+        "status": 200
+      }
+    ],
+    "responses": 644,
+    "perSession": [
+      {
+        "label": "A: desktop default match",
+        "url": "about:blank",
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "consoleInfo": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "docStatus": 200,
+        "responses": 229,
+        "bytes": 30676803
+      },
+      {
+        "label": "B: 1-bot combat match (?kills=5&time=300&bots=1)",
+        "url": "about:blank",
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "consoleInfo": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "docStatus": 200,
+        "responses": 83,
+        "bytes": 17883643
+      },
+      {
+        "label": "C1: score-limit end (?kills=1&time=120&bots=1)",
+        "url": "about:blank",
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "consoleInfo": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "docStatus": 200,
+        "responses": 83,
+        "bytes": 17883643
+      },
+      {
+        "label": "D: time-based end (?kills=100&time=10&bots=1)",
+        "url": "about:blank",
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "consoleInfo": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "docStatus": 200,
+        "responses": 83,
+        "bytes": 17883643
+      },
+      {
+        "label": "E: mobile 390x844",
+        "url": "about:blank",
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "consoleInfo": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "docStatus": 200,
+        "responses": 83,
+        "bytes": 17883643
+      },
+      {
+        "label": "F: in-world text walk (?bots=1&time=3600&kills=25)",
+        "url": "about:blank",
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "consoleInfo": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "docStatus": 200,
+        "responses": 83,
+        "bytes": 17883643
+      }
+    ]
+  },
+  "swedishSourceAudit": {
+    "scanner": "%TEMP%\\grabox-qa\\english-scan.mjs",
+    "report": "%TEMP%\\grabox-qa\\english-scan-report.json",
+    "summary": "see docs/qa/english-game-text-qa.log"
+  },
+  "notVerified": [
+    "Audio was not listened to: \"Off\" was verified via the rendered value/aria, the persisted grabox.settings.v1 value and __GRABOX__.getSettings() (0), not by hearing silence.",
+    "In-world painted text was visually inspected only for the floor stencil HARBORFRONT 01 (64; leading H worn/not legible in that shot) and the harbor gate sign HARBORFRONT 01 / GRÅBOX · DEATHMATCH · HARBOR (65; fully legible, fits inside the beam). QUAY HOTEL and NORTH QUAY appear small in 65 but were not inspected at close range; all map sign strings were audited from source/data (GUARD-3/4), not visually.",
+    "Real mobile/touch hardware was not tested; 390×844 was emulated in desktop Chrome with isMobile/hasTouch/DPR2. Pointer lock worked there and the HUD fit; the mobile HUD hides the \"DEATHMATCH · RANK #1\" sub-line by responsive design.",
+    "A live HEADSHOT kill was not observed. The body kill (ELIMINATED, headshot=false, HEADSHOT sub hidden) was live; HEADSHOT sub-label, \"Headshot\" aria-label/title, headshot-only gating and the headshot variant logic were verified from source and tests (CMB-5, GUARD-5).",
+    "The full 30-file / 279-test suite and the build were NOT re-run by the verifier (lead logs: docs/qa/english-game-text-test.log and docs/qa/english-game-text-build.log). The verifier independently re-ran tests/english-copy.test.ts + tests/combat-feedback.test.ts (18 tests passed) and confirmed the served JS/CSS are byte-identical to dist on disk (SHA-256). The preview server was left running; nothing was rebuilt and nothing was committed.",
+    "The score-limit win (?kills=1), time end (?time=10) and loss end (?time=10&bots=6) use QA-only URL overrides; default rules (25 kills / 10:00 / 6 bots) were verified in the menu, HUD and 6-bot scoreboard. The win screen thus reads \"first to 1 kills\".",
+    "Screenshots were reviewed visually at full-image/preview resolution by the verifier; no automated OCR or pixel-diff was used. In-world sign text was checked by reading the captured screenshots, not by OCR."
+  ],
+  "visualReview": [
+    {
+      "file": "50-english-menu.png",
+      "observed": "Top of the menu at 1440×900: GRÅBOX / Harborfront 01 / DEATHMATCH, taglines, rules, Play, SETTINGS block and reticle colors; all English, no clipped text. Controls list is below the fold (see 50b)."
+    },
+    {
+      "file": "50b-english-menu-controls.png",
+      "observed": "Menu scrolled to the Controls section: all 11 rows readable (WASD Movement … Esc Pause), English, nothing clipped; settings above also fully readable."
+    },
+    {
+      "file": "51-english-hud.png",
+      "observed": "Clean default-rule HUD: HARBORFRONT 01 / DEATHMATCH · RANK #1, 10:00, 0 / 25 KILLS, HEALTH STABLE 100/100, VK-72 CARBINE / ASSAULT RIFLE · FULL AUTO, 30/120, MAG 30, slots 1 VK-72 / 2 M9 / 3 RX-7. No Swedish."
+    },
+    {
+      "file": "52-english-settings.png",
+      "observed": "SETTINGS 100% / 72% / 100% / 80%, hints, RETICLE COLOR Classic/Green/Amber/Cyan/Magenta, \"Settings are saved locally in this browser.\" / RESET TO DEFAULTS and the full CONTROLS list; English, fits."
+    },
+    {
+      "file": "53-english-pause.png",
+      "observed": "MATCH PAUSED / PAUSED / \"The arena waits. Take a breath — step back in when you're ready.\" / Resume / Back to menu / settings (same defaults) / tips Tab Scoreboard, R Reload, 1–3 Switch weapons; English."
+    },
+    {
+      "file": "54-english-scoreboard.png",
+      "observed": "SCOREBOARD / DEATHMATCH · HARBORFRONT 01, TIME 9:57, SCORE LIMIT 25 kills, YOUR KILLS 0 / 25; rows YOU LEADER + RAVEN, BOLT, SHADOW, WOLF, FOX, GROUSE; headings PLAYER/KILLS/DEATHS/SCORE; footers RELEASE TAB… / FIRST TO THE SCORE LIMIT WINS. English."
+    },
+    {
+      "file": "55-english-end-win.png",
+      "observed": "Win: VICTORY · MATCH OVER / YOU WON / WINNER YOU / Score limit · first to 1 kills (QA ?kills=1) / KILLS 1 DEATHS 0 RANK #1 / FINAL RESULTS with YOU WINNER + RAVEN / Play again + Back to menu. English."
+    },
+    {
+      "file": "56-english-end-time.png",
+      "observed": "Time end: VICTORY · MATCH OVER / YOU WON / WINNER YOU / Time's up · 0:10 / FINAL RESULTS / rows YOU WINNER, RAVEN. English."
+    },
+    {
+      "file": "56b-english-end-loss.png",
+      "observed": "Loss end: MATCH OVER / RANK #5 / WINNER SHADOW / Time's up · 0:10 / KILLS 0 DEATHS 1 RANK #5 / FINAL RESULTS with 7 rows (SHADOW WINNER, FOX, GROUSE, RAVEN, YOU, BOLT, WOLF) / Play again + Back to menu. English, no overflow."
+    },
+    {
+      "file": "57-english-mobile-menu.png",
+      "observed": "390×844 (DPR2) mobile menu: brand, taglines, rules, Play, settings (100/72/100/80), reticle colors, reset; all English, fits width, no horizontal scroll."
+    },
+    {
+      "file": "57b-english-mobile-controls.png",
+      "observed": "Mobile scrolled view: settings + all 11 controls in two columns, English, fully readable within 390 logical px."
+    },
+    {
+      "file": "58-english-mobile-settings.png",
+      "observed": "Mobile settings + controls (DPR2); values/hints/labels English, within viewport."
+    },
+    {
+      "file": "59-english-mobile-hud.png",
+      "observed": "Mobile HUD: HARBORFRONT 01, DEATHMATCH, 10:00 (9:59), 0 / 25 KILLS, HEALTH STABLE 100/100, VK-72 CARBINE / ASSAULT RIFLE · FULL AUTO, 30 / 120, slots; English, panels inside the viewport (place sub-line hidden by responsive CSS, not clipped)."
+    },
+    {
+      "file": "60-english-reload.png",
+      "observed": "Reload ring with RELOADING 14%, weapon row \"RELOADING…\", 28/120; English."
+    },
+    {
+      "file": "61-english-reload-ready.png",
+      "observed": "Reload ring READY 100%; weapon row still shows RELOADING…/28 for that snapshot frame (settles to 30/118, see RELOAD-4); English."
+    },
+    {
+      "file": "62-english-kill-confirm.png",
+      "observed": "ELIMINATED kill-confirm + killfeed \"YOU VK-72 Carbine RAVEN\"; objective 1 / 5 KILLS; English. ELIMINATED is partly overlapped by the ADS viewmodel (pre-existing composition)."
+    },
+    {
+      "file": "63-english-death.png",
+      "observed": "YOU'RE DOWN / KILLED BY RAVEN / 2 s / RESPAWNING…; HEALTH DOWN 0/100; killfeed RAVEN VK-72 Carbine YOU; English."
+    },
+    {
+      "file": "64-english-world-floor.png",
+      "observed": "In-world floor stencil: worn English text HARBORFRONT 01, visible letters read \"ARBORFRONT 01\" (leading H not clearly legible at this angle/wear); HUD over it is English."
+    },
+    {
+      "file": "65-english-world-gate.png",
+      "observed": "In-world harbor gate sign fully visible/legible: HARBORFRONT 01 with subtext GRÅBOX · DEATHMATCH · HARBOR; fits within the gate beam, no clipping. Small QUAY HOTEL and NORTH QUAY signs also visible. HUD English, 100 HP."
+    },
+    {
+      "file": "67-english-respawn.png",
+      "observed": "After respawn: HUD restored (STABLE 100, 4:30, 1 / 5 KILLS, 30/120), English; small in-world GRÅBOX sign visible; no death overlay."
+    }
+  ],
+  "additionalVerification": {
+    "englishCopyTests": {
+      "command": "node node_modules/vitest/vitest.mjs run tests/english-copy.test.ts tests/combat-feedback.test.ts",
+      "fileLine": "✓ tests/english-copy.test.ts (6 tests) 20ms\r",
+      "summary": [
+        "Test Files  2 passed (2)",
+        "Tests  18 passed (18)"
+      ],
+      "log": "stdout captured to %TEMP%\\grabox-qa\\english-tests.log"
+    },
+    "negativeControl": {
+      "method": "temp copy of src/ + tests/english-copy.test.ts + index.html + AGENTS.md + package.json; src/ui/dom-overlay.ts Play→Spela; repo untouched",
+      "baseline": "6/6 pass",
+      "seeded": "1 failed | 5 passed; src\\ui\\dom-overlay.ts:186 \"Spela\"",
+      "log": "stdout captured to %TEMP%\\grabox-qa\\english-negative-control.log"
+    },
+    "sourceScan": {
+      "script": "%TEMP%\\grabox-qa\\english-scan.mjs",
+      "report": "%TEMP%\\grabox-qa\\english-scan-report.json",
+      "status": "PASS",
+      "tsFiles": 165,
+      "cssFiles": 23,
+      "stringLiterals": 7621,
+      "swedishHits": 0,
+      "distCommentOnlyHits": [
+        " // Varm, ljus horisont som snabbt går över i klarblå eftermiddagshimmel.",
+        " // Lätta, solbelysta molnbankar långt borta."
+      ]
+    },
+    "gateRun": {
+      "script": "%TEMP%\\grabox-qa\\english-world-gate.mjs",
+      "result": "%TEMP%\\grabox-qa\\english-world-gate-result.json",
+      "attempts": 2,
+      "screenshot": "65-english-world-gate.png"
+    },
+    "cleanHudRun": {
+      "script": "%TEMP%\\grabox-qa\\english-hud-shot.mjs",
+      "result": "%TEMP%\\grabox-qa\\english-hud-shot-result.json",
+      "screenshot": "51-english-hud.png",
+      "success": true
+    },
+    "lossEndRun": {
+      "script": "%TEMP%\\grabox-qa\\english-end-loss.mjs",
+      "result": "%TEMP%\\grabox-qa\\english-end-loss-result.json",
+      "screenshot": "56b-english-end-loss.png",
+      "success": true
+    },
+    "earlierMainRunScreenshotsSuperseded": {
+      "51-english-hud.png": "run-2 mid-fade capture (STABLE 100 / 10:00) was replaced by the dedicated clean capture described in HUD-10; backup kept at %TEMP%\\grabox-qa\\51-english-hud-run2-backup.png"
+    }
+  }
+}

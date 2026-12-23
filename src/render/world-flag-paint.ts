@@ -85,10 +85,17 @@ function paintHarbor(): HTMLCanvasElement {
   ctx.fill();
   ctx.restore();
   ctx.fillStyle = '#efe8d6';
-  ctx.font = `900 64px ${DISPLAY}`;
+  const flagLabel = 'HARBOR 01';
+  const labelX = W * 0.5;
+  const maxLabelW = W - labelX - W * 0.045;
+  let labelSize = 64;
+  ctx.font = `900 ${labelSize}px ${DISPLAY}`;
+  const labelW = ctx.measureText(flagLabel).width;
+  if (labelW > maxLabelW) labelSize = Math.floor(labelSize * (maxLabelW / labelW));
+  ctx.font = `900 ${labelSize}px ${DISPLAY}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText('HAMN 01', W * 0.5, H * 0.36);
+  ctx.fillText(flagLabel, labelX, H * 0.36);
   weave(ctx, W, H, rnd);
   ctx.fillStyle = 'rgba(246,240,222,0.8)';
   ctx.fillRect(0, 0, W * 0.035, H);
@@ -139,7 +146,7 @@ function paintGox(): HTMLCanvasElement {
   ctx.fillText('GRÅBOX', W * 0.47, H * 0.47);
   ctx.fillStyle = '#f08a3c';
   ctx.font = `700 26px ${DISPLAY}`;
-  ctx.fillText('HAMNFRONT · 01', W * 0.44, H * 0.76);
+  ctx.fillText('HARBORFRONT · 01', W * 0.44, H * 0.76);
   weave(ctx, W, H, rnd);
   ctx.restore();
   return c;

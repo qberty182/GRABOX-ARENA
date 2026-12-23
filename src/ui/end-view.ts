@@ -11,7 +11,7 @@ function safeInt(value: number, min: number, fallback: number): number {
 }
 
 /**
- * Fyller slutskärmen från `match:ended`: vinnare, "DU VANN"/placering,
+ * Fyller slutskärmen från `match:ended`: vinnare, "YOU WON"/placering,
  * dina siffror, anledning och hela den sorterade resultattabellen.
  */
 export function renderEnd(doc: Document, refs: UiRefs, end: MatchEnd): void {
@@ -21,15 +21,15 @@ export function renderEnd(doc: Document, refs: UiRefs, end: MatchEnd): void {
   const limit = safeInt(end.killLimit, 1, 25);
 
   refs.endedView.dataset.outcome = won ? 'win' : 'loss';
-  refs.endKicker.textContent = won ? 'VINST · MATCHEN ÄR ÖVER' : 'MATCHEN ÄR ÖVER';
-  refs.endTitle.textContent = won ? 'DU VANN' : `PLATS #${rank}`;
+  refs.endKicker.textContent = won ? 'VICTORY · MATCH OVER' : 'MATCH OVER';
+  refs.endTitle.textContent = won ? 'YOU WON' : `RANK #${rank}`;
   refs.endTitle.classList.toggle('is-win', won);
   refs.endTitle.classList.toggle('is-loss', !won);
-  refs.endWinner.textContent = winnerName.length > 0 ? winnerName : won ? 'DU' : 'OKÄND';
+  refs.endWinner.textContent = winnerName.length > 0 ? winnerName : won ? 'YOU' : 'UNKNOWN';
   refs.endReason.textContent =
     end.reason === 'time'
-      ? `Tiden ute · ${formatClock(end.durationSeconds)}`
-      : `Poänggräns · först till ${limit} kills`;
+      ? `Time's up · ${formatClock(end.durationSeconds)}`
+      : `Score limit · first to ${limit} kills`;
   refs.endKills.textContent = String(safeInt(end.playerKills, 0, 0));
   refs.endDeaths.textContent = String(safeInt(end.playerDeaths, 0, 0));
   refs.endRank.textContent = `#${rank}`;
