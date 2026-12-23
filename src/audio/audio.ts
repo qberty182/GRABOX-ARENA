@@ -1,5 +1,7 @@
 import type { EventBus, GameEventMap } from '../core/events';
+import type { SettingsStore } from '../core/settings-store';
 import type { SurfaceKind } from '../data/types';
+import { Announcer, type AnnouncerDebug } from './announcer';
 import type { VoiceBus } from './bus';
 import { GullAmbience } from './ambient-gulls';
 import { CombatAudio } from './combat-audio';
@@ -37,10 +39,16 @@ import { playJump, playLand, playStep } from './synth';
  *    until it has rung out.
  *  - Bot shots are distance-damped and rate limited; kills between bots are silent.
  *  - Combat voices (player/bot shots, hits, casing) go through `combat-audio.ts`:
- *    one controlled variation + cooldown gate feeds both sample and synth, the
- *    player's shots schedule a gated brass casing clink, and a headshot layers a
- *    quiet ping on the hit sample. Kill-confirm stays a separate, distinct cue.
+ *    one controlled variation + cooldown gate feeds both sample and synth. The
+ *    player's shots use the dry near-field voice (cropped CC0 sample + attack/
+ *    mech layers + hip↔ADS EQ, `near-field.ts`); bots keep the distant tail.
+ *    Player shots schedule a gated brass clink, and a headshot layers a quiet
+ *    ping on the hit sample. Kill-confirm stays a separate, distinct cue.
  *  - Every handler is isolated: a broken voice degrades to silence.
+ *  - Tactical callouts live in the standalone `announcer.ts`: it owns its
+ *    priority queue, cooldowns and own voice channel, and asks the rig to
+ *    subtly duck ordinary voices while a line speaks. This manager only feeds
+ *    it pure match facts (start/end, HUD lead/timer, streaks, weapon ammo).
  */
 
 const STINGER_HOLD_MS = 1350;
@@ -61,6 +69,7 @@ const STEP_SAMPLE: Record<SurfaceKind, string> = {
 export class AudioManager {
   private readonly off: Array<() => void> = [];
   private readonly rig = new AudioRig();
+  private readonly announcer: Announcer;
   private readonly reload = new ReloadVoice();
   private readonly samples = new SampleBank();
   private readonly combat = new CombatAudio(this.samples);
@@ -70,9 +79,21 @@ export class AudioManager {
   private deathAt = 0;
   private startArmedUntil = 0;
   private startPending = false;
+  private startPendingDuration = 0;
   private disposed = false;
 
-  constructor(events: EventBus<GameEventMap>) {
+  constructor(events: EventBus<GameEventMap>, settings?: SettingsStore) {
+    this.announcer = new Announcer({
+      volume: settings?.current.announcerVolume ?? 0.8,
+      // De nya engelska röstfilerna laddas via manifestet. Saknas/avvisas en
+      // fil blir det tyst i spelet – ingen radioknapp och inget 404-försök.
+      fallback: 'silent',
+      onDuck: (ducked) => this.rig.setVoiceDuck(ducked),
+      onHold: (ms) => this.rig.hold(ms),
+    });
+    if (settings) {
+      this.off.push(settings.subscribe((current) => this.announcer.setVolume(current.announcerVolume)));
+    }
     const on = <K extends keyof GameEventMap>(type: K, handler: (payload: GameEventMap[K]) => void): void => {
       this.off.push(events.on(type, handler));
     };
@@ -97,6 +118,8 @@ export class AudioManager {
     on('ui:menu-requested', () => {
       this.startArmedUntil = 0;
       this.startPending = false;
+      this.startPendingDuration = 0;
+      this.announcer.cancel();
     });
     on('game:phase', ({ phase }) => {
       if (phase === 'playing') {
@@ -107,13 +130,20 @@ export class AudioManager {
         if (this.startPending) {
           this.startPending = false;
           this.playStartKlang();
+          this.announce(() => this.announcer.matchStarted(this.startPendingDuration));
         }
         return;
       }
       this.startArmedUntil = 0;
       this.startPending = false;
+      this.startPendingDuration = 0;
       this.reload.cancel();
       this.gulls.setActive(false);
+      if (phase === 'paused') this.announcer.cancel();
+      if (phase === 'menu') {
+        this.announcer.cancel();
+        this.announcer.reset();
+      }
       this.rig.setPhase(phase);
     });
 
@@ -133,15 +163,17 @@ export class AudioManager {
     });
 
     // --- weapons ---
-    on('weapon:fired', ({ weaponId }) => {
+    on('weapon:fired', ({ weaponId, adsProgress, ammoMag, magazineSize }) => {
       this.reload.cancel();
-      this.play((bus) => this.combat.playerShot(bus, weaponId, Date.now()));
+      this.play((bus) => this.combat.playerShot(bus, weaponId, Date.now(), adsProgress));
+      this.announce(() => this.announcer.onWeaponFired(ammoMag, magazineSize));
     });
     on('weapon:empty', ({ weaponId }) => {
       this.play((bus) => {
         const played = this.samples.play(bus, 'empty', { rate: weaponId === 'marksman' ? 0.9 : 1.05, wet: 0.12 });
         if (!played) playEmpty(bus, weaponId);
       });
+      this.announce(() => this.announcer.onWeaponEmpty());
     });
     on('weapon:reload-start', ({ weaponId, duration }) => {
       const bus = this.rig.voice();
@@ -175,16 +207,29 @@ export class AudioManager {
           });
           if (!played) playKillConfirm(bus, kill.headshot);
         });
-      } else if (kill.playerDied) this.playDeath();
+        this.announce(() => this.announcer.onPlayerKill());
+      } else if (kill.playerDied) {
+        this.playDeath();
+        this.announce(() => this.announcer.onPlayerDied());
+      }
       // Bot-on-bot kills are intentionally silent: no UI spam in a firefight.
+    });
+    on('hud:update', (snapshot) => {
+      // Pure pull snapshot: the announcer reads only lead/timer facts from it.
+      this.announce(() => this.announcer.onHud(snapshot));
     });
     on('player:damaged', ({ damage }) => this.play((bus) => playPlayerDamaged(bus, damage)));
     on('player:died', () => this.playDeath());
     on('player:respawned', () => this.play((bus) => playRespawn(bus)));
 
     // --- match cues ---
-    on('match:started', () => this.matchStarted());
+    on('match:started', ({ durationSeconds }) => this.matchStarted(durationSeconds));
     on('match:ended', ({ playerWon }) => this.matchEnded(playerWon));
+  }
+
+  /** Read-only announcer state for browser QA (`__GRABOX__.getAnnouncer`). */
+  getAnnouncerDebug(): AnnouncerDebug {
+    return this.announcer.debug();
   }
 
   dispose(): void {
@@ -194,6 +239,7 @@ export class AudioManager {
     this.off.length = 0;
     this.reload.dispose();
     this.gulls.dispose();
+    this.announcer.dispose();
     this.samples.dispose();
     this.rig.dispose();
   }
@@ -202,7 +248,10 @@ export class AudioManager {
   private prepareSamples(): void {
     try {
       const ctx = this.rig.context;
-      if (ctx) this.samples.prepare(ctx);
+      if (ctx) {
+        this.samples.prepare(ctx);
+        this.announcer.prepare(this.rig.announcerVoice());
+      }
     } catch {
       /* ett saknat ljudprov får aldrig stoppa ljudet eller spelet */
     }
@@ -214,6 +263,15 @@ export class AudioManager {
     if (!bus) return;
     try {
       voice(bus);
+    } catch {
+      /* a broken voice must never interrupt play */
+    }
+  }
+
+  /** Run an announcer update; a failed callout must never interrupt play. */
+  private announce(update: () => void): void {
+    try {
+      update();
     } catch {
       /* a broken voice must never interrupt play */
     }
@@ -233,18 +291,22 @@ export class AudioManager {
     }
   }
 
-  private matchStarted(): void {
+  private matchStarted(durationSeconds: number): void {
     // Only a start/restart gesture (or an already playing pass) may arm the klang.
     // A reset to the menu also emits `match:started` and must stay silent.
     const armed = this.startArmedUntil > Date.now();
     this.startArmedUntil = 0;
     if (this.rig.currentPhase === 'playing') {
       this.playStartKlang();
+      this.announce(() => this.announcer.matchStarted(durationSeconds));
       return;
     }
     // Pointer lock is still pending: sound the cue once the pass is actually
     // playing, so a failed lock stays silent. It stays pending until then.
-    if (armed) this.startPending = true;
+    if (armed) {
+      this.startPending = true;
+      this.startPendingDuration = Number.isFinite(durationSeconds) ? durationSeconds : 0;
+    }
   }
 
   /** Start klang on the unfaded stinger bus; works while the context is still waking. */
@@ -260,6 +322,9 @@ export class AudioManager {
   }
 
   private matchEnded(playerWon: boolean): void {
+    // Queue the callout first: it extends the graph hold so a longer win/loss
+    // line can finish after the phase turns `ended` and the master fades.
+    this.announce(() => this.announcer.matchEnded(playerWon));
     const bus = this.rig.stingerVoice(true);
     if (!bus) return;
     try {

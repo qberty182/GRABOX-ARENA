@@ -1,7 +1,7 @@
 import type { SettingsStore } from '../core/settings-store';
 import {
+  formatSettingValue,
   isReticleColorId,
-  toPercent,
   type GameSettings,
   type NumericSettingKey,
 } from '../data/settings';
@@ -12,10 +12,18 @@ import {
   type SettingsPanelRefs,
 } from './settings-panel';
 
-function patchFor(key: NumericSettingKey, value: number): Partial<GameSettings> {
-  if (key === 'hipSensitivity') return { hipSensitivity: value };
-  if (key === 'adsSensitivity') return { adsSensitivity: value };
-  return { scopeMultiplier: value };
+/** Översätter ett reglagevärde till rätt fält i spelläget (ren, enhetstestbar). */
+export function patchFor(key: NumericSettingKey, value: number): Partial<GameSettings> {
+  switch (key) {
+    case 'hipSensitivity':
+      return { hipSensitivity: value };
+    case 'adsSensitivity':
+      return { adsSensitivity: value };
+    case 'scopeMultiplier':
+      return { scopeMultiplier: value };
+    case 'announcerVolume':
+      return { announcerVolume: value };
+  }
 }
 
 /**
@@ -82,7 +90,7 @@ export class SettingsView {
   private sync(settings: Readonly<GameSettings>): void {
     for (const slider of this.refs.sliders) {
       const value = settings[slider.key];
-      const text = `${toPercent(value)} %`;
+      const text = formatSettingValue(value);
       const raw = value.toFixed(2);
       if (slider.input.value !== raw) slider.input.value = raw;
       if (slider.input.getAttribute('aria-valuetext') !== text) {

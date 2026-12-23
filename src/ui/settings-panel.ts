@@ -1,7 +1,7 @@
 import {
   RETICLE_PALETTE,
   SETTINGS_BOUNDS,
-  toPercent,
+  formatSettingValue,
   type NumericSettingKey,
   type ReticleColorId,
 } from '../data/settings';
@@ -11,6 +11,7 @@ import { el, setTestId } from './dom-util';
 export const SETTINGS_PERSISTED_NOTE = 'Inställningarna sparas lokalt i den här webbläsaren.';
 export const SETTINGS_FALLBACK_NOTE =
   'Lokalt sparande är otillgängligt – inställningarna gäller bara den här gången.';
+export const SETTINGS_PANEL_META = 'Mus, ljud & riktmedel';
 
 export interface SettingSliderRefs {
   key: NumericSettingKey;
@@ -32,7 +33,7 @@ export interface SettingsPanelRefs {
   reset: HTMLButtonElement;
 }
 
-interface SliderSpec {
+export interface SettingSliderSpec {
   key: NumericSettingKey;
   testId: string;
   valueTestId: string;
@@ -40,7 +41,8 @@ interface SliderSpec {
   hint?: string;
 }
 
-const SLIDERS: readonly SliderSpec[] = [
+/** Reglagen i DOM- och tab-ordning (före färgvalen och återställ-knappen). */
+export const SETTING_SLIDERS: readonly SettingSliderSpec[] = [
   {
     key: 'hipSensitivity',
     testId: 'setting-hip',
@@ -60,11 +62,21 @@ const SLIDERS: readonly SliderSpec[] = [
     label: 'Kikarsikte',
     hint: 'Scope-multiplikator för RX-7 i ADS.',
   },
+  {
+    key: 'announcerVolume',
+    testId: 'setting-announcer',
+    valueTestId: 'setting-announcer-value',
+    label: 'Röst-/Announcer-volym',
+    hint: 'Taktiska röst-callouts. 0 % = Av.',
+  },
 ];
 
-function buildSlider(doc: Document, spec: SliderSpec): { row: HTMLElement; refs: SettingSliderRefs } {
+function buildSlider(
+  doc: Document,
+  spec: SettingSliderSpec,
+): { row: HTMLElement; refs: SettingSliderRefs } {
   const bounds = SETTINGS_BOUNDS[spec.key];
-  const percent = `${toPercent(bounds.defaultValue)} %`;
+  const text = formatSettingValue(bounds.defaultValue);
   const row = el(doc, 'div', 'setting');
   row.dataset.setting = spec.key;
 
@@ -78,12 +90,12 @@ function buildSlider(doc: Document, spec: SliderSpec): { row: HTMLElement; refs:
   input.step = String(bounds.step);
   input.value = bounds.defaultValue.toFixed(2);
   input.dataset.setting = spec.key;
-  input.setAttribute('aria-valuetext', percent);
+  input.setAttribute('aria-valuetext', text);
 
   const label = el(doc, 'label', 'setting__label', spec.label);
   label.htmlFor = input.id;
 
-  const value = el(doc, 'output', 'setting__value', percent);
+  const value = el(doc, 'output', 'setting__value', text);
   value.setAttribute('for', input.id);
   value.setAttribute('data-testid', spec.valueTestId);
 
@@ -132,12 +144,12 @@ export function buildSettingsPanel(doc: Document): SettingsPanelRefs {
   const head = el(doc, 'header', 'settings__head');
   const title = el(doc, 'h2', 'settings__title', 'Inställningar');
   title.id = 'gb-settings-title';
-  head.append(title, el(doc, 'span', 'settings__meta', 'Mus & riktmedel'));
+  head.append(title, el(doc, 'span', 'settings__meta', SETTINGS_PANEL_META));
   panel.setAttribute('aria-labelledby', title.id);
 
   const slidersWrap = el(doc, 'div', 'settings__sliders');
   const sliders: SettingSliderRefs[] = [];
-  for (const spec of SLIDERS) {
+  for (const spec of SETTING_SLIDERS) {
     const { row, refs } = buildSlider(doc, spec);
     slidersWrap.append(row);
     sliders.push(refs);

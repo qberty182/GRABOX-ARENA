@@ -40,6 +40,12 @@ export interface ShotOptions {
    * Defaults to 0.03 for direct calls and to 0 when `detuneCents` is set.
    */
   rateJitter?: number;
+  /**
+   * Dry, short fallback for the player's near-field chain: drops the baked
+   * slap-back/echo layers, caps every decay and removes reverb sends. Bot and
+   * direct calls leave this false and keep the distant full recipe.
+   */
+  nearField?: boolean;
 }
 
 interface ShotRecipe {
@@ -115,25 +121,30 @@ export function playShot(bus: VoiceBus, weaponId: WeaponId, options: ShotOptions
   const wetScale = Number.isFinite(options.wet) ? (options.wet ?? 1) : 1;
   const spread = Number.isFinite(options.rateJitter) ? clamp(options.rateJitter ?? 0, 0, 0.2) : controlled ? 0 : 0.03;
   const layerJitter = (): number => (spread > 0 ? jitter(spread) : 1);
+  const nearField = options.nearField === true;
   // Distance eats the highs first: a far shot is mostly body and room.
   const colour = (freq: number): number => freq * (freq > 800 ? 1 - muffle * 0.5 : 1 - muffle * 0.12);
   for (const layer of recipe.noise) {
+    if (nearField && (layer.at ?? 0) > 0.03) continue;
     noiseHit(bus, {
       ...layer,
       freq: colour(layer.freq * pitch),
       toFreq: layer.toFreq === undefined ? undefined : colour(layer.toFreq * pitch),
       gain: layer.gain * gain,
+      decay: nearField ? Math.min(layer.decay, 0.06) : layer.decay,
       rate: (layer.rate ?? 1) * layerJitter() * (1 - muffle * 0.1),
-      wet: (layer.wet ?? 0.8) * wetScale,
+      wet: nearField ? 0 : (layer.wet ?? 0.8) * wetScale,
     });
   }
   for (const layer of recipe.tone) {
+    if (nearField && (layer.at ?? 0) > 0.03) continue;
     toneHit(bus, {
       ...layer,
       freq: layer.freq * pitch,
       toFreq: layer.toFreq === undefined ? undefined : layer.toFreq * pitch,
       gain: layer.gain * gain,
-      wet: (layer.wet ?? 0.8) * wetScale,
+      decay: nearField ? Math.min(layer.decay, 0.08) : layer.decay,
+      wet: nearField ? 0 : (layer.wet ?? 0.8) * wetScale,
     });
   }
 }

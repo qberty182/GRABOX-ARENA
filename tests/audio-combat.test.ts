@@ -1,18 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { VoiceBus } from '../src/audio/bus';
-import { CombatAudio } from '../src/audio/combat-audio';
-import type { SampleBank, SamplePlayOptions } from '../src/audio/sample-bank';
+import { CombatAudio, HIT_FALLBACK_BOOST } from '../src/audio/combat-audio';
+import { SAMPLE_LEVELS, type SampleBank, type SamplePlayOptions } from '../src/audio/sample-bank';
 import { centsToRate } from '../src/audio/variation';
 
 /**
  * GRÅBOX — audio feel, orchestration level: CombatAudio decides which voice
- * plays and with which gated values. The synth/casing voices themselves are
- * mocked here (they are covered for real in `audio-voice.test.ts`), so these
- * tests read like the signal flow: one gate roll → sample OR fallback, casing
- * only for the player, ping only for headshots, cooldown duck/skip, bot window.
+ * plays and with which gated values. The near-field player voice, synth,
+ * casing and feedback voices are mocked here (the layers are covered for real
+ * in `audio-nearfield.test.ts`, voices in `audio-voice.test.ts`), so these
+ * tests read like the signal flow: one gate roll → dry player voice OR
+ * distance-damped bot sample, casing only for the player, ping only for
+ * headshots, cooldown duck/skip, bot window.
  */
 
 const voices = vi.hoisted(() => ({
+  nearFieldPlay: vi.fn(),
   casingDelaySeconds: vi.fn(() => 0.23),
   playCasingClink: vi.fn(),
   playShot: vi.fn(),
@@ -20,6 +23,14 @@ const voices = vi.hoisted(() => ({
   playHeadshotPing: vi.fn(),
 }));
 
+vi.mock('../src/audio/near-field', () => ({
+  NearFieldVoice: class {
+    play(...args: unknown[]): boolean {
+      voices.nearFieldPlay(...args);
+      return true;
+    }
+  },
+}));
 vi.mock('../src/audio/casing', () => ({
   casingDelaySeconds: voices.casingDelaySeconds,
   playCasingClink: voices.playCasingClink,
@@ -52,50 +63,54 @@ beforeEach(() => {
 });
 
 describe('CombatAudio player shots', () => {
-  it('plays the sample with the gated values and schedules the casing clink', () => {
-    const { bank, calls } = fakeBank(true);
+  it('hands the shot to the dry near-field voice with ADS progress and schedules the casing clink', () => {
+    const { bank } = fakeBank(true);
     const combat = new CombatAudio(bank, () => 0.5);
-    combat.playerShot(BUS, 'carbine', 0);
-    expect(calls).toEqual([{ key: 'shot:carbine', options: { gain: 0.97, rate: 1, rateJitter: 0, wet: 0.42 } }]);
+    combat.playerShot(BUS, 'carbine', 0, 0.42);
+    expect(voices.nearFieldPlay).toHaveBeenCalledTimes(1);
+    expect(voices.nearFieldPlay).toHaveBeenCalledWith(BUS, 'carbine', { gain: 1, detuneCents: 0, adsProgress: 0.42 });
     expect(voices.playShot).not.toHaveBeenCalled();
     expect(voices.casingDelaySeconds).toHaveBeenCalledWith('carbine', expect.any(Function));
     expect(voices.playCasingClink).toHaveBeenCalledTimes(1);
     expect(voices.playCasingClink).toHaveBeenCalledWith(BUS, 'carbine', { at: 0.23, detuneCents: 0, gain: 1 });
   });
 
-  it('gives the synth fallback exactly the same gain and detune as the sample', () => {
-    const { bank, calls } = fakeBank(false);
-    const combat = new CombatAudio(bank, () => 0.5);
-    combat.playerShot(BUS, 'carbine', 0);
-    expect(calls[0]?.options.gain).toBeCloseTo(0.97, 12); // trim 0.97 × neutral gate gain 1
-    expect(calls[0]?.options.rate).toBe(1);
-    expect(voices.playShot).toHaveBeenCalledWith(BUS, 'carbine', { gain: 0.97, detuneCents: 0 });
+  it('rolls the gate once per shot: fresh values, then ducked gain and narrower detune', () => {
+    const { bank } = fakeBank(true);
+    const combat = new CombatAudio(bank, () => 1);
+    combat.playerShot(BUS, 'marksman', 0, 0);
+    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'marksman', { gain: 1.06, detuneCents: 30, adsProgress: 0 });
+    // 50 ms later: inside the 110 ms window → gain ×0.84, detune ×0.35 (10.5 cents).
+    combat.playerShot(BUS, 'marksman', 50, 0.8);
+    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'marksman', { gain: 1.06 * 0.84, detuneCents: 10.5, adsProgress: 0.8 });
+    // The casing channel shares the gate but only the first shot emits inside 150 ms.
     expect(voices.playCasingClink).toHaveBeenCalledTimes(1);
   });
 
   it('ducks rapid player shots but rate-limits casing clinks to one per 150 ms window', () => {
-    const { bank, calls } = fakeBank(true);
+    const { bank } = fakeBank(true);
     const combat = new CombatAudio(bank, () => 0.5);
     for (const t of [0, 65, 130, 195, 260, 325, 390]) combat.playerShot(BUS, 'carbine', t);
-    const gains = calls.map((call) => call.options.gain ?? 0);
-    expect(gains[0]).toBeCloseTo(0.97, 12);
-    for (const gain of gains.slice(1)) expect(gain).toBeCloseTo(0.97 * 0.84, 12);
+    const calls = voices.nearFieldPlay.mock.calls as Array<[VoiceBus, string, { gain: number }]>;
+    const gains = calls.map((call) => call[2].gain);
+    expect(gains[0]).toBeCloseTo(1, 12);
+    for (const gain of gains.slice(1)) expect(gain).toBeCloseTo(0.84, 12);
     for (const gain of gains) expect(gain).toBeGreaterThan(0); // every shot still sounds
     // Clinks emitted for shots at 0, 195 and 390; skipped attempts never extend the cooldown.
     expect(voices.playCasingClink).toHaveBeenCalledTimes(3);
-    expect(calls.length).toBe(7);
+    expect(voices.nearFieldPlay).toHaveBeenCalledTimes(7);
   });
 
   it('clears the cooldowns and the bot window on reset for a new pass', () => {
-    const { bank, calls } = fakeBank(true);
+    const { bank } = fakeBank(true);
     const combat = new CombatAudio(bank, () => 0.5);
     combat.playerShot(BUS, 'carbine', 0);
     combat.playerShot(BUS, 'carbine', 30);
-    expect(calls[1]?.options.gain).toBeCloseTo(0.97 * 0.84, 12);
+    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'carbine', { gain: 0.84, detuneCents: 0, adsProgress: 0 });
     expect(voices.playCasingClink).toHaveBeenCalledTimes(1);
     combat.reset();
     combat.playerShot(BUS, 'carbine', 40);
-    expect(calls[2]?.options.gain).toBeCloseTo(0.97, 12);
+    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'carbine', { gain: 1, detuneCents: 0, adsProgress: 0 });
     expect(voices.playCasingClink).toHaveBeenCalledTimes(2);
   });
 });
@@ -126,15 +141,23 @@ describe('CombatAudio hit feedback', () => {
     expect(voices.playHeadshotPing).toHaveBeenCalledTimes(2);
   });
 
-  it('feeds the hitmarker fallback the same gated detune and trimmed gain', () => {
+  it('feeds the hitmarker fallback the same gated detune and the boosted trimmed gain', () => {
     const { bank } = fakeBank(false);
     const combat = new CombatAudio(bank, () => 1);
     combat.hit(BUS, false, 0);
-    expect(voices.playHitmarker).toHaveBeenCalledWith(BUS, false, { detuneCents: 15, gain: 0.94 * 1.07 });
+    // The CC0 `hit` group is boosted ×2.78; the synth fallback matches it.
+    expect(voices.playHitmarker).toHaveBeenCalledWith(BUS, false, { detuneCents: 15, gain: 0.94 * 1.07 * 2.78 });
     expect(voices.playHeadshotPing).not.toHaveBeenCalled();
     combat.hit(BUS, true, 500);
-    expect(voices.playHitmarker).toHaveBeenLastCalledWith(BUS, true, { detuneCents: 15, gain: 0.9 * 1.07 });
+    expect(voices.playHitmarker).toHaveBeenLastCalledWith(BUS, true, { detuneCents: 15, gain: 0.9 * 1.07 * 2.78 });
     expect(voices.playHeadshotPing).toHaveBeenCalledWith(BUS, { detuneCents: 15, gain: 1.07 });
+  });
+
+  it('keeps the CC0 hit boost and the synth fallback boost in sync', () => {
+    // Old calibrated hit level was 0.72; both the group level and fallback use ×2.78.
+    expect(HIT_FALLBACK_BOOST).toBeCloseTo((SAMPLE_LEVELS.hit ?? 0) / 0.72, 2);
+    expect(SAMPLE_LEVELS.hit).toBe(2);
+    expect(HIT_FALLBACK_BOOST).toBe(2.78);
   });
 });
 
@@ -168,13 +191,15 @@ describe('CombatAudio bot shots', () => {
       combat.hit(BUS, true, Number.NaN);
       combat.botShot(BUS, 'carbine', Number.NaN, Number.NaN);
     }).not.toThrow();
-    expect(calls.length).toBe(3);
+    // The player path is dry near-field now; only the bot shot and hit use SampleBank.
+    expect(calls.length).toBe(2);
     for (const call of calls) {
       expect(Number.isFinite(call.options.gain ?? Number.NaN)).toBe(true);
       expect(call.options.gain ?? -1).toBeGreaterThanOrEqual(0);
       expect(Number.isFinite(call.options.rate ?? Number.NaN)).toBe(true);
       expect(Number.isFinite(call.options.muffle ?? 0)).toBe(true);
     }
+    expect(voices.nearFieldPlay).toHaveBeenCalledWith(BUS, 'carbine', { gain: 1, detuneCents: 0, adsProgress: 0 });
     // Bad timestamps count as fresh: one casing clink (player shot) and one headshot ping.
     expect(voices.playCasingClink).toHaveBeenCalledTimes(1);
     expect(voices.playHeadshotPing).toHaveBeenCalledTimes(1);

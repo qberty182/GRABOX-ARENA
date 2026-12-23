@@ -1,0 +1,39 @@
+npm notice run grabox-arena@0.1.0 test
+npm notice run node tools/voice-manifest.mjs && vitest run
+
+ RUN  v5.1.2 C:/Users/ade2_/Desktop/FPS spel
+
+ ✓ tests/audio-feel.test.ts (16 tests) 33ms
+ ✓ tests/combat-core.test.ts (10 tests) 30ms
+ ✓ tests/sim.test.ts (7 tests) 19ms
+ ✓ tests/audio-announcer.test.ts (39 tests) 33ms
+ ✓ tests/weapons.test.ts (10 tests) 15ms
+ ✓ tests/map.test.ts (7 tests) 23ms
+ ✓ tests/sim-feel.test.ts (9 tests) 16ms
+ ✓ tests/assets.test.ts (7 tests) 69ms
+ ✓ tests/audio-nearfield-voice.test.ts (10 tests) 14ms
+ ✓ tests/sim-arena.test.ts (3 tests) 120ms
+ ✓ tests/blender-assets.test.ts (4 tests) 16ms
+ ✓ tests/audio-nearfield.test.ts (7 tests) 13ms
+ ✓ tests/harbor-prop-layout.test.ts (2 tests) 114ms
+ ✓ tests/match.test.ts (6 tests) 41ms
+ ✓ tests/sim-movement.test.ts (5 tests) 11ms
+ ✓ tests/viewmodel-animation.test.ts (7 tests) 10ms
+ ✓ tests/settings-store.test.ts (16 tests) 11ms
+ ✓ tests/movement-advanced.test.ts (8 tests) 13ms
+ ✓ tests/audio-mix.test.ts (7 tests) 10ms
+ ✓ tests/audio-voice.test.ts (7 tests) 9ms
+ ✓ tests/settings.test.ts (13 tests) 9ms
+ ✓ tests/core.test.ts (7 tests) 7ms
+ ✓ tests/collision.test.ts (11 tests) 4ms
+ ✓ tests/audio-combat.test.ts (9 tests) 7ms
+ ✓ tests/look-sensitivity.test.ts (11 tests) 6ms
+ ✓ tests/asset-url.test.ts (3 tests) 3ms
+ ✓ tests/combat-feedback.test.ts (12 tests) 5ms
+ ✓ tests/harbor-map.test.ts (9 tests) 359ms
+
+ Test Files  28 passed (28)
+      Tests  262 passed (262)
+   Start at  22:14:09
+   Duration  647ms (tests 41%, transform 27%, import 26%, worker 6%)
+

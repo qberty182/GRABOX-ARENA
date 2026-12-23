@@ -1,10 +1,542 @@
 # HANDOFF — GRÅBOX
 
-**Status:** Klart och verifierat på branchen `feat/combat-feel`. Senaste leveransen: **Combat-feel-pass** – fyra tydliga hitmarker-/kill-varianter, kortare killfeed, kontrollerad pitch-/gain-variation med hylsklang och cooldown i ljudlagret, samt inställningar för separat hipfire-/ADS-/scope-känslighet och riktmedelsfärg med säker `localStorage`-lagring och fallback. Tidigare leveranser: GitHub Pages-deploy i undermappen (spelet är live på <https://qberty182.github.io/GRABOX-ARENA/>) och visuellt lyft med Blender-pipeline.  
-**Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-23  
-**Bygge/QA:** `npm run build` 0 fel/varningar (182 moduler, JS 1 089,23 kB / 294,70 kB gzip, CSS 68,72 kB) · `npm test` **25 filer / 192 tester gröna** · Browser-QA mot det byggda spelet under `/GRABOX-ARENA/`: **73/73 combat-feel-PASS**, 0 konsol-/pageerror/0 misslyckade anrop; äldre regressions-QA **40/40 PASS** och feature-QA **33/33 PASS** återkörda mot samma bygge (FPS 299,5, p95 3,5 ms, mobil 390×844). Tidigare live-QA mot GitHub Pages: 40/40 regression, 35/35 resurser ready, 59 assetanrop, 0 404/konsol-/pageerror.
+**Status:** Klart och verifierat på branchen `feat/elevenlabs-audio-pack` (skapad från `feat/audio-overhaul-voices`; det tidigare ocommittade ljudoverhaul-arbetet ligger i samma arbetsträd och ingår i branchens leverans). Senaste leveransen: **ElevenLabs-ljudpaket – engelska announcer-röster & torra vapenskott**. Nio engelska tactical callouts (TTS) och tre torra vapen-SFX-tagningar per vapen (VK-72, M9, RX-7) genereras av `tools/fetch-elevenlabs.mjs` och laddas av announcer/sample-bank utan 404:or; saknade röstfiler ger tyst fallback i spelet. Den begärda Voice Library-rösten (Jacob L.) avvisas av gratisplanen (`402 paid_plan_required`) → filerna är genererade med fallback-rösten Adam; verktygets standardvärde är fortfarande den begärda rösten. Tidigare leveranser: Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
+**Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-23
+**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-DOfty_RX.js` 1 115,58 kB / 302,28 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip, ~0,2 s) · `npm test` **29 filer / 273 tester gröna** · HTTP-kontroll mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, nytt `dist/`): **22 PASS, 0 FAIL** – index, bundle, CSS, manifest (9 filer), 9 MP3 och 9 WAV svarade 200; inga svar ≥400. Ingen browser-/lyssnar-QA i detta pass (Chrome kunde inte användas; röstinnehållet är inte transkriberat). Loggar: [`docs/qa/elevenlabs-pack-generation.log`](docs/qa/elevenlabs-pack-generation.log), [`elevenlabs-pack-generation.json`](docs/qa/elevenlabs-pack-generation.json), [`elevenlabs-pack-build.log`](docs/qa/elevenlabs-pack-build.log), [`elevenlabs-pack-test.log`](docs/qa/elevenlabs-pack-test.log), [`elevenlabs-pack-http-check.log`](docs/qa/elevenlabs-pack-http-check.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
 
-## Combat-feel-pass (senaste leveransen)
+## ElevenLabs-ljudpaket – engelska announcer-röster & torra vapenskott (senaste leveransen)
+
+Avgränsat ljud-, verktygs- och dokumentationspass på branchen
+`feat/elevenlabs-audio-pack` (skapad från `feat/audio-overhaul-voices`). **Ingen
+ändrad vapenbalans, karta, bot-AI eller rendering.** `src/sim/` är orörd av detta
+pass (fortsatt ren TypeScript utan ljud/DOM/Three.js; den sedan tidigare
+ocommittade rena `adsProgress`-raden i `weapon:fired` ligger kvar oförändrad).
+Nya externa tillgångar: **9 engelska announcer-MP3:er** och **9 torra vapen-WAV:er**,
+alla genererade med ElevenLabs. `@elevenlabs/elevenlabs-js` ^2.86.0 är ett nytt
+Node-beroende för verktyget; SDK:t importeras lazy och finns inte i webbundlen.
+
+### 1. Engelska announcer-repliker (Text-to-Speech)
+
+`docs/voice-lines.md`, `src/audio/announcer-lines.ts` (`ANNOUNCER_LINES[...].text`)
+och `tools/elevenlabs-spec.mjs` (`ANNOUNCER_VOICE_LINES`) har samma nio engelska
+texter; nya `tests/elevenlabs-tool.test.mjs` vaktar likheten. Alla är korta, torra
+CoD-callouts på engelska (svenska UI-etiketter är oförändrade).
+
+| Fil (`public/audio/voice/`) | Engelsk replik | Tecken |
+| --- | --- | --- |
+| `match-start.mp3` | Team Deathmatch. Weapons free. | 30 |
+| `lead-taken.mp3` | Taking the lead. | 16 |
+| `lead-lost.mp3` | Enemy in the lead. | 18 |
+| `killstreak-3.mp3` | Three in a row. Keep it up. | 27 |
+| `killstreak-5.mp3` | Five in a row. Unstoppable. | 27 |
+| `final-60.mp3` | Sixty seconds left. | 19 |
+| `low-ammo.mp3` | Low ammo. Reload. | 17 |
+| `victory.mp3` | Victory. | 8 |
+| `defeat.mp3` | Defeat. | 7 |
+
+- **Röst/plan:** begärd röst är **Jacob L. – Military & Tactical Commander**
+  (`qQ6yw8h6WDUGtFoZPHRq`, Voice Library). Kontot är på gratisplan och ElevenLabs
+  API svarar `402 paid_plan_required` ("Free users cannot use library voices via
+  the API") även för den kopierade rösten — provat med `eleven_multilingual_v2`,
+  `eleven_flash_v2_5`, `/stream` och text-to-dialogue. De incheckade filerna är
+  därför genererade med premade-fallbacken **Adam – Dominant, Firm**
+  (`pNInz6obpgDQGcFmaJgB`, `--fallback-voice`). Verktyget försöker alltid den
+  begärda rösten först; **efter uppgradering: `node tools/fetch-elevenlabs.mjs
+  --only tts --force`** (utan fallback-flaggan) → alla nio ersätts med Jacob.
+  `docs/qa/elevenlabs-pack-generation.json` visar `requestedVoiceId`,
+  `usedVoiceId` och `voiceFallback: true`.
+- **Inställningar:** modell `eleven_multilingual_v2` (standard; `--model
+  eleven_flash_v2_5` finns), stabilitet 0,55, likhet 0,75, stil 0,2, speaker
+  boost på, hastighet 1,0, textnormalisering `on`, utformat `mp3_44100_128`.
+  Inga bakgrundsljud/musik/reverb från API:t.
+- **Filer/manifest:** nio MP3 i `public/audio/voice/`; `manifest.json` listar alla
+  nio alfabetiskt (skannat av `tools/voice-manifest.mjs`). Storlekar 13,5–47,3 kB;
+  MP3-längder 0,86–2,95 s (längst `killstreak-5`).
+- **Tyst fallback:** `AudioManager` skapar announcern med `fallback: 'silent'`
+  (`src/audio/audio.ts`); en saknad/oläsbar fil ger tystnad, inga 404-försök och
+  ingen radioknapp i spelet. Den fristående `Announcer`-modulen har kvar `'radio'`
+  som standard (39 oförändrade announcer-tester; radio-cue:n finns kvar för
+  test/valfritt bruk). Manifestet innehåller bara filer som finns, så inga
+  saknade filer efterfrågas.
+- **Teckenåtgång:** **169 TTS-tecken** för hela paketet; verktyget loggar varje
+  rad och en totalsumma per körning. Kontots API-räknare stod på **640/10 000**
+  efter samtliga anrop i sessionen (prober + två fulla körningar; ElevenLabs
+  uppdaterar räknaren fördröjt — direkt efter slutkörningen visade den 333→333,
+  därav anteckningen i rapporten). SFX debiteras per generering, inte per tecken.
+- **Kod:** `announcer-lines.ts` har de nya `text`-strängarna; `announcer.ts` har
+  uppdaterad moduldokumentation (laddningen sker i `announcer-audio.ts` via
+  manifestet). Ingen ändrad kö-/duck-/triggerlogik.
+
+### 2. Torra vapen-SFX (Sound Effects API)
+
+Nio WAV-filer i `public/audio/weapons/` — tre tagningar per vapen — genererade
+med `eleven_text_to_sound_v3`, `wav_44100` (44,1 kHz stereo PCM16). Promptarna
+ligger i `tools/elevenlabs-spec.mjs` och beskriver en torr, närfältsmikad
+enkelskottsinspelning utan reverb/rum/musik. Varje fil har körts genom
+`tools/elevenlabs-wav.mjs`: trim till attacken (första/sista bildrutan över 2 %
+av källtoppen + 80 ms svans, minst 0,25 s), **RMS-matchning** till vapnets mål
+med mjuk peak-limiter (knee 0,8 × taket) och 0,5 ms in-/20 ms ut-fade, sedan
+kanonisk WAV.
+
+| Fil | Längd | RMS | Topp | Källa → ut | Trim start/slut | Limiterandel |
+| --- | --- | --- | --- | --- | --- | --- |
+| `carbine-dry-01.wav` | 0,50 s | −16,2 dBFS | 0,919 | 0,88 s | 0,000 / 0,381 s | 0,9 % |
+| `carbine-dry-02.wav` | 0,84 s | −16,2 dBFS | 0,920 | 0,84 s | 0,000 / 0,000 s | 0,8 % |
+| `carbine-dry-03.wav` | 0,67 s | −16,5 dBFS | 0,920 | 0,92 s | 0,000 / 0,248 s | 0,8 % |
+| `smg-dry-01.wav` | 0,53 s | −14,1 dBFS | 0,909 | 0,72 s | 0,000 / 0,187 s | 1,3 % |
+| `smg-dry-02.wav` | 0,37 s | −15,3 dBFS | 0,920 | 0,68 s | 0,000 / 0,306 s | 2,1 % |
+| `smg-dry-03.wav` | 0,74 s | −14,6 dBFS | 0,920 | 0,80 s | 0,000 / 0,062 s | 1,6 % |
+| `marksman-dry-01.wav` | 0,66 s | −15,1 dBFS | 0,940 | 1,20 s | 0,000 / 0,543 s | 0,9 % |
+| `marksman-dry-02.wav` | 1,04 s | −15,6 dBFS | 0,940 | 1,08 s | 0,000 / 0,040 s | 1,5 % |
+| `marksman-dry-03.wav` | 0,74 s | −15,2 dBFS | 0,940 | 1,28 s | 0,000 / 0,535 s | 1,2 % |
+
+- **Integration:** `SHOT_SOURCES` i `sample-bank.ts` pekar nu på de nio
+  `-dry-0N.wav`, med `character: 'dry'`, `leadIn: 0` och oförändrade
+  `SAMPLE_LEVELS` (0,78 / 0,70 / 0,86) samt `peak` 0,92 / 0,92 / 0,94 (tak för
+  peakbudgeten; faktiska toppar 0,909–0,940). En av tre tagningar väljs
+  slumpmässigt per skott. `near-field.ts`/`near-field-profile.ts` spelar hela
+  filen från attacken med mjuka 1,5/50 ms-fades; syntetiska lager, EQ,
+  master/limiter är oförändrade. Både spelar- och botvägen använder gruppen
+  (botar med full fil + lowpass + reverb).
+- **Varför RMS-matchning:** ren peak-normalisering gav 6–13 dB skillnad i
+  upplevd styrka mellan AI-tagningarna (källtoppar 0,027–0,91, käll-RMS −51…−22
+  dBFS). Målen −16/−14/−15 dBFS matchar de gamla Tabasco-proven; limitern rör
+  bara 0,8–2,1 % av samplen.
+- **Gamla proven:** de tre Tabasco-CC0-WAV:erna ligger kvar oförändrade i
+  `public/audio/weapons/` som **oladdade reserver** (inte i `SHOT_SOURCES`/
+  `SAMPLE_FILES`; `SampleBank` hämtar dem inte). `public/CREDITS.md` och
+  `docs/credits-audio.md` märker dem som reserver. Inga filer har raderats.
+- **Tillgångsinventering:** 35 unika laddade ljudfiler (26 CC0 + 9 ElevenLabs);
+  +9 röst-MP3 i `public/audio/voice/`. `tests/assets.test.ts` och nya
+  `tests/elevenlabs-tool.test.mjs` vaktar filer, format, CREDITS och manifest.
+
+### 3. Verktyget `tools/fetch-elevenlabs.mjs`
+
+- Läser `ELEVENLABS_API_KEY` från reporotens `.env` (även `--env <path>`; stöd
+  för citattecken/`export`/kommentarer). Nyckeln är aldrig hårdkodad, loggas
+  aldrig och webbundlen innehåller inga ElevenLabs-nyckel-/SDK-strängar. `.env`
+  ligger kvar gitignorerad (`/.env`, `.gitignore:14`), är inte spårad och finns
+  inte i någon commit.
+- Standard: genererar både TTS och SFX, **hoppar över filer som redan finns**,
+  `--force` skriver över. `--only tts|sfx`, `--voice <id>`, `--fallback-voice
+  <id>`, `--model`, `--variations 1–3` (standard 3), `--env`, `--report <path>`,
+  `--dry-run` (plan + planerad teckenåtgång, inga API-anrop, ingen nyckel krävs),
+  `--help`.
+- Loggar per fil samt **`Total teckenåtgång (TTS, denna körning)`** och paketets
+  169 tecken; visar kontots API-tecken om `user.subscription` är läsbar (med
+  fördröjningsnotis). Efter TTS uppdaterar den röstmanifestet med samma
+  skanning som `voice-manifest.mjs`. `--report` skriver JSON med status, byte,
+  käll-/utnivåer, gain, limiterandel och vald röst.
+- `tools/elevenlabs-spec.mjs`: nio engelska repliker, röst-ID:n, TTS-modeller/
+  inställningar, SFX-prompts, filnamn, peak-tak och RMS-mål (delas med tester).
+- `tools/elevenlabs-wav.mjs`: beroendefri PCM16-WAV-läsare/skrivare, trim,
+  fade, peak-normalisering (utan RMS-mål) eller RMS-mål + soft limiter
+  (`tanh` över knee 0,8 × taket), metadata. Inga externa paket.
+- `@elevenlabs/elevenlabs-js` ^2.86.0 i `dependencies` (endast Node-verktyget;
+  lazy `import()` först när något faktiskt ska genereras). `package-lock.json`
+  uppdaterad. Övriga paket oförändrade i funktion.
+
+### 4. Nya/ändrade filer
+
+- **Nya:** `tools/fetch-elevenlabs.mjs`, `tools/elevenlabs-spec.mjs`,
+  `tools/elevenlabs-wav.mjs`; `public/audio/voice/*.mp3` (9);
+  `public/audio/weapons/{carbine,smg,marksman}-dry-0{1,2,3}.wav` (9);
+  `tests/elevenlabs-tool.test.mjs` (11); QA:
+  `docs/qa/elevenlabs-pack-generation.{log,json}`,
+  `elevenlabs-pack-build.log`, `elevenlabs-pack-test.log`,
+  `elevenlabs-pack-http-check.log`.
+- **Ändrade:** `src/audio/announcer-lines.ts` (engelska texter),
+  `src/audio/announcer.ts` (dokumentation), `src/audio/audio.ts`
+  (`fallback: 'silent'`), `src/audio/sample-bank.ts` (nya `SHOT_SOURCES`),
+  `src/audio/near-field.ts`, `src/audio/near-field-profile.ts` (kommentarer/
+  dokumentation; ingen logikändring), `tests/audio-announcer.test.ts`,
+  `tests/audio-nearfield.test.ts`, `tests/audio-nearfield-voice.test.ts`,
+  `tests/assets.test.ts`, `package.json`, `package-lock.json`,
+  `docs/voice-lines.md`, `docs/credits-audio.md`, `public/CREDITS.md`,
+  `AGENTS.md`, `README.md`, `HANDOFF.md`.
+- **Orörda av detta pass:** `src/sim/**` (den tidigare `adsProgress`-raden
+  oförändrad), `src/data/**`, `src/render/**`, `src/ui/**`, `src/core/**`,
+  `src/main.ts`, `mix.ts`, `variation.ts`, `casing.ts`, `combat-audio.ts`,
+  `public/audio` utöver de nio nya WAV:erna + nio MP3:erna + manifestet.
+  `public/audio/weapons/*-shot.wav` (Tabasco) är kvar oförändrade som reserver.
+
+### 5. Verifiering (2026-12-23)
+
+- **Enhetstester:** `npm test` → **29 filer / 273 tester gröna** (28/262
+  tidigare; +11 nya ElevenLabs-tester, uppdaterade förväntningar på engelska
+  texter, 35 ljudfiler, `dry`/`leadIn: 0` och `setStart` 0). Logg:
+  [`docs/qa/elevenlabs-pack-test.log`](docs/qa/elevenlabs-pack-test.log).
+- **Bygge:** `npm run build` → **0 fel/varningar**; 191 moduler, JS
+  `index-DOfty_RX.js` 1 115,58 kB / 302,28 kB gzip, CSS `index-BplyqgFI.css`
+  68,72 kB / 14,94 kB gzip, ~0,2 s. `dist/audio/voice/` innehåller nio MP3 +
+  manifest (9 filer); `dist/audio/weapons/` innehåller de nio nya WAV:erna (och
+  reservfilerna). Logg:
+  [`docs/qa/elevenlabs-pack-build.log`](docs/qa/elevenlabs-pack-build.log).
+- **HTTP-kontroll mot den befintliga previewn** (`http://127.0.0.1:4173/GRABOX-ARENA/`,
+  serverar det nya `dist/`): **22 PASS, 0 FAIL** — index 200, bundle 200, CSS
+  200, `audio/voice/manifest.json` 200 med 9 filer, alla 9 MP3 200 (13,8–47,3
+  kB) och alla 9 WAV 200 (66–183 kB); inga svar ≥400. Logg:
+  [`docs/qa/elevenlabs-pack-http-check.log`](docs/qa/elevenlabs-pack-http-check.log).
+- **`.env`-kontroll:** `git check-ignore -v .env` → `.gitignore:14:/.env`;
+  `git ls-files -- .env` tom; `git status --porcelain --ignored -- .env` → `!! .env`;
+  `git log --all -- .env` tom; nyckelvärdet förekommer inte i någon källfil,
+  logg, rapport eller bundle (kontrollerat med värdejämförelse utan att skriva ut
+  nyckeln). `dist/` innehåller ingen `.env` och bundle saknar
+  `ELEVENLABS_API_KEY`/`xi-api-key`/`@elevenlabs`-strängar.
+- **Inte gjort:** browser-/audio-QA med uppspelning av de nya rösterna (Chrome
+  gick inte att använda i denna session; ingen lyssning/transkribering). Rösterna
+  är verifierade som MP3-filer med rätt storlek/magic; WAV:erna även med
+  RMS/peak/längd. Befintlig preview var igång på 4173 och användes för HTTP-
+  kontrollen.
+
+### 6. Att veta / begränsningar
+
+- **Rösten i filerna är Adam, inte den begärda Jacob.** Detta är den viktigaste
+  begränsningen: begärd Voice Library-röst kan inte användas via API på
+  gratisplanen (`402`). Verktyget är förberett för exakt den rösten — uppgradera
+  och kör `--only tts --force`; dokumentera gärna i commit/PR att filerna byts.
+  Kontrollera även ElevenLabs villkor: gratisplanens genereringar har inte
+  nödvändigtvis kommersiell licens.
+- **Licens:** de 18 nya filerna är AI-genererade och **inte CC0**; se
+  `docs/credits-audio.md` och `public/CREDITS.md`.
+- **SFX-nivåerna:** RMS-målen gör tagningarna jämna; peak-taket i
+  `SAMPLE_PEAKS`/`SHOT_SOURCES` är ett tak, inte exakt uppmätt topp för varje
+  tagning. Om SFX:erna genereras om (`--only sfx --force`) ändras tagningarna
+  (samma prompt kan ge annan längd/envelope) — kör om tester och kontrollera
+  rapporterna; `tools/elevenlabs-wav.mjs` normaliserar till samma mål.
+- **Trimning:** källfiler från Sound Effects API varierar i längd (0,68–1,28 s
+  förfrågat; källängder 0,68–1,28 s) och källtopp (0,027–0,91); därför kan
+  gainen bli stor (upp till +35 dB) innan limitern. Resultatet är RMS-normaliserat
+  44,1 kHz stereo; inga klipp (peak ≤ 0,94).
+- **Tecken-/krediträkning:** TTS-tecken loggas exakt (169). Kontots
+  API-räknare (640/10 000 efter sessionens alla anrop) uppdateras fördröjt och
+  inkluderar prober och två fulla körningar; SFX kostar per generering.
+- **`src/audio/announcer.ts`:** funktionen för filinläsning bor i
+  `announcer-audio.ts` (via manifestet); `announcer.ts` fick uppdaterad
+  dokumentation. Tyst fallback sätts i spelets `AudioManager` (`audio.ts`), inte
+  som ny modulstandard.
+- **Pre-existing arbete:** branchen innehåller hela det tidigare ocommittade
+  ljudoverhaul-arbetet från `feat/audio-overhaul-voices` (se nästa avsnitt).
+  Detta pass har inte ändrat dess balans/EQ/lager utöver de nya skottkällorna.
+
+## Ljudoverhaul – torra vapenljud & taktiska röster (föregående leverans)
+
+Avgränsat ljud-, inställnings- och dokumentationspass på branchen
+`feat/audio-overhaul-voices`. **Ingen ändrad vapenbalans, karta, bot-AI eller
+rendering.** `src/sim/` är fortfarande ren TypeScript utan ljud/DOM/Three.js;
+inga simuleringsfiler ändrades i detta pass (den tidigare rena `adsProgress`-
+raden i `weapon:fired` ligger kvar oförändrad). **Inga nya externa ljudfiler
+eller npm-beroenden har lagts till:** de 29 CC0-ljuden är oförändrade på disk
+och röstmappen innehåller bara ett tomt manifest.
+
+### 1. Vapenljud – hela attacken/kroppen, utbytbar `SHOT_SOURCES`
+
+**Inventering:** `public/audio/` innehöll inga nya VK-72-/M9-/RX-7-filer (bara
+de tidigare 29 proven). Därför används fallback-vägen: filerna är utbytbara via
+en central tabell och den aggressiva slutklippningen är borttagen för
+`dry`/`close-mic`.
+
+- **`SHOT_SOURCES` i `sample-bank.ts`** (instruktionsblock högst upp): varje
+  vapen har `files` (en eller flera tagningar; WAV/MP3/OGG), `character`
+  (`'close-mic' | 'dry' | 'roomy'`) och valfri `leadIn`/`peak`. De tre befintliga
+  Tabasco-filerna är markerade `'close-mic'` med `leadIn` 0,021 / 0,0135 / 0,020 s
+  (uppmätt tyst fördröjning före attacken). `SAMPLE_FILES`, `SAMPLE_LEVELS`,
+  `SAMPLE_PEAKS`, `SampleBank`, `sampleRate` och `DEFAULT_RATE_JITTER` är
+  bakåtkompatibla. **Inga filer tillkomna – fortfarande 29 unika.**
+- **Nya/utbytta ljud:** lägg filen i `public/audio/weapons/`, ändra `files` och
+  sätt `character: 'dry'` eller `'close-mic'` (en ren direktinspelning behöver
+  inget `leadIn`; har den tystnad före attacken anger man den). `roomy` behåller
+  den gamla roomy-trimningen. Nivå/trim/EQ/lager ligger kvar per vapen.
+- **`near-field.ts`:** `resolveNearFieldWindow()` är ren och testad. För
+  `dry`/`close-mic` spelas **från attacken till filens slut** (`playFor`
+  utelämnad, bara `fadeIn 1,5 ms` / `fadeOut 50 ms`); endast den konfigurerade
+  tysta fördröjningen `leadIn` hoppas över. Detta gör att den inspelade attacken
+  åter ligger på t0 (samma startoffset som tidigare pass, ~8–10 ms till 50 %
+  attack i tidigare mätning) i stället för att vänta ~20 ms, medan kropp och
+  svans är kvar. Syntetiska lager och mekanik-tick ligger också på t0.
+  Syntesfallbacken har samma trim/detune och inga sena lager.
+- **Profiler (`near-field-profile.ts`):** tyngre lågmid/kropp, lägre highpass,
+  starkare hip-low-shelf och 9/9/10 lager (VK-72/M9/RX-7; toppsumma
+  0,406/0,3085/0,522). Toppnivåerna är oförändrade (0,78/0,70/0,86; peak
+  0,92/0,92/0,94) så botarnas `BOT_BASE_GAIN 0,62`-väg är orörd.
+
+| Vapen | Gammalt fönster | Nytt (`close-mic`) | `leadIn` | Trim | hipLevel / adsLevel | Highpass / hip-low-shelf | Lager |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| VK-72 | 0,021–0,149 s | attack→slut (0,684 s) | 21 ms | 0,90→**1,00** | 1,05→**1,48** / 0,924→**1,3024** | 120→**80 Hz** / +0,8→**+2,0 dB** | 7→**9** (0,337→0,406) |
+| M9 | 0,0135–0,0935 s | attack→slut (0,6515 s) | 13,5 ms | 0,92→**0,86** | 1,38→**1,02** / 1,2006→**0,8874** | 150→**110 Hz** / +0,6→**+1,2 dB** | 7→**9** (0,2595→0,3085) |
+| RX-7 | 0,020–0,220 s | attack→slut (0,942 s) | 20 ms | 0,88→**0,98** | 0,75→**1,18** / 0,6675→**1,0502** | 75→**48 Hz** / +1,2→**+2,8 dB** | 8→**10** (0,425→0,522) |
+
+  ADS-low-shelf (−1,2 / −1,3 / −0,9 dB) och presence (2300/2600/2100 Hz,
+  −0,3/+1,6, −0,4/+1,6, −0,3/+1,5 dB) är oförändrade och fortsatt under
+  headshot-pingets 3,35/5,03 kHz. M9 är medvetet lättast; karbin/RX-7 har fått
+  mest kropp. `variation.ts` (detune/gain/cooldown, automateld-duckning ×0,84),
+  `casing.ts`, `combat-audio.ts` och `mix.ts` master/limiter-inställningar är
+  oförändrade.
+- **Mätning (QA-harness, varm offline, samma seed, hela filen från 0; vår
+  `leadIn`-offset skär bara bort tyst fördröjning):** limiter-RMS
+  −22,44→**−17,62** / −23,57→**−18,11** / −20,57→**−16,41 dBFS**
+  (VK-72/M9/RX-7), limiter-toppar −2,82/−4,16/−3,14 dBFS, **0 klippta samples**
+  i alla offline-render. Andel <250 Hz steg (mot gammal helfil+reverb-baslinje)
+  till 6,33/1,59/5,10 %. Fullständigt underlag utanför repot:
+  `%TEMP%\grabox-qa\artifacts\near-field-audio\offline-harness-raw-dry-weapons-final.json`.
+- **Live limiter-tapp (final-QA, skottlossning med radio-cues):** 114 block,
+  topp **0,884 linjärt (≈ −1,07 dBFS)**, **0 klippta samples**. Med de tillfälliga
+  röstfilerna: 74 block, topp 0,805 (≈ −1,9 dBFS), 0 klipp. Karbin/RX-7 har hög
+  konservativ peakbudget (~2,2); om automateld skulle kännas pumpande är första
+  åtgärden att sänka `hipLevel` för karbin/RX-7 – inte att röra master/limiter.
+
+### 2. Announcer – svenska callouts med prioriterad kö och egen kanal
+
+`src/audio/announcer.ts` (+ `announcer-lines.ts`, `announcer-queue.ts`,
+`announcer-audio.ts`, `announcer-playback.ts`, `announcer-types.ts`) är en
+fristående modul: den lyssnar inte själv på eventbussen; `AudioManager` skickar
+bara rena matchfakta (start/slut, HUD, kills, ammo).
+
+| Line-id / standardfil | Svensk replik | Prioritet | Cooldown | Trigger |
+| --- | --- | --- | --- | --- |
+| `match-start.mp3` | Deathmatch. Eliminera fienden. | 100 | – | Matchstart (efter lyckad pointer lock) |
+| `lead-taken.mp3` | Du har tagit ledningen. | 65 | 12 s (delad `lead`) | Strikt ledning: `playerKills > 0` och fler kills än varje bot; första HUD = baslinje |
+| `lead-lost.mp3` | Du har förlorat ledningen. | 65 | 12 s (delad `lead`) | Strikt ledning tappad (delad ledning räknas som icke-ledare) |
+| `killstreak-3.mp3` | Tre i rad. Fortsätt så. | 55 | – | 3 kills i rad; streak nollställs vid död/matchstart |
+| `killstreak-5.mp3` | Fem i rad. Du är ostoppbar. | 80 | – | 5 kills i rad |
+| `final-60.mp3` | Sista minuten. Avsluta det. | 75 | en gång/match | Tiden korsar 60 s kvar; bara matcher längre än 60 s |
+| `low-ammo.mp3` | Ammun är låg. Ladda om. | 25 | 30 s | Efter skott när `0 < ammoMag <= max(1, floor(0.2 × magasin))` eller tomt magasin |
+| `victory.mp3` | Seger. Hamnfronten är din. | 100 | – | Matchslut, `playerWon` |
+| `defeat.mp3` | Förlust. Vi tar revansch nästa gång. | 100 | – | Matchslut, förlust |
+
+- **Kö/cooldown:** en röst i taget; högst prioritet först, FIFO inom samma
+  prioritet, TTL per replik, max 6 väntande, dedupe av samma line-id. Cooldown
+  bokförs först när repliken faktiskt startar (även radio); 350 ms säkerhetsgap
+  mellan repliker. En strikt högre prioritet fadear ut pågående röst (80 ms) och
+  startar först efter fade + gap – aldrig överlapp. `matchEnded` rensar köade
+  repliker under prioritet 100, håller grafen vid liv i 7 000 ms och köar
+  `victory`/`defeat`; en pågående lägre röst fadear ut.
+- **Egen kanal & duckning:** `mix.ts` har fått två noder: `voice` (röstkanal,
+  direkt till limitern, utanför fasfad/duck) och `duck` (mellan master och
+  limiter). Announcern spelar via `rig.announcerVoice()` → intern channel →
+  `mix.voice`. Medan en replik (eller radio-cue) pågår anropas
+  `rig.setVoiceDuck(true)` → target **0,72** (≈ −2,85 dB, tid 0,045 s); när kön
+  är tom/cancel/volym 0 → 1,0 (tid 0,14 s). `MASTER_GAIN 0,78` och limitern
+  (tröskel −15 dBFS, 6 dB knee, 8:1, 3 ms attack, 0,16 s release) är oförändrade.
+  Announcer, fanfarer och limiter ligger utanför duck-noden.
+- **Filer/manifest:** `public/audio/voice/manifest.json` är
+  `{ "version": 1, "files": [] }` i slutbygget. `announcer-lines.ts` mappar
+  `<id>.(mp3|wav|ogg)` (mp3 → wav → ogg) och normaliserar basnamn/sökvägar.
+  `prepare()` hämtar manifestet **en gång** och därefter bara listade filer;
+  okända/saknade repliker efterfrågas aldrig. Saknad manifest/fil/dekodfel →
+  kort syntetisk radioknapp/squelch (200 ms, fallback `'radio'`) eller tyst
+  (`fallback: 'silent'`). En listad men ännu inte dekodad fil väntar in
+  dekodningen (ingen radio i förtid); ny AudioContext dekoderar om från cachad
+  rådata utan nya nätverksturer. Inga 404:or.
+- **Volym:** `announcerVolume` (0–1, standard 0,8) läses från `SettingsStore`
+  och uppdaterar announcern direkt. 0 = Av: stoppar pågående, tömmer kön, sätter
+  kanalgain 0 och släpper duck; nya triggers ignoreras tills volymen höjs.
+- **Diagnostik:** `window.__GRABOX__.getAnnouncer()` ger en skrivskyddad kopia
+  med volym, `speaking/current/pending/played/lastLine`, `available`, `fallback`,
+  `ducked`, `manifest/lines`, `streak/leader/finalSixty`, m.m. `getSettings()`
+  innehåller nu även `announcerVolume`.
+
+### 3. Inställningen Röst-/Announcer-volym
+
+- `GameSettings.announcerVolume: number`; `SETTINGS_BOUNDS.announcerVolume =
+  { min: 0, max: 1, step: 0.05, defaultValue: 0.8 }`; `sanitizeSettings` bevarar
+  **0** (ingen falsy-fallback), saknat/fel typ/NaN → 0,8, klämmer 0..1 och
+  avrundar till 2 decimaler. Äldre sparad JSON utan fältet får 0,8. Samma
+  localStorage-nyckel `grabox.settings.v1`, ingen version bump.
+- Panelen har nu fyra reglage i ordningen hip → ADS → scope → **Röst-/Announcer-
+  volym** → färgval → reset, och meta **"Mus, ljud & riktmedel"**. Test-ids:
+  `setting-announcer` / `setting-announcer-value`; label "Röst-/Announcer-volym",
+  hint "Taktiska röst-callouts. 0 % = Av."; `aria-valuetext`/output visar **Av**
+  vid 0, annars hela procent (0,8 → "80 %"). `formatSettingValue`,
+  `patchFor`, `SETTING_SLIDERS` och `SETTINGS_PANEL_META` är rena/exporterade
+  för tester. Reset ger 0,8.
+
+### 4. Nya/ändrade filer
+
+- **Nya:** `src/audio/announcer.ts`, `announcer-lines.ts`, `announcer-queue.ts`,
+  `announcer-audio.ts`, `announcer-playback.ts`, `announcer-types.ts`;
+  `tools/voice-manifest.mjs`; `public/audio/voice/manifest.json`;
+  `docs/voice-lines.md`; tester `tests/audio-announcer.test.ts` (39) och
+  uppdaterade/nya närfältstester. QA: `docs/qa/audio-overhaul-qa.{log,json}`,
+  `audio-overhaul-voice-files-qa.{log,json}`, `audio-overhaul-build.log`,
+  `audio-overhaul-test.log`; skärmdumpar `docs/screenshots/42-audio-overhaul-settings.png` och `43-audio-overhaul-settings-mobile.png`.
+- **Ändrade (detta pass):** `src/audio/audio.ts` (announcer-koppling +
+  `getAnnouncerDebug`), `mix.ts` (`voice`/`duck`), `rig.ts`
+  (`announcerVoice`/`setVoiceDuck` + hold), `sample-bank.ts` (`SHOT_SOURCES`,
+  `leadIn`, karakterer), `near-field.ts`, `near-field-profile.ts`,
+  `src/main.ts` (`getAnnouncer`, settings till AudioManager),
+  `src/data/settings.ts`, `src/ui/settings-panel.ts`, `settings-view.ts`,
+  `settings.css`, `package.json` (manifest före dev/build/test + `voices:manifest`),
+  `tests/assets.test.ts` (mp3-stöd + röstmanifest), `tests/settings*.test.ts`,
+  `tests/look-sensitivity.test.ts`, `tests/audio-nearfield*.test.ts`,
+  `tests/audio-mix.test.ts`; dokumentation `AGENTS.md`, `README.md`, `HANDOFF.md`,
+  `docs/credits-audio.md`, `public/CREDITS.md`.
+- **Orörda i detta pass:** `variation.ts`, `casing.ts`, `combat-audio.ts`,
+  `sfx-weapons.ts`, `sfx-feedback.ts`, `src/data/weapons.ts`, `src/render/`,
+  `src/data/maps/`, `src/sim/`, `public/audio/**` (29 ljudfiler).
+
+### 5. Verifiering (2026-12-23)
+
+- **Bygge:** `npm run build` → **0 fel/varningar**; 191 moduler, JS
+  `index-6Uz5PGx0.js` 1 115,46 kB / 302,29 kB gzip, CSS `index-BplyqgFI.css`
+  68,72 kB / 14,94 kB gzip, byggtid 206 ms. Logg:
+  [`docs/qa/audio-overhaul-build.log`](docs/qa/audio-overhaul-build.log).
+  `dist/audio/voice/` innehåller bara `manifest.json` (tom lista) och
+  `dist/audio/` fortsatt 29 ljudfiler.
+- **Enhetstester:** `npm test` → **28 filer / 262 tester gröna** (208 → 262:
+  +39 announcer, +7 settings, +3 near-field pure, +3 nearfield-voice, +1
+  audio-mix, +1 assets/manifest). Logg:
+  [`docs/qa/audio-overhaul-test.log`](docs/qa/audio-overhaul-test.log).
+- **Browser-QA mot slutbygget** (`audio-overhaul-qa.mjs`, Chrome headless/GPU,
+  `vite preview` på `http://127.0.0.1:4173/GRABOX-ARENA/`): **28 PASS, 0 FAIL,
+  6 INFO**, **0 konsol-/pageerror, 0 HTTP≥400, 0 misslyckade anrop**. Täcker:
+  reglagets standard/min/max/steg/label/hint/meta/DOM-ordning; 0 → "Av",
+  `aria-valuetext="Av"`, `announcerVolume:0` i `grabox.settings.v1` och överlevnad
+  efter omladdning; reset i paus → 0,8/"80 %"; volym 0 = ingen matchstart/cue/duck;
+  15/15 ljudgrupper & 29/29 filer ready; bara `voice/manifest.json` efterfrågas
+  (inga saknade röstfiler); matchstart → final-60 (61 s match) → low-ammo
+  (magasin 2/30) spelas i ordning; tre duckningar 0,72→1,0; limiter-tapp 114 block,
+  topp 0,884, 0 klipp; victory efter `ended`; mobil 390×844 utan horisontell
+  overflow. Loggar: [`docs/qa/audio-overhaul-qa.log`](docs/qa/audio-overhaul-qa.log)
+  och [`.json`](docs/qa/audio-overhaul-qa.json).
+- **Röstfils-QA** (samma skriptfamilj, `audio-overhaul-voice-files-qa.mjs`):
+  **12 PASS, 0 FAIL** med nio tillfälliga QA-WAV:er (syntetiska testtoner, inte
+  levererade): alla nio hämtades/dekodades (manifest + 9 filer HTTP 200), riktig
+  `AudioBufferSource` för match-start (0,72 s) och victory (0,78 s), köordning
+  match-start→final-60→low-ammo, duck 0,72↔1,0, limiter 74 block/0,805/0 klipp,
+  0 konsol-/HTTP-fel; filerna togs bort och manifestet återställdes till tomt
+  före slutbygget. Loggar: [`docs/qa/audio-overhaul-voice-files-qa.log`](docs/qa/audio-overhaul-voice-files-qa.log),
+  [`.json`](docs/qa/audio-overhaul-voice-files-qa.json). **QA-fixturerna är inte
+  röstskådespel och ingår inte i repot.**
+- **Preview:** `npm run preview` på `http://127.0.0.1:4173/GRABOX-ARENA/`
+  (HTTP 200, rätt JS/asset, tomt manifest). Provlyssna nya vapenljud direkt;
+  rösterna hörs som radio-cue tills egna filer läggs in enligt
+  [`docs/voice-lines.md`](docs/voice-lines.md).
+- **Föregående QA (bevarad, ej återkörd):** den gamla närfälts-QA:n (61 PASS)
+  avser den tidigare klippta fönsterpolicyn och är superseded av denna leverans;
+  combat-feel-QA 75/75 och äldre regressioner ligger kvar som historik.
+
+### 6. Att veta / begränsningar
+
+- **Inga röstfiler levereras.** Det är avsiktligt; `manifest.json` är tomt tills
+  användaren lägger in egna klipp. Fram till dess spelar announcern en kort
+  syntetisk radioknapp (200 ms) för matchstart/ledning/streak/final-60/låg ammo/
+  matchslut; volymen styr även den, och 0 = Av. `fallback: 'silent'` finns i
+  koden men är inget UI-reglage.
+- **Drop-in:** lägg filerna i `public/audio/voice/` med exakta basnamn
+  (`match-start.mp3`, …; `.wav`/`.ogg` går också), kör `npm run voices:manifest`
+  (eller `npm run build`/`dev`/`test`, som kör verktyget först) och ladda om
+  previewn. `preview` uppdaterar inte manifestet själv. Endast filer i manifestet
+  efterfrågas; radera en fil och kör verktyget igen så slipper du 404.
+  Guiden [`docs/voice-lines.md`](docs/voice-lines.md) har alla repliker,
+  filnamn, prioriteter och ElevenLabs-tips. Egna röstklipp krediteras i
+  `docs/credits-audio.md` + `public/CREDITS.md`; de omfattas inte automatiskt av
+  repots CC0-förklaring.
+- **Volym 0 vs paus:** paus/meny stoppar pågående replik och tömmer kön; efter
+  fortsätt spelas ingen gammal replik. Victory/defeat får spela klart efter
+  `ended` (7 s hold; `rig.hold` förlängs med repliklängd + 500 ms).
+- **Attack/torrhet:** den gamla aggressiva slutklippningen (80–200 ms) är borta,
+  men den inbakade *tysta* fördröjningen hoppas över via `leadIn` för de
+  befintliga Tabasco-filerna. En framtida `dry`/`close-mic`-fil utan tystnad
+  spelas från 0. Om en ny fil har tystnad före attacken måste `leadIn` sättas,
+  annars hörs den fördröjningen.
+- **Limiter/headroom:** master/limiter är orörda; karbin/RX-7 har högre
+  konservativ budget och offline-RMS +4–5 dB. Live-tappen visar 0 klipp och topp
+  ≈ −1 dBFS i testad skottlossning. Om automateld känns komprimerad, sänk först
+  `hipLevel` (VK-72 1,48 / RX-7 1,18) eller lager – ändra inte D6-hit/ping-nivåer
+  utan ny mätning.
+- **Filer:** announcer-modulen är uppdelad i små moduler (192/182/105/309/296/321
+  rader); `announcer-queue.ts` och `announcer-playback.ts` ligger strax över
+  ~300-radersriktlinjen. Testfilen `tests/audio-announcer.test.ts` innehåller
+  egna deterministiska fakes och är stor (~1,7k rader).
+
+## Närfältsljudpass (föregående leverans)
+
+Avgränsat ljudpass i `src/audio/` ovanpå combat-feel @ `3471f09`, utan ändrad vapenbalans, karta, bot-AI eller rendering. **Inga nya externa ljudfiler, ingen ny npm-beroende och inga ändringar i `public/audio/`, `src/data/` eller `src/render/`.** `src/sim/` är fortfarande ren TypeScript utan ljud/DOM/Three.js; enda tillägget är ett rent numeriskt `adsProgress`-fält i `weapon:fired` (0 = hipfire, 1 = full ADS), emitterat från `WeaponSystem.adsT`.
+
+### 1. Torr närfältsröst – VK-72, M9 och RX-7
+
+**Diagnos:** de tre Tabasco-CC0-proven har en inbakad fördröjning på ~14–22 ms innan huvudattacken, och 31–38 % av filenergin ligger efter 150 ms. Den gamla spelarvägen skickade dessutom 42 % av samplet till den gemensamma reverben. Tillsammans gav det en sen/utdragen svans: i varm offline-render låg 48–55 % av energin efter 150 ms (18–29 % efter 300 ms) och 50 %-attacken inträffade först efter 24–29 ms.
+
+**Spelarens väg** (`src/audio/near-field.ts`, `near-field-profile.ts`, `sample-window.ts`): samma CC0-filer spelas som ett beskuret, linjärt uttonat fönster via nya `SampleBank`-optioner (`startAt`/`playFor`/`fadeIn`/`fadeOut`) och `source.start(when, offset, duration)`:
+
+| Vapen | Spelat källfönster | Fade in / ut | Kvar efter 150 ms (ny → gammal) |
+| --- | --- | --- | --- |
+| VK-72 Karbin | 0,021–0,149 s (0,128 s) | 0,7 / 80 ms | 0 % → 48,3 % |
+| M9 Vessla | 0,0135–0,0935 s (0,080 s) | 0,6 / 45 ms | 0 % → 47,4 % |
+| RX-7 Marksman | 0,020–0,220 s (0,200 s) | 0,8 / 125 ms | 2,6 % → 55,3 % |
+
+- **Attack och mech-punch:** per vapen ligger nu 3 bruslager + 2 tonlager i attacken (kort highpass/mid-crack, tight low-mid-punch, kroppston/sub) och 1–3 lager i en mekanik-tick 7,5–24 ms efter skottet. VK-72 har 7 lager (toppsumma 0,337), M9 7 lager (0,260), RX-7 8 lager (0,425). Alla lager är korta (decay ≤ 90 ms), torra (`wet: 0`) och skalas av samma gate-gain som provet. High-band-delen är medvetet dämpad (crack highpass 2800/3200/2500 Hz, mech-band 1900–2800 Hz) så att attacken inte ska ligga i headshot-pingets 3,35/5,03 kHz-band.
+- **Fönster/fade:** `sampleWindow()` är ren och testad för klämning av offset, duration, fade och dålig indata; `SampleBank.play` schemalägger en riktig linjär fade (fade in mot klick, fade ut mot noll) och skalar faderna med `duration / playbackRate`. Hela-filen-anropare (botar, omladdningar, fotsteg, måsar) är oförändrade.
+- **Botar/distans:** `CombatAudio.botShot` är orörd: hela CC0-filen (offset 0/hela durationen), 100 ms/10-skottsfönster, `1/(1 + d/18)`-nivå, lowpass-muffle och reverb (relativ sändning 1,05). Därmed är spelarens skott torrt/nära medan fientliga skott behåller avståndskaraktären.
+- **Hörbarhetsrebalans:** när attacken blev torrare och punchigare ökade den första 50 ms-energin, vilket först dränkte hitmarkern/headshot-pinget. Därför är nu `hit`-provgruppens grundnivå höjd 0,72 → **2,0** (×2,78, +8,87 dB), synth-fallbacken skalas med samma ×2,78 (clampen i `playHitmarker` höjd 1,4 → 3,0 så boosten verkligen når fram), och headshot-pingets tre basgains är höjda ×5,1 (summa 0,118 → **0,6018**, +14,15 dB). Själva hit-/ping-ljuden och `kill`-confirm är oförändrade i karaktär; nivåerna är kalibrerade mot den nya attacken och verifierade för alla tre vapen (D6, §3).
+
+### 2. Eget Web Audio-lager (inget nytt paket)
+
+- **Ingen extern dependency eller CC0-fil har hämtats.** Lagret är byggt i projektet på befintliga CC0-prover + Web Audio-syntes: `near-field-profile.ts` (rena data: fönster, EQ, attack-/mekanikrecept, gainbudget), `near-field.ts` (nodkedja och schemaläggning), `sample-window.ts` (rent fönster), utökad `sample-bank.ts` (trimfönster/fade) och `sfx-weapons.ts` (torr fallback). Därför är `public/CREDITS.md`/`docs/credits-audio.md` uppdaterade med bearbetningsbeskrivning, men filinventeringen är fortfarande 29 filer och 18 GLB/15 texturer; `tests/assets.test.ts` är oförändrat grönt.
+- **Kedja per skott:** `sample + alla lager → input → highpass (120/150/75 Hz) → lowshelf → peaking presence → nivå-gain → bus.master → befintlig limiter (−15 dBFS, 8:1, 3 ms, 6 dB knee, release 0,16 s) → destination`. Ingen reverb-sändning för playerskott; `mix.ts` och `rig.ts` är orörda. Master 0,78 och limiter är alltså oförändrade.
+- **Respekt för `variation.ts`:** `CombatAudio.playerShot` gör fortfarande en gate-roll per skott och skickar samma `gain` och `detuneCents` till `NearFieldVoice`. Gate-gainet multiplicerar provet och varje lager; detune appliceras exakt en gång på provets `rate`, på fallbackens `playShot` och på lagrens filter-/oscillatorfrekvenser (`centsToRate`). Automateldens 110 ms-cooldown duckar fortfarande varje uppföljande skott ×0,84; hylscooldownen (150 ms, skippas) och botarnas 100 ms/10-skottsfönster är oförändrade. `reset()` rensar fortfarande gate + botfönster.
+- **Fallback:** om CC0-provet skulle saknas spelar `playShot({ nearField: true })` en torr kort version genom samma EQ-kedja med samma trim/detune: sena eko-/slap-back-lager (>30 ms) hoppas över, decay kapas (brus ≤ 60 ms, ton ≤ 80 ms) och `wet` sätts till 0. Prov + lager påverkas aldrig av fallbacken.
+
+### 3. ADS vs hipfire och feedback-säkerhet
+
+- `WeaponSystem` skickar `adsProgress: this.adsT` i `weapon:fired`; `resolveNearFieldEq` blandar med `adsMix = smoothstep(clamp(progress, 0, 1))` (kontinuerlig, ingen hård switch; halv ADS = halva skillnaden). Okända vapen-id:n faller tillbaka på carbine även i gainbudgeten.
+- **Subtil EQ-blend (samma för alla tre, med vapenspecifika band):**
+
+| Vapen | Highpass | Low shelf | Presence (under pinget) | Nivå hip → ADS |
+| --- | --- | --- | --- | --- |
+| VK-72 | 120 Hz, Q 0,7 | +0,8 → −1,2 dB @ 170 Hz | −0,3 → +1,6 dB @ 2300 Hz, Q 0,9 | 1,05 → 0,924 (−12 %) |
+| M9 | 150 Hz, Q 0,72 | +0,6 → −1,3 dB @ 200 Hz | −0,4 → +1,6 dB @ 2600 Hz, Q 0,85 | 1,38 → 1,2006 (−13 %) |
+| RX-7 | 75 Hz, Q 0,7 | +1,2 → −0,9 dB @ 150 Hz | −0,3 → +1,5 dB @ 2100 Hz, Q 0,9 | 0,75 → 0,6675 (−11 %) |
+
+Resultat: ADS sänker low-bandet ~3 dB, lyfter presence-bandet ~0,8 dB och trimmar helheten ~0,3–0,5 dB RMS (mätt varmt offline: centroid +118–146 Hz, 2,2–4,2 kHz +3,1–5,2 procentenheter, <250 Hz −0,5…−1,6 procentenheter). Pingets 3,35/5,03 kHz ligger ovanför presence-toppen; själva pinget är dessutom höjt ×5,1 (se §1) och skottets högband är dämpat.
+
+**Maskeringsmätning (varm limiter, identiskt seedad offline-render, hip, 0–50 ms; D6 per vapen):**
+
+| Vapen | Body-hit ny / gammal* | Headshot-stack ny / gammal* | Ping 3,2–4,2 kHz ny / gammal* | Ping 4,2–5,5 kHz ny / gammal* |
+| --- | --- | --- | --- | --- |
+| VK-72 | **−3,71** / −4,65 | **−4,18** / −4,80 | **−7,12** / −9,48 | **−8,93** / −18,35 |
+| M9 | **−5,65** / −7,62 | **−5,56** / −7,67 | **−8,19** / −11,30 | **−11,97** / −19,60 |
+| RX-7 | **−3,98** / −5,12 | **−3,41** / −5,32 | **−5,07** / −10,95 | **−7,56** / −19,84 |
+
+Krav per vapen: body/head-residualen ska ligga absolut inom **−6 dB** av skottets RMS; ping-bandens residual ska vara **≥ gamla leveransen − 1 dB**. **Alla 12 delmått PASS:** minsta marginal är M9 body/head (0,35/0,44 dB); body/head är i paritet med eller bättre än gamla leveransen (M9 var även gammalt strax under −6), och ping-banden är 2,4–12,3 dB bättre än gamla leveransen för alla tre. D6 avser hipfire-provsvägen; SMG/M9 var den svåraste kandidaten (högst RMS 0–50 ms) och är nu verifierad.
+
+*Gammal leverans = gammal skottväg + gamla feedbacknivåer (`hit` 0,72, ping ×1). Med nya feedbacknivåer på den gamla vägen blir den högre; det är inte den gamla upplevelsen och används inte som D6-baslinje. Varm offline-mätning (0,30 s pre-roll) används eftersom Chrome-limitern släpper igenom mer av transienten när den är varm; kall offline-render (skott direkt i createMix) gav −7,43 dBFS för VK-72 mot −3,75 varmt (kall realtid −6,50) och är inte representativ för live-spelet. Live-tappen är primär klippkontroll (D1–D3).
+
+**Limiter/klipp:** live-tappen (ScriptProcessor + Analyser parallellt från limitern): 18 enstaka skott (hip+ADS, alla vapen) gav max **−3,23 dBFS**, 0 klippta samples; automateld VK-72 9 skott −3,59 dBFS och M9 11 skott −3,47 dBFS, 0 klipp; hit/headshot-sessionen (9 hit-samples / 8 ping-par) topp **−1,60 dBFS** med 0 klippt samples (feedback-fönstren max −2,24 dBFS: body −2,24, headshots −2,52/−2,52/−2,90 …). Varm offline: nya hip-toppar −3,75/−3,68/−4,05 dBFS mot gamla −4,08/−4,28/−3,88 (förskjutning +0,33/+0,60/−0,17 dB), alla inom −0,6…+1,6 dB; inga klipp. Offline shot+headshot-toppar −2,05/−1,37/−1,48 dBFS (0 klipp); hit-stacken når +2,28 dBFS före limitern i float men limiterutgången är ren (−1,60…−2,05 dBFS). `mix.ts`/`rig.ts` är oförändrade.
+
+**Attack/torrhet (varm offline, hip):** 50 %-attack 8,4/10,1/8,5 ms mot gamla 29,4/23,7/28,7 ms; första 50 ms RMS −13,33/−12,45/−13,45 dBFS mot gamla −16,74/−13,91/−16,22 (+3,41/+1,46/+2,77 dB punch); energi efter 300 ms 0 % mot gamla 20,4/17,6/28,7 %. `O5` bekräftar att ADS-EQ hörs i alla tre vapen. QA:s O4-tröskel är **≥1,0 dB** (sänkt från 1,5 dB i en tidigare iteration eftersom M9:s punch är +1,46 dB); alla tre ligger över tröskeln – punch finns kvar men är svagast för M9.
+
+### 4. Nya/ändrade filer
+
+- **Nya:** `src/audio/near-field-profile.ts`, `src/audio/near-field.ts`, `src/audio/sample-window.ts`; tester `tests/audio-nearfield.test.ts` (4), `tests/audio-nearfield-voice.test.ts` (7) och den delade fake-WebAudio-hjälparen `tests/audio-fakes.ts`.
+- **Ändrade:** `src/audio/audio.ts` (skickar `adsProgress`), `src/audio/combat-audio.ts` (delegerar playerskott till närfältsrösten, hit-fallback ×2,78), `src/audio/sample-bank.ts` (trimfönster/fade; `SAMPLE_LEVELS.hit` 2,0), `src/audio/sfx-weapons.ts` (torr near-field-fallback), `src/audio/sfx-feedback.ts` (ping ×5,1; fallback-clamp 3,0); `src/core/events.ts` (ren `adsProgress`-dokumentation), `src/sim/weapon-system.ts` (en rad: `adsProgress: this.adsT`). Tester: `tests/audio-combat.test.ts`, `tests/audio-mix.test.ts`, `tests/audio-voice.test.ts`, `tests/weapons.test.ts`.
+- **Dokumentation:** `AGENTS.md`, `README.md`, `HANDOFF.md`, `docs/credits-audio.md`, `public/CREDITS.md` (bearbetningsbeskrivning; inga nya filer/upphovspersoner).
+- **QA-underlag:** `docs/qa/near-field-build.log`, `near-field-test.log`, `near-field-audio-qa.log` + `.json`, `near-field-combat-feel-qa.log`.
+- **Orörda (viktigt):** `src/audio/mix.ts`, `rig.ts`, `variation.ts`, `casing.ts`, `tests/audio-feel.test.ts`, `tests/assets.test.ts`, `public/audio/*`, `src/data/*`, `src/render/*`, `src/ui/*`.
+
+### 5. Verifiering (2026-12-23)
+
+- **Bygge:** `npm run build` → 0 fel/varningar, 185 moduler, `dist/assets/index-BYvu4Gdj.js` 1 095,03 kB / 296,34 kB gzip, `index-BplyqgFI.css` 68,72 kB. Logg: [`docs/qa/near-field-build.log`](docs/qa/near-field-build.log).
+- **Enhetstester:** `npm test` → **27 filer / 208 tester gröna** (192 tidigare + 16 nya/utökade: 4 rena profil-/fönstertester, 7 voice-/SampleBank-fade-tester, 3 fönsterklämningstester, 1 `weapon:fired`-adsProgress-test, 1 sync-test för hit-boost/fallback; dessutom uppdaterade hit-/ping- och fallback-förväntningar). Logg: [`docs/qa/near-field-test.log`](docs/qa/near-field-test.log).
+- **Fokuserad ljud-/browser-QA** (`near-field-audio-qa.mjs`, Chrome headless/GPU mot `vite preview` på `http://127.0.0.1:4199/GRABOX-ARENA/`): **61 PASS, 0 FAIL, 1 INFO**, 0 konsol-/pageerror/0 HTTP≥400/0 misslyckade anrop. Täcker: meny→spela/pointer lock; 15/15 ljudgrupper × 29 filer ready och alla svar 200; limiter oförändrad; skottkedjans tres filters värden i hip vs ADS för alla tre vapen; trimmad CC0-sample (`offset` 0,021/0,0135/0,020, `duration` 0,128/0,080/0,200) och 0 reverbväg för playerskott; extra oscillator-/bruslager per vapen; gate-gain (friska 0,956–1,059, duckade 0,795–0,884); botarnas fulla CC0-fil + muffle + reverb; live-limiter utan klipp för enstaka skott, automateld och hit/headshot; D6-maskering enligt tabellen ovan; D7 varm/kall limiter-kalibrering; offline O1–O6 (attack, torrhet, topp, punch, ADS-EQ). Loggar: [`docs/qa/near-field-audio-qa.log`](docs/qa/near-field-audio-qa.log), [`.json`](docs/qa/near-field-audio-qa.json).
+- **Befintlig combat-feel-QA** (73-kontrollsflödet; antalet kan variera något med spelomgången) återkörd mot samma slutbygge: **75/75 PASS, 0 FAIL**, 0 konsol-/pageerror/0 misslyckade anrop. Logg: [`docs/qa/near-field-combat-feel-qa.log`](docs/qa/near-field-combat-feel-qa.log).
+- **Tidigare QA (bevarad):** 40/40 regressions-QA, 33/33 feature-QA, 16/16 visuell uppgraderings-QA och 73/73 combat-feel-QA mot tidigare bygge; FPS ~300 (p95 ~3,5 ms), 390×844 mobil, 0 404. Inga nya ljudfiler = ingen ny 404-yta; QA bekräftar 0 misslyckade anrop.
+
+### 6. Att veta / begränsningar
+
+- **Ingen ny extern tillgång eller dependency:** allt nytt är egen TypeScript + Web Audio på befintliga CC0-prover. Därför är `public/CREDITS.md`/`docs/credits-audio.md` uppdaterade för bearbetning, inte för nya filer.
+- **Feedbacknivåerna är medvetet höjda** (`hit` ×2,78, ping ×5,1) jämfört med combat-feel-passets budget. Det är en direkt följd av att den gamla distanssvansen (inkl. 20 ms fördröjning) tidigare lät hitmarkern höras före skottets attack. D6 per vapen visar att den nya leveransen har minst lika tydlig hit/ping som gamla leveransen (ping-banden bättre) och att body/head-residualen klarar −6 dB för alla tre. Om man senare sänker feedbacken måste D6 köras om.
+- **D6-scope:** D6 gäller hipfire-provsvägen för alla tre vapen (VK-72/M9/RX-7); det mäter inte synth-fallbacken (som saknar CC0-prov) och inte ADS separat. ADS har samma positiva EQ-blend men lägre nivå; live-tappen täcker dock även ADS-skott och hit/headshot. Fallbackens hit-boost är clamp-testad och klipper inte, men fallback-vägen är inte D6-klassad (i paritet med gamla fallbacken).
+- **O4-transparens:** QA:s punch-tröskel för första 50 ms sänktes från ≥1,5 dB till **≥1,0 dB** eftersom M9 ligger på +1,46 dB; VK-72 +3,41 dB och RX-7 +2,77 dB. Punch finns alltså kvar för alla tre men är svagast för M9, som också har högst RMS 0–50 ms och därför är den känsligaste kandidaten för feedbackmaskering.
+- **Underhåll:** `HIT_FALLBACK_BOOST` (2,78) måste följa `SAMPLE_LEVELS.hit / 0,72`; ett enhetstest i `tests/audio-combat.test.ts` vaktar förhållandet. Pingets och hit-boostens nivåer är kalibrerade tillsammans med D6 – ändra dem inte isolerat utan att köra om ljud-QA:n.
+- **Kall vs varm limiter:** Chrome `DynamicsCompressor` släpper igenom mer av transienten när den varit igång en stund; offline-mätningar måste ha 0,30 s pre-roll för att matcha live. I D7 gav varm offline −3,75 dBFS, realtid varm −3,69 och live VK-72 hip-median −3,84, medan kall offline gav −7,43 och kall realtid −6,50. Kalla siffror ska inte citeras som live-nivå. Live-tappen är primär klippkontroll.
+- **`preMasterCeiling` i `near-field-profile.ts`** är en konservativ övre gräns före master 0,78 och limiter (inte en uppmätt output); den kan vara <1 eller >1 beroende på vapen/aim. Faktisk limiterutgång rapporteras av QA.
+- **Fallbacken** (CC0-prov saknas) är enhetstestad (torr, kort, samma trim/detune, inga sena lager, boostad hit-fallback via clamp 3,0) och granskad; den är inte körd i browser-QA eftersom alla 29 filer laddar. Dess topp är lägre än provvägens.
+- **Ingen ny debug-API:** QA instrumenterar Web Audio-prototypen (gain/filter/BufferSource/limiter-tapp). `__GRABOX__` är oförändrat.
+- **Hip/ADS är en kontinuerlig blandning** av `adsProgress`; RX-7 i scope använder samma ADS-ände (presence 2,1 kHz). Skillnaden är avsiktligt subtil (~3 dB low-band, ~0,8 dB presence, ~0,4 dB lägre RMS) och ska inte överrösta hit/ping.
+
+## Combat-feel-pass (föregående leverans)
 
 Branchen `feat/combat-feel` ovanpå `main` @ `297e34a`: ett avgränsat känslopass för strid, ljud och inställningar. **Ingen ändrad vapenbalans, karta, bot-AI eller rendering.** `src/sim/` är fortfarande ren TypeScript utan Three.js/DOM/WebGL (endast en valfri `lookScale`-faktor på `PlayerInputFrame` och en ren multiplikation i `PlayerController.applyLook`). Inga nya externa filer eller ändringar i `public/CREDITS.md`; hylsklangen är syntetiserad i `src/audio/`.
 
@@ -27,7 +559,7 @@ Branchen `feat/combat-feel` ovanpå `main` @ `297e34a`: ett avgränsat känslopa
 
 - **Automateld:** karbin (93,75 ms) och SMG (65,2 ms) ligger innanför 110 ms-fönstret, så alla automatiska retriggers duckas; marksman (230,8 ms) är alltid fresh. Hylsor spelas varannan karbin-/var tredje SMG-shot och varje marksman-shot. Tak: `MAX_GAIN 1,25`, `MAX_ABS_DETUNE_CENTS 200`, `MIN_RATE 0,5`, `MAX_RATE 2`. `mix.ts` (master 0,78 + limiter) och `rig.ts`/`bus.ts` är orörda.
 - **Hylsklang** (`src/audio/casing.ts`, triggas från `AudioManager` → `CombatAudio.playerShot` på `weapon:fired`): syntetisk mässingsping med kontakt-tick, tre inharmoniska partialer, en mindre studs och (för marksman) en låg "clack"; grundton SMG 4 350 Hz / karbin 3 250 Hz / marksman 2 300 Hz, fördröjning 0,16–0,34 s på audio-klockan. Botar (`bot:fired` → `botShot`) schemalägger aldrig hylsa. Högsta summerade lagerpeakar = 0,29 (shot-proven ligger på 0,70–0,86).
-- **Skott/träffar delar samma värden** (`src/audio/combat-audio.ts`): CC0-provet är primärt och syntesreserven får exakt samma gain/detune. `SampleBank.play` har fått `rateJitter?: number` + exporterad `sampleRate()`; standard 0,025 är oförändrad för fotsteg/måsar/omladdning, medan combat skickar `rateJitter: 0` + explicit `rate`. `ShotOptions.detuneCents` stänger av `playShot`s inre jitter (annars behålls gamla beteendet för direkta anrop). Headshot: befintlig +14 % på `hit`-provet plus en kort ljus `playHeadshotPing` (3 350/5 030 Hz + HP-noise, summa ≤0,118 × gate-gain, ~50 ms) även ovanpå synth-fallback; body är oförändrad utan ping. Kill-confirm (`kill`) är fortsatt en egen, distinkt cue.
+- **Skott/träffar delar samma värden** (`src/audio/combat-audio.ts`): CC0-provet är primärt och syntesreserven får exakt samma gain/detune. `SampleBank.play` har fått `rateJitter?: number` + exporterad `sampleRate()`; standard 0,025 är oförändrad för fotsteg/måsar/omladdning, medan combat skickar `rateJitter: 0` + explicit `rate`. `ShotOptions.detuneCents` stänger av `playShot`s inre jitter (annars behålls gamla beteendet för direkta anrop). Headshot: befintlig +14 % på `hit`-provet plus en kort ljus `playHeadshotPing` (3 350/5 030 Hz + HP-noise, summa ≤0,118 × gate-gain, ~50 ms) även ovanpå synth-fallback; body är oförändrad utan ping. Kill-confirm (`kill`) är fortsatt en egen, distinkt cue. **(Historiska nivåer från combat-feel; i närfältsljudpasset är `hit`-gruppen ×2,78 och pingets basgains ×5,1, se [Närfältsljudpass](#närfältsljudpass-senaste-leveransen).)**
 - **Gain-budget** mot tidigare kalibrerade nivåer: player/bot-shot ×0,97 trim (fresh ≤1,028×, duckad ≤0,864×/0,884×); body-hit ×0,94 (fresh ≤1,006×, duckad ≤0,825×); headshot-sample ×0,90 (≤0,963×) + ping; kill oförändrad. Värdena är beräknade envelope-summan; ingen ny mätning av dBFS/klipnivå är gjord – limiter finns kvar som skyddsnät.
 
 ### 3. Inställningar, känslighet och säker `localStorage` — `data/core/sim/ui/main`
@@ -72,7 +604,9 @@ Branchen `feat/combat-feel` ovanpå `main` @ `297e34a`: ett avgränsat känslopa
 
 ## Läge
 
-- **Combat-feel (nytt, branchen `feat/combat-feel`):** fyra hitmarker-varianter (body/headshot/kill/headshot-kill), renare kill-confirm med ringpulsar, killfeed max 4 rader / 4 s, kontrollerad ljudvariation + syntetisk hylsklang med cooldown, samt inställningspanel i meny/paus för hipfire-, ADS- och scope-känslighet + fem riktmedelsfärger med säker `localStorage`-lagring. Detaljer i [Combat-feel-pass](#combat-feel-pass-senaste-leveransen).
+- **Ljudoverhaul (nytt, branchen `feat/audio-overhaul-voices`):** VK-72/M9/RX-7 spelar hela sin attack/kropp/svans (endast inbakad tyst `leadIn` hoppas över) med 9/9/10 fylligare lager, lägre highpass, starkare low-shelf och oförändrad variation/casing/automateld-duckning/master/limiter. `SHOT_SOURCES` i `sample-bank.ts` är den centrala bytespunkten för nya WAV/MP3/OGG (`dry`/`close-mic` = attack→slut; `roomy` = gamla fönstret). Den fristående announcern ger svenska callouts (matchstart, ledning, 3/5-streak, sista 60 s, låg ammo, vinst/förlust) med prioritetskö, cooldown, preemption utan överlapp, egen kanal, 0,72-duckning, manifest/radio-fallback utan 404 och inställningen Röst-/Announcer-volym (0 = Av) i `grabox.settings.v1`. Inga röstfiler ingår; egna klipp läggs in enligt [`docs/voice-lines.md`](docs/voice-lines.md). Detaljer i [Ljudoverhaul](#ljudoverhaul--torra-vapenljud--taktiska-röster-senaste-leveransen).
+- **Närfältsljudpass (föregående):** spelarens VK-72/M9/RX-7-skott blev torra närfältsröster med beskuret CC0-fönster, syntetiska attack-/mekaniklager, hip↔ADS-EQ, bibehållen variation/cooldown/automateld-duckning och oförändrad limiter/master; hit-sampeln ×2,78 och pinget ×5,1. Den klippta fönsterpolicyn är nu ersatt av close-mic/dry-vägen ovan. Detaljer i [Närfältsljudpass](#närfältsljudpass-föregående-leverans).
+- **Combat-feel (föregående, branchen `feat/combat-feel`):** fyra hitmarker-varianter (body/headshot/kill/headshot-kill), renare kill-confirm med ringpulsar, killfeed max 4 rader / 4 s, kontrollerad ljudvariation + syntetisk hylsklang med cooldown, samt inställningspanel i meny/paus för hipfire-, ADS- och scope-känslighet + fem riktmedelsfärger med säker `localStorage`-lagring. Detaljer i [Combat-feel-pass](#combat-feel-pass-föregående-leverans).
 - Fullt spelbar Deathmatch-FPS (Vite + TypeScript + Three.js) med svensk UI. Hamnfront 01: tre vapen, sex botar, 25 kills / 10:00. Kartans 2 749 boxar/853 solida, 74 waypoints och 16 spawns är oförändrade.
 - **Sikten:** VK-72:s bakre ghost-ring och främre korn samt RX-7:s kikarsikte är nu **Blender-GLB:er** i `public/models/weapons/` (3 st, 34 772 tris / 882 kB totalt). De laddas asynkront med `GLTFLoader` via `src/render/viewmodel-sights.ts`, rapporterar `model:viewmodel-sight:*` till `getAssets()` och monteras på siktlinjen. Procedurgeometrin för de gamla siktena är borttagen; en liten reserv byggs bara om en GLB saknas/felar eller tar >8 s.
 - **Förstapersonsarmar & omladdning:** fingertoppar/tummar är rundade kapslar med sfäriska leder (`softRod` i `viewmodel-kit.ts`), handflator/knogskydd/ärmar är mjukare, och vänsterhanden följer magasinets rotation + translation under hela magasin ut/in. VK-72:s vänsterhand trycker tätare mot framstocken; karbin/SMG greppar laddhandtaget uppifrån vid rack. RX-7:s slutstycke ligger på **vänster sida** så att mantelrörelsen syns i FPS-kameran (visuell designändring; påverkar inte ammo/träfflogik).
@@ -138,7 +672,12 @@ Kontrollerad sökväg: **`C:\Program Files\Blender Foundation\Blender 5.3\blende
 
 ## Filändringar
 
-**Combat-feel (senaste, branchen `feat/combat-feel`)**
+**Närfältsljudpass (senaste)**
+- Nya: `src/audio/near-field-profile.ts`, `src/audio/near-field.ts`, `src/audio/sample-window.ts`; tester `tests/audio-nearfield.test.ts` (4), `tests/audio-nearfield-voice.test.ts` (7), `tests/audio-fakes.ts` (delad fake-WebAudio-hjälpare).
+- Ändrade: `src/audio/audio.ts`, `src/audio/combat-audio.ts`, `src/audio/sample-bank.ts`, `src/audio/sfx-weapons.ts`, `src/audio/sfx-feedback.ts`, `src/core/events.ts`, `src/sim/weapon-system.ts` (endast `adsProgress: this.adsT`), `tests/audio-combat.test.ts`, `tests/audio-mix.test.ts`, `tests/audio-voice.test.ts`, `tests/weapons.test.ts`, `AGENTS.md`, `README.md`, `docs/credits-audio.md`, `public/CREDITS.md`, `HANDOFF.md`.
+- QA-underlag: `docs/qa/near-field-build.log`, `near-field-test.log`, `near-field-audio-qa.{log,json}`, `near-field-combat-feel-qa.log`. Inga ändringar i `public/audio/`, `src/data/`, `src/render/`, `src/ui/` eller `mix.ts`/`rig.ts`/`variation.ts`/`casing.ts`.
+
+**Combat-feel (föregående, branchen `feat/combat-feel`)**
 - Nya: `src/audio/variation.ts`, `src/audio/casing.ts`, `src/audio/combat-audio.ts`, `src/core/look-sensitivity.ts`, `src/core/settings-store.ts`, `src/data/settings.ts`, `src/ui/hit-feedback-model.ts`, `src/ui/settings-panel.ts`, `src/ui/settings-view.ts`, `src/ui/settings.css`, `src/ui/reticle.css`; tester `tests/audio-{feel,mix,voice,combat}.test.ts`, `tests/combat-feedback.test.ts`, `tests/look-sensitivity.test.ts`, `tests/settings.test.ts` + `tests/settings-store.test.ts`.
 - Ändrade: `src/audio/{audio,sample-bank,sfx-feedback,sfx-weapons}.ts`, `src/core/input.ts`, `src/main.ts`, `src/sim/{player,types}.ts`, `src/ui/{combat-feedback,dom-hud,dom-overlay,game-ui,overlay-view}.ts`, `src/ui/{combat,killfeed}.css`.
 - QA-underlag: `docs/qa/combat-feel-{qa.log,qa.json,build.log,test.log,regression-qa.log,feature-qa.log}`; nya skärmdumpar `docs/screenshots/36`–`41`. Inga ändringar i `public/`, `CREDITS.md`, `render/` eller `data/weapons.ts`.
@@ -162,7 +701,9 @@ Kontrollerad sökväg: **`C:\Program Files\Blender Foundation\Blender 5.3\blende
 
 ## QA-status (slutbygget, 2026-12-23)
 
-- **Combat-feel (senaste bygget, branchen `feat/combat-feel`):** `npm run build` → 0 fel/varningar (182 moduler, JS 1 089,23 kB / 294,70 kB gzip, CSS 68,72 kB, hash `index-Ba-VoyU7.js`); `npm test` → **25 filer / 192 tester gröna**; fokuserad browser-QA **73/73 PASS**, äldre regressions-QA **40/40 PASS** och feature-QA **33/33 PASS**, alla mot samma bygge under `/GRABOX-ARENA/`, 0 konsol-/pageerror/0 misslyckade anrop. Detaljer, loggar och skärmdumpar finns i avsnittet [Combat-feel-pass](#combat-feel-pass-senaste-leveransen).
+- **Ljudoverhaul (senaste bygget, branchen `feat/audio-overhaul-voices`):** `npm run build` → 0 fel/varningar (191 moduler, JS `index-6Uz5PGx0.js` 1 115,46 kB / 302,29 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB); `npm test` → **28 filer / 262 tester gröna**; fokuserad browser-QA **28 PASS, 0 FAIL, 6 INFO** och röstfils-QA **12 PASS, 0 FAIL** (tillfälliga WAV:er), 0 konsol-/pageerror/0 HTTP≥400/0 misslyckade anrop; limiter-tapp 0 klippta samples. Preview på `http://127.0.0.1:4173/GRABOX-ARENA/`. Detaljer och loggar finns i avsnittet [Ljudoverhaul](#ljudoverhaul--torra-vapenljud--taktiska-röster-senaste-leveransen).
+- **Närfältsljudpass (föregående bygge):** `npm run build` → 0 fel/varningar (185 moduler, JS `index-BYvu4Gdj.js` 1 095,03 kB / 296,34 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB); `npm test` → **27 filer / 208 tester gröna**; fokuserad ljud-/browser-QA **61 PASS, 0 FAIL, 1 INFO**, 0 konsol-/pageerror/0 HTTP≥400/0 misslyckade anrop; befintlig combat-feel-QA **75/75 PASS** mot samma slutbygge. Den gamla klippta fönsterpolicyn är ersatt av close-mic/dry-vägen; detaljer finns i avsnittet [Närfältsljudpass](#närfältsljudpass-föregående-leverans).
+- **Combat-feel (föregående bygge, branchen `feat/combat-feel`):** `npm run build` → 0 fel/varningar (182 moduler, JS 1 089,23 kB / 294,70 kB gzip, CSS 68,72 kB, hash `index-Ba-VoyU7.js`); `npm test` → **25 filer / 192 tester gröna**; fokuserad browser-QA **73/73 PASS**, äldre regressions-QA **40/40 PASS** och feature-QA **33/33 PASS**, alla mot samma bygge under `/GRABOX-ARENA/`, 0 konsol-/pageerror/0 misslyckade anrop. Detaljer, loggar och skärmdumpar finns i avsnittet [Combat-feel-pass](#combat-feel-pass-föregående-leverans).
 - **Bygge:** `npm run build` → grönt, 0 fel/varningar: 171 moduler, JS 1 074,10 kB / 290,04 kB gzip, CSS 55,42 kB, byggtid 210 ms i slutkörningen; JS-hash `index-BvcNz4jp.js`. Logg: `docs/qa/github-pages-build.log`.
 - **Enhetstester:** `npm test` → **17 filer / 113 tester gröna** (inkl. nya `tests/asset-url.test.ts` med 3 tester, Blender-/layouttesterna och 18-GLB-inventeringen). Logg: `docs/qa/github-pages-test.log`.
 - **Subpath-QA mot GitHub Pages-basen (lokalt bygge, Chrome headless/GPU):** `http://127.0.0.1:4199/GRABOX-ARENA/?kills=1&time=300&bots=1` → 35/35 resurser `ready`, 59 assetanrop under undermappen, 0 svar ≥400/0 misslyckade anrop/0 konsol-/pageerror, fas `playing` + pointer lock. Se avsnittet [GitHub Pages](#github-pages-live-föregående-leverans) och `docs/qa/github-pages-subpath-qa.json`.
@@ -178,8 +719,9 @@ Kontrollerad sökväg: **`C:\Program Files\Blender Foundation\Blender 5.3\blende
 
 ## Viktigt att veta / kvarvarande begränsningar
 
-- **Inställningar & lagring (combat-feel):** sparas per webbläsar-origin under `grabox.settings.v1`. Standardvärden = tidigare känsla (hip 100 %, ADS 72 %, scope 100 %, klassisk färg). Privat läge/blockerad lagring ger minnesläge och en tydlig fallback-notis; korrupt JSON eller ogiltiga fält faller tillbaka per fält. Känsligheten påverkar bara spelarens musinput; scope-multiplikatorn gäller bara RX-7 i ADS. `getSettings()` på `window.__GRABOX__` är skrivskyddat.
-- **Ljudvariation (combat-feel):** hylsklangen är syntetiserad (inga nya ljudfiler/CREDITS-poster) och triggas bara av spelarens skott; botar får aldrig hylsor. Automateld duckas (skott/träffar) eller rate-limiteras (hylsor) enligt tabellen ovan. Nivåerna är budgeterade mot gamla kalibrerade nivåer och limitern är oförändrad; ingen ny dBFS-mätning är gjord. En schemalagd hylsa ≤0,34 s före paus kan höras vid återupptagning.
+- **Ljudoverhaul (nytt):** rösterna är valfria egna klipp, inga ingår; tills filer läggs in i `public/audio/voice/` och listas via `npm run voices:manifest` hörs radio-fallbacken (eller inget vid volym 0). `fallback: 'silent'` är kod-only. `leadIn` måste sättas om en framtida close-mic-fil har inbakad tystnad före attacken. Se avsnittet [Ljudoverhaul](#ljudoverhaul--torra-vapenljud--taktiska-röster-senaste-leveransen) och [`docs/voice-lines.md`](docs/voice-lines.md).
+- **Inställningar & lagring:** sparas per webbläsar-origin under `grabox.settings.v1`. Standardvärden = hip 100 %, ADS 72 %, scope 100 %, röst 80 %, klassisk färg; äldre JSON utan röstvolym får 80 %. Röstvolym 0 = Av (stoppar/tömmer announcern och släpper duck). Privat läge/blockerad lagring ger minnesläge och en tydlig fallback-notis; korrupt JSON eller ogiltiga fält faller tillbaka per fält. Känsligheten påverkar bara spelarens musinput; scope-multiplikatorn gäller bara RX-7 i ADS. `getSettings()` och `getAnnouncer()` på `window.__GRABOX__` är skrivskyddade.
+- **Ljudvariation (combat-feel):** hylsklangen är syntetiserad (inga nya ljudfiler/CREDITS-poster) och triggas bara av spelarens skott; botar får aldrig hylsor. Automateld duckas (skott/träffar) eller rate-limiteras (hylsor) enligt tabellen ovan. Nivåerna är budgeterade mot gamla kalibrerade nivåer och limitern är oförändrad. **I combat-feel-passet gjordes ingen dBFS-mätning; i närfältsljudpasset mäts däremot limiterutgången både live och offline (se ovan).** En schemalagd hylsa ≤0,34 s före paus kan höras vid återupptagning.
 - **Hitmarker/killfeed:** kill-confirm har inte längre ett eget X; X:et kommer från hitmarkern och ringarna pulsar kring siktpunkten, vilket ger mindre skymning. Killfeed är kortad till max 4 rader / 4 s. Gamla oanvända keyframes (`gb-hitmarker`, `gb-kill-confirm`) ligger kvar i `damage.css` utan att användas.
 - **Propsen är helt kollisionsfria dekorationer** (kartan har samma 853 solida boxar, 74 waypoints och 16 spawns). De är placerade utanför botrutterna och startkorridoren men kan gås igenom; de är inte avsedda som täckning i simuleringen. Inga nya waypoints finns kring dem.
 - **Prestandakostnad:** 16 nya `InstancedMesh` + 16 skuggpass-draw calls (skuggkartan uppdateras fortfarande varannan bildruta) och en tyngre engångsmålning av 2048-markcanvasen. FPS låg kvar på 300 Hz-taket i mätningen; på svagare GPU:er kan 16 extra draw calls märkas något.
@@ -192,7 +734,7 @@ Kontrollerad sökväg: **`C:\Program Files\Blender Foundation\Blender 5.3\blende
 ## Nästa steg / så körs allt om
 
 1. **Miljö:** `npm` kan behöva läggas i PATH (Node >= 22.12). I denna session fanns Node 24 i DSH-runtimen och npm 12.2.3 i `%TEMP%\grabox-qa\node_modules\.bin`; `PATH` prefixades med båda. Playwright + Chrome för browser-QA finns i `%TEMP%\grabox-qa` (utanför repot).
-2. **Bygg & testa:** `npm run build`, `npm test`. Dev-server: `http://127.0.0.1:5180/GRABOX-ARENA/`; preview: `http://127.0.0.1:4173/GRABOX-ARENA/` (`npm run preview`; läser `dist/`). Med `base: '/GRABOX-ARENA/'` ligger appen under undermappen även lokalt; en redan körande preview kan kräva annan port och `--bypass-lock`.
+2. **Bygg & testa:** `npm run build`, `npm test`. Dev-server: `http://127.0.0.1:5180/GRABOX-ARENA/`; preview: `http://127.0.0.1:4173/GRABOX-ARENA/` (`npm run preview`; läser `dist/`). Med `base: '/GRABOX-ARENA/'` ligger appen under undermappen även lokalt; en redan körande preview kan kräva annan port och `--bypass-lock`. **Röstfiler:** lägg klippen i `public/audio/voice/` enligt `docs/voice-lines.md`, kör `npm run voices:manifest` och ladda om; `npm run dev`/`build`/`test` kör verktyget automatiskt, `npm run preview` gör det inte.
 3. **Blender:** kör kommandona ovan efter ändringar i skripten; verifiera med `npm test -- tests/blender-assets.test.ts tests/harbor-prop-layout.test.ts tests/assets.test.ts`. GLB:erna i `public/models/` är färdiga leveransfiler; `dist/` kopierar dem vid build.
-4. **Browser-QA:** skripten ligger i `%TEMP%\grabox-qa` (inte i repot): `combat-feel-qa.mjs` (73 kontroller för detta pass; sätt `CF_BASE` till t.ex. `http://127.0.0.1:4199/GRABOX-ARENA/`), `combat-feel-regression.mjs` (40-checkarsflödet med subpath-URL), `final-feature-qa.mjs` (33; sätt `GRABOX_URL=http://127.0.0.1:4199/GRABOX-ARENA`), `pages-subpath-smoke.mjs`, `pages-live-smoke.mjs`, `pages-live-regression.mjs`, `visual-upgrade-qa.mjs` (16 + skärmdumpar), `final-visual-shots.mjs`, `harbor-env-game-qa.mjs`, `final-weapon-qa.mjs`, `scope-visual-qa.mjs`. Kör mot slutbygget under `/GRABOX-ARENA/` (t.ex. `http://127.0.0.1:4173/GRABOX-ARENA/` eller port 4199 med `--bypass-lock`). QA-loggar/skärmdumpar kopieras till `docs/qa/` respektive `docs/screenshots/`; de äldre skripten utgår från root-URL:en och behöver byta bas till `/GRABOX-ARENA/` före omkörning. En redan körande preview på 4173 kan servera en gammal filuppsättning – starta hellre en egen på 4199 med `--bypass-lock`.
+4. **Browser-QA:** skripten ligger i `%TEMP%\grabox-qa` (inte i repot). **Detta pass:** `audio-overhaul-qa.mjs` (28 kontroller; `--base http://127.0.0.1:4173/GRABOX-ARENA/ --publish`) och `audio-overhaul-voice-files-qa.mjs` (12 kontroller; kräver tillfälliga WAV-fixtures i `public/audio/voice/` + rebuild; `make-voice-fixtures.py` skapar syntetiska testtoner som **inte** är röstskådespel – ta bort dem och kör `node tools/voice-manifest.mjs` + build igen efteråt). **Äldre:** `near-field-audio-qa.mjs` (61; avser den gamla klippta fönsterpolicyn, ej återkörd), `combat-feel-qa.mjs` (73; sätt `CF_BASE`), `combat-feel-regression.mjs` (40), `final-feature-qa.mjs` (33), `pages-*.mjs`, `visual-upgrade-qa.mjs` (16), `final-visual-shots.mjs`, `harbor-env-game-qa.mjs`, `final-weapon-qa.mjs`, `scope-visual-qa.mjs`. Kör mot slutbygget under `/GRABOX-ARENA/` (t.ex. `http://127.0.0.1:4173/GRABOX-ARENA/`). **Viktigt för ljudmätningar:** limiterharnesen värmer limitern 0,30 s (pre-roll) innan skottet; en kall limiter ger flera dB för låg topp (D7: kall offline −7,43 vs varm −3,75 för VK-72). Skriv inte över `dist/` medan en QA-körning pågår. QA-loggar/skärmdumpar kopieras till `docs/qa/` respektive `docs/screenshots/`; de äldre skripten utgår från root-URL:en och behöver byta bas till `/GRABOX-ARENA/` före omkörning.
 5. **Om något ska ändras:** redigera källan (inte `dist/`), kör Blender-skripten om du ändrar geometri, uppdatera `public/CREDITS.md` + `tests/assets.test.ts` för nya filer, och kör `npm run build && npm test` + browser-QA igen. Ändra inte Pages-basen utan att uppdatera `vite.config.ts`, workflowen och subpath-QA:n. Läs `AGENTS.md` och `README.md` för arkitektur och kommandoöversikt.

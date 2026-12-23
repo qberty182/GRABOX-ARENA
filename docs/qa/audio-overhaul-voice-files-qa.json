@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "base": "http://127.0.0.1:4174/GRABOX-ARENA/",
+    "chrome": "159.0.8154.113",
+    "completedAt": "2026-12-23T21:07:59.255Z",
+    "note": "QA-only temporary WAV fixtures; removed before final build."
+  },
+  "summary": {
+    "pass": 12,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "name": "före start: tomt manifest/inga laddade röstfiler ännu",
+      "pass": true,
+      "detail": {
+        "prepared": false,
+        "available": [],
+        "manifest": "idle"
+      }
+    },
+    {
+      "id": "V2",
+      "name": "alla nio röstfiler är dekodade och listade (available/manifest/lines)",
+      "pass": true,
+      "detail": {
+        "available": [
+          "match-start",
+          "lead-taken",
+          "lead-lost",
+          "killstreak-3",
+          "killstreak-5",
+          "final-60",
+          "low-ammo",
+          "victory",
+          "defeat"
+        ],
+        "manifest": "ready",
+        "lines": {
+          "match-start": "ready",
+          "lead-taken": "ready",
+          "lead-lost": "ready",
+          "killstreak-3": "ready",
+          "killstreak-5": "ready",
+          "final-60": "ready",
+          "low-ammo": "ready",
+          "victory": "ready",
+          "defeat": "ready"
+        }
+      }
+    },
+    {
+      "id": "V3",
+      "name": "match-start spelar från riktig ljudfil (0,72 s) – inte radio-fallback",
+      "pass": true,
+      "detail": {
+        "played": [
+          "match-start"
+        ],
+        "current": "match-start"
+      }
+    },
+    {
+      "id": "V4",
+      "name": "en AudioBufferSource med match-start-filen (0,72 s) startades (riktig fil, inte bara radio)",
+      "pass": true,
+      "detail": {
+        "starts": [
+          {
+            "dur": 3.2,
+            "when": null,
+            "offset": null
+          },
+          {
+            "dur": 4.0999791666666665,
+            "when": null,
+            "offset": null
+          },
+          {
+            "dur": 2,
+            "when": 0.054000000000000006,
+            "offset": 0.9199980123480216
+          },
+          {
+            "dur": 0.72,
+            "when": 0.22133333333333333,
+            "offset": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "V5",
+      "name": "köordning utan överlapp: match-start → final-60 → low-ammo",
+      "pass": true,
+      "detail": {
+        "played": [
+          "match-start",
+          "final-60",
+          "low-ammo"
+        ],
+        "state": "idle",
+        "current": null
+      }
+    },
+    {
+      "id": "V6",
+      "name": "duckningen aktiveras och släpps för varje replik (0,72 ↔ 1,0)",
+      "pass": true,
+      "detail": {
+        "duckOn": 3,
+        "duckOff": 3,
+        "ducked": false
+      }
+    },
+    {
+      "id": "V7",
+      "name": "manifest + alla nio röstfiler hämtas med HTTP 200; inga 404:or",
+      "pass": true,
+      "detail": {
+        "voice": [
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/manifest.json",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/match-start.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/lead-taken.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/lead-lost.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/killstreak-3.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/killstreak-5.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/final-60.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/low-ammo.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/victory.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/defeat.wav"
+        ],
+        "voiceBad": [],
+        "failed": []
+      }
+    },
+    {
+      "id": "V8",
+      "name": "limiterutgången klipper inte med riktiga röstfiler + skott (0 klippta samples)",
+      "pass": true,
+      "detail": {
+        "blocks": 74,
+        "peak": 0.8048754334449768,
+        "clipped": 0
+      }
+    },
+    {
+      "id": "V9",
+      "name": "0 konsol-/pageerror i första sessionen",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "V10",
+      "name": "matchslut spelar victory/defeat från riktig fil även efter ended",
+      "pass": true,
+      "detail": {
+        "endCue": "victory",
+        "played": [
+          "match-start",
+          "victory"
+        ],
+        "available": [
+          "match-start",
+          "lead-taken",
+          "lead-lost",
+          "killstreak-3",
+          "killstreak-5",
+          "final-60",
+          "low-ammo",
+          "victory",
+          "defeat"
+        ],
+        "phase": "ended",
+        "state": "playing"
+      }
+    },
+    {
+      "id": "V11",
+      "name": "slutrepliken är en 0,78 s-ljudbuffer på announcer-kanalen",
+      "pass": true,
+      "detail": {
+        "starts": [
+          3.2,
+          4.0999791666666665,
+          2,
+          0.72,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          3.8922291666666666,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.705,
+          0.78,
+          2
+        ],
+        "voices": [
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/weapons/carbine-shot.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/weapons/smg-shot.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/weapons/marksman-shot.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/reload/carbine-reload.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/reload/smg-reload.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/reload/marksman-reload.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/reload/reload-end.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/weapons/empty-click.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/feedback/hitmarker.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/feedback/kill-confirm.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-01.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-02.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-03.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-04.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-05.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-01.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-02.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-03.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-04.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-05.ogg",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-01.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-02.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-03.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-04.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-05.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/ambient/gull-01.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/ambient/gull-02.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/ambient/gull-03.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/ambient/gull-04.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/manifest.json",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/match-start.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/lead-taken.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/lead-lost.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/killstreak-3.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/killstreak-5.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/final-60.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/low-ammo.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/victory.wav",
+          "http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/defeat.wav"
+        ]
+      }
+    },
+    {
+      "id": "V12",
+      "name": "0 konsol-/pageerror/HTTP≥400 i slutsessionen",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "failed": []
+      }
+    }
+  ],
+  "log": [
+    "PASS V1 före start: tomt manifest/inga laddade röstfiler ännu :: {\"prepared\":false,\"available\":[],\"manifest\":\"idle\"}",
+    "PASS V2 alla nio röstfiler är dekodade och listade (available/manifest/lines) :: {\"available\":[\"match-start\",\"lead-taken\",\"lead-lost\",\"killstreak-3\",\"killstreak-5\",\"final-60\",\"low-ammo\",\"victory\",\"defeat\"],\"manifest\":\"ready\",\"lines\":{\"match-start\":\"ready\",\"lead-taken\":\"ready\",\"lead-lost\":\"ready\",\"killstreak-3\":\"ready\",\"killstreak-5\":\"ready\",\"final-60\":\"ready\",\"low-ammo\":\"ready\",\"victory\":\"ready\",\"defeat\":\"ready\"}}",
+    "PASS V3 match-start spelar från riktig ljudfil (0,72 s) – inte radio-fallback :: {\"played\":[\"match-start\"],\"current\":\"match-start\"}",
+    "PASS V4 en AudioBufferSource med match-start-filen (0,72 s) startades (riktig fil, inte bara radio) :: {\"starts\":[{\"dur\":3.2,\"when\":null,\"offset\":null},{\"dur\":4.0999791666666665,\"when\":null,\"offset\":null},{\"dur\":2,\"when\":0.054000000000000006,\"offset\":0.9199980123480216},{\"dur\":0.72,\"when\":0.22133333333333333,\"offset\":null}]}",
+    "PASS V5 köordning utan överlapp: match-start → final-60 → low-ammo :: {\"played\":[\"match-start\",\"final-60\",\"low-ammo\"],\"state\":\"idle\",\"current\":null}",
+    "PASS V6 duckningen aktiveras och släpps för varje replik (0,72 ↔ 1,0) :: {\"duckOn\":3,\"duckOff\":3,\"ducked\":false}",
+    "PASS V7 manifest + alla nio röstfiler hämtas med HTTP 200; inga 404:or :: {\"voice\":[\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/manifest.json\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/match-start.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/lead-taken.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/lead-lost.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/killstreak-3.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/killstreak-5.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/final-60.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/low-ammo.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/victory.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/defeat.wav\"],\"voiceBad\":[],\"failed\":[]}",
+    "PASS V8 limiterutgången klipper inte med riktiga röstfiler + skott (0 klippta samples) :: {\"blocks\":74,\"peak\":0.8048754334449768,\"clipped\":0}",
+    "PASS V9 0 konsol-/pageerror i första sessionen :: []",
+    "INFO session 1 summary :: {\"started\":{\"played\":[\"match-start\"],\"available\":[\"match-start\",\"lead-taken\",\"lead-lost\",\"killstreak-3\",\"killstreak-5\",\"final-60\",\"low-ammo\",\"victory\",\"defeat\"]},\"after\":{\"played\":[\"match-start\",\"final-60\",\"low-ammo\"],\"state\":\"idle\"},\"limiter\":{\"blocks\":74,\"peak\":0.8048754334449768,\"clipped\":0},\"targets\":[{\"v\":0.78,\"tau\":0.04},{\"v\":0.06,\"tau\":0.3},{\"v\":0.72,\"tau\":0.045},{\"v\":1,\"tau\":0.14},{\"v\":0.72,\"tau\":0.045},{\"v\":1,\"tau\":0.14},{\"v\":0.72,\"tau\":0.045},{\"v\":1,\"tau\":0.14}]}",
+    "PASS V10 matchslut spelar victory/defeat från riktig fil även efter ended :: {\"endCue\":\"victory\",\"played\":[\"match-start\",\"victory\"],\"available\":[\"match-start\",\"lead-taken\",\"lead-lost\",\"killstreak-3\",\"killstreak-5\",\"final-60\",\"low-ammo\",\"victory\",\"defeat\"],\"phase\":\"ended\",\"state\":\"playing\"}",
+    "PASS V11 slutrepliken är en 0,78 s-ljudbuffer på announcer-kanalen :: {\"starts\":[3.2,4.0999791666666665,2,0.72,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,3.8922291666666666,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.705,0.78,2],\"voices\":[\"http://127.0.0.1:4174/GRABOX-ARENA/audio/weapons/carbine-shot.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/weapons/smg-shot.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/weapons/marksman-shot.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/reload/carbine-reload.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/reload/smg-reload.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/reload/marksman-reload.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/reload/reload-end.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/weapons/empty-click.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/feedback/hitmarker.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/feedback/kill-confirm.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-01.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-02.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-03.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-04.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/concrete-05.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-01.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-02.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-03.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-04.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/wood-05.ogg\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-01.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-02.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-03.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-04.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/footsteps/metal-05.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/ambient/gull-01.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/ambient/gull-02.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/ambient/gull-03.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/ambient/gull-04.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/manifest.json\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/match-start.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/lead-taken.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/lead-lost.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/killstreak-3.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/killstreak-5.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/final-60.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/low-ammo.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/victory.wav\",\"http://127.0.0.1:4174/GRABOX-ARENA/audio/voice/defeat.wav\"]}",
+    "PASS V12 0 konsol-/pageerror/HTTP≥400 i slutsessionen :: {\"errors\":[],\"failed\":[]}",
+    "INFO session 2 end :: {\"endCue\":\"victory\",\"played\":[\"match-start\",\"victory\"],\"available\":[\"match-start\",\"lead-taken\",\"lead-lost\",\"killstreak-3\",\"killstreak-5\",\"final-60\",\"low-ammo\",\"victory\",\"defeat\"]}",
+    "SUMMARY 12 PASS / 0 FAIL"
+  ]
+}

@@ -2,11 +2,12 @@
 
 GRÅBOX använder riktiga, fritt nedladdade tillgångar i `public/models/`,
 `public/audio/` och `public/textures/`, plus en serie originalmodeller som
-genereras i Blender för projektet. **Alla filer nedan är CC0 1.0 Universal**
+genereras i Blender för projektet. **Alla CC0-filer nedan är CC0 1.0 Universal**
 (public domain dedication, https://creativecommons.org/publicdomain/zero/1.0/) –
 inga attributioner krävs, men upphovspersonerna listas här för spårbarhet och
-tack. Alla nedladdningar lyckades; ingen källa blockerades och ingen modell,
-textur eller ljudfil behövde ersättas med egna primitiver/syntes i huvudflödet.
+tack. **Undantag:** nio engelska announcer-röster och nio torra vapen-SFX är
+genererade med ElevenLabs (2026-12-23) och är **inte CC0**; de listas separat i
+avsnitt 2 med källa, röst/modell och användningsvillkor.
 Syntetiska WebAudio-röster finns bara kvar som tyst fallback om en fil inte kan
 laddas.
 
@@ -86,11 +87,46 @@ mantel-/slutstyckescykler använder huvudvyn den ledade modulära riggen i
 dokumenterade CC0-tillgångar/reserv och kan bytas in igen om en framtida källa
 har animerbara delar.
 
-## 2. Ljudeffekter — `public/audio/` (29 filer, CC0 1.0)
+## 2. Ljudeffekter — `public/audio/` (35 laddade filer: 26 CC0 + 9 ElevenLabs; plus 9 röster)
 
-### Vapenskott — ”Gunshot Sounds” av **Tabasco**
+`sample-bank.ts` laddar 35 filer: 26 CC0-ljud och nio ElevenLabs-genererade
+vapenskott. Dessutom finns nio ElevenLabs-röster i `public/audio/voice/`.
+ElevenLabs-filerna är AI-genererade och omfattas **inte** av CC0-förklaringen;
+de krediteras i slutet av detta avsnitt. Fullständig spårbarhet och bearbetning:
+[`../docs/credits-audio.md`](../docs/credits-audio.md).
 
-Källa: https://opengameart.org/content/gunshot-sounds (filen `sounds.zip`) · CC0 1.0
+### Vapenskott — aktiva: ElevenLabs-tagningar (ej CC0)
+
+Nio torra WAV-filer, tre per vapen, genererade 2026-12-23 med ElevenLabs Sound
+Effects (`eleven_text_to_sound_v3`, `wav_44100`). **Upphovsperson/källa:**
+ElevenLabs (https://elevenlabs.io), genererade på användarens konto via
+`tools/fetch-elevenlabs.mjs`. **Licens/användningsrätt:** AI-genererat, inte CC0;
+följer ElevenLabs villkor för kontots plan (gratisplan vid genereringen).
+Promptar: `tools/elevenlabs-spec.mjs`; mätvärden:
+`docs/qa/elevenlabs-pack-generation.json`.
+
+| Lokal fil | Vapen | Bearbetning |
+| --- | --- | --- |
+| `audio/weapons/carbine-dry-01.wav` | VK-72 Karbin | trim till attack, RMS −16,2 dBFS, topp 0,919, 0,50 s |
+| `audio/weapons/carbine-dry-02.wav` | VK-72 Karbin | trim till attack, RMS −16,2 dBFS, topp 0,920, 0,84 s |
+| `audio/weapons/carbine-dry-03.wav` | VK-72 Karbin | trim till attack, RMS −16,5 dBFS, topp 0,920, 0,67 s |
+| `audio/weapons/smg-dry-01.wav` | M9 Vessla | trim till attack, RMS −14,1 dBFS, topp 0,909, 0,53 s |
+| `audio/weapons/smg-dry-02.wav` | M9 Vessla | trim till attack, RMS −15,3 dBFS, topp 0,920, 0,37 s |
+| `audio/weapons/smg-dry-03.wav` | M9 Vessla | trim till attack, RMS −14,6 dBFS, topp 0,920, 0,74 s |
+| `audio/weapons/marksman-dry-01.wav` | RX-7 Marksman | trim till attack, RMS −15,1 dBFS, topp 0,940, 0,66 s |
+| `audio/weapons/marksman-dry-02.wav` | RX-7 Marksman | trim till attack, RMS −15,6 dBFS, topp 0,940, 1,04 s |
+| `audio/weapons/marksman-dry-03.wav` | RX-7 Marksman | trim till attack, RMS −15,2 dBFS, topp 0,940, 0,74 s |
+
+**Bearbetning:** `tools/elevenlabs-wav.mjs` trimmar tystnad, RMS-matchar med mjuk
+peak-limiter, 0,5 ms in-/20 ms ut-fade och skriver 44,1 kHz stereo PCM16.
+Spelarens skott är torra från attack till slut; botar behåller full fil med
+lowpass och reverb. Detaljer i `docs/credits-audio.md`.
+
+### CC0-reserv — ”Gunshot Sounds” av **Tabasco** (laddas inte)
+
+Källa: https://opengameart.org/content/gunshot-sounds (filen `sounds.zip`) · CC0 1.0.
+Filerna ligger kvar oförändrade i `public/audio/weapons/` som dokumenterad reserv;
+`SHOT_SOURCES` pekar på ElevenLabs-tagningarna ovan och `SampleBank` hämtar dem inte.
 
 | Lokal fil | Original | Bearbetning |
 | --- | --- | --- |
@@ -139,13 +175,50 @@ konverterade 24→16-bit PCM, normaliserade till 0,78 och fade:ade.
 omdöpta. De spelas glest (en mås var 6–15:e sekund, ibland med ett kort svar)
 och lågt ovanpå vind-/havsbädden via `src/audio/ambient-gulls.ts`.
 
-**Uppspelning:** `src/audio/sample-bank.ts` hämtar alla 29 filer asynkront.
+**Uppspelning:** `src/audio/sample-bank.ts` hämtar alla 35 filer asynkront.
 Först efter CTA-klicket (Spela/Spela igen) skapas AudioContext och filerna
 dekodas. Skott, omladdningar, tomklick, hitmarker, kill-confirm, fotsteg och
 måsar spelas från proven med distansdämpning, slumpad
-tonhöjd/nivå och samma reverb/master/limiter som tidigare. Syntetiska röster
-används endast som fallback samt för hopp/landning, skada/död, respawn,
+tonhöjds-/nivåvariation och samma reverb/master/limiter som tidigare. Spelarens
+egna VK-72/M9/RX-7-skott använder de tre torra ElevenLabs-tagningarna per vapen
+(en väljs slumpmässigt): hela den trimmade filen från attacken (`'dry'`,
+`leadIn: 0`) med mjuka 1,5/50 ms-fades, plus syntetiska Web Audio-attack-/
+mekaniklager och en subtil hip↔ADS-EQ. Fientliga skott behåller hela filen med
+lowpass och reverb. Taktiska röst-callouts är nio engelska MP3:er i
+`public/audio/voice/` (manifest + `docs/voice-lines.md`); saknas en fil blir
+spelet tyst (`fallback: 'silent'`) och inga saknade filer efterfrågas.
+Bearbetningen beskrivs i `docs/credits-audio.md`. Syntetiska röster används
+endast som fallback samt för hopp/landning, skada/död, respawn,
 start-/slutfanfarer och vapenbyte.
+
+### Taktiska röst-callouts — `public/audio/voice/` (9 MP3, ElevenLabs, ej CC0)
+
+Genererade 2026-12-23 med ElevenLabs Text-to-Speech (`eleven_multilingual_v2`,
+`mp3_44100_128`), upphovsperson/källa: **ElevenLabs** (https://elevenlabs.io),
+genererade på användarens konto. **Licens/användningsrätt:** AI-genererat, inte
+CC0; följer ElevenLabs villkor för kontots plan (gratisplan vid genereringen).
+Begärd röst: Jacob L. – Military & Tactical Commander
+(`qQ6yw8h6WDUGtFoZPHRq`, Voice Library). Kontots gratisplan får `402
+paid_plan_required` för Voice Library-röster via API, så filerna är genererade
+med premade-fallbacken Adam – Dominant, Firm (`pNInz6obpgDQGcFmaJgB`); kör
+`node tools/fetch-elevenlabs.mjs --only tts --force` efter uppgradering för att
+byta till den begärda rösten. Totalt 169 tecken över nio repliker. Se
+`docs/voice-lines.md` och `docs/qa/elevenlabs-pack-generation.json`.
+
+| Lokal fil | Engelsk replik |
+| --- | --- |
+| `audio/voice/match-start.mp3` | Team Deathmatch. Weapons free. |
+| `audio/voice/lead-taken.mp3` | Taking the lead. |
+| `audio/voice/lead-lost.mp3` | Enemy in the lead. |
+| `audio/voice/killstreak-3.mp3` | Three in a row. Keep it up. |
+| `audio/voice/killstreak-5.mp3` | Five in a row. Unstoppable. |
+| `audio/voice/final-60.mp3` | Sixty seconds left. |
+| `audio/voice/low-ammo.mp3` | Low ammo. Reload. |
+| `audio/voice/victory.mp3` | Victory. |
+| `audio/voice/defeat.mp3` | Defeat. |
+
+Manifestet `audio/voice/manifest.json` listar exakt de filer som finns; endast
+listade filer hämtas (inga 404:or). Saknas/oläsbar fil → tyst fallback i spelet.
 
 ## 3. Texturer — `public/textures/` (15 JPG, CC0 1.0)
 

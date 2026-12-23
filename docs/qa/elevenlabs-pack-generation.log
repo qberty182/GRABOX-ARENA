@@ -1,0 +1,37 @@
+ElevenLabs audio pack — GRÅBOX
+  TTS: 9 repliker, 169 tecken i paketet; 9 att generera (169 tecken).
+  SFX: 9 tagningar (3 per vapen); 9 att generera.
+
+Konto: free, API-tecken före: 333/10000
+
+TTS — röst qQ6yw8h6WDUGtFoZPHRq (begärd), modell eleven_multilingual_v2
+  → fortsätter med fallback-rösten pNInz6obpgDQGcFmaJgB
+  ! ElevenLabs avvisade rösten qQ6yw8h6WDUGtFoZPHRq med 402 paid_plan_required: Voice Library-röster kräver betalplan via API.
+  + match-start.mp3  30 tecken  32.3 kB
+  + lead-taken.mp3  16 tecken  19.2 kB
+  + lead-lost.mp3  18 tecken  21.3 kB
+  + killstreak-3.mp3  27 tecken  24.1 kB
+  + killstreak-5.mp3  27 tecken  46.2 kB
+  + final-60.mp3  19 tecken  24.9 kB
+  + low-ammo.mp3  17 tecken  27.0 kB
+  + victory.mp3  8 tecken  13.5 kB
+  + defeat.mp3  7 tecken  13.5 kB
+
+SFX — eleven_text_to_sound_v3, 9 tagningar, wav_44100
+  + carbine-dry-01.wav  0.50 s  topp 0.919  RMS -16.2 dBFS  85.9 kB  (källa 0.88 s, trim 0.000/0.381 s, gain +3.2 dB, limiter 0.9 %)
+  + carbine-dry-02.wav  0.84 s  topp 0.920  RMS -16.2 dBFS  144.7 kB  (källa 0.84 s, trim 0.000/0.000 s, gain +35.0 dB, limiter 0.8 %)
+  + carbine-dry-03.wav  0.67 s  topp 0.920  RMS -16.5 dBFS  115.8 kB  (källa 0.92 s, trim 0.000/0.248 s, gain +23.0 dB, limiter 0.8 %)
+  + smg-dry-01.wav  0.53 s  topp 0.909  RMS -14.1 dBFS  91.8 kB  (källa 0.72 s, trim 0.000/0.187 s, gain +16.2 dB, limiter 1.3 %)
+  + smg-dry-02.wav  0.37 s  topp 0.920  RMS -15.3 dBFS  64.5 kB  (källa 0.68 s, trim 0.000/0.306 s, gain +8.5 dB, limiter 2.1 %)
+  + smg-dry-03.wav  0.74 s  topp 0.920  RMS -14.6 dBFS  127.2 kB  (källa 0.80 s, trim 0.000/0.062 s, gain +28.8 dB, limiter 1.6 %)
+  + marksman-dry-01.wav  0.66 s  topp 0.940  RMS -15.1 dBFS  113.2 kB  (källa 1.20 s, trim 0.000/0.543 s, gain +5.3 dB, limiter 0.9 %)
+  + marksman-dry-02.wav  1.04 s  topp 0.940  RMS -15.6 dBFS  179.1 kB  (källa 1.08 s, trim 0.000/0.040 s, gain +12.2 dB, limiter 1.5 %)
+  + marksman-dry-03.wav  0.74 s  topp 0.940  RMS -15.2 dBFS  128.3 kB  (källa 1.28 s, trim 0.000/0.535 s, gain +4.5 dB, limiter 1.2 %)
+
+Röstmanifest: 9 filer (oförändrat).
+Total teckenåtgång (TTS, denna körning): 169 tecken (9 genererade repliker).
+TTS-paketet: 169 tecken över 9 repliker. SFX: 9 nya tagningar (debiteras per generering, inte per tecken).
+Kontots API-tecken: 333 → 333 av 10000 (ElevenLabs kan uppdatera räknaren fördröjt; TTS-tecknen ovan är körningens faktiska textmängd).
+Röst: BEGÄRD qQ6yw8h6WDUGtFoZPHRq kunde inte användas (402) — filerna är genererade med fallback pNInz6obpgDQGcFmaJgB.
+Kör om med --force efter uppgradering för att generera med den begärda rösten.
+Rapport: docs\qa\elevenlabs-pack-generation.json

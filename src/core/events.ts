@@ -48,6 +48,12 @@ export interface GameEventMap {
   // --- Vapen -----------------------------------------------------------------
   'weapon:fired': {
     weaponId: WeaponId;
+    /**
+     * 0 = hipfire, 1 = full ADS at the moment of the shot. Pure scalar data so
+     * the audio layer can blend a subtle presence/EQ difference without the
+     * simulation knowing anything about Web Audio.
+     */
+    adsProgress: number;
     ammoMag: number;
     magazineSize: number;
     viewKick: number;

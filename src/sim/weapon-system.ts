@@ -261,6 +261,7 @@ export class WeaponSystem {
     const viewKick = def.viewKick * (0.85 + this.rng() * 0.3);
     events.emit('weapon:fired', {
       weaponId: def.id,
+      adsProgress: this.adsT,
       ammoMag: current.mag,
       magazineSize: def.magazineSize,
       viewKick,

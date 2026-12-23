@@ -1,31 +1,105 @@
 import { assetUrl } from '../core/asset-url';
 import { assetStatus } from '../core/asset-status';
 import { clamp, type VoiceBus } from './bus';
+import { sampleWindow } from './sample-window';
 
 /**
- * GRÅBOX — inspelade CC0-prover (se `public/CREDITS.md`).
+ * GRÅBOX — inspelade prover: CC0-ljud och ElevenLabs-genererade vapen-/röstfiler
+ * (se `public/CREDITS.md`).
  *
- * Filerna hämtas asynkront som ArrayBuffer direkt när sidan laddas (ingen
- * AudioContext skapas förrän spelaren klickar på Spela). Efter unlock dekodas
- * de med riggens AudioContext och spelas sedan via `bus` in i samma master-,
- * limiter- och reverbkedja som de syntetiska reservrösterna. `play()` returnerar
- * false om en provgrupp inte är laddad, så anroparen kan falla tillbaka på
- * motsvarande WebAudio-syntes utan avbrott.
+ * Filerna hämtas asynkront (ingen AudioContext förrän Spela), dekodas med
+ * riggens kontext och spelas via `bus` in i samma master/limiter som syntesreserven.
+ * `play()` returnerar false om gruppen saknas; `startAt`/`playFor`/`fadeIn`/`fadeOut`
+ * är frivilliga (närfältsrösten styr hel-/fönster; övriga anrop spelar hela filen).
  */
 
+/**
+ * ── SÅ BYTER DU VAPENLJUD (VK-72 Karbin, M9 Vessla, RX-7 Marksman) ──────────
+ * Allt som styr vilka filer spelarens närfältsröst använder bor i `SHOT_SOURCES`.
+ *   1. Lägg filen i `public/audio/weapons/` (dokumentera nya filer i CREDITS.md).
+ *   2. Ändra `files` (relativt `public/`). Flera tagningar = flera sökvägar; en
+ *      väljs slumpmässigt per skott. `.wav`, `.mp3` och `.ogg` avkodas av
+ *      `decodeAudioData` och räknas alla av 35-filinventeringen i tests/assets.test.ts.
+ *   3. Sätt `character`: 'close-mic'/'dry' → spelar från attacken till filens slut
+ *      med mjuka fades (≤ 2 ms in, ≤ 60 ms ut); attack, kropp och svans klipps
+ *      aldrig bort. Inbakad tystnad före attacken hoppas över med `leadIn` (s);
+ *      en ren direktinspelning behöver inget `leadIn`. 'roomy' → gamla
+ *      fönstertrimningen (startAt/playFor i near-field-profile.ts).
+ *   4. `peak` (valfritt 0..1) = filens uppmätta topp för peakbudgeten (utelämnad
+ *      = 0.94). Nivå, trim, EQ, lager och fades ligger kvar per vapen.
+ * ────────────────────────────────────────────────────────────────────────────
+ */
+export type ShotCharacter = 'dry' | 'close-mic' | 'roomy';
+export type ShotKey = 'shot:carbine' | 'shot:smg' | 'shot:marksman';
+
+export interface ShotSource {
+  /** Tagningar relativt `public/`; flera filer väljs slumpmässigt per skott. */
+  readonly files: readonly string[];
+  /** Hur källan spelas i närfält (se rutan ovan). */
+  readonly character: ShotCharacter;
+  /** Valfri inbakad tyst fördröjning före attacken (s); 0/utelämnad = från början.
+   * Endast dry/close-mic: startoffset blir `leadIn`, sedan spelas attack→slut. */
+  readonly leadIn?: number;
+  /** Topp-tak (0..1) för peakbudgeten; utelämnad → 0.94. Nya SFX-tagningar
+   * håller sig ≤ taket (0,909–0,940 mätt), gamla prov är peak-normaliserade. */
+  readonly peak?: number;
+}
+
+export const SHOT_SOURCES: Readonly<Record<ShotKey, ShotSource>> = {
+  // Tre torra ElevenLabs-tagningar per vapen (`tools/fetch-elevenlabs.mjs`,
+  // eleven_text_to_sound_v3, wav_44100). Toolen trimmar bort tystnad, RMS-matchar
+  // till -16/-14/-15 dBFS (samma som de gamla proven) med mjuk peak-limiter och
+  // låter varje fil börja vid attacken → `character: 'dry'`, `leadIn: 0`.
+  // Den tidigare Tabasco-CC0-tagningen ligger kvar i public/audio/weapons/ som
+  // dokumenterad reserv men laddas inte längre (se docs/credits-audio.md).
+  'shot:carbine': {
+    files: ['audio/weapons/carbine-dry-01.wav', 'audio/weapons/carbine-dry-02.wav', 'audio/weapons/carbine-dry-03.wav'],
+    character: 'dry', leadIn: 0, peak: 0.92,
+  },
+  'shot:smg': {
+    files: ['audio/weapons/smg-dry-01.wav', 'audio/weapons/smg-dry-02.wav', 'audio/weapons/smg-dry-03.wav'],
+    character: 'dry', leadIn: 0, peak: 0.92,
+  },
+  'shot:marksman': {
+    files: ['audio/weapons/marksman-dry-01.wav', 'audio/weapons/marksman-dry-02.wav', 'audio/weapons/marksman-dry-03.wav'],
+    character: 'dry', leadIn: 0, peak: 0.94,
+  },
+};
+
+/** 'carbine' | 'shot:carbine' | okänt → giltig skottnyckel (okänt → carbine). */
+export function shotKey(weaponId: string): ShotKey {
+  const id = weaponId.startsWith('shot:') ? weaponId.slice(5) : weaponId;
+  return id === 'smg' || id === 'marksman' ? `shot:${id}` : 'shot:carbine';
+}
+
+/** Shot-konfigurationen för ett vapen-id eller en provnyckel. */
+export function shotSource(weaponId: string): ShotSource {
+  return SHOT_SOURCES[shotKey(weaponId)];
+}
+
+/** Character för en provnyckel; undefined för grupper som inte är skott. */
+export function sampleCharacter(key: string): ShotCharacter | undefined {
+  return (SHOT_SOURCES as Readonly<Record<string, ShotSource | undefined>>)[key]?.character;
+}
+
 export interface SamplePlayOptions {
-  /** Extra nivåfaktor ovanpå gruppens kalibrerade grundnivå (1 = normal). */
+  /** Extra nivåfaktor ovanpå gruppens grundnivå (1 = normal). */
   gain?: number;
   /** Tonhöjdsfaktor (1 = original). */
   rate?: number;
-  /**
-   * Relative random spread (±) on the final playback rate; 0 disables it.
-   * Defaults to `DEFAULT_RATE_JITTER` (0.025) for the legacy feel. Combat
-   * channels pass 0 because they already carry a controlled detune in `rate`.
-   */
+  /** ± slumpmässig spridning på sluthastigheten; 0 = av. Default 0.025 (legacy);
+   * combat skickar 0 eftersom gatens detune redan ligger i `rate`. */
   rateJitter?: number;
   /** Om satt: sträck/komprimera provet så att det ryms inom `fitTo` sekunder. */
   fitTo?: number;
+  /** Källoffset i sekunder (0 = filens början). */
+  startAt?: number;
+  /** Källa i sekunder från `startAt`; utelämnad → till filens slut (hela filen). */
+  playFor?: number;
+  /** Utgångsklockans fade-in/fade-out i sekunder (0 = ingen); roomy-fönster och
+   * mjuka anti-klick-fades för hela close-mic-filer. */
+  fadeIn?: number;
+  fadeOut?: number;
   /** 0..1 distansdämpning: sänker diskanten för fientliga skott på håll. */
   muffle?: number;
   /** Reverbsändning relativt torrsignalen. */
@@ -34,9 +108,9 @@ export interface SamplePlayOptions {
 
 /** Filnamn relativt `public/`. Flera filer i en grupp väljs slumpmässigt. */
 export const SAMPLE_FILES: Readonly<Record<string, readonly string[]>> = {
-  'shot:carbine': ['audio/weapons/carbine-shot.wav'],
-  'shot:smg': ['audio/weapons/smg-shot.wav'],
-  'shot:marksman': ['audio/weapons/marksman-shot.wav'],
+  'shot:carbine': SHOT_SOURCES['shot:carbine'].files,
+  'shot:smg': SHOT_SOURCES['shot:smg'].files,
+  'shot:marksman': SHOT_SOURCES['shot:marksman'].files,
   'reload:carbine': ['audio/reload/carbine-reload.wav'],
   'reload:smg': ['audio/reload/smg-reload.wav'],
   'reload:marksman': ['audio/reload/marksman-reload.ogg'],
@@ -44,46 +118,20 @@ export const SAMPLE_FILES: Readonly<Record<string, readonly string[]>> = {
   empty: ['audio/weapons/empty-click.wav'],
   hit: ['audio/feedback/hitmarker.ogg'],
   kill: ['audio/feedback/kill-confirm.ogg'],
-  'step:concrete': [
-    'audio/footsteps/concrete-01.ogg',
-    'audio/footsteps/concrete-02.ogg',
-    'audio/footsteps/concrete-03.ogg',
-    'audio/footsteps/concrete-04.ogg',
-    'audio/footsteps/concrete-05.ogg',
-  ],
-  'step:dark': [
-    'audio/footsteps/wood-01.ogg',
-    'audio/footsteps/wood-02.ogg',
-    'audio/footsteps/wood-03.ogg',
-    'audio/footsteps/wood-04.ogg',
-    'audio/footsteps/wood-05.ogg',
-  ],
-  'step:metal': [
-    'audio/footsteps/metal-01.wav',
-    'audio/footsteps/metal-02.wav',
-    'audio/footsteps/metal-03.wav',
-    'audio/footsteps/metal-04.wav',
-    'audio/footsteps/metal-05.wav',
-  ],
-  'step:grate': [
-    'audio/footsteps/metal-01.wav',
-    'audio/footsteps/metal-02.wav',
-    'audio/footsteps/metal-03.wav',
-    'audio/footsteps/metal-04.wav',
-    'audio/footsteps/metal-05.wav',
-  ],
-  // Fjärran fiskmåsar över hamnen (Rango Mango, CC0). Spelas sällan och lågt
-  // ovanpå vind-/havsbädden; gruppen laddas och dekodas som alla andra prov.
+  'step:concrete': ['audio/footsteps/concrete-01.ogg', 'audio/footsteps/concrete-02.ogg', 'audio/footsteps/concrete-03.ogg', 'audio/footsteps/concrete-04.ogg', 'audio/footsteps/concrete-05.ogg'],
+  'step:dark': ['audio/footsteps/wood-01.ogg', 'audio/footsteps/wood-02.ogg', 'audio/footsteps/wood-03.ogg', 'audio/footsteps/wood-04.ogg', 'audio/footsteps/wood-05.ogg'],
+  'step:metal': ['audio/footsteps/metal-01.wav', 'audio/footsteps/metal-02.wav', 'audio/footsteps/metal-03.wav', 'audio/footsteps/metal-04.wav', 'audio/footsteps/metal-05.wav'],
+  'step:grate': ['audio/footsteps/metal-01.wav', 'audio/footsteps/metal-02.wav', 'audio/footsteps/metal-03.wav', 'audio/footsteps/metal-04.wav', 'audio/footsteps/metal-05.wav'],
+  // Fjärran fiskmåsar över hamnen (Rango Mango, CC0); sällan och lågt ovanpå vind-/havsbädden.
   'ambient:gull': [
-    'audio/ambient/gull-01.wav',
-    'audio/ambient/gull-02.wav',
-    'audio/ambient/gull-03.wav',
-    'audio/ambient/gull-04.wav',
+    'audio/ambient/gull-01.wav', 'audio/ambient/gull-02.wav', 'audio/ambient/gull-03.wav', 'audio/ambient/gull-04.wav',
   ],
 };
 
-/** Kalibrerad grundnivå per grupp (proven är peak-normaliserade till ~0,9). */
-const LEVELS: Readonly<Record<string, number>> = {
+/** Kalibrerad grundnivå per grupp. De nya skottagningarna är RMS-matchade till
+ * samma nivå som de gamla proven (topp ≤ 0,92/0,94); övriga prov är peak-
+ * normaliserade till ~0,9. */
+export const SAMPLE_LEVELS: Readonly<Record<string, number>> = {
   'shot:carbine': 0.78,
   'shot:smg': 0.7,
   'shot:marksman': 0.86,
@@ -92,7 +140,9 @@ const LEVELS: Readonly<Record<string, number>> = {
   'reload:marksman': 0.7,
   'reload-end': 0.68,
   empty: 0.82,
-  hit: 0.72,
+  // ×2,78 (+8,87 dB): hit-sampeln ska tränga igenom den torra attacken. Fallbacken
+  // i `CombatAudio.hit` skalas med samma faktor (2,78); ljudet i sig är oförändrat.
+  hit: 2,
   kill: 0.82,
   'step:concrete': 0.58,
   'step:dark': 0.56,
@@ -101,17 +151,21 @@ const LEVELS: Readonly<Record<string, number>> = {
   'ambient:gull': 0.34,
 };
 
+const DEFAULT_SHOT_PEAK = 0.94;
+
+/** Topp-tak i skottproven (SHOT_SOURCES.peak; för gainbudget och tester). */
+export const SAMPLE_PEAKS: Readonly<Record<string, number>> = {
+  'shot:carbine': SHOT_SOURCES['shot:carbine'].peak ?? DEFAULT_SHOT_PEAK,
+  'shot:smg': SHOT_SOURCES['shot:smg'].peak ?? DEFAULT_SHOT_PEAK,
+  'shot:marksman': SHOT_SOURCES['shot:marksman'].peak ?? DEFAULT_SHOT_PEAK,
+};
 const ALL_FILES: readonly string[] = [...new Set(Object.values(SAMPLE_FILES).flat())];
 
 /** Legacy random rate spread for ordinary callers (footsteps, gulls, reloads). */
 export const DEFAULT_RATE_JITTER = 0.025;
 
-/**
- * Final playback-rate factor for one sample: an explicit `rate`, an optional
- * `fitTo` stretch, and a random spread of ±`rateJitter` around it. `roll` is
- * one 0..1 RNG sample (non-finite → 0.5, i.e. no shift). Combat channels pass
- * `rateJitter: 0` so the gate's rate is applied exactly once.
- */
+/** Final playback rate: explicit `rate`, optional `fitTo` stretch and a ±
+ * `rateJitter` spread around `roll` (0..1). Combat passes `rateJitter: 0`. */
 export function sampleRate(bufferDuration: number, options: SamplePlayOptions, roll: number): number {
   let rate = Number.isFinite(options.rate) ? (options.rate ?? 1) : 1;
   if (options.fitTo !== undefined && options.fitTo > 0.1 && bufferDuration > 0.05) {
@@ -146,28 +200,18 @@ export class SampleBank {
   private async fetchRaw(file: string): Promise<ArrayBuffer | null> {
     try {
       const response = await fetch(assetUrl(file), { credentials: 'same-origin' });
-      if (!response.ok) {
-        this.failedFiles.push(file);
-        return null;
-      }
-      return await response.arrayBuffer();
-    } catch {
-      this.failedFiles.push(file);
-      return null;
-    }
+      if (response.ok) return await response.arrayBuffer();
+    } catch { /* fall through to the failure path */ }
+    this.failedFiles.push(file);
+    return null;
   }
 
-  /**
-   * Börja dekoda när riggen har en levande AudioContext (först efter CTA-klicket).
-   * Idempotent; om ett tidigare försök misslyckades (t.ex. stängd kontext) görs
-   * ett nytt försök nästa gång metoden anropas.
-   */
+  /** Börja dekoda när riggen har en levande AudioContext (efter CTA-klicket).
+   * Idempotent; misslyckat försök (t.ex. stängd kontext) försöker igen nästa gång. */
   prepare(ctx: AudioContext): void {
     if (this.disposed || this.decoding || this.buffers.size > 0) return;
     this.decoding = true;
-    void this.decodeAll(ctx).finally(() => {
-      this.decoding = false;
-    });
+    void this.decodeAll(ctx).finally(() => { this.decoding = false; });
   }
 
   private async decodeAll(ctx: AudioContext): Promise<void> {
@@ -178,15 +222,9 @@ export class SampleBank {
       const list: AudioBuffer[] = [];
       for (const file of files) {
         const cached = decodedFiles.get(file);
-        if (cached) {
-          list.push(cached);
-          continue;
-        }
+        if (cached) { list.push(cached); continue; }
         const raw = await this.raw.get(file);
-        if (!raw) {
-          failedNow += 1;
-          continue;
-        }
+        if (!raw) { failedNow += 1; continue; }
         try {
           // decodeAudioData detachar argumentet: skicka en kopia så råbufferten kan återanvändas.
           const buffer = await ctx.decodeAudioData(raw.slice(0));
@@ -203,9 +241,7 @@ export class SampleBank {
       this.decoded = decodedNow;
       if (failedNow > 0 && this.failedFiles.length === 0) this.failedFiles.push('decode-fel');
     }
-    for (const key of Object.keys(SAMPLE_FILES)) {
-      assetStatus.set(`audio:${key}`, this.buffers.has(key) ? 'ready' : 'failed');
-    }
+    for (const key of Object.keys(SAMPLE_FILES)) assetStatus.set(`audio:${key}`, this.buffers.has(key) ? 'ready' : 'failed');
   }
 
   has(key: string): boolean {
@@ -219,11 +255,15 @@ export class SampleBank {
     if (!list || list.length === 0) return false;
     const ctx = bus.ctx;
     try {
+      // Flera tagningar: välj en slumpmässigt. Utelämnad/NaN playFor = hela filen.
       const buffer = list[Math.min(list.length - 1, Math.floor(Math.random() * list.length))];
       if (!buffer) return false;
+      const clip = sampleWindow(buffer.duration, options);
+      if (!(clip.duration > 0)) return false;
       const source = ctx.createBufferSource();
       source.buffer = buffer;
-      source.playbackRate.value = sampleRate(buffer.duration, options, Math.random());
+      const rate = sampleRate(buffer.duration, options, Math.random());
+      source.playbackRate.value = rate;
       const muffle = clamp(options.muffle ?? 0, 0, 0.85);
       let tail: AudioNode = source;
       if (muffle > 0.01) {
@@ -234,9 +274,25 @@ export class SampleBank {
         tail.connect(filter);
         tail = filter;
       }
-      const level = clamp((options.gain ?? 1) * (LEVELS[key] ?? 0.7), 0, 3);
+      const level = clamp((options.gain ?? 1) * (SAMPLE_LEVELS[key] ?? 0.7), 0, 3);
       const gain = ctx.createGain();
-      gain.gain.value = level;
+      const startAt = ctx.currentTime + 0.002;
+      const outDuration = clip.duration / Math.max(0.65, rate);
+      if (clip.fadeIn > 0 || clip.fadeOut > 0) {
+        // Real envelope: soft fade-in against a click (full files too), then a
+        // linear fade-out to zero so a cut/full tail never snaps shut.
+        const fadeIn = Math.min(clip.fadeIn, outDuration);
+        const fadeOut = Math.min(clip.fadeOut, outDuration);
+        gain.gain.setValueAtTime(fadeIn > 0 ? 0 : level, startAt);
+        if (fadeIn > 0) gain.gain.linearRampToValueAtTime(level, startAt + fadeIn);
+        if (fadeOut > 0) {
+          const fadeStart = Math.max(startAt + fadeIn, startAt + outDuration - fadeOut);
+          gain.gain.setValueAtTime(level, fadeStart);
+          gain.gain.linearRampToValueAtTime(0, startAt + outDuration);
+        }
+      } else {
+        gain.gain.value = level;
+      }
       tail.connect(gain);
       gain.connect(bus.master);
       const wet = clamp(options.wet ?? 0.35, 0, 3);
@@ -246,7 +302,7 @@ export class SampleBank {
         gain.connect(send);
         send.connect(bus.reverb);
       }
-      source.start(ctx.currentTime + 0.002);
+      source.start(startAt, clip.offset, clip.duration);
       return true;
     } catch {
       return false;

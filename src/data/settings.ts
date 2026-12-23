@@ -1,7 +1,7 @@
 import { PLAYER } from './config';
 
 /**
- * Spelarinställningar: mus-känslighet per sikte och riktmedelsfärg.
+ * Spelarinställningar: mus-känslighet per sikte, röstvolym och riktmedelsfärg.
  * Ren data (inga DOM-/lagringsberoenden) så både UI, input och tester kan läsa den.
  */
 
@@ -14,10 +14,16 @@ export interface GameSettings {
   adsSensitivity: number;
   /** Extra faktor för RX-7:s kikarsikte i ADS; 1.0 ändrar inget. */
   scopeMultiplier: number;
+  /** Röst-/Announcer-volym 0..1. 0 är ett giltigt värde och betyder Av. */
+  announcerVolume: number;
   reticleColor: ReticleColorId;
 }
 
-export type NumericSettingKey = 'hipSensitivity' | 'adsSensitivity' | 'scopeMultiplier';
+export type NumericSettingKey =
+  | 'hipSensitivity'
+  | 'adsSensitivity'
+  | 'scopeMultiplier'
+  | 'announcerVolume';
 
 export interface SettingBounds {
   readonly min: number;
@@ -54,6 +60,7 @@ export const SETTINGS_BOUNDS: Readonly<Record<NumericSettingKey, SettingBounds>>
   hipSensitivity: { min: 0.3, max: 2.5, step: 0.01, defaultValue: 1 },
   adsSensitivity: { min: 0.2, max: 2.0, step: 0.01, defaultValue: PLAYER.adsLookScale },
   scopeMultiplier: { min: 0.5, max: 1.5, step: 0.01, defaultValue: 1 },
+  announcerVolume: { min: 0, max: 1, step: 0.05, defaultValue: 0.8 },
 };
 
 /** Riktmedelsfärger. Klassisk = nuvarande benvita streck + orange prick. */
@@ -117,11 +124,12 @@ export const RETICLE_PALETTE: readonly ReticlePalette[] = [
 
 export const RETICLE_COLOR_IDS: readonly ReticleColorId[] = RETICLE_PALETTE.map(({ id }) => id);
 
-/** Standardvärden = spelets nuvarande känsla (hip 1.0, ADS 0.72, scope 1.0, klassisk färg). */
+/** Standardvärden = nuvarande känsla (hip 1.0, ADS 0.72, scope 1.0, röst 0.8, klassisk färg). */
 export const DEFAULT_SETTINGS: Readonly<GameSettings> = Object.freeze({
   hipSensitivity: SETTINGS_BOUNDS.hipSensitivity.defaultValue,
   adsSensitivity: SETTINGS_BOUNDS.adsSensitivity.defaultValue,
   scopeMultiplier: SETTINGS_BOUNDS.scopeMultiplier.defaultValue,
+  announcerVolume: SETTINGS_BOUNDS.announcerVolume.defaultValue,
   reticleColor: 'classic' as const,
 });
 
@@ -135,6 +143,14 @@ export function isReticleColorId(value: unknown): value is ReticleColorId {
 /** Slider- och visningsvärde i hela procent: 1.0 → 100, 0.72 → 72. */
 export function toPercent(value: number): number {
   return Math.round(value * 100);
+}
+
+/**
+ * Visningstext för ett reglagevärde: 0 → "Av", annars hela procent.
+ * Gäller alla reglage; bara röstvolymen har 0 i sitt intervall.
+ */
+export function formatSettingValue(value: number): string {
+  return value === 0 ? 'Av' : `${toPercent(value)} %`;
 }
 
 function readField(raw: object, key: string): unknown {
@@ -158,7 +174,7 @@ function sanitizeNumber(value: unknown, bounds: SettingBounds): number {
  * Gör vilken okänd indata som helst till en komplett, giltig inställning.
  * Null, arrayer, fel typer, saknade/extra fält och korrupta värden kastar aldrig:
  * ogiltiga eller icke-finita tal → standard, ändliga tal utanför intervallet kläms,
- * okänd riktmedelsfärg → 'classic'.
+ * 0 är ett giltigt värde (röstvolym Av), okänd riktmedelsfärg → 'classic'.
  */
 export function sanitizeSettings(raw: unknown): GameSettings {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
@@ -169,6 +185,7 @@ export function sanitizeSettings(raw: unknown): GameSettings {
     hipSensitivity: sanitizeNumber(readField(raw, 'hipSensitivity'), SETTINGS_BOUNDS.hipSensitivity),
     adsSensitivity: sanitizeNumber(readField(raw, 'adsSensitivity'), SETTINGS_BOUNDS.adsSensitivity),
     scopeMultiplier: sanitizeNumber(readField(raw, 'scopeMultiplier'), SETTINGS_BOUNDS.scopeMultiplier),
+    announcerVolume: sanitizeNumber(readField(raw, 'announcerVolume'), SETTINGS_BOUNDS.announcerVolume),
     reticleColor: isReticleColorId(reticle) ? reticle : 'classic',
   };
 }

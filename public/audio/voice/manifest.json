@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "files": [
+    "defeat.mp3",
+    "final-60.mp3",
+    "killstreak-3.mp3",
+    "killstreak-5.mp3",
+    "lead-lost.mp3",
+    "lead-taken.mp3",
+    "low-ammo.mp3",
+    "match-start.mp3",
+    "victory.mp3"
+  ]
+}

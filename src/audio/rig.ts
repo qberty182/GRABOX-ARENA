@@ -1,7 +1,7 @@
 import type { GamePhase } from '../core/events';
 import { AmbientBed } from './ambient';
 import type { VoiceBus } from './bus';
-import { createMix, fadeParam, MASTER_GAIN, type Mix } from './mix';
+import { createMix, fadeParam, MASTER_GAIN, VOICE_DUCK_GAIN, type Mix } from './mix';
 
 /**
  * GRÅBOX — audio rig: owns the AudioContext, the mix, the ambient bed and the
@@ -14,6 +14,8 @@ import { createMix, fadeParam, MASTER_GAIN, type Mix } from './mix';
  *  - leaving `playing` fades the master, fades the ambience out and suspends the
  *    graph after a short grace window (`ended` waits longer so a stinger can run);
  *  - stingers use an unfaded bus and may hold the graph awake briefly;
+ *  - the announcer gets its own unfaded channel, and can duck ordinary voices
+ *    (weapons, footsteps, ambience) without touching its own output;
  *  - every Web Audio call is guarded, and a closed context is rebuilt on unlock.
  */
 
@@ -94,6 +96,39 @@ export class AudioRig {
       return null;
     }
     return { ctx, master: mix.stinger, reverb: mix.stingerReverb, noise: mix.noise };
+  }
+
+  /**
+   * Dedicated announcer channel. It deliberately ignores the phase fade so a
+   * victory/defeat line started at match end can finish after `ended`; the
+   * Announcer owns queueing/cancelling (including pause/menu). A waking context
+   * is allowed because the match-start line may be scheduled in the same turn
+   * as the CTA's `resume()`.
+   */
+  announcerVoice(): VoiceBus | null {
+    const { ctx, mix } = this;
+    if (!ctx || !mix) return null;
+    try {
+      if (this.disposed || ctx.state === 'closed') return null;
+    } catch {
+      return null;
+    }
+    return { ctx, master: mix.voice, reverb: mix.reverb, noise: mix.noise };
+  }
+
+  /**
+   * Subtle duck of all ordinary voices while an announcer line speaks. The
+   * announcer, stingers and limiter are outside this stage, so dialogue keeps
+   * its level and the limiter/master settings stay untouched.
+   */
+  setVoiceDuck(ducked: boolean): void {
+    const { ctx, mix } = this;
+    if (!ctx || !mix || this.disposed) return;
+    try {
+      fadeParam(ctx, mix.duck.gain, ducked ? VOICE_DUCK_GAIN : 1, ducked ? 0.045 : 0.14);
+    } catch {
+      /* ducking is cosmetic; never let it interrupt play */
+    }
   }
 
   /** Resume a context that already exists (only called from gesture-driven flows). */

@@ -1,0 +1,24 @@
+PASS 200     955 B index
+PASS 200 1115582 B bundle index-DOfty_RX.js
+PASS 200   68720 B css index-BplyqgFI.css
+PASS 200     227 B audio/voice/manifest.json
+PASS 200   33061 B audio/voice/match-start.mp3
+PASS 200   19687 B audio/voice/lead-taken.mp3
+PASS 200   21776 B audio/voice/lead-lost.mp3
+PASS 200   24702 B audio/voice/killstreak-3.mp3
+PASS 200   47272 B audio/voice/killstreak-5.mp3
+PASS 200   25538 B audio/voice/final-60.mp3
+PASS 200   27628 B audio/voice/low-ammo.mp3
+PASS 200   13835 B audio/voice/victory.mp3
+PASS 200   13835 B audio/voice/defeat.mp3
+PASS 200   88008 B audio/weapons/carbine-dry-01.wav
+PASS 200  148220 B audio/weapons/carbine-dry-02.wav
+PASS 200  118540 B audio/weapons/carbine-dry-03.wav
+PASS 200   94028 B audio/weapons/smg-dry-01.wav
+PASS 200   66084 B audio/weapons/smg-dry-02.wav
+PASS 200  130212 B audio/weapons/smg-dry-03.wav
+PASS 200  115924 B audio/weapons/marksman-dry-01.wav
+PASS 200  183440 B audio/weapons/marksman-dry-02.wav
+PASS 200  131376 B audio/weapons/marksman-dry-03.wav
+
+22 PASS, 0 FAIL (HTTP-kontroll mot http://127.0.0.1:4173/GRABOX-ARENA/)

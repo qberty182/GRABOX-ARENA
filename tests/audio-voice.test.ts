@@ -285,6 +285,11 @@ describe('synth voices share the gated values', () => {
     const peaks = [...body.peaks()].sort((x, y) => x - y);
     expect(peaks.length).toBe(3);
     expected.forEach((value, index) => expect(peaks[index]).toBeCloseTo(value, 12));
+    // The ×2.78 near-field fallback boost (max gated gain ≈ 2.80) must not be
+    // clipped by the trim clamp; a clamp at 2.5 would break this.
+    const boosted = makeRig();
+    playHitmarker(boosted.bus, false, { gain: 2.8 });
+    expect(peakSum(boosted)).toBeCloseTo((0.31 + 0.35 + 0.155) * 2.8, 12);
 
     const head = makeRig();
     playHitmarker(head.bus, true, { detuneCents: 0, gain: 1 });
@@ -301,12 +306,13 @@ describe('synth voices share the gated values', () => {
     const rate = centsToRate(15);
     expect(frequencies(rig.ctx)[0]).toBeCloseTo(3350 * rate, 9);
     expect(frequencies(rig.ctx)[1]).toBeCloseTo(5030 * rate, 9);
-    expect(peakSum(rig)).toBeCloseTo((0.055 + 0.028 + 0.035) * 0.82, 12);
+    // Pinget är ×5,1 sedan närfältsljudpasset (0,2805 + 0,1428 + 0,1785 = 0,6018).
+    expect(peakSum(rig)).toBeCloseTo((0.2805 + 0.1428 + 0.1785) * 0.82, 12);
     expect(rig.peaks().length).toBe(3);
     // Clearly brighter than the body hit tock (1560 Hz): the ping sits at 3350 Hz.
     expect(3350 * rate).toBeGreaterThan(1560);
     const plain = makeRig();
     playHeadshotPing(plain.bus);
-    expect(peakSum(plain)).toBeCloseTo(0.118, 12);
+    expect(peakSum(plain)).toBeCloseTo(0.6018, 12);
   });
 });

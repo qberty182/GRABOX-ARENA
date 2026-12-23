@@ -60,22 +60,52 @@ describe('Tillgångar i public/ och CREDITS.md', () => {
     }
   });
 
-  it('har 29 unika ljudfiler (inkl. 4 måsprover) som alla är dokumenterade och spelbara format', () => {
+  it('har 35 unika ljudfiler (26 CC0 + 9 ElevenLabs-drytagningar) som alla är dokumenterade och spelbara format', () => {
     const files = [...new Set(Object.values(SAMPLE_FILES).flat())];
-    expect(files).toHaveLength(29);
+    expect(files).toHaveLength(35);
     for (const file of files) {
-      expect(file).toMatch(/^audio\/(weapons|reload|feedback|footsteps|ambient)\/.+\.(wav|ogg)$/);
+      expect(file).toMatch(/^audio\/(weapons|reload|feedback|footsteps|ambient)\/.+\.(wav|ogg|mp3)$/);
       const full = publicFile(file);
       expect(existsSync(full)).toBe(true);
       expect(statSync(full).size).toBeGreaterThan(1_000);
-      const magic = head(file, 4);
-      expect(magic === 'RIFF' || magic === 'OggS').toBe(true);
+      const bytes = readFileSync(full).subarray(0, 4);
+      const magic = bytes.toString('ascii');
+      const mp3Frame = bytes[0] === 0xff && ((bytes[1] ?? 0) & 0xe0) === 0xe0;
+      expect(magic === 'RIFF' || magic === 'OggS' || magic.startsWith('ID3') || mp3Frame).toBe(true);
       expect(CREDITS).toContain(file);
     }
     for (const key of ['shot:carbine', 'shot:smg', 'shot:marksman', 'reload:carbine', 'reload:smg', 'reload:marksman', 'empty', 'hit', 'kill', 'step:concrete', 'ambient:gull']) {
       expect(SAMPLE_FILES[key]?.length ?? 0).toBeGreaterThan(0);
     }
     expect(SAMPLE_FILES['ambient:gull']).toHaveLength(4);
+    for (const id of ['carbine', 'smg', 'marksman'] as const) {
+      const takes = SAMPLE_FILES[`shot:${id}`] ?? [];
+      expect(takes).toEqual([1, 2, 3].map((take) => `audio/weapons/${id}-dry-0${take}.wav`));
+    }
+  });
+
+  it('har ett röstmanifest som bara listar röstfiler som faktiskt finns (inga 404:or)', () => {
+    const voiceDir = join(PUBLIC, 'audio', 'voice');
+    const manifestFile = join(voiceDir, 'manifest.json');
+    expect(existsSync(manifestFile)).toBe(true);
+    const parsed: unknown = JSON.parse(readFileSync(manifestFile, 'utf8'));
+    expect(parsed).toMatchObject({ version: 1 });
+    const listed = (parsed as { files?: unknown }).files;
+    expect(Array.isArray(listed)).toBe(true);
+    const names = listed as string[];
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toHaveLength(9);
+    const onDisk = readdirSync(voiceDir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && /\.(mp3|wav|ogg)$/i.test(entry.name))
+      .map((entry) => entry.name)
+      .sort();
+    expect([...names].sort()).toEqual(onDisk);
+    for (const name of onDisk) {
+      expect(name).toMatch(
+        /^(?:match-start|lead-taken|lead-lost|killstreak-3|killstreak-5|final-60|low-ammo|victory|defeat)\.(?:mp3|wav|ogg)$/,
+      );
+      expect(readFileSync(join(voiceDir, name)).length).toBeGreaterThan(100);
+    }
   });
 
   it('har fem riktiga texturutppsättningar (15 JPG) och inga oanvända filer', () => {

@@ -1,4 +1,5 @@
 import './styles.css';
+import type { AnnouncerDebug } from './audio/announcer';
 import { AudioManager } from './audio/audio';
 import { assetStatus, type AssetState } from './core/asset-status';
 import { FixedStepEngine } from './core/engine';
@@ -30,6 +31,8 @@ interface GraboxDebugApi {
   getEffects: () => ReturnType<GameRenderer['getCombatFxDebug']>;
   /** Read-only copy of the player's current settings (hip/ADS/scope sensitivity + reticle). */
   getSettings: () => GameSettings;
+  /** Read-only announcer state: volume, active/pending callouts, loaded clips and fallback. */
+  getAnnouncer: () => AnnouncerDebug;
 }
 
 declare global {
@@ -73,7 +76,7 @@ function boot(): void {
 
   const settings = new SettingsStore();
   const ui = new GameUi(uiRoot, events, settings);
-  const audio = new AudioManager(events);
+  const audio = new AudioManager(events, settings);
   const input = new InputController(canvas, events, settings);
   const rules = resolveMatchRules(window.location.search);
   const match = new MatchController(HARBOR_01, rules);
@@ -159,6 +162,7 @@ function boot(): void {
     getViewModel: () => renderer.getViewModelDebug(),
     getEffects: () => renderer.getCombatFxDebug(),
     getSettings: () => settings.snapshot(),
+    getAnnouncer: () => audio.getAnnouncerDebug(),
   };
   window.__GRABOX__ = debug;
 

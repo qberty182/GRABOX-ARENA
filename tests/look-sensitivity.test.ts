@@ -10,6 +10,7 @@ const CUSTOM: GameSettings = {
   hipSensitivity: 1.5,
   adsSensitivity: 0.5,
   scopeMultiplier: 1.2,
+  announcerVolume: 0.8,
   reticleColor: 'green',
 };
 

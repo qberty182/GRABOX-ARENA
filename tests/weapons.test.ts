@@ -221,6 +221,25 @@ describe('WeaponSystem', () => {
     expect(crouched.w.reticleSpread).toBeLessThan(walking.w.reticleSpread);
   });
 
+  it('skickar ren adsProgress (0 vid hipfire, ~1 vid full ADS) i weapon:fired för ljud-EQ', () => {
+    const progress: number[] = [];
+    offs.push(events.on('weapon:fired', ({ adsProgress }) => { progress.push(adsProgress); }));
+    const hip = rig();
+    hip.w.update(DT, input({ shoot: true }), READY);
+    expect(progress[0]).toBe(0);
+    const ads = rig();
+    run(ads.w, 0.4, { ads: true });
+    ads.w.update(DT, input({ shoot: true, ads: true }), READY);
+    expect(progress[1]).toBeGreaterThan(0.99);
+    expect(progress[1]).toBeLessThanOrEqual(1);
+    // Ett skott i halv ADS skickar ett värde mellan ändpunkterna (ingen hård switch).
+    const mid = rig();
+    run(mid.w, 0.1, { ads: true });
+    mid.w.update(DT, input({ shoot: true, ads: true }), READY);
+    expect(progress[2]).toBeGreaterThan(0.2);
+    expect(progress[2]).toBeLessThan(0.9);
+  });
+
   it('reset och refill fyller alla vapen; recoil-värden är rimliga och varierar', () => {
     const { w } = rig();
     run(w, 0.4, { shoot: true });

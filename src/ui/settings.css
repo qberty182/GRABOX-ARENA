@@ -1,6 +1,7 @@
 /*
  * GRÅBOX — inställningspanelen (delas mellan meny och paus).
- * Tre reglage med procentvärde, fem riktmedelsfärger och återställ-knapp.
+ * Fyra reglage med procentvärde (röstvolymen visar "Av" vid 0),
+ * fem riktmedelsfärger och återställ-knapp.
  * Mörkt glas, orange accent och monoetiketter följer kontrollguiden i menu.css.
  */
 

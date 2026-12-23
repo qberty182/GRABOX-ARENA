@@ -37,7 +37,9 @@ export interface HitVoiceOptions {
  */
 export function playHitmarker(bus: VoiceBus, headshot: boolean, options: HitVoiceOptions = {}): void {
   const rate = centsToRate(Number.isFinite(options.detuneCents) ? (options.detuneCents ?? 0) : 0);
-  const trim = clamp(Number.isFinite(options.gain) ? (options.gain ?? 1) : 1, 0, 1.4);
+  // Fallback gets the same ×2.78 boost as the CC0 hit sample (CombatAudio),
+  // so the clamp must allow the boosted gated gain through.
+  const trim = clamp(Number.isFinite(options.gain) ? (options.gain ?? 1) : 1, 0, 3);
   const lift = headshot ? 1.16 : 1;
   const tock = (headshot ? 1900 : 1560) * rate;
   noiseHit(bus, {
@@ -61,16 +63,19 @@ export function playHitmarker(bus: VoiceBus, headshot: boolean, options: HitVoic
 /**
  * Extra bright ping layered on every headshot on top of the CC0 `hit` sample,
  * so a headshot reads clearly brighter and more metallic than a body hit. It
- * is deliberately quiet and short (layer sum ≤ 0.118, ~50 ms) and uses the
- * same gate detune/gain as the hit that triggered it, so the hit/kill samples
- * stay primary and the limiter never has to rescue the stack.
+ * stays short (~50 ms) and uses the same gate detune/gain as the hit that
+ * triggered it. Since the near-field pass its base layer sum is 0.6018 (×5.1), so
+ * the ping remains audible over the dry player-shot attack while the boosted
+ * hit sample stays the primary hit cue.
  */
 export function playHeadshotPing(bus: VoiceBus, options: HitVoiceOptions = {}): void {
   const rate = centsToRate(Number.isFinite(options.detuneCents) ? (options.detuneCents ?? 0) : 0);
   const trim = clamp(Number.isFinite(options.gain) ? (options.gain ?? 1) : 1, 0, 1.25);
-  toneHit(bus, { freq: 3350 * rate, toFreq: 3150 * rate, gain: 0.055 * trim, attack: 0.001, decay: 0.042, at: 0.001, type: 'triangle', wet: 0.28 });
-  toneHit(bus, { freq: 5030 * rate, toFreq: 4860 * rate, gain: 0.028 * trim, attack: 0.001, decay: 0.03, at: 0.003, type: 'sine', wet: 0.32 });
-  noiseHit(bus, { type: 'highpass', freq: 6200 * rate, toFreq: 5200 * rate, q: 0.8, gain: 0.035 * trim, attack: 0.0008, decay: 0.014, at: 0.001, wet: 0.2 });
+  // ×5,1 (+14,1 dB) sedan närfältsljudpasset: pinget ska höras över den torra
+  // attacken. Fortfarande en kort, ljus ton långt över hit-sampelns tock.
+  toneHit(bus, { freq: 3350 * rate, toFreq: 3150 * rate, gain: 0.2805 * trim, attack: 0.001, decay: 0.042, at: 0.001, type: 'triangle', wet: 0.28 });
+  toneHit(bus, { freq: 5030 * rate, toFreq: 4860 * rate, gain: 0.1428 * trim, attack: 0.001, decay: 0.03, at: 0.003, type: 'sine', wet: 0.32 });
+  noiseHit(bus, { type: 'highpass', freq: 6200 * rate, toFreq: 5200 * rate, q: 0.8, gain: 0.1785 * trim, attack: 0.0008, decay: 0.014, at: 0.001, wet: 0.2 });
 }
 
 /**
