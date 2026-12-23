@@ -60,7 +60,7 @@ export const SFX_OUTPUT_FORMAT = 'wav_44100';
 /**
  * RMS target per weapon (dBFS, measured over the trimmed take) so the three
  * takes share one loudness. The soft limiter keeps peaks at/below targetPeak.
- * Targets mirror the old Tabasco bank: carbine −16.3, SMG −14.1, marksman
+ * Targets mirror the earlier CC0 shot bank: carbine −16.3, SMG −14.1, marksman
  * −15.0 dBFS. Without this, peak-normalised AI takes differed by up to 13 dB.
  */
 export const SFX_TARGET_RMS_DB = Object.freeze({ carbine: -16, smg: -14, marksman: -15 });

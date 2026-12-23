@@ -10,31 +10,33 @@ import { CombatGate } from './variation';
 /**
  * GRÅBOX — combat voices that use the controlled variation gate.
  *
- * The CC0 sample stays primary and the synthetic recipe is the fallback, but
- * both receive the same gate gain/detune. The player's shot is handed to
- * `NearFieldVoice`: a cropped, tail-gated CC0 window plus dry attack/mech
- * layers and a subtle hip↔ADS EQ, all behind the same master/limiter. Bots keep
- * the full CC0 tail with distance muffle and reverb, so player and enemy
- * reports are separated. No inner jitter is allowed to stack on top:
+ * The player's shot is handed to `NearFieldVoice`: exactly one recorded
+ * ElevenLabs WAV through a dry hip↔ADS EQ chain, behind the master/limiter.
+ * The old synthetic attack/mech layers and the synth fallback are gone from
+ * this path, so one shot can never sound like two tracks. `weapon:fired` also
+ * schedules the separate, quiet brass casing clink on the audio clock through
+ * its own 150 ms cooldown channel (delayed 0.16–0.34 s).
+ *
+ * Bot shots keep the recorded sample with distance muffle and reverb; its
+ * synthetic recipe is used only when the sample group is missing (one or the
+ * other, never both). Bot shots never schedule casing; bot-on-bot kills stay
+ * silent (AudioManager). No inner jitter stacks on the controlled gate:
  * SampleBank is called with `rateJitter: 0`, and `playShot` turns its own
- * gain/pitch jitter off when it receives `detuneCents`. The player's
- * `weapon:fired` also schedules the brass casing clink on the audio clock
- * through its own 150 ms cooldown channel. Bot shots never schedule casing;
- * bot-on-bot kills stay silent (AudioManager).
+ * gain/pitch jitter off when it receives `detuneCents`.
  *
  * Audit trail (see `near-field-profile.ts`, `mix.ts`):
- *   player shot      near-field sample trimmed ×0.88–0.92 + dry layers;
- *                    ADS level ×0.87–0.89, presence peak 2.1–2.6 kHz;
+ *   player shot      one ElevenLabs WAV source, no oscillators/noise layers at
+ *                    the shot; ADS level ×0.87–0.89, presence peak 2.1–2.6 kHz;
  *                    gate still ducks every automatic retrigger ×0.84
- *   bot shot         ×0.97 trim → ≤ 1.028× old; ducked ≤ 0.884×
+ *   bot shot         one sample (or one synth fallback if missing), ×0.97 trim
  *   hit body         ×0.94 trim → ≤ 1.006× old; ducked ≤ 0.825×
  *   hit headshot     ×0.90 trim → ≤ 0.963× old sample (ducked ≤ 0.790×),
  *                    plus the bright ping (layer sum 0.354 × gate gain); the
- *                    `hit` sample group is ×2.22 so it cuts through the attack
+ *                    `hit` sample group is ×2.78 so it cuts through the shot
  *   casing           ≤ 0.29 layer sum, delayed 0.16–0.34 s and muted in bursts
  *   kill sample      unchanged (0.82 × level; headshot only shifts rate)
  * `mix.ts` master gain (0.78) and limiter settings are untouched; browser QA
- * measures the actual limiter output for the new layered player voice.
+ * checks the actual node triggers per shot.
  */
 
 const BOT_WINDOW_MS = 100;
@@ -79,17 +81,18 @@ export class CombatAudio {
   }
 
   /**
-   * Player shot: one gate roll feeds the dry near-field voice (cropped sample,
-   * attack/mech layers, hip↔ADS EQ) and then the gated casing clink.
+   * Player shot: one gate roll feeds the single-WAV near-field voice (hip↔ADS
+   * EQ, no synthetic layers) and, only when that WAV actually played, the
+   * optional gated casing clink. A missing WAV group is completely silent.
    */
   playerShot(bus: VoiceBus, weaponId: WeaponId, nowMs: number, adsProgress = 0): void {
     const variation = this.gate.next('playerShot', nowMs);
-    this.nearField.play(bus, weaponId, {
+    const played = this.nearField.play(bus, weaponId, {
       gain: variation.gain,
       detuneCents: variation.detuneCents,
       adsProgress,
     });
-    this.casing(bus, weaponId, nowMs);
+    if (played) this.casing(bus, weaponId, nowMs);
   }
 
   /** Bot shot: distance-damped as before, gated like the player's but with its own 100 ms window. */

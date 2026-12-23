@@ -39,11 +39,15 @@ import { playJump, playLand, playStep } from './synth';
  *    until it has rung out.
  *  - Bot shots are distance-damped and rate limited; kills between bots are silent.
  *  - Combat voices (player/bot shots, hits, casing) go through `combat-audio.ts`:
- *    one controlled variation + cooldown gate feeds both sample and synth. The
- *    player's shots use the dry near-field voice (cropped CC0 sample + attack/
- *    mech layers + hip↔ADS EQ, `near-field.ts`); bots keep the distant tail.
- *    Player shots schedule a gated brass clink, and a headshot layers a quiet
- *    ping on the hit sample. Kill-confirm stays a separate, distinct cue.
+ *    one controlled variation + cooldown gate feeds the sample (and, only for
+ *    bots when a sample group is missing, the synth fallback). The player's
+ *    shots use the dry near-field voice: exactly one recorded
+ *    ElevenLabs WAV through the hip↔ADS EQ chain (`near-field.ts`), with no
+ *    synthetic shot layers and no synth fallback. Bots keep the distant sample
+ *    (or a synth fallback only when the sample group is missing); no audio
+ *    subscriber other than this manager handles `weapon:fired`. Player shots
+ *    schedule a separate, gated brass clink; a headshot layers a quiet ping on
+ *    the hit sample. Kill-confirm stays a separate, distinct cue.
  *  - Every handler is isolated: a broken voice degrades to silence.
  *  - Tactical callouts live in the standalone `announcer.ts`: it owns its
  *    priority queue, cooldowns and own voice channel, and asks the rig to

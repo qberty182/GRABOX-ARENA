@@ -50,8 +50,8 @@ export const SHOT_SOURCES: Readonly<Record<ShotKey, ShotSource>> = {
   // eleven_text_to_sound_v3, wav_44100). Toolen trimmar bort tystnad, RMS-matchar
   // till -16/-14/-15 dBFS (samma som de gamla proven) med mjuk peak-limiter och
   // låter varje fil börja vid attacken → `character: 'dry'`, `leadIn: 0`.
-  // Den tidigare Tabasco-CC0-tagningen ligger kvar i public/audio/weapons/ som
-  // dokumenterad reserv men laddas inte längre (se docs/credits-audio.md).
+  // Endast de nio torra tagningarna laddas; de gamla CC0-reserverna är borttagna
+  // och inga syntetiska skottlager blandas in (se docs/credits-audio.md).
   'shot:carbine': {
     files: ['audio/weapons/carbine-dry-01.wav', 'audio/weapons/carbine-dry-02.wav', 'audio/weapons/carbine-dry-03.wav'],
     character: 'dry', leadIn: 0, peak: 0.92,

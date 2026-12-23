@@ -10,7 +10,7 @@ describe('assetUrl', () => {
     vi.stubEnv('BASE_URL', '/GRABOX-ARENA/');
 
     expect(assetUrl('models/weapons/rx7-scope.glb')).toBe('/GRABOX-ARENA/models/weapons/rx7-scope.glb');
-    expect(assetUrl('/audio/weapons/carbine-shot.wav')).toBe('/GRABOX-ARENA/audio/weapons/carbine-shot.wav');
+    expect(assetUrl('/audio/weapons/carbine-dry-01.wav')).toBe('/GRABOX-ARENA/audio/weapons/carbine-dry-01.wav');
     expect(assetUrl('./textures/asphalt_floor_diff_1k.jpg')).toBe(
       '/GRABOX-ARENA/textures/asphalt_floor_diff_1k.jpg',
     );

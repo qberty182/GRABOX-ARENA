@@ -7,15 +7,17 @@ import { centsToRate } from '../src/audio/variation';
 /**
  * GRÅBOX — audio feel, orchestration level: CombatAudio decides which voice
  * plays and with which gated values. The near-field player voice, synth,
- * casing and feedback voices are mocked here (the layers are covered for real
- * in `audio-nearfield.test.ts`, voices in `audio-voice.test.ts`), so these
- * tests read like the signal flow: one gate roll → dry player voice OR
- * distance-damped bot sample, casing only for the player, ping only for
- * headshots, cooldown duck/skip, bot window.
+ * casing and feedback voices are mocked here (the real sample graph is covered
+ * in `audio-nearfield-voice.test.ts`, the exact per-shot trace in
+ * `audio-shot-trace.test.ts`, voices in `audio-voice.test.ts`), so these tests
+ * read like the signal flow: one gate roll → one dry player WAV OR a
+ * distance-damped bot sample, casing only for a played player shot, ping only
+ * for headshots, cooldown duck/skip, bot window.
  */
 
 const voices = vi.hoisted(() => ({
   nearFieldPlay: vi.fn(),
+  nearFieldResult: true,
   casingDelaySeconds: vi.fn(() => 0.23),
   playCasingClink: vi.fn(),
   playShot: vi.fn(),
@@ -27,7 +29,7 @@ vi.mock('../src/audio/near-field', () => ({
   NearFieldVoice: class {
     play(...args: unknown[]): boolean {
       voices.nearFieldPlay(...args);
-      return true;
+      return voices.nearFieldResult;
     }
   },
 }));
@@ -60,6 +62,7 @@ function fakeBank(result: boolean): { bank: SampleBank; calls: BankCall[] } {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  voices.nearFieldResult = true;
 });
 
 describe('CombatAudio player shots', () => {
@@ -112,6 +115,16 @@ describe('CombatAudio player shots', () => {
     combat.playerShot(BUS, 'carbine', 40);
     expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'carbine', { gain: 1, detuneCents: 0, adsProgress: 0 });
     expect(voices.playCasingClink).toHaveBeenCalledTimes(2);
+  });
+
+  it('is completely silent (no casing either) when the shot WAV group is missing', () => {
+    const { bank } = fakeBank(false);
+    const combat = new CombatAudio(bank, () => 0.5);
+    voices.nearFieldResult = false;
+    combat.playerShot(BUS, 'carbine', 0, 0);
+    expect(voices.nearFieldPlay).toHaveBeenCalledTimes(1);
+    expect(voices.playCasingClink).not.toHaveBeenCalled();
+    expect(voices.casingDelaySeconds).not.toHaveBeenCalled();
   });
 });
 

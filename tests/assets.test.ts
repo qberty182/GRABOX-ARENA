@@ -84,6 +84,18 @@ describe('Tillgångar i public/ och CREDITS.md', () => {
     }
   });
 
+  it('har inga oanvända ljudfiler kvar i public/audio (gamla Tabasco-reserver är borta)', () => {
+    const loaded = new Set(Object.values(SAMPLE_FILES).flat());
+    const onDisk = walk(join(PUBLIC, 'audio'))
+      .filter((file) => !relative(join(PUBLIC, 'audio'), file).replaceAll('\\', '/').startsWith('voice/'))
+      .map((file) => relative(PUBLIC, file).replaceAll('\\', '/'))
+      .sort();
+    expect(onDisk).toEqual([...loaded].sort());
+    for (const legacy of ['audio/weapons/carbine-shot.wav', 'audio/weapons/smg-shot.wav', 'audio/weapons/marksman-shot.wav']) {
+      expect(onDisk).not.toContain(legacy);
+    }
+  });
+
   it('har ett röstmanifest som bara listar röstfiler som faktiskt finns (inga 404:or)', () => {
     const voiceDir = join(PUBLIC, 'audio', 'voice');
     const manifestFile = join(voiceDir, 'manifest.json');

@@ -48,7 +48,10 @@ export class FakeFilter extends FakeNode {
 export class FakeOscillator extends FakeNode {
   type = 'sine';
   readonly frequency = new FakeParam();
-  start(): void {}
+  readonly starts: number[] = [];
+  start(when = 0): void {
+    this.starts.push(when);
+  }
   stop(): void {}
 }
 
@@ -122,16 +125,12 @@ export function fakeBank(result: boolean): { bank: SampleBank; calls: BankCall[]
     calls.push({ bus, key, options });
     return result;
   };
-  return { bank: { play } as unknown as SampleBank, calls };
+  return { bank: { has: () => result, play } as unknown as SampleBank, calls };
 }
 
 /** Envelope gains are the only gains that got exponential envelopes. */
 export function envelopes(rig: Rig): FakeGain[] {
   return rig.ctx.gains.filter((gain) => gain.gain.ramps.length > 0);
-}
-
-export function peakSum(rig: Rig): number {
-  return envelopes(rig).reduce((sum, gain) => sum + Math.max(...gain.gain.ramps.map((r) => r.value)), 0);
 }
 
 export function chain(rig: Rig): { input: FakeGain; level: FakeGain; filters: FakeFilter[] } {

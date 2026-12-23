@@ -1,0 +1,4183 @@
+{
+  "title": "GRÅBOX — per-shot WebAudio trace QA (single WAV player shot + delayed casing)",
+  "startedAt": "2026-12-23T22:48:02.862Z",
+  "finishedAt": "2026-12-23T22:48:32.393Z",
+  "baseUrl": "http://127.0.0.1:4173/GRABOX-ARENA/?bots=1&time=600&kills=25",
+  "branch": "feat/english-game-text",
+  "environment": {
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "headless": true,
+    "args": [
+      "--enable-gpu",
+      "--ignore-gpu-blocklist",
+      "--autoplay-policy=no-user-gesture-required"
+    ],
+    "playwright": "playwright-core (installed in %TEMP%\\grabox-qa\\shot-audio-qa)",
+    "node": "v24.22.3"
+  },
+  "servedBundle": {
+    "expectedBundle": "index-Cit1wQq6.js",
+    "expectedCss": "index-BplyqgFI.css",
+    "servedDocHttp": 200,
+    "servedJs": "index-Cit1wQq6.js",
+    "servedCss": "index-BplyqgFI.css",
+    "diskJs": "index-Cit1wQq6.js",
+    "diskCss": "index-BplyqgFI.css",
+    "servedJsHttp": 200,
+    "servedCssHttp": 200,
+    "servedJsBytes": 1112680,
+    "diskJsBytes": 1112680,
+    "servedJsSha256": "9d370ee2464e95330e65437151040456ee6832a2551c0ea3e22e730c69162cf0",
+    "diskJsSha256": "9d370ee2464e95330e65437151040456ee6832a2551c0ea3e22e730c69162cf0",
+    "servedCssSha256": "42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab",
+    "diskCssSha256": "42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab",
+    "jsMatchesDisk": true,
+    "cssMatchesDisk": true,
+    "nameMatchesExpected": true
+  },
+  "summary": {
+    "total": 75,
+    "passed": 75,
+    "failed": 0,
+    "failedIds": []
+  },
+  "checks": [
+    {
+      "id": "DOC-1",
+      "name": "App document responds HTTP 200",
+      "pass": true,
+      "detail": {
+        "pageDocStatus": 200,
+        "nodeFetchStatus": 200,
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/?bots=1&time=600&kills=25"
+      }
+    },
+    {
+      "id": "DOC-2",
+      "name": "Served document references the new bundle and expected CSS",
+      "pass": true,
+      "detail": {
+        "servedJs": "index-Cit1wQq6.js",
+        "servedCss": "index-BplyqgFI.css",
+        "expectedJs": "index-Cit1wQq6.js",
+        "expectedCss": "index-BplyqgFI.css",
+        "pageJs": [
+          "/GRABOX-ARENA/assets/index-Cit1wQq6.js"
+        ],
+        "pageCss": [
+          "/GRABOX-ARENA/assets/index-BplyqgFI.css"
+        ]
+      }
+    },
+    {
+      "id": "DOC-3",
+      "name": "Served JS and CSS are byte-identical (SHA-256) to dist on disk",
+      "pass": true,
+      "detail": {
+        "js": {
+          "name": "index-Cit1wQq6.js",
+          "http": 200,
+          "bytes": 1112680,
+          "servedSha256": "9d370ee2464e95330e65437151040456ee6832a2551c0ea3e22e730c69162cf0",
+          "diskSha256": "9d370ee2464e95330e65437151040456ee6832a2551c0ea3e22e730c69162cf0"
+        },
+        "css": {
+          "name": "index-BplyqgFI.css",
+          "http": 200,
+          "servedSha256": "42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab",
+          "diskSha256": "42d6763030d94aa9ae5f18a1ea4e2640954dd7632ecf2553928a2c4e1ef4c0ab"
+        }
+      }
+    },
+    {
+      "id": "DOC-4",
+      "name": "The page booted the new bundle and __GRABOX__ diagnostics are available",
+      "pass": true,
+      "detail": {
+        "js": [
+          "/GRABOX-ARENA/assets/index-Cit1wQq6.js"
+        ],
+        "css": [
+          "/GRABOX-ARENA/assets/index-BplyqgFI.css"
+        ],
+        "hasGrabox": true,
+        "lang": "en"
+      }
+    },
+    {
+      "id": "GAME-1",
+      "name": "Clicking Play enters the playing phase and acquires pointer lock",
+      "pass": true,
+      "detail": {
+        "startState": {
+          "phase": "playing",
+          "elapsed": 0.72,
+          "alive": true,
+          "health": 100,
+          "weaponId": "carbine",
+          "ammoMag": 30,
+          "ammoReserve": 120,
+          "ads": false,
+          "adsProgress": 0,
+          "pitch": 0,
+          "reloading": false,
+          "playerKills": 0,
+          "playerDeaths": 0,
+          "ended": false,
+          "bots": [
+            {
+              "name": "RAVEN",
+              "alive": true,
+              "mode": "patrol",
+              "d": 48.2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "GAME-2",
+      "name": "The match is active gameplay at the end (playing, alive, elapsed advanced, bot present)",
+      "pass": true,
+      "detail": {
+        "endState": {
+          "phase": "playing",
+          "elapsed": 23.53,
+          "alive": true,
+          "health": 84,
+          "weaponId": "carbine",
+          "ammoMag": 30,
+          "ammoReserve": 120,
+          "ads": false,
+          "adsProgress": 0,
+          "pitch": 0.06,
+          "reloading": false,
+          "playerKills": 0,
+          "playerDeaths": 1,
+          "ended": false,
+          "bots": [
+            {
+              "name": "RAVEN",
+              "alive": true,
+              "mode": "engage",
+              "d": 47.1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "GAME-3",
+      "name": "Exactly 3 valid single shots per weapon (9 total), each with ammo drop of exactly 1 (no double shots)",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "slotId": "carbine-1",
+            "try": 1,
+            "file": "audio/weapons/carbine-dry-02.wav",
+            "ammoDelta": 1,
+            "before": 30,
+            "after": 29
+          },
+          {
+            "slotId": "carbine-2-ads",
+            "try": 1,
+            "file": "audio/weapons/carbine-dry-02.wav",
+            "ammoDelta": 1,
+            "before": 29,
+            "after": 28
+          },
+          {
+            "slotId": "carbine-3",
+            "try": 1,
+            "file": "audio/weapons/carbine-dry-01.wav",
+            "ammoDelta": 1,
+            "before": 28,
+            "after": 27
+          },
+          {
+            "slotId": "smg-1",
+            "try": 2,
+            "file": "audio/weapons/smg-dry-03.wav",
+            "ammoDelta": 1,
+            "before": 31,
+            "after": 30
+          },
+          {
+            "slotId": "smg-2-ads",
+            "try": 1,
+            "file": "audio/weapons/smg-dry-01.wav",
+            "ammoDelta": 1,
+            "before": 30,
+            "after": 29
+          },
+          {
+            "slotId": "smg-3",
+            "try": 2,
+            "file": "audio/weapons/smg-dry-02.wav",
+            "ammoDelta": 1,
+            "before": 28,
+            "after": 27
+          },
+          {
+            "slotId": "marksman-1",
+            "try": 1,
+            "file": "audio/weapons/marksman-dry-03.wav",
+            "ammoDelta": 1,
+            "before": 8,
+            "after": 7
+          },
+          {
+            "slotId": "marksman-2-ads",
+            "try": 2,
+            "file": "audio/weapons/marksman-dry-03.wav",
+            "ammoDelta": 1,
+            "before": 8,
+            "after": 7
+          },
+          {
+            "slotId": "marksman-3",
+            "try": 1,
+            "file": "audio/weapons/marksman-dry-03.wav",
+            "ammoDelta": 1,
+            "before": 7,
+            "after": 6
+          }
+        ],
+        "retries": [
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "GAME-4",
+      "name": "At least one ADS shot per weapon; all three ADS shots fired with ads=true and adsProgress>=0.95; hip shots were not ADS",
+      "pass": true,
+      "detail": {
+        "adsRows": [
+          {
+            "slotId": "carbine-2-ads",
+            "adsProgress": 1,
+            "ads": true,
+            "firedAmmoDelta": 1,
+            "duringAds": true,
+            "duringProgress": 1
+          },
+          {
+            "slotId": "smg-2-ads",
+            "adsProgress": 1,
+            "ads": true,
+            "firedAmmoDelta": 1,
+            "duringAds": true,
+            "duringProgress": 1
+          },
+          {
+            "slotId": "marksman-2-ads",
+            "adsProgress": 1,
+            "ads": true,
+            "firedAmmoDelta": 1,
+            "duringAds": true,
+            "duringProgress": 1
+          }
+        ],
+        "hipAdsFlags": [
+          {
+            "slotId": "carbine-1",
+            "ads": false
+          },
+          {
+            "slotId": "carbine-3",
+            "ads": false
+          },
+          {
+            "slotId": "smg-1",
+            "ads": false
+          },
+          {
+            "slotId": "smg-3",
+            "ads": false
+          },
+          {
+            "slotId": "marksman-1",
+            "ads": false
+          },
+          {
+            "slotId": "marksman-3",
+            "ads": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GAME-5",
+      "name": "68-shot-audio-hud.png captured while playing (small HUD evidence)",
+      "pass": true,
+      "detail": {
+        "path": "docs/screenshots/68-shot-audio-hud.png",
+        "bytes": 1242649,
+        "state": {
+          "phase": "playing",
+          "elapsed": 23.53,
+          "alive": true,
+          "health": 84,
+          "weaponId": "carbine",
+          "ammoMag": 30,
+          "ammoReserve": 120,
+          "ads": false,
+          "adsProgress": 0,
+          "pitch": 0.06,
+          "reloading": false,
+          "playerKills": 0,
+          "playerDeaths": 1,
+          "ended": false,
+          "bots": [
+            {
+              "name": "RAVEN",
+              "alive": true,
+              "mode": "engage",
+              "d": 47.1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "NET-1",
+      "name": "All 35 sample audio files were requested and returned HTTP 200 with audio/* content-type",
+      "pass": true,
+      "detail": {
+        "expected": 35,
+        "missingRequests": [],
+        "missingOrNon200AudioResponses": [],
+        "contentTypes": [
+          "audio/wav",
+          "audio/ogg"
+        ]
+      }
+    },
+    {
+      "id": "NET-2",
+      "name": "All 35 sample audio files were fetched+hashed and decoded; SHA-256 matches the files on disk",
+      "pass": true,
+      "detail": {
+        "tracedSampleFetches": 35,
+        "decodedSamples": 35,
+        "missingDecodedSamples": [],
+        "badHashCount": 0,
+        "unknownDecodeCount": 0
+      }
+    },
+    {
+      "id": "NET-3",
+      "name": "All 9 announcer voice files and manifest.json also loaded HTTP 200 (44/44 audio files total)",
+      "pass": true,
+      "detail": {
+        "voiceResponses": 9,
+        "decodedVoice": 9,
+        "manifest": {
+          "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/manifest.json",
+          "status": 200,
+          "type": "application/json"
+        }
+      }
+    },
+    {
+      "id": "NET-4",
+      "name": "No request to the removed carbine-shot.wav / smg-shot.wav / marksman-shot.wav (nor any other *-shot.wav)",
+      "pass": true,
+      "detail": {
+        "matches": [],
+        "traceMatches": [],
+        "note": "A direct GET of an old path would be SPA HTML 200; none was made. The old files are absent from public/audio, dist and the trace."
+      }
+    },
+    {
+      "id": "NET-5",
+      "name": "No audio/* response was SPA fallback HTML; every audio response was audio content",
+      "pass": true,
+      "detail": {
+        "htmlAudioResponses": [],
+        "audioResponseCount": 45
+      }
+    },
+    {
+      "id": "NET-6",
+      "name": "getAssets(): 35/35 entries ready (audio groups 15/15), none pending/failed",
+      "pass": true,
+      "detail": {
+        "total": 35,
+        "counts": {
+          "ready": 35
+        },
+        "audioGroups": 15,
+        "audioKeys": [
+          "audio:ambient:gull",
+          "audio:empty",
+          "audio:hit",
+          "audio:kill",
+          "audio:reload-end",
+          "audio:reload:carbine",
+          "audio:reload:marksman",
+          "audio:reload:smg",
+          "audio:shot:carbine",
+          "audio:shot:marksman",
+          "audio:shot:smg",
+          "audio:step:concrete",
+          "audio:step:dark",
+          "audio:step:grate",
+          "audio:step:metal"
+        ]
+      }
+    },
+    {
+      "id": "NET-7",
+      "name": "Zero console errors",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "id": "NET-8",
+      "name": "Zero console warnings",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "id": "NET-9",
+      "name": "Zero page errors",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "id": "NET-10",
+      "name": "Zero failed requests",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": [],
+        "requestsObserved": 83
+      }
+    },
+    {
+      "id": "NET-11",
+      "name": "Zero HTTP responses >= 400",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "items": [],
+        "responsesObserved": 83,
+        "statuses": {
+          "200": 83
+        }
+      }
+    },
+    {
+      "id": "NET-12",
+      "name": "No unknown decoded buffer hashes: every decoded AudioBuffer maps via SHA-256 to a known public/audio file",
+      "pass": true,
+      "detail": {
+        "decodedCount": 44,
+        "uniqueHashes": 44,
+        "known": 44,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "S1-WAV",
+      "name": "carbine-1: exactly ONE 11Labs WAV at shot onset — audio/weapons/carbine-dry-02.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/carbine-dry-02.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/carbine-dry-02.wav"
+        ],
+        "retries": 0
+      }
+    },
+    {
+      "id": "S1-PARAMS",
+      "name": "carbine-1: shot WAV starts at rel 0, offset 0, full-file duration, rate 0.99539, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/carbine-dry-02.wav",
+        "rel": 0,
+        "absoluteWhen": 1.674,
+        "offset": 0,
+        "duration": 0.84,
+        "bufferDuration": 0.84,
+        "rate": 0.99539,
+        "channels": 2,
+        "ammo": "30->29"
+      }
+    },
+    {
+      "id": "S1-ONSET",
+      "name": "carbine-1: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/carbine-dry-02.wav"
+        ]
+      }
+    },
+    {
+      "id": "S1-CASING",
+      "name": "carbine-1: only the delayed casing after the shot — 2 synthetic noise buffers + 4 oscillators, first at 0.2057s, tail 0.2657s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "expectedOscillators": 4,
+        "firstDelay": 0.2057,
+        "lastDelay": 0.2657,
+        "recipeDelayRange": [
+          0.18,
+          0.28
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 4,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2057,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3373.5,
+            "toFreq": 3255.4,
+            "rel": 0.2057
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 7826.4,
+            "toFreq": 7657.8,
+            "rel": 0.2077
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 12684.2,
+            "toFreq": null,
+            "rel": 0.2087
+          },
+          {
+            "kind": "noise",
+            "rel": 0.2657,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3508.4,
+            "toFreq": 3339.7,
+            "rel": 0.2657
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S1-OSC",
+      "name": "carbine-1: casing oscillator types/frequencies match the recipe (fundamental 3373.47 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 3373.47,
+        "recipeBaseHz": 3250,
+        "observed": [
+          "sine 3373.5Hz -> 3255.4Hz @ +0.206s",
+          "triangle 7826.4Hz -> 7657.8Hz @ +0.208s",
+          "sine 12684.2Hz -> -Hz @ +0.209s",
+          "sine 3508.4Hz -> 3339.7Hz @ +0.266s"
+        ],
+        "expected": [
+          "sine 3373.5Hz (brass ring)",
+          "triangle 7826.4Hz (partial 2.32x)",
+          "sine 12684.2Hz (partial 3.76x)",
+          "sine 3508.4Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "S2-WAV",
+      "name": "carbine-2-ads (ADS): exactly ONE 11Labs WAV at shot onset — audio/weapons/carbine-dry-02.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/carbine-dry-02.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/carbine-dry-02.wav"
+        ],
+        "retries": 0
+      }
+    },
+    {
+      "id": "S2-PARAMS",
+      "name": "carbine-2-ads: shot WAV starts at rel 0, offset 0, full-file duration, rate 0.98836, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/carbine-dry-02.wav",
+        "rel": 0,
+        "absoluteWhen": 3.482,
+        "offset": 0,
+        "duration": 0.84,
+        "bufferDuration": 0.84,
+        "rate": 0.98836,
+        "channels": 2,
+        "ammo": "29->28"
+      }
+    },
+    {
+      "id": "S2-ONSET",
+      "name": "carbine-2-ads: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/carbine-dry-02.wav"
+        ]
+      }
+    },
+    {
+      "id": "S2-CASING",
+      "name": "carbine-2-ads: only the delayed casing after the shot — 2 synthetic noise buffers + 4 oscillators, first at 0.2474s, tail 0.3074s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "expectedOscillators": 4,
+        "firstDelay": 0.2474,
+        "lastDelay": 0.3074,
+        "recipeDelayRange": [
+          0.18,
+          0.28
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 4,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2474,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3328.1,
+            "toFreq": 3211.6,
+            "rel": 0.2474
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 7721.2,
+            "toFreq": 7554.8,
+            "rel": 0.2494
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 12513.7,
+            "toFreq": null,
+            "rel": 0.2504
+          },
+          {
+            "kind": "noise",
+            "rel": 0.3074,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3461.2,
+            "toFreq": 3294.8,
+            "rel": 0.3074
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S2-OSC",
+      "name": "carbine-2-ads: casing oscillator types/frequencies match the recipe (fundamental 3328.1 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 3328.1,
+        "recipeBaseHz": 3250,
+        "observed": [
+          "sine 3328.1Hz -> 3211.6Hz @ +0.247s",
+          "triangle 7721.2Hz -> 7554.8Hz @ +0.249s",
+          "sine 12513.7Hz -> -Hz @ +0.250s",
+          "sine 3461.2Hz -> 3294.8Hz @ +0.307s"
+        ],
+        "expected": [
+          "sine 3328.1Hz (brass ring)",
+          "triangle 7721.2Hz (partial 2.32x)",
+          "sine 12513.7Hz (partial 3.76x)",
+          "sine 3461.2Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "S3-WAV",
+      "name": "carbine-3: exactly ONE 11Labs WAV at shot onset — audio/weapons/carbine-dry-01.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/carbine-dry-01.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/carbine-dry-01.wav"
+        ],
+        "retries": 0
+      }
+    },
+    {
+      "id": "S3-PARAMS",
+      "name": "carbine-3: shot WAV starts at rel 0, offset 0, full-file duration, rate 1.00846, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/carbine-dry-01.wav",
+        "rel": 0,
+        "absoluteWhen": 4.914,
+        "offset": 0,
+        "duration": 0.49865,
+        "bufferDuration": 0.49865,
+        "rate": 1.00846,
+        "channels": 2,
+        "ammo": "28->27"
+      }
+    },
+    {
+      "id": "S3-ONSET",
+      "name": "carbine-3: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/carbine-dry-01.wav"
+        ]
+      }
+    },
+    {
+      "id": "S3-CASING",
+      "name": "carbine-3: only the delayed casing after the shot — 2 synthetic noise buffers + 4 oscillators, first at 0.2604s, tail 0.3204s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "expectedOscillators": 4,
+        "firstDelay": 0.2604,
+        "lastDelay": 0.3204,
+        "recipeDelayRange": [
+          0.18,
+          0.28
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 4,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2604,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3310.5,
+            "toFreq": 3194.6,
+            "rel": 0.2604
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 7680.4,
+            "toFreq": 7514.9,
+            "rel": 0.2624
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 12447.5,
+            "toFreq": null,
+            "rel": 0.2634
+          },
+          {
+            "kind": "noise",
+            "rel": 0.3204,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3442.9,
+            "toFreq": 3277.4,
+            "rel": 0.3204
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S3-OSC",
+      "name": "carbine-3: casing oscillator types/frequencies match the recipe (fundamental 3310.51 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 3310.51,
+        "recipeBaseHz": 3250,
+        "observed": [
+          "sine 3310.5Hz -> 3194.6Hz @ +0.260s",
+          "triangle 7680.4Hz -> 7514.9Hz @ +0.262s",
+          "sine 12447.5Hz -> -Hz @ +0.263s",
+          "sine 3442.9Hz -> 3277.4Hz @ +0.320s"
+        ],
+        "expected": [
+          "sine 3310.5Hz (brass ring)",
+          "triangle 7680.4Hz (partial 2.32x)",
+          "sine 12447.5Hz (partial 3.76x)",
+          "sine 3442.9Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "S4-WAV",
+      "name": "smg-1: exactly ONE 11Labs WAV at shot onset — audio/weapons/smg-dry-03.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/smg-dry-03.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/smg-dry-03.wav"
+        ],
+        "retries": 1
+      }
+    },
+    {
+      "id": "S4-PARAMS",
+      "name": "smg-1: shot WAV starts at rel 0, offset 0, full-file duration, rate 0.98485, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/smg-dry-03.wav",
+        "rel": 0,
+        "absoluteWhen": 7.543333,
+        "offset": 0,
+        "duration": 0.7379,
+        "bufferDuration": 0.7379,
+        "rate": 0.98485,
+        "channels": 2,
+        "ammo": "31->30"
+      }
+    },
+    {
+      "id": "S4-ONSET",
+      "name": "smg-1: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/smg-dry-03.wav"
+        ]
+      }
+    },
+    {
+      "id": "S4-CASING",
+      "name": "smg-1: only the delayed casing after the shot — 2 synthetic noise buffers + 4 oscillators, first at 0.1638s, tail 0.2088s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "expectedOscillators": 4,
+        "firstDelay": 0.1638,
+        "lastDelay": 0.2088,
+        "recipeDelayRange": [
+          0.16,
+          0.24
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 4,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.1638,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4277.2,
+            "toFreq": 4127.5,
+            "rel": 0.1638
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 9923.1,
+            "toFreq": 9709.3,
+            "rel": 0.1658
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 16000,
+            "toFreq": null,
+            "rel": 0.1668
+          },
+          {
+            "kind": "noise",
+            "rel": 0.2088,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4448.3,
+            "toFreq": 4234.4,
+            "rel": 0.2088
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S4-OSC",
+      "name": "smg-1: casing oscillator types/frequencies match the recipe (fundamental 4277.22 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 4277.22,
+        "recipeBaseHz": 4350,
+        "observed": [
+          "sine 4277.2Hz -> 4127.5Hz @ +0.164s",
+          "triangle 9923.1Hz -> 9709.3Hz @ +0.166s",
+          "sine 16000.0Hz -> -Hz @ +0.167s",
+          "sine 4448.3Hz -> 4234.4Hz @ +0.209s"
+        ],
+        "expected": [
+          "sine 4277.2Hz (brass ring)",
+          "triangle 9923.1Hz (partial 2.32x)",
+          "sine 16000.0Hz (partial 3.76x)",
+          "sine 4448.3Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "S5-WAV",
+      "name": "smg-2-ads (ADS): exactly ONE 11Labs WAV at shot onset — audio/weapons/smg-dry-01.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/smg-dry-01.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/smg-dry-01.wav"
+        ],
+        "retries": 0
+      }
+    },
+    {
+      "id": "S5-PARAMS",
+      "name": "smg-2-ads: shot WAV starts at rel 0, offset 0, full-file duration, rate 0.98675, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/smg-dry-01.wav",
+        "rel": 0,
+        "absoluteWhen": 9.303333,
+        "offset": 0,
+        "duration": 0.53277,
+        "bufferDuration": 0.53277,
+        "rate": 0.98675,
+        "channels": 2,
+        "ammo": "30->29"
+      }
+    },
+    {
+      "id": "S5-ONSET",
+      "name": "smg-2-ads: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/smg-dry-01.wav"
+        ]
+      }
+    },
+    {
+      "id": "S5-CASING",
+      "name": "smg-2-ads: only the delayed casing after the shot — 2 synthetic noise buffers + 4 oscillators, first at 0.1861s, tail 0.2311s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "expectedOscillators": 4,
+        "firstDelay": 0.1861,
+        "lastDelay": 0.2311,
+        "recipeDelayRange": [
+          0.16,
+          0.24
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 4,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.1861,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4478.3,
+            "toFreq": 4321.5,
+            "rel": 0.1861
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 10389.6,
+            "toFreq": 10165.7,
+            "rel": 0.1881
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 16000,
+            "toFreq": null,
+            "rel": 0.1891
+          },
+          {
+            "kind": "noise",
+            "rel": 0.2311,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4657.4,
+            "toFreq": 4433.5,
+            "rel": 0.2311
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S5-OSC",
+      "name": "smg-2-ads: casing oscillator types/frequencies match the recipe (fundamental 4478.28 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 4478.28,
+        "recipeBaseHz": 4350,
+        "observed": [
+          "sine 4478.3Hz -> 4321.5Hz @ +0.186s",
+          "triangle 10389.6Hz -> 10165.7Hz @ +0.188s",
+          "sine 16000.0Hz -> -Hz @ +0.189s",
+          "sine 4657.4Hz -> 4433.5Hz @ +0.231s"
+        ],
+        "expected": [
+          "sine 4478.3Hz (brass ring)",
+          "triangle 10389.6Hz (partial 2.32x)",
+          "sine 16000.0Hz (partial 3.76x)",
+          "sine 4657.4Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "S6-WAV",
+      "name": "smg-3: exactly ONE 11Labs WAV at shot onset — audio/weapons/smg-dry-02.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/smg-dry-02.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/smg-dry-02.wav"
+        ],
+        "retries": 1
+      }
+    },
+    {
+      "id": "S6-PARAMS",
+      "name": "smg-3: shot WAV starts at rel 0, offset 0, full-file duration, rate 1.0114, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rel": 0,
+        "absoluteWhen": 12.074,
+        "offset": 0,
+        "duration": 0.37438,
+        "bufferDuration": 0.37438,
+        "rate": 1.0114,
+        "channels": 2,
+        "ammo": "28->27"
+      }
+    },
+    {
+      "id": "S6-ONSET",
+      "name": "smg-3: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/smg-dry-02.wav"
+        ]
+      }
+    },
+    {
+      "id": "S6-CASING",
+      "name": "smg-3: only the delayed casing after the shot — 2 synthetic noise buffers + 4 oscillators, first at 0.1752s, tail 0.2202s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "expectedOscillators": 4,
+        "firstDelay": 0.1752,
+        "lastDelay": 0.2202,
+        "recipeDelayRange": [
+          0.16,
+          0.24
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 4,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.1752,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4472.1,
+            "toFreq": 4315.6,
+            "rel": 0.1752
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 10375.3,
+            "toFreq": 10151.7,
+            "rel": 0.1772
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 16000,
+            "toFreq": null,
+            "rel": 0.1782
+          },
+          {
+            "kind": "noise",
+            "rel": 0.2202,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4651,
+            "toFreq": 4427.4,
+            "rel": 0.2202
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S6-OSC",
+      "name": "smg-3: casing oscillator types/frequencies match the recipe (fundamental 4472.12 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 4472.12,
+        "recipeBaseHz": 4350,
+        "observed": [
+          "sine 4472.1Hz -> 4315.6Hz @ +0.175s",
+          "triangle 10375.3Hz -> 10151.7Hz @ +0.177s",
+          "sine 16000.0Hz -> -Hz @ +0.178s",
+          "sine 4651.0Hz -> 4427.4Hz @ +0.220s"
+        ],
+        "expected": [
+          "sine 4472.1Hz (brass ring)",
+          "triangle 10375.3Hz (partial 2.32x)",
+          "sine 16000.0Hz (partial 3.76x)",
+          "sine 4651.0Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "S7-WAV",
+      "name": "marksman-1: exactly ONE 11Labs WAV at shot onset — audio/weapons/marksman-dry-03.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/marksman-dry-03.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/marksman-dry-03.wav"
+        ],
+        "retries": 0
+      }
+    },
+    {
+      "id": "S7-PARAMS",
+      "name": "marksman-1: shot WAV starts at rel 0, offset 0, full-file duration, rate 0.99706, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/marksman-dry-03.wav",
+        "rel": 0,
+        "absoluteWhen": 13.812667,
+        "offset": 0,
+        "duration": 0.7445,
+        "bufferDuration": 0.7445,
+        "rate": 0.99706,
+        "channels": 2,
+        "ammo": "8->7"
+      }
+    },
+    {
+      "id": "S7-ONSET",
+      "name": "marksman-1: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/marksman-dry-03.wav"
+        ]
+      }
+    },
+    {
+      "id": "S7-CASING",
+      "name": "marksman-1: only the delayed casing after the shot — 2 synthetic noise buffers + 5 oscillators, first at 0.3226s, tail 0.4046s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 5,
+        "expectedOscillators": 5,
+        "firstDelay": 0.3226,
+        "lastDelay": 0.4046,
+        "recipeDelayRange": [
+          0.24,
+          0.34
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 5,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.3226,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2250.2,
+            "toFreq": 2171.4,
+            "rel": 0.3226
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 174.1,
+            "toFreq": 90,
+            "rel": 0.3226
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 5220.4,
+            "toFreq": 5107.9,
+            "rel": 0.3246
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 8460.7,
+            "toFreq": null,
+            "rel": 0.3256
+          },
+          {
+            "kind": "noise",
+            "rel": 0.4046,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2340.2,
+            "toFreq": 2227.7,
+            "rel": 0.4046
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S7-OSC",
+      "name": "marksman-1: casing oscillator types/frequencies match the recipe (fundamental 2250.19 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 2250.19,
+        "recipeBaseHz": 2300,
+        "observed": [
+          "sine 2250.2Hz -> 2171.4Hz @ +0.323s",
+          "triangle 5220.4Hz -> 5107.9Hz @ +0.325s",
+          "sine 8460.7Hz -> -Hz @ +0.326s",
+          "sine 2340.2Hz -> 2227.7Hz @ +0.405s",
+          "triangle 174.1Hz -> 90.0Hz @ +0.323s"
+        ],
+        "expected": [
+          "sine 2250.2Hz (brass ring)",
+          "triangle 174.1Hz (low clack)",
+          "triangle 5220.4Hz (partial 2.32x)",
+          "sine 8460.7Hz (partial 3.76x)",
+          "sine 2340.2Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "S8-WAV",
+      "name": "marksman-2-ads (ADS): exactly ONE 11Labs WAV at shot onset — audio/weapons/marksman-dry-03.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/marksman-dry-03.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/marksman-dry-03.wav"
+        ],
+        "retries": 1
+      }
+    },
+    {
+      "id": "S8-PARAMS",
+      "name": "marksman-2-ads: shot WAV starts at rel 0, offset 0, full-file duration, rate 1.01266, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/marksman-dry-03.wav",
+        "rel": 0,
+        "absoluteWhen": 19.914,
+        "offset": 0,
+        "duration": 0.7445,
+        "bufferDuration": 0.7445,
+        "rate": 1.01266,
+        "channels": 2,
+        "ammo": "8->7"
+      }
+    },
+    {
+      "id": "S8-ONSET",
+      "name": "marksman-2-ads: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/marksman-dry-03.wav"
+        ]
+      }
+    },
+    {
+      "id": "S8-CASING",
+      "name": "marksman-2-ads: only the delayed casing after the shot — 2 synthetic noise buffers + 5 oscillators, first at 0.2944s, tail 0.3764s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 5,
+        "expectedOscillators": 5,
+        "firstDelay": 0.2944,
+        "lastDelay": 0.3764,
+        "recipeDelayRange": [
+          0.24,
+          0.34
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 5,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2944,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2366.6,
+            "toFreq": 2283.8,
+            "rel": 0.2944
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 183.2,
+            "toFreq": 94.7,
+            "rel": 0.2944
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 5490.6,
+            "toFreq": 5372.3,
+            "rel": 0.2964
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 8898.6,
+            "toFreq": null,
+            "rel": 0.2974
+          },
+          {
+            "kind": "noise",
+            "rel": 0.3764,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2461.3,
+            "toFreq": 2343,
+            "rel": 0.3764
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S8-OSC",
+      "name": "marksman-2-ads: casing oscillator types/frequencies match the recipe (fundamental 2366.65 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 2366.65,
+        "recipeBaseHz": 2300,
+        "observed": [
+          "sine 2366.6Hz -> 2283.8Hz @ +0.294s",
+          "triangle 5490.6Hz -> 5372.3Hz @ +0.296s",
+          "sine 8898.6Hz -> -Hz @ +0.297s",
+          "sine 2461.3Hz -> 2343.0Hz @ +0.376s",
+          "triangle 183.2Hz -> 94.7Hz @ +0.294s"
+        ],
+        "expected": [
+          "sine 2366.6Hz (brass ring)",
+          "triangle 183.2Hz (low clack)",
+          "triangle 5490.6Hz (partial 2.32x)",
+          "sine 8898.6Hz (partial 3.76x)",
+          "sine 2461.3Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "S9-WAV",
+      "name": "marksman-3: exactly ONE 11Labs WAV at shot onset — audio/weapons/marksman-dry-03.wav",
+      "pass": true,
+      "detail": {
+        "shotFile": "audio/weapons/marksman-dry-03.wav",
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/marksman-dry-03.wav"
+        ],
+        "retries": 0
+      }
+    },
+    {
+      "id": "S9-PARAMS",
+      "name": "marksman-3: shot WAV starts at rel 0, offset 0, full-file duration, rate 1.00429, stereo",
+      "pass": true,
+      "detail": {
+        "file": "audio/weapons/marksman-dry-03.wav",
+        "rel": 0,
+        "absoluteWhen": 21.234,
+        "offset": 0,
+        "duration": 0.7445,
+        "bufferDuration": 0.7445,
+        "rate": 1.00429,
+        "channels": 2,
+        "ammo": "7->6"
+      }
+    },
+    {
+      "id": "S9-ONSET",
+      "name": "marksman-3: ZERO oscillators and ZERO noise/synthetic buffer sources at shot onset",
+      "pass": true,
+      "detail": {
+        "onsetOscillators": 0,
+        "onsetSyntheticNoise": 0,
+        "onsetBufferSources": 1,
+        "onsetFiles": [
+          "audio/weapons/marksman-dry-03.wav"
+        ]
+      }
+    },
+    {
+      "id": "S9-CASING",
+      "name": "marksman-3: only the delayed casing after the shot — 2 synthetic noise buffers + 5 oscillators, first at 0.2452s, tail 0.3272s",
+      "pass": true,
+      "detail": {
+        "noiseBuffers": 2,
+        "oscillators": 5,
+        "expectedOscillators": 5,
+        "firstDelay": 0.2452,
+        "lastDelay": 0.3272,
+        "recipeDelayRange": [
+          0.24,
+          0.34
+        ],
+        "totalBufferSources": 3,
+        "totalOscillators": 5,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2452,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2362.8,
+            "toFreq": 2280.1,
+            "rel": 0.2452
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 182.9,
+            "toFreq": 94.5,
+            "rel": 0.2452
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 5481.6,
+            "toFreq": 5363.5,
+            "rel": 0.2472
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 8884,
+            "toFreq": null,
+            "rel": 0.2482
+          },
+          {
+            "kind": "noise",
+            "rel": 0.3272,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2457.3,
+            "toFreq": 2339.1,
+            "rel": 0.3272
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "id": "S9-OSC",
+      "name": "marksman-3: casing oscillator types/frequencies match the recipe (fundamental 2362.77 Hz)",
+      "pass": true,
+      "detail": {
+        "fundamentalHz": 2362.77,
+        "recipeBaseHz": 2300,
+        "observed": [
+          "sine 2362.8Hz -> 2280.1Hz @ +0.245s",
+          "triangle 5481.6Hz -> 5363.5Hz @ +0.247s",
+          "sine 8884.0Hz -> -Hz @ +0.248s",
+          "sine 2457.3Hz -> 2339.1Hz @ +0.327s",
+          "triangle 182.9Hz -> 94.5Hz @ +0.245s"
+        ],
+        "expected": [
+          "sine 2362.8Hz (brass ring)",
+          "triangle 182.9Hz (low clack)",
+          "triangle 5481.6Hz (partial 2.32x)",
+          "sine 8884.0Hz (partial 3.76x)",
+          "sine 2457.3Hz (bounce)"
+        ]
+      }
+    },
+    {
+      "id": "AGG-1",
+      "name": "ALL 9 shots: exactly 1 WAV + 0 oscillators/noise at shot onset; only 2 noise + 4/5 oscillators casing after",
+      "pass": true,
+      "detail": {
+        "validShots": 9,
+        "onsetWavTotal": 9,
+        "onsetOscTotal": 0,
+        "onsetNoiseTotal": 0
+      }
+    },
+    {
+      "id": "AGG-2",
+      "name": "ALL 9 shots: casing first contact in 0.16–0.34 s after the shot; casing tail <= first + 0.09 s; no node in the gap between onset and casing",
+      "pass": true,
+      "detail": {
+        "firstDelays": [
+          0.2057,
+          0.2474,
+          0.2604,
+          0.1638,
+          0.1861,
+          0.1752,
+          0.3226,
+          0.2944,
+          0.2452
+        ],
+        "lastDelays": [
+          0.2657,
+          0.3074,
+          0.3204,
+          0.2088,
+          0.2311,
+          0.2202,
+          0.4046,
+          0.3764,
+          0.3272
+        ]
+      }
+    },
+    {
+      "id": "AGG-3",
+      "name": "ALL 9 shots: casing node counts exact — 2 noise buffers and 4 oscillators per carbine/smg shot, 5 per marksman shot; no extra nodes",
+      "pass": true,
+      "detail": {
+        "counts": [
+          {
+            "slot": "carbine-1",
+            "buffers": 3,
+            "osc": 4
+          },
+          {
+            "slot": "carbine-2-ads",
+            "buffers": 3,
+            "osc": 4
+          },
+          {
+            "slot": "carbine-3",
+            "buffers": 3,
+            "osc": 4
+          },
+          {
+            "slot": "smg-1",
+            "buffers": 3,
+            "osc": 4
+          },
+          {
+            "slot": "smg-2-ads",
+            "buffers": 3,
+            "osc": 4
+          },
+          {
+            "slot": "smg-3",
+            "buffers": 3,
+            "osc": 4
+          },
+          {
+            "slot": "marksman-1",
+            "buffers": 3,
+            "osc": 5
+          },
+          {
+            "slot": "marksman-2-ads",
+            "buffers": 3,
+            "osc": 5
+          },
+          {
+            "slot": "marksman-3",
+            "buffers": 3,
+            "osc": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "AGG-4",
+      "name": "ALL 9 shots: casing oscillator type/frequency structure matches the recipe; fundamental within casing-detune range",
+      "pass": true,
+      "detail": {
+        "fundamentals": [
+          {
+            "slot": "carbine-1",
+            "f0": 3373.47,
+            "base": 3250
+          },
+          {
+            "slot": "carbine-2-ads",
+            "f0": 3328.1,
+            "base": 3250
+          },
+          {
+            "slot": "carbine-3",
+            "f0": 3310.51,
+            "base": 3250
+          },
+          {
+            "slot": "smg-1",
+            "f0": 4277.22,
+            "base": 4350
+          },
+          {
+            "slot": "smg-2-ads",
+            "f0": 4478.28,
+            "base": 4350
+          },
+          {
+            "slot": "smg-3",
+            "f0": 4472.12,
+            "base": 4350
+          },
+          {
+            "slot": "marksman-1",
+            "f0": 2250.19,
+            "base": 2300
+          },
+          {
+            "slot": "marksman-2-ads",
+            "f0": 2366.65,
+            "base": 2300
+          },
+          {
+            "slot": "marksman-3",
+            "f0": 2362.77,
+            "base": 2300
+          }
+        ]
+      }
+    },
+    {
+      "id": "AGG-5",
+      "name": "Every observed shot mapped to an exact dry WAV filename via SHA-256 (buffer hash = fetched file hash = disk file hash); no duration-based guessing",
+      "pass": true,
+      "detail": {
+        "takeFiles": [
+          "audio/weapons/carbine-dry-02.wav",
+          "audio/weapons/carbine-dry-02.wav",
+          "audio/weapons/carbine-dry-01.wav",
+          "audio/weapons/smg-dry-03.wav",
+          "audio/weapons/smg-dry-01.wav",
+          "audio/weapons/smg-dry-02.wav",
+          "audio/weapons/marksman-dry-03.wav",
+          "audio/weapons/marksman-dry-03.wav",
+          "audio/weapons/marksman-dry-03.wav"
+        ],
+        "takeCounts": {
+          "audio/weapons/carbine-dry-02.wav": 2,
+          "audio/weapons/carbine-dry-01.wav": 1,
+          "audio/weapons/smg-dry-03.wav": 1,
+          "audio/weapons/smg-dry-01.wav": 1,
+          "audio/weapons/smg-dry-02.wav": 1,
+          "audio/weapons/marksman-dry-03.wav": 3
+        },
+        "hashSource": "fetch body clone + decodeAudioData input SHA-256, mapped against SHA-256 of public/audio files"
+      }
+    },
+    {
+      "id": "AGG-6",
+      "name": "No untagged/extra buffer source or oscillator was started between a shot WAV and its casing (all group nodes belong to the shot or casing)",
+      "pass": true,
+      "detail": {
+        "taggedBuffers": 27,
+        "taggedOsc": 39,
+        "retries": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "AGG-7",
+      "name": "All 9 shots had exactly one ammo decrement and a valid single-shot group; attempt needed: 1",
+      "pass": true,
+      "detail": {
+        "attemptNo": 1,
+        "attemptsRun": 1,
+        "previousAttemptsFailed": []
+      }
+    },
+    {
+      "id": "TRACE-1",
+      "name": "Instrumentation sanity: one AudioContext, all tagged buffer hashes resolve, zero instrumentation errors",
+      "pass": true,
+      "detail": {
+        "contexts": [
+          {
+            "id": "ctx1",
+            "at": 5317.899999976158,
+            "sampleRate": 48000,
+            "state": "running"
+          }
+        ],
+        "errors": [],
+        "fetchErrors": [],
+        "bufferStarts": 110,
+        "oscillatorStarts": 92,
+        "oscillatorsCreated": 92,
+        "decodes": 44,
+        "fetches": 45
+      }
+    },
+    {
+      "id": "TRACE-2",
+      "name": "In the 9 accepted shot groups: tagged buffer sources = 9 decoded shot WAVs + 18 synthetic casing noise, tagged oscillators = 39; no hidden synthetic fallback",
+      "pass": true,
+      "detail": {
+        "acceptedGroupBuffers": 27,
+        "acceptedGroupDecoded": 9,
+        "acceptedGroupSynthetic": 18,
+        "acceptedGroupOscillators": 39,
+        "expectedAcceptedGroupBuffers": 27,
+        "expectedAcceptedGroupOscillators": 39,
+        "allTaggedBuffersIncludingRejectedTries": 38,
+        "allTaggedOscillatorsIncludingRejectedTries": 52,
+        "note": "9 WAV + 18 casing noise + 39 casing oscillators = 66 nodes across the 9 accepted shots. Rejected retry groups (bot shots/contamination) are not part of the accepted groups and are listed under attempts."
+      }
+    }
+  ],
+  "perShot": [
+    {
+      "slotId": "carbine-1",
+      "weapon": "carbine",
+      "shotIndex": 1,
+      "ads": false,
+      "label": "a1-carbine-1-t1",
+      "try": 1,
+      "ammoBefore": 30,
+      "ammoAfter": 29,
+      "adsProgress": 0,
+      "duringAdsProgress": 0,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 47
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 46.1
+        }
+      ],
+      "rejectedTries": [],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/carbine-dry-02.wav",
+      "shotRate": 0.99539,
+      "shotOffset": 0,
+      "shotDuration": 0.84,
+      "shotBufferDuration": 0.84,
+      "shotWhen": 1.674,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/carbine-dry-02.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "firstDelay": 0.2057,
+        "lastDelay": 0.2657,
+        "firstDelayMin": 0.18,
+        "firstDelayMax": 0.28,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2057,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3373.5,
+            "toFreq": 3255.4,
+            "rel": 0.2057
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 7826.4,
+            "toFreq": 7657.8,
+            "rel": 0.2077
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 12684.2,
+            "toFreq": null,
+            "rel": 0.2087
+          },
+          {
+            "kind": "noise",
+            "rel": 0.2657,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3508.4,
+            "toFreq": 3339.7,
+            "rel": 0.2657
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 3373.47,
+        "observed": [
+          "sine 3373.5Hz -> 3255.4Hz @ +0.206s",
+          "triangle 7826.4Hz -> 7657.8Hz @ +0.208s",
+          "sine 12684.2Hz -> -Hz @ +0.209s",
+          "sine 3508.4Hz -> 3339.7Hz @ +0.266s"
+        ],
+        "expected": [
+          "sine 3373.5Hz (brass ring)",
+          "triangle 7826.4Hz (partial 2.32x)",
+          "sine 12684.2Hz (partial 3.76x)",
+          "sine 3508.4Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 4,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/carbine-dry-02.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.84,
+          "rate": 0.99539
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2057,
+          "offset": 1.1043,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 3373.5,
+          "rel": 0.2057
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 7826.4,
+          "rel": 0.2077
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 12684.2,
+          "rel": 0.2087
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2657,
+          "offset": 0.5457,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 3508.4,
+          "rel": 0.2657
+        }
+      ]
+    },
+    {
+      "slotId": "carbine-2-ads",
+      "weapon": "carbine",
+      "shotIndex": 2,
+      "ads": true,
+      "label": "a1-carbine-2-ads-t1",
+      "try": 1,
+      "ammoBefore": 29,
+      "ammoAfter": 28,
+      "adsProgress": 1,
+      "duringAdsProgress": 1,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 44.9
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "engage",
+          "d": 44.1
+        }
+      ],
+      "rejectedTries": [],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/carbine-dry-02.wav",
+      "shotRate": 0.98836,
+      "shotOffset": 0,
+      "shotDuration": 0.84,
+      "shotBufferDuration": 0.84,
+      "shotWhen": 3.482,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/carbine-dry-02.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "firstDelay": 0.2474,
+        "lastDelay": 0.3074,
+        "firstDelayMin": 0.18,
+        "firstDelayMax": 0.28,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2474,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3328.1,
+            "toFreq": 3211.6,
+            "rel": 0.2474
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 7721.2,
+            "toFreq": 7554.8,
+            "rel": 0.2494
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 12513.7,
+            "toFreq": null,
+            "rel": 0.2504
+          },
+          {
+            "kind": "noise",
+            "rel": 0.3074,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3461.2,
+            "toFreq": 3294.8,
+            "rel": 0.3074
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 3328.1,
+        "observed": [
+          "sine 3328.1Hz -> 3211.6Hz @ +0.247s",
+          "triangle 7721.2Hz -> 7554.8Hz @ +0.249s",
+          "sine 12513.7Hz -> -Hz @ +0.250s",
+          "sine 3461.2Hz -> 3294.8Hz @ +0.307s"
+        ],
+        "expected": [
+          "sine 3328.1Hz (brass ring)",
+          "triangle 7721.2Hz (partial 2.32x)",
+          "sine 12513.7Hz (partial 3.76x)",
+          "sine 3461.2Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 4,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/carbine-dry-02.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.84,
+          "rate": 0.98836
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2474,
+          "offset": 1.0395,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 3328.1,
+          "rel": 0.2474
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 7721.2,
+          "rel": 0.2494
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 12513.7,
+          "rel": 0.2504
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.3074,
+          "offset": 0.2426,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 3461.2,
+          "rel": 0.3074
+        }
+      ]
+    },
+    {
+      "slotId": "carbine-3",
+      "weapon": "carbine",
+      "shotIndex": 3,
+      "ads": false,
+      "label": "a1-carbine-3-t1",
+      "try": 1,
+      "ammoBefore": 28,
+      "ammoAfter": 27,
+      "adsProgress": 0,
+      "duringAdsProgress": 0,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 43.6
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 43
+        }
+      ],
+      "rejectedTries": [],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/carbine-dry-01.wav",
+      "shotRate": 1.00846,
+      "shotOffset": 0,
+      "shotDuration": 0.49865,
+      "shotBufferDuration": 0.49865,
+      "shotWhen": 4.914,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/carbine-dry-01.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "firstDelay": 0.2604,
+        "lastDelay": 0.3204,
+        "firstDelayMin": 0.18,
+        "firstDelayMax": 0.28,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2604,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3310.5,
+            "toFreq": 3194.6,
+            "rel": 0.2604
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 7680.4,
+            "toFreq": 7514.9,
+            "rel": 0.2624
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 12447.5,
+            "toFreq": null,
+            "rel": 0.2634
+          },
+          {
+            "kind": "noise",
+            "rel": 0.3204,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 3442.9,
+            "toFreq": 3277.4,
+            "rel": 0.3204
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 3310.51,
+        "observed": [
+          "sine 3310.5Hz -> 3194.6Hz @ +0.260s",
+          "triangle 7680.4Hz -> 7514.9Hz @ +0.262s",
+          "sine 12447.5Hz -> -Hz @ +0.263s",
+          "sine 3442.9Hz -> 3277.4Hz @ +0.320s"
+        ],
+        "expected": [
+          "sine 3310.5Hz (brass ring)",
+          "triangle 7680.4Hz (partial 2.32x)",
+          "sine 12447.5Hz (partial 3.76x)",
+          "sine 3442.9Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 4,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/carbine-dry-01.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.49865,
+          "rate": 1.00846
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2604,
+          "offset": 0.3941,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 3310.5,
+          "rel": 0.2604
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 7680.4,
+          "rel": 0.2624
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 12447.5,
+          "rel": 0.2634
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.3204,
+          "offset": 1.8516,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 3442.9,
+          "rel": 0.3204
+        }
+      ]
+    },
+    {
+      "slotId": "smg-1",
+      "weapon": "smg",
+      "shotIndex": 1,
+      "ads": false,
+      "label": "a1-smg-1-t2",
+      "try": 2,
+      "ammoBefore": 31,
+      "ammoAfter": 30,
+      "adsProgress": 0,
+      "duringAdsProgress": 0,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 42.1
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 41.9
+        }
+      ],
+      "rejectedTries": [
+        {
+          "t": 1,
+          "label": "a1-smg-1-t1",
+          "ammoDelta": 1,
+          "adsOk": true,
+          "aliveOk": true,
+          "reasons": [
+            "expected exactly 1 dry shot WAV in the group, saw 2: audio/weapons/smg-dry-01.wav, audio/weapons/carbine-dry-03.wav",
+            "onset buffer sources=2 (want exactly 1): audio/weapons/smg-dry-01.wav, audio/weapons/carbine-dry-03.wav",
+            "total buffer sources in group=4 (want 3 = 1 shot + 2 casing noise); files: audio/weapons/smg-dry-01.wav, synthetic, synthetic, audio/weapons/carbine-dry-03.wav"
+          ]
+        }
+      ],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/smg-dry-03.wav",
+      "shotRate": 0.98485,
+      "shotOffset": 0,
+      "shotDuration": 0.7379,
+      "shotBufferDuration": 0.7379,
+      "shotWhen": 7.543333,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/smg-dry-03.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "firstDelay": 0.1638,
+        "lastDelay": 0.2088,
+        "firstDelayMin": 0.16,
+        "firstDelayMax": 0.24,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.1638,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4277.2,
+            "toFreq": 4127.5,
+            "rel": 0.1638
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 9923.1,
+            "toFreq": 9709.3,
+            "rel": 0.1658
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 16000,
+            "toFreq": null,
+            "rel": 0.1668
+          },
+          {
+            "kind": "noise",
+            "rel": 0.2088,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4448.3,
+            "toFreq": 4234.4,
+            "rel": 0.2088
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 4277.22,
+        "observed": [
+          "sine 4277.2Hz -> 4127.5Hz @ +0.164s",
+          "triangle 9923.1Hz -> 9709.3Hz @ +0.166s",
+          "sine 16000.0Hz -> -Hz @ +0.167s",
+          "sine 4448.3Hz -> 4234.4Hz @ +0.209s"
+        ],
+        "expected": [
+          "sine 4277.2Hz (brass ring)",
+          "triangle 9923.1Hz (partial 2.32x)",
+          "sine 16000.0Hz (partial 3.76x)",
+          "sine 4448.3Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 4,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/smg-dry-03.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.7379,
+          "rate": 0.98485
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.1638,
+          "offset": 0.1559,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 4277.2,
+          "rel": 0.1638
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 9923.1,
+          "rel": 0.1658
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 16000,
+          "rel": 0.1668
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2088,
+          "offset": 1.2388,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 4448.3,
+          "rel": 0.2088
+        }
+      ]
+    },
+    {
+      "slotId": "smg-2-ads",
+      "weapon": "smg",
+      "shotIndex": 2,
+      "ads": true,
+      "label": "a1-smg-2-ads-t1",
+      "try": 1,
+      "ammoBefore": 30,
+      "ammoAfter": 29,
+      "adsProgress": 1,
+      "duringAdsProgress": 1,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 39.3
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "engage",
+          "d": 36.7
+        }
+      ],
+      "rejectedTries": [],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/smg-dry-01.wav",
+      "shotRate": 0.98675,
+      "shotOffset": 0,
+      "shotDuration": 0.53277,
+      "shotBufferDuration": 0.53277,
+      "shotWhen": 9.303333,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/smg-dry-01.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "firstDelay": 0.1861,
+        "lastDelay": 0.2311,
+        "firstDelayMin": 0.16,
+        "firstDelayMax": 0.24,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.1861,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4478.3,
+            "toFreq": 4321.5,
+            "rel": 0.1861
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 10389.6,
+            "toFreq": 10165.7,
+            "rel": 0.1881
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 16000,
+            "toFreq": null,
+            "rel": 0.1891
+          },
+          {
+            "kind": "noise",
+            "rel": 0.2311,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4657.4,
+            "toFreq": 4433.5,
+            "rel": 0.2311
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 4478.28,
+        "observed": [
+          "sine 4478.3Hz -> 4321.5Hz @ +0.186s",
+          "triangle 10389.6Hz -> 10165.7Hz @ +0.188s",
+          "sine 16000.0Hz -> -Hz @ +0.189s",
+          "sine 4657.4Hz -> 4433.5Hz @ +0.231s"
+        ],
+        "expected": [
+          "sine 4478.3Hz (brass ring)",
+          "triangle 10389.6Hz (partial 2.32x)",
+          "sine 16000.0Hz (partial 3.76x)",
+          "sine 4657.4Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 4,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/smg-dry-01.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.53277,
+          "rate": 0.98675
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.1861,
+          "offset": 0.8017,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 4478.3,
+          "rel": 0.1861
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 10389.6,
+          "rel": 0.1881
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 16000,
+          "rel": 0.1891
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2311,
+          "offset": 0.9788,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 4657.4,
+          "rel": 0.2311
+        }
+      ]
+    },
+    {
+      "slotId": "smg-3",
+      "weapon": "smg",
+      "shotIndex": 3,
+      "ads": false,
+      "label": "a1-smg-3-t2",
+      "try": 2,
+      "ammoBefore": 28,
+      "ammoAfter": 27,
+      "adsProgress": 0,
+      "duringAdsProgress": 0,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "engage",
+          "d": 30.7
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "engage",
+          "d": 28.3
+        }
+      ],
+      "rejectedTries": [
+        {
+          "t": 1,
+          "label": "a1-smg-3-t1",
+          "ammoDelta": 1,
+          "adsOk": true,
+          "aliveOk": true,
+          "reasons": [
+            "expected exactly 1 dry shot WAV in the group, saw 2: audio/weapons/smg-dry-03.wav, audio/weapons/carbine-dry-02.wav",
+            "onset buffer sources=2 (want exactly 1): audio/weapons/smg-dry-03.wav, audio/weapons/carbine-dry-02.wav",
+            "total buffer sources in group=4 (want 3 = 1 shot + 2 casing noise); files: audio/weapons/smg-dry-03.wav, synthetic, synthetic, audio/weapons/carbine-dry-02.wav"
+          ]
+        }
+      ],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/smg-dry-02.wav",
+      "shotRate": 1.0114,
+      "shotOffset": 0,
+      "shotDuration": 0.37438,
+      "shotBufferDuration": 0.37438,
+      "shotWhen": 12.074,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/smg-dry-02.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 4,
+        "firstDelay": 0.1752,
+        "lastDelay": 0.2202,
+        "firstDelayMin": 0.16,
+        "firstDelayMax": 0.24,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.1752,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4472.1,
+            "toFreq": 4315.6,
+            "rel": 0.1752
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 10375.3,
+            "toFreq": 10151.7,
+            "rel": 0.1772
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 16000,
+            "toFreq": null,
+            "rel": 0.1782
+          },
+          {
+            "kind": "noise",
+            "rel": 0.2202,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 4651,
+            "toFreq": 4427.4,
+            "rel": 0.2202
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 4472.12,
+        "observed": [
+          "sine 4472.1Hz -> 4315.6Hz @ +0.175s",
+          "triangle 10375.3Hz -> 10151.7Hz @ +0.177s",
+          "sine 16000.0Hz -> -Hz @ +0.178s",
+          "sine 4651.0Hz -> 4427.4Hz @ +0.220s"
+        ],
+        "expected": [
+          "sine 4472.1Hz (brass ring)",
+          "triangle 10375.3Hz (partial 2.32x)",
+          "sine 16000.0Hz (partial 3.76x)",
+          "sine 4651.0Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 4,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/smg-dry-02.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.37438,
+          "rate": 1.0114
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.1752,
+          "offset": 0.8161,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 4472.1,
+          "rel": 0.1752
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 10375.3,
+          "rel": 0.1772
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 16000,
+          "rel": 0.1782
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2202,
+          "offset": 1.1285,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 4651,
+          "rel": 0.2202
+        }
+      ]
+    },
+    {
+      "slotId": "marksman-1",
+      "weapon": "marksman",
+      "shotIndex": 1,
+      "ads": false,
+      "label": "a1-marksman-1-t1",
+      "try": 1,
+      "ammoBefore": 8,
+      "ammoAfter": 7,
+      "adsProgress": 0,
+      "duringAdsProgress": 0,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "engage",
+          "d": 25.3
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "engage",
+          "d": 22.8
+        }
+      ],
+      "rejectedTries": [],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/marksman-dry-03.wav",
+      "shotRate": 0.99706,
+      "shotOffset": 0,
+      "shotDuration": 0.7445,
+      "shotBufferDuration": 0.7445,
+      "shotWhen": 13.812667,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/marksman-dry-03.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 5,
+        "firstDelay": 0.3226,
+        "lastDelay": 0.4046,
+        "firstDelayMin": 0.24,
+        "firstDelayMax": 0.34,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.3226,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2250.2,
+            "toFreq": 2171.4,
+            "rel": 0.3226
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 174.1,
+            "toFreq": 90,
+            "rel": 0.3226
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 5220.4,
+            "toFreq": 5107.9,
+            "rel": 0.3246
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 8460.7,
+            "toFreq": null,
+            "rel": 0.3256
+          },
+          {
+            "kind": "noise",
+            "rel": 0.4046,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2340.2,
+            "toFreq": 2227.7,
+            "rel": 0.4046
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 2250.19,
+        "observed": [
+          "sine 2250.2Hz -> 2171.4Hz @ +0.323s",
+          "triangle 5220.4Hz -> 5107.9Hz @ +0.325s",
+          "sine 8460.7Hz -> -Hz @ +0.326s",
+          "sine 2340.2Hz -> 2227.7Hz @ +0.405s",
+          "triangle 174.1Hz -> 90.0Hz @ +0.323s"
+        ],
+        "expected": [
+          "sine 2250.2Hz (brass ring)",
+          "triangle 174.1Hz (low clack)",
+          "triangle 5220.4Hz (partial 2.32x)",
+          "sine 8460.7Hz (partial 3.76x)",
+          "sine 2340.2Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 5,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/marksman-dry-03.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.7445,
+          "rate": 0.99706
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.3226,
+          "offset": 0.5078,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 2250.2,
+          "rel": 0.3226
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 174.1,
+          "rel": 0.3226
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 5220.4,
+          "rel": 0.3246
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 8460.7,
+          "rel": 0.3256
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.4046,
+          "offset": 0.1773,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 2340.2,
+          "rel": 0.4046
+        }
+      ]
+    },
+    {
+      "slotId": "marksman-2-ads",
+      "weapon": "marksman",
+      "shotIndex": 2,
+      "ads": true,
+      "label": "a1-marksman-2-ads-t2",
+      "try": 2,
+      "ammoBefore": 8,
+      "ammoAfter": 7,
+      "adsProgress": 1,
+      "duringAdsProgress": 1,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 57
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 54.8
+        }
+      ],
+      "rejectedTries": [
+        {
+          "t": 1,
+          "label": "a1-marksman-2-ads-t1",
+          "ammoDelta": -1,
+          "adsOk": true,
+          "aliveOk": false,
+          "reasons": []
+        }
+      ],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/marksman-dry-03.wav",
+      "shotRate": 1.01266,
+      "shotOffset": 0,
+      "shotDuration": 0.7445,
+      "shotBufferDuration": 0.7445,
+      "shotWhen": 19.914,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/marksman-dry-03.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 5,
+        "firstDelay": 0.2944,
+        "lastDelay": 0.3764,
+        "firstDelayMin": 0.24,
+        "firstDelayMax": 0.34,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2944,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2366.6,
+            "toFreq": 2283.8,
+            "rel": 0.2944
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 183.2,
+            "toFreq": 94.7,
+            "rel": 0.2944
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 5490.6,
+            "toFreq": 5372.3,
+            "rel": 0.2964
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 8898.6,
+            "toFreq": null,
+            "rel": 0.2974
+          },
+          {
+            "kind": "noise",
+            "rel": 0.3764,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2461.3,
+            "toFreq": 2343,
+            "rel": 0.3764
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 2366.65,
+        "observed": [
+          "sine 2366.6Hz -> 2283.8Hz @ +0.294s",
+          "triangle 5490.6Hz -> 5372.3Hz @ +0.296s",
+          "sine 8898.6Hz -> -Hz @ +0.297s",
+          "sine 2461.3Hz -> 2343.0Hz @ +0.376s",
+          "triangle 183.2Hz -> 94.7Hz @ +0.294s"
+        ],
+        "expected": [
+          "sine 2366.6Hz (brass ring)",
+          "triangle 183.2Hz (low clack)",
+          "triangle 5490.6Hz (partial 2.32x)",
+          "sine 8898.6Hz (partial 3.76x)",
+          "sine 2461.3Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 5,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/marksman-dry-03.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.7445,
+          "rate": 1.01266
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2944,
+          "offset": 1.2809,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 2366.6,
+          "rel": 0.2944
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 183.2,
+          "rel": 0.2944
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 5490.6,
+          "rel": 0.2964
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 8898.6,
+          "rel": 0.2974
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.3764,
+          "offset": 0.722,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 2461.3,
+          "rel": 0.3764
+        }
+      ]
+    },
+    {
+      "slotId": "marksman-3",
+      "weapon": "marksman",
+      "shotIndex": 3,
+      "ads": false,
+      "label": "a1-marksman-3-t1",
+      "try": 1,
+      "ammoBefore": 7,
+      "ammoAfter": 6,
+      "adsProgress": 0,
+      "duringAdsProgress": 0,
+      "botStateBefore": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "patrol",
+          "d": 53.5
+        }
+      ],
+      "botStateAfter": [
+        {
+          "name": "RAVEN",
+          "alive": true,
+          "mode": "engage",
+          "d": 51.3
+        }
+      ],
+      "rejectedTries": [],
+      "valid": true,
+      "reasons": [],
+      "shotFile": "audio/weapons/marksman-dry-03.wav",
+      "shotRate": 1.00429,
+      "shotOffset": 0,
+      "shotDuration": 0.7445,
+      "shotBufferDuration": 0.7445,
+      "shotWhen": 21.234,
+      "onset": {
+        "bufferSources": 1,
+        "oscillators": 0,
+        "syntheticNoise": 0,
+        "files": [
+          "audio/weapons/marksman-dry-03.wav"
+        ]
+      },
+      "casing": {
+        "noiseBuffers": 2,
+        "oscillators": 5,
+        "firstDelay": 0.2452,
+        "lastDelay": 0.3272,
+        "firstDelayMin": 0.24,
+        "firstDelayMax": 0.34,
+        "nodes": [
+          {
+            "kind": "noise",
+            "rel": 0.2452,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2362.8,
+            "toFreq": 2280.1,
+            "rel": 0.2452
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 182.9,
+            "toFreq": 94.5,
+            "rel": 0.2452
+          },
+          {
+            "kind": "oscillator",
+            "type": "triangle",
+            "freq": 5481.6,
+            "toFreq": 5363.5,
+            "rel": 0.2472
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 8884,
+            "toFreq": null,
+            "rel": 0.2482
+          },
+          {
+            "kind": "noise",
+            "rel": 0.3272,
+            "channels": 1,
+            "duration": 2
+          },
+          {
+            "kind": "oscillator",
+            "type": "sine",
+            "freq": 2457.3,
+            "toFreq": 2339.1,
+            "rel": 0.3272
+          }
+        ]
+      },
+      "oscCheck": {
+        "ok": true,
+        "f0": 2362.77,
+        "observed": [
+          "sine 2362.8Hz -> 2280.1Hz @ +0.245s",
+          "triangle 5481.6Hz -> 5363.5Hz @ +0.247s",
+          "sine 8884.0Hz -> -Hz @ +0.248s",
+          "sine 2457.3Hz -> 2339.1Hz @ +0.327s",
+          "triangle 182.9Hz -> 94.5Hz @ +0.245s"
+        ],
+        "expected": [
+          "sine 2362.8Hz (brass ring)",
+          "triangle 182.9Hz (low clack)",
+          "triangle 5481.6Hz (partial 2.32x)",
+          "sine 8884.0Hz (partial 3.76x)",
+          "sine 2457.3Hz (bounce)"
+        ],
+        "note": null
+      },
+      "totalBuffers": 3,
+      "totalOscillators": 5,
+      "allNodes": [
+        {
+          "kind": "bufferSource",
+          "file": "audio/weapons/marksman-dry-03.wav",
+          "rel": 0,
+          "offset": 0,
+          "duration": 0.7445,
+          "rate": 1.00429
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.2452,
+          "offset": 0.0857,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 2362.8,
+          "rel": 0.2452
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 182.9,
+          "rel": 0.2452
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "freq": 5481.6,
+          "rel": 0.2472
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 8884,
+          "rel": 0.2482
+        },
+        {
+          "kind": "bufferSource",
+          "file": "noise(createBuffer)",
+          "rel": 0.3272,
+          "offset": 1.1617,
+          "duration": null,
+          "rate": 1
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "freq": 2457.3,
+          "rel": 0.3272
+        }
+      ]
+    }
+  ],
+  "triggerTable": [
+    {
+      "n": 1,
+      "slot": "carbine-1",
+      "ads": false,
+      "try": 1,
+      "file": "carbine-dry-02.wav",
+      "rate": 0.99539,
+      "ammo": "30->29",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.2057,
+      "casingLast": 0.2657,
+      "casingNoise": 2,
+      "casingOsc": 4,
+      "oscDetail": "sine@3373.5Hz+0.2057s | triangle@7826.4Hz+0.2077s | sine@12684.2Hz+0.2087s | sine@3508.4Hz+0.2657s",
+      "result": "PASS"
+    },
+    {
+      "n": 2,
+      "slot": "carbine-2-ads",
+      "ads": true,
+      "try": 1,
+      "file": "carbine-dry-02.wav",
+      "rate": 0.98836,
+      "ammo": "29->28",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.2474,
+      "casingLast": 0.3074,
+      "casingNoise": 2,
+      "casingOsc": 4,
+      "oscDetail": "sine@3328.1Hz+0.2474s | triangle@7721.2Hz+0.2494s | sine@12513.7Hz+0.2504s | sine@3461.2Hz+0.3074s",
+      "result": "PASS"
+    },
+    {
+      "n": 3,
+      "slot": "carbine-3",
+      "ads": false,
+      "try": 1,
+      "file": "carbine-dry-01.wav",
+      "rate": 1.00846,
+      "ammo": "28->27",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.2604,
+      "casingLast": 0.3204,
+      "casingNoise": 2,
+      "casingOsc": 4,
+      "oscDetail": "sine@3310.5Hz+0.2604s | triangle@7680.4Hz+0.2624s | sine@12447.5Hz+0.2634s | sine@3442.9Hz+0.3204s",
+      "result": "PASS"
+    },
+    {
+      "n": 4,
+      "slot": "smg-1",
+      "ads": false,
+      "try": 2,
+      "file": "smg-dry-03.wav",
+      "rate": 0.98485,
+      "ammo": "31->30",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.1638,
+      "casingLast": 0.2088,
+      "casingNoise": 2,
+      "casingOsc": 4,
+      "oscDetail": "sine@4277.2Hz+0.1638s | triangle@9923.1Hz+0.1658s | sine@16000Hz+0.1668s | sine@4448.3Hz+0.2088s",
+      "result": "PASS"
+    },
+    {
+      "n": 5,
+      "slot": "smg-2-ads",
+      "ads": true,
+      "try": 1,
+      "file": "smg-dry-01.wav",
+      "rate": 0.98675,
+      "ammo": "30->29",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.1861,
+      "casingLast": 0.2311,
+      "casingNoise": 2,
+      "casingOsc": 4,
+      "oscDetail": "sine@4478.3Hz+0.1861s | triangle@10389.6Hz+0.1881s | sine@16000Hz+0.1891s | sine@4657.4Hz+0.2311s",
+      "result": "PASS"
+    },
+    {
+      "n": 6,
+      "slot": "smg-3",
+      "ads": false,
+      "try": 2,
+      "file": "smg-dry-02.wav",
+      "rate": 1.0114,
+      "ammo": "28->27",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.1752,
+      "casingLast": 0.2202,
+      "casingNoise": 2,
+      "casingOsc": 4,
+      "oscDetail": "sine@4472.1Hz+0.1752s | triangle@10375.3Hz+0.1772s | sine@16000Hz+0.1782s | sine@4651Hz+0.2202s",
+      "result": "PASS"
+    },
+    {
+      "n": 7,
+      "slot": "marksman-1",
+      "ads": false,
+      "try": 1,
+      "file": "marksman-dry-03.wav",
+      "rate": 0.99706,
+      "ammo": "8->7",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.3226,
+      "casingLast": 0.4046,
+      "casingNoise": 2,
+      "casingOsc": 5,
+      "oscDetail": "sine@2250.2Hz+0.3226s | triangle@174.1Hz+0.3226s | triangle@5220.4Hz+0.3246s | sine@8460.7Hz+0.3256s | sine@2340.2Hz+0.4046s",
+      "result": "PASS"
+    },
+    {
+      "n": 8,
+      "slot": "marksman-2-ads",
+      "ads": true,
+      "try": 2,
+      "file": "marksman-dry-03.wav",
+      "rate": 1.01266,
+      "ammo": "8->7",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.2944,
+      "casingLast": 0.3764,
+      "casingNoise": 2,
+      "casingOsc": 5,
+      "oscDetail": "sine@2366.6Hz+0.2944s | triangle@183.2Hz+0.2944s | triangle@5490.6Hz+0.2964s | sine@8898.6Hz+0.2974s | sine@2461.3Hz+0.3764s",
+      "result": "PASS"
+    },
+    {
+      "n": 9,
+      "slot": "marksman-3",
+      "ads": false,
+      "try": 1,
+      "file": "marksman-dry-03.wav",
+      "rate": 1.00429,
+      "ammo": "7->6",
+      "onsetWav": 1,
+      "onsetNoise": 0,
+      "onsetOsc": 0,
+      "casingFirst": 0.2452,
+      "casingLast": 0.3272,
+      "casingNoise": 2,
+      "casingOsc": 5,
+      "oscDetail": "sine@2362.8Hz+0.2452s | triangle@182.9Hz+0.2452s | triangle@5481.6Hz+0.2472s | sine@8884Hz+0.2482s | sine@2457.3Hz+0.3272s",
+      "result": "PASS"
+    }
+  ],
+  "shotGroupTagging": {
+    "bufferStarts": 110,
+    "oscillatorStarts": 92,
+    "taggedBuffers": 38,
+    "taggedOscillators": 52,
+    "marks": 12
+  },
+  "network": {
+    "requestsObserved": 83,
+    "responsesObserved": 83,
+    "statuses": {
+      "200": 83
+    },
+    "audioResponses": [
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/carbine-dry-01.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/carbine-dry-02.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/carbine-dry-03.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/smg-dry-01.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/smg-dry-02.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/smg-dry-03.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/marksman-dry-01.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/marksman-dry-02.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/marksman-dry-03.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/reload/carbine-reload.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/reload/smg-reload.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/reload/marksman-reload.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/reload/reload-end.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/feedback/hitmarker.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/weapons/empty-click.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/feedback/kill-confirm.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/concrete-01.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/concrete-02.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/concrete-03.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/concrete-04.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/concrete-05.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/wood-02.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/wood-03.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/wood-01.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/wood-04.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/wood-05.ogg",
+        "status": 200,
+        "type": "audio/ogg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/metal-02.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/metal-01.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/metal-03.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/metal-04.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/footsteps/metal-05.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/ambient/gull-01.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/ambient/gull-04.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/ambient/gull-03.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/ambient/gull-02.wav",
+        "status": 200,
+        "type": "audio/wav"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/manifest.json",
+        "status": 200,
+        "type": "application/json"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/match-start.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/lead-taken.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/lead-lost.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/killstreak-3.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/killstreak-5.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/final-60.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/low-ammo.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/victory.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/defeat.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      }
+    ],
+    "oldShotRequests": [],
+    "htmlAudioResponses": [],
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "httpErrors": [],
+    "assets": {
+      "total": 35,
+      "counts": {
+        "ready": 35
+      },
+      "audioGroups": [
+        [
+          "audio:ambient:gull",
+          "ready"
+        ],
+        [
+          "audio:empty",
+          "ready"
+        ],
+        [
+          "audio:hit",
+          "ready"
+        ],
+        [
+          "audio:kill",
+          "ready"
+        ],
+        [
+          "audio:reload-end",
+          "ready"
+        ],
+        [
+          "audio:reload:carbine",
+          "ready"
+        ],
+        [
+          "audio:reload:marksman",
+          "ready"
+        ],
+        [
+          "audio:reload:smg",
+          "ready"
+        ],
+        [
+          "audio:shot:carbine",
+          "ready"
+        ],
+        [
+          "audio:shot:marksman",
+          "ready"
+        ],
+        [
+          "audio:shot:smg",
+          "ready"
+        ],
+        [
+          "audio:step:concrete",
+          "ready"
+        ],
+        [
+          "audio:step:dark",
+          "ready"
+        ],
+        [
+          "audio:step:grate",
+          "ready"
+        ],
+        [
+          "audio:step:metal",
+          "ready"
+        ]
+      ],
+      "all": {
+        "audio:ambient:gull": "ready",
+        "audio:empty": "ready",
+        "audio:hit": "ready",
+        "audio:kill": "ready",
+        "audio:reload-end": "ready",
+        "audio:reload:carbine": "ready",
+        "audio:reload:marksman": "ready",
+        "audio:reload:smg": "ready",
+        "audio:shot:carbine": "ready",
+        "audio:shot:marksman": "ready",
+        "audio:shot:smg": "ready",
+        "audio:step:concrete": "ready",
+        "audio:step:dark": "ready",
+        "audio:step:grate": "ready",
+        "audio:step:metal": "ready",
+        "model:bot:pistol": "ready",
+        "model:bot:swat": "ready",
+        "model:harbor-prop:cable-drum": "ready",
+        "model:harbor-prop:corrugated-barrier": "ready",
+        "model:harbor-prop:scrap-pile": "ready",
+        "model:harbor-prop:supply-crate": "ready",
+        "model:prop:barrel": "ready",
+        "model:prop:barrierLarge": "ready",
+        "model:prop:container": "ready",
+        "model:prop:crate": "ready",
+        "model:prop:palm": "ready",
+        "model:prop:trafficBarrier": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "texture:concrete": "ready",
+        "texture:dark": "ready",
+        "texture:floor": "ready",
+        "texture:grate": "ready",
+        "texture:metal": "ready"
+      }
+    },
+    "sampleFiles": {
+      "expected": 35,
+      "requested": 35,
+      "status200Audio": 35,
+      "decoded": 35,
+      "missingDecodedSamples": [],
+      "badHashCount": 0,
+      "sha256MatchedDisk": true
+    },
+    "voiceFiles": {
+      "expected": 9,
+      "decoded": 9
+    },
+    "manifest": {
+      "url": "http://127.0.0.1:4173/GRABOX-ARENA/audio/voice/manifest.json",
+      "status": 200,
+      "type": "application/json"
+    }
+  },
+  "allAudioFilesOnDisk": [
+    "audio/ambient/gull-01.wav",
+    "audio/ambient/gull-02.wav",
+    "audio/ambient/gull-03.wav",
+    "audio/ambient/gull-04.wav",
+    "audio/feedback/hitmarker.ogg",
+    "audio/feedback/kill-confirm.ogg",
+    "audio/footsteps/concrete-01.ogg",
+    "audio/footsteps/concrete-02.ogg",
+    "audio/footsteps/concrete-03.ogg",
+    "audio/footsteps/concrete-04.ogg",
+    "audio/footsteps/concrete-05.ogg",
+    "audio/footsteps/metal-01.wav",
+    "audio/footsteps/metal-02.wav",
+    "audio/footsteps/metal-03.wav",
+    "audio/footsteps/metal-04.wav",
+    "audio/footsteps/metal-05.wav",
+    "audio/footsteps/wood-01.ogg",
+    "audio/footsteps/wood-02.ogg",
+    "audio/footsteps/wood-03.ogg",
+    "audio/footsteps/wood-04.ogg",
+    "audio/footsteps/wood-05.ogg",
+    "audio/reload/carbine-reload.wav",
+    "audio/reload/marksman-reload.ogg",
+    "audio/reload/reload-end.wav",
+    "audio/reload/smg-reload.wav",
+    "audio/voice/defeat.mp3",
+    "audio/voice/final-60.mp3",
+    "audio/voice/killstreak-3.mp3",
+    "audio/voice/killstreak-5.mp3",
+    "audio/voice/lead-lost.mp3",
+    "audio/voice/lead-taken.mp3",
+    "audio/voice/low-ammo.mp3",
+    "audio/voice/match-start.mp3",
+    "audio/voice/victory.mp3",
+    "audio/weapons/carbine-dry-01.wav",
+    "audio/weapons/carbine-dry-02.wav",
+    "audio/weapons/carbine-dry-03.wav",
+    "audio/weapons/empty-click.wav",
+    "audio/weapons/marksman-dry-01.wav",
+    "audio/weapons/marksman-dry-02.wav",
+    "audio/weapons/marksman-dry-03.wav",
+    "audio/weapons/smg-dry-01.wav",
+    "audio/weapons/smg-dry-02.wav",
+    "audio/weapons/smg-dry-03.wav"
+  ],
+  "sampleFilesOnDisk": [
+    "audio/ambient/gull-01.wav",
+    "audio/ambient/gull-02.wav",
+    "audio/ambient/gull-03.wav",
+    "audio/ambient/gull-04.wav",
+    "audio/feedback/hitmarker.ogg",
+    "audio/feedback/kill-confirm.ogg",
+    "audio/footsteps/concrete-01.ogg",
+    "audio/footsteps/concrete-02.ogg",
+    "audio/footsteps/concrete-03.ogg",
+    "audio/footsteps/concrete-04.ogg",
+    "audio/footsteps/concrete-05.ogg",
+    "audio/footsteps/metal-01.wav",
+    "audio/footsteps/metal-02.wav",
+    "audio/footsteps/metal-03.wav",
+    "audio/footsteps/metal-04.wav",
+    "audio/footsteps/metal-05.wav",
+    "audio/footsteps/wood-01.ogg",
+    "audio/footsteps/wood-02.ogg",
+    "audio/footsteps/wood-03.ogg",
+    "audio/footsteps/wood-04.ogg",
+    "audio/footsteps/wood-05.ogg",
+    "audio/reload/carbine-reload.wav",
+    "audio/reload/marksman-reload.ogg",
+    "audio/reload/reload-end.wav",
+    "audio/reload/smg-reload.wav",
+    "audio/weapons/carbine-dry-01.wav",
+    "audio/weapons/carbine-dry-02.wav",
+    "audio/weapons/carbine-dry-03.wav",
+    "audio/weapons/empty-click.wav",
+    "audio/weapons/marksman-dry-01.wav",
+    "audio/weapons/marksman-dry-02.wav",
+    "audio/weapons/marksman-dry-03.wav",
+    "audio/weapons/smg-dry-01.wav",
+    "audio/weapons/smg-dry-02.wav",
+    "audio/weapons/smg-dry-03.wav"
+  ],
+  "attempts": [
+    {
+      "attemptNo": 1,
+      "ok": true,
+      "error": null,
+      "log": [
+        "  try carbine-1 t1 label=a1-carbine-1-t1: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   carbine-1: label=a1-carbine-1-t1 try=1 file=audio/weapons/carbine-dry-02.wav casing=0.2057s noise=2 osc=4 ammoDelta=1",
+        "  try carbine-2-ads t1 label=a1-carbine-2-ads-t1: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   carbine-2-ads: label=a1-carbine-2-ads-t1 try=1 file=audio/weapons/carbine-dry-02.wav casing=0.2474s noise=2 osc=4 ammoDelta=1",
+        "  try carbine-3 t1 label=a1-carbine-3-t1: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   carbine-3: label=a1-carbine-3-t1 try=1 file=audio/weapons/carbine-dry-01.wav casing=0.2604s noise=2 osc=4 ammoDelta=1",
+        "  try smg-1 t1 label=a1-smg-1-t1: valid=false ammoDelta=1 adsOk=true alive=true reasons=expected exactly 1 dry shot WAV in the group, saw 2: audio/weapons/smg-dry-01.wav, audio/weapons/carbine-dry-03.wav; onset buffer sources=2 (want exactly 1): audio/weapons/smg-dry-01.wav, audio/weapons/carbine-dry-03.wav; total buffer sources in group=4 (want 3 = 1 shot + 2 casing noise); files: audio/weapons/smg-dry-01.wav, synthetic, synthetic, audio/weapons/carbine-dry-03.wav",
+        "  try smg-1 t2 label=a1-smg-1-t2: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   smg-1: label=a1-smg-1-t2 try=2 file=audio/weapons/smg-dry-03.wav casing=0.1638s noise=2 osc=4 ammoDelta=1",
+        "  try smg-2-ads t1 label=a1-smg-2-ads-t1: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   smg-2-ads: label=a1-smg-2-ads-t1 try=1 file=audio/weapons/smg-dry-01.wav casing=0.1861s noise=2 osc=4 ammoDelta=1",
+        "  try smg-3 t1 label=a1-smg-3-t1: valid=false ammoDelta=1 adsOk=true alive=true reasons=expected exactly 1 dry shot WAV in the group, saw 2: audio/weapons/smg-dry-03.wav, audio/weapons/carbine-dry-02.wav; onset buffer sources=2 (want exactly 1): audio/weapons/smg-dry-03.wav, audio/weapons/carbine-dry-02.wav; total buffer sources in group=4 (want 3 = 1 shot + 2 casing noise); files: audio/weapons/smg-dry-03.wav, synthetic, synthetic, audio/weapons/carbine-dry-02.wav",
+        "  try smg-3 t2 label=a1-smg-3-t2: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   smg-3: label=a1-smg-3-t2 try=2 file=audio/weapons/smg-dry-02.wav casing=0.1752s noise=2 osc=4 ammoDelta=1",
+        "  try marksman-1 t1 label=a1-marksman-1-t1: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   marksman-1: label=a1-marksman-1-t1 try=1 file=audio/weapons/marksman-dry-03.wav casing=0.3226s noise=2 osc=5 ammoDelta=1",
+        "  try marksman-2-ads t1 label=a1-marksman-2-ads-t1: valid=true ammoDelta=-1 adsOk=true alive=false",
+        "  try marksman-2-ads t2 label=a1-marksman-2-ads-t2: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   marksman-2-ads: label=a1-marksman-2-ads-t2 try=2 file=audio/weapons/marksman-dry-03.wav casing=0.2944s noise=2 osc=5 ammoDelta=1",
+        "  try marksman-3 t1 label=a1-marksman-3-t1: valid=true ammoDelta=1 adsOk=true alive=true",
+        "OK   marksman-3: label=a1-marksman-3-t1 try=1 file=audio/weapons/marksman-dry-03.wav casing=0.2452s noise=2 osc=5 ammoDelta=1"
+      ],
+      "failedSlots": [],
+      "retries": [
+        {
+          "slot": "carbine-1",
+          "tries": 1
+        },
+        {
+          "slot": "carbine-2-ads",
+          "tries": 1
+        },
+        {
+          "slot": "carbine-3",
+          "tries": 1
+        },
+        {
+          "slot": "smg-1",
+          "tries": 2
+        },
+        {
+          "slot": "smg-2-ads",
+          "tries": 1
+        },
+        {
+          "slot": "smg-3",
+          "tries": 2
+        },
+        {
+          "slot": "marksman-1",
+          "tries": 1
+        },
+        {
+          "slot": "marksman-2-ads",
+          "tries": 2
+        },
+        {
+          "slot": "marksman-3",
+          "tries": 1
+        }
+      ],
+      "docStatus": 200
+    }
+  ],
+  "notes": [
+    "Trigger tags: the page-side instrumentation sets a tag just before the mouse-down and clears it ~60–70 ms later. The game fires the shot on the next frame and synchronously schedules the casing, so all nodes of one shot share that tag. Tagged extra nodes (bot shot, hit/announcement/etc.) make a group invalid and the slot is retried.",
+    "Timing semantics: the casing base landing delay is 0.16–0.34 s per weapon recipe (carbine 0.18–0.28, smg 0.16–0.24, marksman 0.24–0.34). The casing bounce/chirp offsets follow the first contact by +0.045–0.082 s (plus 0.002–0.003 s for partials), so the full casing tail ends at ≤ first + 0.09 s (≤0.43 s after the shot for marksman). The 0.16–0.34 s window is asserted on the first casing contact; every later casing node is asserted to be within first + 0.09 s.",
+    "Shot onset is defined as the dry WAV start; all relative times in the table are audio-clock (ctx.currentTime-scheduled) differences from that source.start(when) value.",
+    "The shot WAV duration is the full file (offset 0, duration = buffer.duration); playbackRate is the player gate detune (±30 cents → 0.9828–1.0175) and is logged per shot. Casing oscillator pitch uses an independent casing gate detune (±65 cents); its frequencies are validated relative to the observed fundamental and against the recipe base frequency.",
+    "Oscillator frequencies in the table come from AudioParam.setValueAtTime automation captured at start (the native .value getter reads 440 Hz for the default, so it is not used for the assertion).",
+    "SHA-256 mapping: every audio fetch body was hashed from a cloned Response, and the exact ArrayBuffer passed into decodeAudioData was hashed. The same hash table was built independently from public/audio files on disk. BufferSource → AudioBuffer → decode hash → file; no duration-only inference.",
+    "Old *-shot.wav paths were not requested. public/audio has no such files; a direct GET was not attempted because the server would answer with SPA HTML 200 (not valid audio). All actual audio responses had audio/* content types.",
+    "Final run on the rebuilt bundle index-Cit1wQq6.js after the lead's late casing-gating change; the present-WAV trace is what this QA measured and was unchanged. The missing-WAV silent path is unit-tested (audio-combat) and was not triggered in the browser."
+  ],
+  "notVerified": [
+    "No audio was listened to; the trace is instrumented node-level evidence that one recorded WAV (plus delayed synth casing) is triggered per shot. The audible result was not judged by ear.",
+    "The browser QA ran in headless Chrome with a virtual audio device; AudioContext time scheduling was verified via ctx.currentTime/when values, not by rendering to an output device.",
+    "QA-only URL override ?bots=1&time=600&kills=25 was used to keep one bot and a long match for the 9 single shots. Default rules are unchanged in the app; no gameplay data was edited.",
+    "Bot/ambient contamination was handled by retrying a slot when an extra tagged node appeared; retries are reported per shot. A valid shot group contains no other decoded file and no extra node.",
+    "The unit trace (tests/audio-shot-trace.test.ts, 11 tests) was run separately as supporting evidence; the browser trace above is independent evidence.",
+    "Only one screenshot (68-shot-audio-hud.png) was captured; no visual review beyond confirming active gameplay/HUD in it was performed for this audio task.",
+    "The missing-WAV path (playerShot fully silent with no orphan casing) was NOT exercised in the browser: it would require removing/serving-missing the WAV groups. It is covered by the final-tree unit tests (tests/audio-combat.test.ts 10 tests + tests/audio-shot-trace.test.ts 11 tests = 21 passed) and is outside the present-WAV browser trace."
+  ],
+  "screenshot": {
+    "name": "68-shot-audio-hud.png",
+    "path": "docs/screenshots/68-shot-audio-hud.png",
+    "bytes": 1242649
+  },
+  "unitSupport": {
+    "command": "node node_modules/vitest/vitest.mjs run tests/audio-shot-trace.test.ts tests/audio-combat.test.ts",
+    "runAt": "2026-12-23T22:49:13.380Z",
+    "summary": [
+      "✓ tests/audio-combat.test.ts (10 tests) 9ms",
+      "✓ tests/audio-shot-trace.test.ts (11 tests) 23ms",
+      "Test Files  2 passed (2)",
+      "Tests  21 passed (21)",
+      "Duration  443ms (transform 49%, import 42%, tests 7%, worker 2%)"
+    ],
+    "audioShotTrace": 11,
+    "audioCombat": 10,
+    "total": 21,
+    "audioCombatNote": "Includes the missing-WAV gating coverage added by the lead (casing only when nearField.play() returns true).",
+    "note": "Supporting unit evidence on the final source tree; the browser trace is independent evidence. Unit tests are not counted in the 75 browser checks."
+  },
+  "rebuildContext": {
+    "change": "Late lead change: CombatAudio.playerShot schedules casing only if nearField.play() returns true (missing WAV group = fully silent, no orphan casing). Present-WAV behavior unchanged.",
+    "finalBundle": "index-Cit1wQq6.js",
+    "finalBundleSha256": "9d370ee2464e95330e65437151040456ee6832a2551c0ea3e22e730c69162cf0",
+    "finalCss": "index-BplyqgFI.css",
+    "supersededBundle": "index-DBgPZ_8Z.js",
+    "note": "Pre-gating probes were run on index-DBgPZ_8Z.js and are not part of this report. The final run reported here started after the rebuild, at 2026-12-23T22:48:02Z."
+  }
+}

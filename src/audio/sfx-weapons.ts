@@ -11,15 +11,18 @@ import {
 import { centsToRate } from './variation';
 
 /**
- * GRÅBOX — weapon voices.
+ * GRÅBOX — synthetic weapon voices (bots' fallback + handling sounds).
  *
  * Three deliberately different reports, all built from filtered noise and
  * enveloped oscillators:
  *   carbine  — dry high crack + mid body + low thump + a short metallic ring (~0.22 s)
  *   smg      — brighter, shorter pop with very little low end (fits 920 rpm)
  *   marksman — huge low boom with a hard slap-back and a long rolling tail (~0.6 s)
- * `playShot` also drives bot fire: a gain/muffle pair turns the same character
- * into a distance-damped shot without touching the player's mix.
+ * `playShot` drives only the bots' fallback when `SampleBank` has no decoded
+ * `shot:*` group. Player shots never call it: `NearFieldVoice` plays exactly one
+ * recorded ElevenLabs WAV (no synthetic crack/body/punch/tail on top, and no
+ * synth fallback). A gain/muffle pair turns this recipe into a distance-damped
+ * bot report without touching the player's mix.
  */
 
 export interface ShotOptions {
@@ -40,12 +43,6 @@ export interface ShotOptions {
    * Defaults to 0.03 for direct calls and to 0 when `detuneCents` is set.
    */
   rateJitter?: number;
-  /**
-   * Dry, short fallback for the player's near-field chain: drops the baked
-   * slap-back/echo layers, caps every decay and removes reverb sends. Bot and
-   * direct calls leave this false and keep the distant full recipe.
-   */
-  nearField?: boolean;
 }
 
 interface ShotRecipe {
@@ -109,7 +106,7 @@ const RECIPES: Record<WeaponId, ShotRecipe> = {
   },
 };
 
-/** Player or bot shot. Returns nothing; bad input simply produces silence. */
+/** Bot shot fallback only (never called for player shots). Bad input is silent. */
 export function playShot(bus: VoiceBus, weaponId: WeaponId, options: ShotOptions = {}): void {
   const recipe = RECIPES[weaponId] ?? RECIPES.carbine;
   // A controlled detune (from CombatGate) replaces the recipe's own random
@@ -121,30 +118,27 @@ export function playShot(bus: VoiceBus, weaponId: WeaponId, options: ShotOptions
   const wetScale = Number.isFinite(options.wet) ? (options.wet ?? 1) : 1;
   const spread = Number.isFinite(options.rateJitter) ? clamp(options.rateJitter ?? 0, 0, 0.2) : controlled ? 0 : 0.03;
   const layerJitter = (): number => (spread > 0 ? jitter(spread) : 1);
-  const nearField = options.nearField === true;
   // Distance eats the highs first: a far shot is mostly body and room.
   const colour = (freq: number): number => freq * (freq > 800 ? 1 - muffle * 0.5 : 1 - muffle * 0.12);
   for (const layer of recipe.noise) {
-    if (nearField && (layer.at ?? 0) > 0.03) continue;
     noiseHit(bus, {
       ...layer,
       freq: colour(layer.freq * pitch),
       toFreq: layer.toFreq === undefined ? undefined : colour(layer.toFreq * pitch),
       gain: layer.gain * gain,
-      decay: nearField ? Math.min(layer.decay, 0.06) : layer.decay,
+      decay: layer.decay,
       rate: (layer.rate ?? 1) * layerJitter() * (1 - muffle * 0.1),
-      wet: nearField ? 0 : (layer.wet ?? 0.8) * wetScale,
+      wet: (layer.wet ?? 0.8) * wetScale,
     });
   }
   for (const layer of recipe.tone) {
-    if (nearField && (layer.at ?? 0) > 0.03) continue;
     toneHit(bus, {
       ...layer,
       freq: layer.freq * pitch,
       toFreq: layer.toFreq === undefined ? undefined : layer.toFreq * pitch,
       gain: layer.gain * gain,
-      decay: nearField ? Math.min(layer.decay, 0.08) : layer.decay,
-      wet: nearField ? 0 : (layer.wet ?? 0.8) * wetScale,
+      decay: layer.decay,
+      wet: (layer.wet ?? 0.8) * wetScale,
     });
   }
 }

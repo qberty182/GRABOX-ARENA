@@ -122,18 +122,6 @@ peak-limiter, 0,5 ms in-/20 ms ut-fade och skriver 44,1 kHz stereo PCM16.
 Spelarens skott är torra från attack till slut; botar behåller full fil med
 lowpass och reverb. Detaljer i `docs/credits-audio.md`.
 
-### CC0-reserv — ”Gunshot Sounds” av **Tabasco** (laddas inte)
-
-Källa: https://opengameart.org/content/gunshot-sounds (filen `sounds.zip`) · CC0 1.0.
-Filerna ligger kvar oförändrade i `public/audio/weapons/` som dokumenterad reserv;
-`SHOT_SOURCES` pekar på ElevenLabs-tagningarna ovan och `SampleBank` hämtar dem inte.
-
-| Lokal fil | Original | Bearbetning |
-| --- | --- | --- |
-| `audio/weapons/carbine-shot.wav` | `sks.wav` (skott 0,325–1,03 s) | Trimmad, normaliserad till 0,92, fade in/out |
-| `audio/weapons/smg-shot.wav` | `cz.wav` (skott 2,805–3,47 s) | Trimmad, normaliserad till 0,92, fade in/out |
-| `audio/weapons/marksman-shot.wav` | `mosin.wav` (skott 0,418–1,38 s) | Trimmad, normaliserad till 0,94, fade in/out |
-
 ### Omladdning, tomklick och mekanik
 
 | Lokal fil | Original | Upphovsperson | Källa | Licens |
@@ -182,14 +170,18 @@ måsar spelas från proven med distansdämpning, slumpad
 tonhöjds-/nivåvariation och samma reverb/master/limiter som tidigare. Spelarens
 egna VK-72/M9/RX-7-skott använder de tre torra ElevenLabs-tagningarna per vapen
 (en väljs slumpmässigt): hela den trimmade filen från attacken (`'dry'`,
-`leadIn: 0`) med mjuka 1,5/50 ms-fades, plus syntetiska Web Audio-attack-/
-mekaniklager och en subtil hip↔ADS-EQ. Fientliga skott behåller hela filen med
-lowpass och reverb. Taktiska röst-callouts är nio engelska MP3:er i
+`leadIn: 0`) med mjuka 1,5/50 ms-fades, genom en subtil hip↔ADS-EQ. Endast
+den ena WAV-tagningen spelas; syntetiska attack-/mekaniklager och synth-fallback
+för playerskott är borttagna. Den enda extra ljudkällan är den separata,
+fördröjda hylsklangen (0,16–0,34 s). Fientliga skott behåller hela filen med
+lowpass och reverb (eller synthreserven om en WAV-grupp saknas). Taktiska
+röst-callouts är nio engelska MP3:er i
 `public/audio/voice/` (manifest + `docs/voice-lines.md`); saknas en fil blir
 spelet tyst (`fallback: 'silent'`) och inga saknade filer efterfrågas.
 Bearbetningen beskrivs i `docs/credits-audio.md`. Syntetiska röster används
-endast som fallback samt för hopp/landning, skada/död, respawn,
-start-/slutfanfarer och vapenbyte.
+endast som fallback (vapenskottssyntesen endast för botar; playerskott är tysta
+utan WAV) samt för hopp/landning, skada/död, respawn, start-/slutfanfarer och
+vapenbyte.
 
 ### Taktiska röst-callouts — `public/audio/voice/` (9 MP3, ElevenLabs, ej CC0)
 
@@ -259,7 +251,7 @@ eller om en fil skulle saknas. `roofMetal`-taken använder corrugated_iron_02.
 | Quaternius / Poly Pizza | 3 vapen-GLB (reserv), SWAT-bot, pistol, 6 utomhusprops | CC0 1.0 | https://quaternius.com/ · https://poly.pizza/ |
 | GRÅBOX / Blender 5.3.1 | 3 siktes-GLB + 4 hamnprops-GLB (egenproducerade original) | CC0 1.0 | `tools/blender_weapon_sights.py` · `tools/generate_harbor_props.py` |
 | Poly Haven | 5 texturutppsättningar (15 JPG) | CC0 1.0 | https://polyhaven.com/ |
-| OpenGameArt | 3 vapenskott, 3 omladdningar, reload-click, tomklick, 5 metallfotsteg, 4 måsprover | CC0 1.0 | https://opengameart.org/ |
+| OpenGameArt | 3 omladdningar, reload-click, tomklick, 5 metallfotsteg, 4 måsprover | CC0 1.0 | https://opengameart.org/ |
 | Kenney | hitmarker, kill-confirm, 10 betong-/träfotsteg | CC0 1.0 | https://kenney.nl/ |
 
 Ingen URL misslyckades under nedladdningen; därför finns ingen URL att rapportera

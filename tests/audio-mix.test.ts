@@ -89,18 +89,18 @@ describe('cropped sample windows (dry near-field)', () => {
     expect(full.offset + full.duration).toBeCloseTo(0.705, 12);
     expect(full.fadeIn).toBeLessThanOrEqual(0.002);
     expect(full.fadeOut).toBeLessThanOrEqual(0.06);
-    // Tabasco-filerna hoppar bara över sin tysta fördröjning (leadIn) och
-    // spelar sedan hela attacken + kroppen + svansen ända till filens slut.
-    const tabasco = sampleWindow(0.705, { startAt: 0.021, fadeIn: 0.0015, fadeOut: 0.05 });
-    expect(tabasco.offset).toBeCloseTo(0.021, 12);
-    expect(tabasco.duration).toBeCloseTo(0.684, 12);
-    expect(tabasco.fadeIn).toBeCloseTo(0.0015, 12);
-    expect(tabasco.fadeOut).toBeCloseTo(0.05, 12);
-    expect(tabasco.offset + tabasco.duration).toBeCloseTo(0.705, 12);
+    // En äldre källa med inbakad tyst fördröjning (leadIn) hoppar bara över
+    // tystnaden och spelar sedan hela attacken + kroppen + svansen till slutet.
+    const leadIn = sampleWindow(0.705, { startAt: 0.021, fadeIn: 0.0015, fadeOut: 0.05 });
+    expect(leadIn.offset).toBeCloseTo(0.021, 12);
+    expect(leadIn.duration).toBeCloseTo(0.684, 12);
+    expect(leadIn.fadeIn).toBeCloseTo(0.0015, 12);
+    expect(leadIn.fadeOut).toBeCloseTo(0.05, 12);
+    expect(leadIn.offset + leadIn.duration).toBeCloseTo(0.705, 12);
     // The old 80–200 ms crop is still available for roomy sources.
     const roomy = sampleWindow(0.705, { startAt: 0.021, playFor: 0.128, fadeIn: 0.0007, fadeOut: 0.08 });
     expect(roomy.duration).toBeCloseTo(0.128, 12);
-    expect(roomy.offset + roomy.duration).toBeLessThan(tabasco.offset + tabasco.duration);
+    expect(roomy.offset + roomy.duration).toBeLessThan(leadIn.offset + leadIn.duration);
   });
 
   it('resolves an offset, a bounded duration and fades inside the window', () => {

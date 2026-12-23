@@ -1,10 +1,92 @@
 # HANDOFF — GRÅBOX
 
-**Status:** Klart och verifierat på branchen `feat/english-game-text` (skapad från `feat/elevenlabs-audio-pack`). Senaste leveransen: **Engelsk spellokalisering – all spelartext på engelska**. Meny, HUD, inställningar, paus/slutskärm, stridsfeedback, felmeddelanden, vapen- och botnamn, kartnamn samt skyltar, golvmålningar, crate/flaggor och nameplates är engelska; varumärket GRÅBOX och utvecklardokumentationen är oförändrade. Regeln är bindande i [`AGENTS.md`](AGENTS.md) och bevakas av [`tests/english-copy.test.ts`](tests/english-copy.test.ts). Tidigare leveranser: ElevenLabs-ljudpaket, Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
+**Status:** Klart och verifierat på branchen `fix/single-wav-player-shots` (skapad från `feat/english-game-text`). Senaste leveransen: **Single-WAV playerskott – dubbelljudet borttaget** (se nedan). Tidigare leveranser: Engelsk spellokalisering, ElevenLabs-ljudpaket, Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
 **Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-23
-**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-DZSfn9mW.js` 1 115,61 kB / 301,99 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **30 filer / 279 tester gröna** · fokuserad English browser-QA **104 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 1440×900 + 390×844): 0 konsol-/pageerror/warning, 0 misslyckade anrop, 0 HTTP≥400 och 35/35 tillgångar `ready`; källscan av 165 TS/JS + 23 CSS + `index.html` (7 621 strängliteraler) gav 0 svenska spelartexter. Loggar: [`docs/qa/english-game-text-qa.log`](docs/qa/english-game-text-qa.log), [`english-game-text-qa.json`](docs/qa/english-game-text-qa.json), [`english-game-text-build.log`](docs/qa/english-game-text-build.log), [`english-game-text-test.log`](docs/qa/english-game-text-test.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
+**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-Cit1wQq6.js` 1 112,68 kB / 301,36 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **31 filer / 292 tester gröna** · fokuserad WebAudio-/browser-QA **75 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 9 accepterade skott: 3 vapen × hip/ADS): 1 WAV + 0 oscillatorer/brus vid skottet, endast fördröjd hylsa efteråt, 0 konsol-/pageerror/warning, 0 misslyckade anrop, 0 HTTP≥400, 35/35 sample-tillgångar `ready`, byte-identisk serverad bundle. Loggar: [`docs/qa/shot-audio-trace-qa.log`](docs/qa/shot-audio-trace-qa.log), [`shot-audio-trace-qa.json`](docs/qa/shot-audio-trace-qa.json), [`shot-audio-build.log`](docs/qa/shot-audio-build.log), [`shot-audio-test.log`](docs/qa/shot-audio-test.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
 
-## Engelsk spellokalisering – all spelartext på engelska (senaste leveransen)
+## Single-WAV playerskott – dubbelljudet borttaget (senaste leveransen)
+
+Branchen `fix/single-wav-player-shots` (från `feat/english-game-text`). Anledning:
+användaren hörde två samtidiga vapenspår för VK-72/M9/RX-7. Felsökningen är gjord
+på föregående commit (`8682655`); alla räkningar nedan är uppmätta med riktig
+`WeaponSystem`/`CombatAudio`/`NearFieldVoice`/`SampleBank.play` mot en inspelande
+Web Audio-kontext.
+
+### Grundorsak – inte dubbelt event, inte gamla Tabasco-filer
+
+- **Ett event, en ljudprenumeration:** `weapon:fired` emitteras på ett ställe
+  (`src/sim/weapon-system.ts`, `shoot()`), `AudioManager` har exakt en
+  `on('weapon:fired')` (`src/audio/audio.ts`) och `new AudioManager` skapas en
+  gång i `src/main.ts`. Renderarens `weapon:fired`-lyssnare är recoil/effekter,
+  inte ljud. Mätt: 10 skott → 10 events/10 `playerShot`; inga dubbla anrop.
+- **Tabasco-WAV:erna var aldrig lastade:** `SHOT_SOURCES`/`SAMPLE_FILES` pekade
+  bara på `audio/weapons/*-dry-0N.wav`. De tre gamla filerna låg kvar som
+  oanvända reserver och kunde därför inte vara det andra spåret (de är nu borta).
+- **Orsaken:** `NearFieldVoice.play` spelade den nya ElevenLabs-WAV:en och därefter
+  alltid de gamla syntetiska `profile.attack` + `profile.mech`-lagren (crack,
+  mid-slap, lågmid-punch, chest-LP, kroppstoner och mekanik-tick).
+  Före fix, per spelarskott vid skottögonblicket: **1 WAV + 5/5/6 noise-buffertar
+  + 4 oscillatorer** = 6/6/7 `AudioBufferSourceNode` + 4 `OscillatorNode`
+  (VK-72/M9/RX-7). Därtill kom hylsan separat: 2 noise + 4/4/5 oscillatorer
+  fördröjda 0,16–0,34 s. Med saknad WAV triggade både synth-fallbacken och
+  lagren (16 synth-enveloper per skott).
+- **Botar var inte drabbade:** en WAV med muffle/reverb, eller synthreserven om
+  WAV-gruppen saknas – aldrig båda samtidigt; inga hylsor.
+
+### Fix
+
+- `src/audio/near-field.ts`: exakt **ett** WAV-spår per spelarskott. Alla
+  `playLayers`-anrop, `noiseHit`/`toneHit`-importer och synth-fallbacken är
+  borttagna. Saknas WAV-gruppen returneras `false` och inga noder byggs.
+  Befintlig EQ/trim, hip↔ADS, gate-gain/detune, duckning, mjuka fades, master
+  och limiter är oförändrade.
+- `src/audio/near-field-profile.ts`: bara `eq` + `sample` (legacy roomy-fönstret
+  kvar för framtida långsvanskällor). `attack`, `mech`, `NearFieldLayers`,
+  `layerPeakSum` och `nearFieldPeakBudget` är borttagna.
+- `src/audio/sfx-weapons.ts`: `playShot` används nu bara som botarnas reserv när
+  en WAV-grupp saknas; den döda `nearField`-optionen är borttagen.
+  `src/audio/combat-audio.ts`: hylsan schemaläggs bara om WAV:en faktiskt
+  spelades (saknad WAV-grupp = helt tyst, ingen orphan-hylsa); i övrigt
+  oförändrad. `casing.ts`, `variation.ts`, `mix.ts`, `audio.ts` och botvägen är
+  oförändrade i sak.
+- **Tabasco-städning:** de tre oanvända CC0-WAV:erna är raderade; det finns inga
+  laddade referenser kvar. `public/CREDITS.md`, `docs/credits-audio.md`,
+  `AGENTS.md`, `README.md` och `HANDOFF.md` är uppdaterade. Laddad uppsättning är
+  oförändrad: **26 CC0 + 9 ElevenLabs = 35** filer. `tests/assets.test.ts` har
+  fått ett nytt test som kräver att `public/audio/` (utom `voice/`) exakt
+  motsvarar de 35 laddade filerna – inga oanvända ljud kan smyga tillbaka.
+- **QA-test:** `tests/audio-shot-trace.test.ts` (11 tester) loggar en `SHOT_TRACE`
+  JSON-rad per skott för alla 3 vapen × 3 tagningar (fil, starttid, offset,
+  duration, rate, EQ-filter, hylsnoder) och vaktar att `weapon:fired` bara når en
+  ljudprenumeration. `tests/audio-nearfield-voice.test.ts` (10) kräver exakt en
+  bufferkälla, noll oscillatorer, ingen reverbväg och tystnad utan WAV.
+
+### Verifiering (slutbygget)
+
+- `npm test`: **31 filer / 292 tester gröna**. `npm run build`: 0 fel/varningar,
+  191 moduler, JS `index-Cit1wQq6.js` 1 112,68 kB / 301,36 kB gzip, CSS
+  `index-BplyqgFI.css` 68,72 kB. Loggar:
+  [`docs/qa/shot-audio-test.log`](docs/qa/shot-audio-test.log),
+  [`shot-audio-build.log`](docs/qa/shot-audio-build.log).
+- **WebAudio-/browser-QA 75/75 PASS, 0 FAIL** mot
+  `http://127.0.0.1:4173/GRABOX-ARENA/` (Chrome headless/GPU, verklig
+  `AudioContext`; hela bundle-hashen verifierad byte-identisk mot `dist/`):
+  9 accepterade enkelskott (VK-72, M9, RX-7 × hip/ADS). **Varje skott: 1
+  ElevenLabs-WAV (0 noise, 0 oscillatorer) vid skottögonblicket; totalt i
+  gruppen endast 1 WAV + hylsans 2 noise + 4/4/5 oscillatorer, första hylskontakt
+  0,164–0,323 s efter skottet** (studs/partialer följer några tiotals ms senare;
+  marksman till 0,405 s). 35/35 samplefiler laddade och SHA-256-matchade; 0
+  förfrågningar till gamla `*-shot.wav`; 0 konsol-/pageerror/warning, 0
+  misslyckade anrop, 0 HTTP≥400. Logg:
+  [`docs/qa/shot-audio-trace-qa.log`](docs/qa/shot-audio-trace-qa.log) +
+  [`.json`](docs/qa/shot-audio-trace-qa.json); skärmdump
+  [`docs/screenshots/68-shot-audio-hud.png`](docs/screenshots/68-shot-audio-hud.png).
+- **Inte verifierat:** ljudet är inte avlyssnat (nodnivå + SHA-256-mappad
+  inspelning i headless Chrome/virtuell ljudenhet); saknad-WAV-vägen är bara
+  enhetstestad, inte framkallad i webbläsaren. Enstaka skott kan vara tysta
+  innan samplebanken dekodat klart (ingen synth-fallback för spelaren längre).
+
+## Engelsk spellokalisering – all spelartext på engelska (föregående leverans)
 
 Avgränsat lokaliseringspass på branchen `feat/english-game-text` (skapad från
 `feat/elevenlabs-audio-pack`). **Ingen ändrad vapenbalans, karta, bot-AI, fysik,
@@ -175,17 +257,20 @@ kanonisk WAV.
   `SAMPLE_LEVELS` (0,78 / 0,70 / 0,86) samt `peak` 0,92 / 0,92 / 0,94 (tak för
   peakbudgeten; faktiska toppar 0,909–0,940). En av tre tagningar väljs
   slumpmässigt per skott. `near-field.ts`/`near-field-profile.ts` spelar hela
-  filen från attacken med mjuka 1,5/50 ms-fades; syntetiska lager, EQ,
-  master/limiter är oförändrade. Både spelar- och botvägen använder gruppen
-  (botar med full fil + lowpass + reverb).
+  filen från attacken med mjuka 1,5/50 ms-fades; EQ, master/limiter är
+  oförändrade. De syntetiska attack-/mekaniklagren och synth-fallbacken för
+  playerskott togs bort i nästa pass (se [Single-WAV-fixen](#single-wav-playerskott--dubbelljudet-borttaget-senaste-leveransen)).
+  Både spelar- och botvägen använder gruppen (botar med full fil + lowpass +
+  reverb; synthreserven används bara för botar om WAV saknas).
 - **Varför RMS-matchning:** ren peak-normalisering gav 6–13 dB skillnad i
   upplevd styrka mellan AI-tagningarna (källtoppar 0,027–0,91, käll-RMS −51…−22
-  dBFS). Målen −16/−14/−15 dBFS matchar de gamla Tabasco-proven; limitern rör
+  dBFS). Målen −16/−14/−15 dBFS matchar de gamla proven; limitern rör
   bara 0,8–2,1 % av samplen.
-- **Gamla proven:** de tre Tabasco-CC0-WAV:erna ligger kvar oförändrade i
+- **Gamla proven:** de tre gamla CC0-WAV:erna låg kvar oförändrade i
   `public/audio/weapons/` som **oladdade reserver** (inte i `SHOT_SOURCES`/
-  `SAMPLE_FILES`; `SampleBank` hämtar dem inte). `public/CREDITS.md` och
-  `docs/credits-audio.md` märker dem som reserver. Inga filer har raderats.
+  `SAMPLE_FILES`; `SampleBank` hämtade dem inte). De är nu borttagna ur repot
+  tillsammans med reservraderna i `public/CREDITS.md` och `docs/credits-audio.md`;
+  de 35 laddade filerna (26 CC0 + 9 ElevenLabs) är oförändrade.
 - **Tillgångsinventering:** 35 unika laddade ljudfiler (26 CC0 + 9 ElevenLabs);
   +9 röst-MP3 i `public/audio/voice/`. `tests/assets.test.ts` och nya
   `tests/elevenlabs-tool.test.mjs` vaktar filer, format, CREDITS och manifest.
@@ -238,7 +323,8 @@ kanonisk WAV.
   oförändrad), `src/data/**`, `src/render/**`, `src/ui/**`, `src/core/**`,
   `src/main.ts`, `mix.ts`, `variation.ts`, `casing.ts`, `combat-audio.ts`,
   `public/audio` utöver de nio nya WAV:erna + nio MP3:erna + manifestet.
-  `public/audio/weapons/*-shot.wav` (Tabasco) är kvar oförändrade som reserver.
+  `public/audio/weapons/*-shot.wav` låg kvar oförändrade som reserver i detta
+  pass (borttagna i ett senare städpass).
 
 ### 5. Verifiering (2026-12-23)
 
@@ -249,7 +335,7 @@ kanonisk WAV.
 - **Bygge:** `npm run build` → **0 fel/varningar**; 191 moduler, JS
   `index-DOfty_RX.js` 1 115,58 kB / 302,28 kB gzip, CSS `index-BplyqgFI.css`
   68,72 kB / 14,94 kB gzip, ~0,2 s. `dist/audio/voice/` innehåller nio MP3 +
-  manifest (9 filer); `dist/audio/weapons/` innehåller de nio nya WAV:erna (och
+  manifest (9 filer); `dist/audio/weapons/` innehöll de nio nya WAV:erna (och då
   reservfilerna). Logg:
   [`docs/qa/elevenlabs-pack-build.log`](docs/qa/elevenlabs-pack-build.log).
 - **HTTP-kontroll mot den befintliga previewn** (`http://127.0.0.1:4173/GRABOX-ARENA/`,
@@ -320,8 +406,8 @@ en central tabell och den aggressiva slutklippningen är borttagen för
 
 - **`SHOT_SOURCES` i `sample-bank.ts`** (instruktionsblock högst upp): varje
   vapen har `files` (en eller flera tagningar; WAV/MP3/OGG), `character`
-  (`'close-mic' | 'dry' | 'roomy'`) och valfri `leadIn`/`peak`. De tre befintliga
-  Tabasco-filerna är markerade `'close-mic'` med `leadIn` 0,021 / 0,0135 / 0,020 s
+  (`'close-mic' | 'dry' | 'roomy'`) och valfri `leadIn`/`peak`. De tre dåvarande
+  CC0-filerna är markerade `'close-mic'` med `leadIn` 0,021 / 0,0135 / 0,020 s
   (uppmätt tyst fördröjning före attacken). `SAMPLE_FILES`, `SAMPLE_LEVELS`,
   `SAMPLE_PEAKS`, `SampleBank`, `sampleRate` och `DEFAULT_RATE_JITTER` är
   bakåtkompatibla. **Inga filer tillkomna – fortfarande 29 unika.**
@@ -519,7 +605,7 @@ bara rena matchfakta (start/slut, HUD, kills, ammo).
   `ended` (7 s hold; `rig.hold` förlängs med repliklängd + 500 ms).
 - **Attack/torrhet:** den gamla aggressiva slutklippningen (80–200 ms) är borta,
   men den inbakade *tysta* fördröjningen hoppas över via `leadIn` för de
-  befintliga Tabasco-filerna. En framtida `dry`/`close-mic`-fil utan tystnad
+  dåvarande CC0-filerna. En framtida `dry`/`close-mic`-fil utan tystnad
   spelas från 0. Om en ny fil har tystnad före attacken måste `leadIn` sättas,
   annars hörs den fördröjningen.
 - **Limiter/headroom:** master/limiter är orörda; karbin/RX-7 har högre
@@ -538,7 +624,7 @@ Avgränsat ljudpass i `src/audio/` ovanpå combat-feel @ `3471f09`, utan ändrad
 
 ### 1. Torr närfältsröst – VK-72, M9 och RX-7
 
-**Diagnos:** de tre Tabasco-CC0-proven har en inbakad fördröjning på ~14–22 ms innan huvudattacken, och 31–38 % av filenergin ligger efter 150 ms. Den gamla spelarvägen skickade dessutom 42 % av samplet till den gemensamma reverben. Tillsammans gav det en sen/utdragen svans: i varm offline-render låg 48–55 % av energin efter 150 ms (18–29 % efter 300 ms) och 50 %-attacken inträffade först efter 24–29 ms.
+**Diagnos:** de tre dåvarande CC0-proven hade en inbakad fördröjning på ~14–22 ms innan huvudattacken, och 31–38 % av filenergin ligger efter 150 ms. Den gamla spelarvägen skickade dessutom 42 % av samplet till den gemensamma reverben. Tillsammans gav det en sen/utdragen svans: i varm offline-render låg 48–55 % av energin efter 150 ms (18–29 % efter 300 ms) och 50 %-attacken inträffade först efter 24–29 ms.
 
 **Spelarens väg** (`src/audio/near-field.ts`, `near-field-profile.ts`, `sample-window.ts`): samma CC0-filer spelas som ett beskuret, linjärt uttonat fönster via nya `SampleBank`-optioner (`startAt`/`playFor`/`fadeIn`/`fadeOut`) och `source.start(when, offset, duration)`:
 

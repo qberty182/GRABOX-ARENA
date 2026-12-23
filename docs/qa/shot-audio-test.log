@@ -1,0 +1,69 @@
+npm notice run grabox-arena@0.1.0 test
+npm notice run node tools/voice-manifest.mjs && vitest run
+
+ RUN  v5.1.2 C:/Users/ade2_/Desktop/FPS spel
+
+ ✓ tests/movement-advanced.test.ts (8 tests) 12ms
+ ✓ tests/audio-feel.test.ts (16 tests) 30ms
+ ✓ tests/sim.test.ts (7 tests) 18ms
+ ✓ tests/sim-feel.test.ts (9 tests) 15ms
+ ✓ tests/combat-core.test.ts (10 tests) 31ms
+ ✓ tests/audio-announcer.test.ts (39 tests) 41ms
+ ✓ tests/assets.test.ts (8 tests) 100ms
+ ✓ tests/sim-arena.test.ts (3 tests) 114ms
+ ✓ tests/audio-voice.test.ts (7 tests) 12ms
+ ✓ tests/sim-movement.test.ts (5 tests) 12ms
+ ✓ tests/blender-assets.test.ts (4 tests) 17ms
+ ✓ tests/weapons.test.ts (10 tests) 15ms
+ ✓ tests/viewmodel-animation.test.ts (7 tests) 13ms
+ ✓ tests/match.test.ts (6 tests) 41ms
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > carbine take 1: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"carbine","file":"audio/weapons/carbine-dry-01.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":4,"casingDelay":0.23,"eqFilters":["highpass@80Hz","lowshelf@180Hz","peaking@2300Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/carbine-dry-01.wav","when":0,"offset":0,"duration":0.5,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.23,"offset":0.1911,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":3250,"when":0.23},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":7540,"when":0.232},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":12220,"when":0.233},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.29,"offset":0.1911,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":3380,"when":0.29}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > carbine take 2: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"carbine","file":"audio/weapons/carbine-dry-02.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":4,"casingDelay":0.23,"eqFilters":["highpass@80Hz","lowshelf@180Hz","peaking@2300Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/carbine-dry-02.wav","when":0,"offset":0,"duration":0.84,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.23,"offset":0.9556,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":3250,"when":0.23},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":7540,"when":0.232},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":12220,"when":0.233},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.29,"offset":0.9556,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":3380,"when":0.29}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > carbine take 3: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"carbine","file":"audio/weapons/carbine-dry-03.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":4,"casingDelay":0.23,"eqFilters":["highpass@80Hz","lowshelf@180Hz","peaking@2300Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/carbine-dry-03.wav","when":0,"offset":0,"duration":0.67,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.23,"offset":1.7201,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":3250,"when":0.23},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":7540,"when":0.232},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":12220,"when":0.233},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.29,"offset":1.7201,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":3380,"when":0.29}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > smg take 1: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"smg","file":"audio/weapons/smg-dry-01.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":4,"casingDelay":0.2,"eqFilters":["highpass@110Hz","lowshelf@195Hz","peaking@2600Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/smg-dry-01.wav","when":0,"offset":0,"duration":0.53,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.2,"offset":0.1911,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":4350,"when":0.2},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":10092,"when":0.202},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":16000,"when":0.203},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.245,"offset":0.1911,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":4524,"when":0.245}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > smg take 2: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"smg","file":"audio/weapons/smg-dry-02.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":4,"casingDelay":0.2,"eqFilters":["highpass@110Hz","lowshelf@195Hz","peaking@2600Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/smg-dry-02.wav","when":0,"offset":0,"duration":0.37,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.2,"offset":0.9556,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":4350,"when":0.2},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":10092,"when":0.202},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":16000,"when":0.203},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.245,"offset":0.9556,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":4524,"when":0.245}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > smg take 3: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"smg","file":"audio/weapons/smg-dry-03.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":4,"casingDelay":0.2,"eqFilters":["highpass@110Hz","lowshelf@195Hz","peaking@2600Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/smg-dry-03.wav","when":0,"offset":0,"duration":0.74,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.2,"offset":1.7201,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":4350,"when":0.2},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":10092,"when":0.202},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":16000,"when":0.203},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.245,"offset":1.7201,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":4524,"when":0.245}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > marksman take 1: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"marksman","file":"audio/weapons/marksman-dry-01.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":5,"casingDelay":0.29,"eqFilters":["highpass@48Hz","lowshelf@150Hz","peaking@2100Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/marksman-dry-01.wav","when":0,"offset":0,"duration":0.66,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.29,"offset":0.1911,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":2300,"when":0.29},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":178,"when":0.29},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":5336,"when":0.292},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":8648,"when":0.293},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.372,"offset":0.1911,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":2392,"when":0.372}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > marksman take 2: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"marksman","file":"audio/weapons/marksman-dry-02.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":5,"casingDelay":0.29,"eqFilters":["highpass@48Hz","lowshelf@150Hz","peaking@2100Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/marksman-dry-02.wav","when":0,"offset":0,"duration":1.04,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.29,"offset":0.9556,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":2300,"when":0.29},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":178,"when":0.29},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":5336,"when":0.292},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":8648,"when":0.293},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.372,"offset":0.9556,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":2392,"when":0.372}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio per-shot trace (3 weapons × 3 takes) > marksman take 3: 1 WAV at shot time, 0 shot oscillators, only delayed casing after
+SHOT_TRACE {"weapon":"marksman","file":"audio/weapons/marksman-dry-03.wav","shotAt":10.002,"shotBufferSources":1,"shotOscillators":0,"casingBufferSources":2,"casingOscillators":5,"casingDelay":0.29,"eqFilters":["highpass@48Hz","lowshelf@150Hz","peaking@2100Hz"],"nodes":[{"kind":"bufferSource","role":"shot","file":"audio/weapons/marksman-dry-03.wav","when":0,"offset":0,"duration":0.74,"rate":1},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.29,"offset":1.7201,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":2300,"when":0.29},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":178,"when":0.29},{"kind":"oscillator","role":"casing","file":null,"type":"triangle","freq":5336,"when":0.292},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":8648,"when":0.293},{"kind":"bufferSource","role":"casing","file":"noise-buffer","when":0.372,"offset":1.7201,"duration":0,"rate":1},{"kind":"oscillator","role":"casing","file":null,"type":"sine","freq":2392,"when":0.372}]}
+
+ ✓ tests/audio-shot-trace.test.ts (11 tests) 29ms
+ ✓ tests/elevenlabs-tool.test.mjs (11 tests) 232ms
+ ✓ tests/settings-store.test.ts (16 tests) 14ms
+ ✓ tests/audio-mix.test.ts (7 tests) 11ms
+ ✓ tests/audio-nearfield-voice.test.ts (10 tests) 11ms
+ ✓ tests/map.test.ts (7 tests) 26ms
+ ✓ tests/audio-combat.test.ts (10 tests) 10ms
+ ✓ tests/core.test.ts (7 tests) 8ms
+ ✓ tests/harbor-prop-layout.test.ts (2 tests) 108ms
+ ✓ tests/settings.test.ts (13 tests) 10ms
+ ✓ tests/english-copy.test.ts (6 tests) 33ms
+ ✓ tests/audio-nearfield.test.ts (7 tests) 10ms
+ ✓ tests/combat-feedback.test.ts (12 tests) 5ms
+ ✓ tests/collision.test.ts (11 tests) 5ms
+ ✓ tests/look-sensitivity.test.ts (11 tests) 8ms
+ ✓ tests/asset-url.test.ts (3 tests) 2ms
+ ✓ tests/harbor-map.test.ts (9 tests) 267ms
+
+ Test Files  31 passed (31)
+      Tests  292 passed (292)
+   Start at  23:50:41
+   Duration  1.11s (transform 59%, import 23%, tests 16%, worker 2%)
+

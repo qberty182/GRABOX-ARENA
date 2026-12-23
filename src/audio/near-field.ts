@@ -1,29 +1,31 @@
 import type { WeaponId } from '../data/weapons';
-import { noiseHit, toneHit, type VoiceBus } from './bus';
+import type { VoiceBus } from './bus';
 import {
   resolveNearFieldEq,
   weaponNearFieldProfile,
-  type NearFieldLayers,
   type ResolvedNearFieldEq,
 } from './near-field-profile';
 import { sampleCharacter, shotSource, type SampleBank, type ShotCharacter } from './sample-bank';
-import { playShot } from './sfx-weapons';
 import { centsToRate } from './variation';
 
 /**
- * GRÅBOX — dry near-field voice for the player's own weapons.
+ * GRÅBOX — single-WAV near-field voice for the player's own weapons.
  *
- * One small EQ chain per shot carries everything the player hears:
+ * One shot = one recorded ElevenLabs WAV, routed through a dry EQ chain:
  *   shot sample (attack→end for dry/close-mic, cropped only for roomy)
- *   + attack layers + mech tick → HP → low shelf → presence peak → aim trim → master.
- * No reverb send is used for the player. Bots keep the old distance-damped,
+ *   → HP → low shelf → presence peak → aim trim → master.
+ * No synthetic crack/body/punch/tail layer, no mechanical tick and no synth
+ * fallback are added here: those old layers made the recorded take sound like
+ * two shots at once. The separate, delayed casing clink is scheduled by
+ * `CombatAudio.playerShot` (not by this voice) and remains optional.
+ * No reverb send is used for the player. Bots keep the distance-damped,
  * reverb-fed sample path in `CombatAudio.botShot`.
  *
  * The combat gate still owns pitch/gain and automatic-fire ducking: its gain
- * scales the sample and every synthetic layer together, and its detune lands
- * exactly once on the sample rate, the synth fallback and every layer's
- * filter/oscillator tuning. `adsProgress` comes from the pure `weapon:fired`
- * payload and only blends EQ/level.
+ * scales the one sample and its detune lands exactly once on the sample rate.
+ * `adsProgress` comes from the pure `weapon:fired` payload and only blends
+ * EQ/level. If the WAV group is missing the shot is silent (never a synth
+ * overlay); `sfx-weapons.playShot` is only the bots' fallback.
  */
 
 export interface PlayerShotOptions {
@@ -66,8 +68,9 @@ function safeWeaponId(weaponId: WeaponId): WeaponId {
  *   - `'dry'` / `'close-mic'`: from the recorded attack to the end of the file
  *     (no `playFor` cap, only soft anti-click fades: 1.5 ms in / 50 ms out).
  *     The active ElevenLabs takes are trimmed to the attack and start at 0
- *     (`leadIn: 0`), so synthetic layers stay at t0. A source with a baked
- *     silent pre-roll can still configure `leadIn` to skip only that silence;
+ *     (`leadIn: 0`), so the one recorded take begins at t0. A source with a
+ *     baked silent pre-roll can still configure `leadIn` to skip only that
+ *     silence;
  *   - `'roomy'`: the old per-weapon crop (`startAt`/`playFor`/fades) from
  *     `near-field-profile.ts`, so a distant/roomy capture keeps its tail gate.
  * The trim applies to every character. `character` and `leadIn` default to the
@@ -101,23 +104,24 @@ export class NearFieldVoice {
   }
 
   /**
-   * Build the per-shot dry chain and play the CC0 sample plus its attack and
-   * mechanical layers. Returns false when the bus/context is unusable; never
-   * throws (a broken voice must only become silence).
+   * Build the per-shot dry chain and play exactly one recorded sample. Returns
+   * false when the bus/context is unusable or the sample group is missing;
+   * never throws (a broken voice must only become silence).
    */
   play(bus: VoiceBus, weaponId: WeaponId, options: PlayerShotOptions = {}): boolean {
     if (!bus || !bus.ctx || !bus.master) return false;
     try {
       const id = safeWeaponId(weaponId);
-      const profile = weaponNearFieldProfile(id);
+      if (!this.samples.has(`shot:${id}`)) return false;
       const eq = resolveNearFieldEq(id, options.adsProgress);
       const gateGain = clampGain(options.gain);
+      if (!(gateGain > 0)) return false;
       const detuneCents = Number.isFinite(options.detuneCents) ? (options.detuneCents as number) : 0;
       const pitch = centsToRate(detuneCents);
       const input = this.buildChain(bus, eq);
       if (!input) return false;
-      // All sample and layer output lands on the chain input instead of the
-      // master bus. `wet: 0` means the shared room is never fed by this voice.
+      // The sample output lands on the chain input instead of the master bus.
+      // `wet: 0` means the shared room is never fed by this voice.
       const dryBus: VoiceBus = { ctx: bus.ctx, master: input, reverb: bus.reverb, noise: bus.noise };
       const window = resolveNearFieldWindow(id);
       const played = this.samples.play(dryBus, `shot:${id}`, {
@@ -130,22 +134,9 @@ export class NearFieldVoice {
         fadeIn: window.fadeIn,
         fadeOut: window.fadeOut,
       });
-      if (!played) {
-        // Same gated gain/detune, dry short fallback through the same EQ chain.
-        playShot(dryBus, id, {
-          gain: gateGain * window.trim,
-          detuneCents,
-          wet: 0,
-          nearField: true,
-        });
-      }
-      // For dry/close-mic, `window.startAt` is the attack itself (the active
-      // ElevenLabs takes are trimmed to the attack and start at 0; a legacy
-      // source may skip only its silent pre-roll via `leadIn`), so the recorded
-      // and synthetic attacks land together at t0. The synth fallback starts at t0.
-      this.playLayers(dryBus, profile.attack, gateGain, pitch);
-      this.playLayers(dryBus, profile.mech, gateGain, pitch);
-      return true;
+      // No synth fallback: a missing/undecodable shot group stays silent rather
+      // than replacing the clean recorded track with the old layered recipe.
+      return played;
     } catch {
       return false;
     }
@@ -182,26 +173,5 @@ export class NearFieldVoice {
     presence.connect(level);
     level.connect(bus.master);
     return input;
-  }
-
-  private playLayers(bus: VoiceBus, layers: NearFieldLayers, gateGain: number, pitch: number): void {
-    for (const layer of layers.noise) {
-      noiseHit(bus, {
-        ...layer,
-        freq: layer.freq * pitch,
-        toFreq: layer.toFreq === undefined ? undefined : layer.toFreq * pitch,
-        gain: layer.gain * gateGain,
-        wet: 0,
-      });
-    }
-    for (const layer of layers.tone) {
-      toneHit(bus, {
-        ...layer,
-        freq: layer.freq * pitch,
-        toFreq: layer.toFreq === undefined ? undefined : layer.toFreq * pitch,
-        gain: layer.gain * gateGain,
-        wet: 0,
-      });
-    }
   }
 }

@@ -11,8 +11,9 @@ filerna asynkront från denna mapp.
 nio torra vapen-SFX (ElevenLabs Sound Effects) har tillkommit. De är AI-genererade
 och **omfattas inte av CC0-förklaringen**; se
 [ElevenLabs-genererat ljud](#elevenlabs-genererat-ljud--röster-och-vapen-sfx-2026-12-23).
-Den tidigare Tabasco-uppsättningen av vapenskott ligger kvar i
-`public/audio/weapons/` som dokumenterad CC0-reserv men laddas inte längre.
+Den tidigare CC0-uppsättningen av vapenskott (tre oladdade reserver) har tagits
+bort ur `public/audio/weapons/`; eftersom filerna inte längre finns krediteras de
+inte heller i tabellerna nedan.
 
 ## Vapen — skott (aktiva: ElevenLabs-tagningar)
 
@@ -58,42 +59,33 @@ ligger i `public/audio/weapons/`:
   (logg: [`elevenlabs-pack-generation.log`](qa/elevenlabs-pack-generation.log)).
   Kör om med `node tools/fetch-elevenlabs.mjs --only sfx --force`.
 
-### CC0-reserver — tidigare Tabasco-tagningar (laddas inte)
-
-| Lokal fil | Original | Upphovsperson | Källa | Licens | Bearbetning |
-| --- | --- | --- | --- | --- | --- |
-| `audio/weapons/carbine-shot.wav` | `sks.wav` (ett skott, 0,325–1,03 s) ur `sounds.zip` | Tabasco | https://opengameart.org/content/gunshot-sounds | CC0 1.0 | Trimmad, DC-borttagen, peak-normaliserad till 0,92, fade in/out |
-| `audio/weapons/smg-shot.wav` | `cz.wav` (ett skott, 2,805–3,47 s) ur `sounds.zip` | Tabasco | https://opengameart.org/content/gunshot-sounds | CC0 1.0 | Trimmad, DC-borttagen, peak-normaliserad till 0,92, fade in/out |
-| `audio/weapons/marksman-shot.wav` | `mosin.wav` (ett skott, 0,418–1,38 s) ur `sounds.zip` | Tabasco | https://opengameart.org/content/gunshot-sounds | CC0 1.0 | Trimmad, DC-borttagen, peak-normaliserad till 0,94, fade in/out |
-
-Filerna ligger kvar oförändrade i `public/audio/weapons/` som dokumenterad CC0-reserv
-och reservkälla, men `SHOT_SOURCES` pekar inte längre på dem och `SampleBank`
-hämtar dem inte. Säg till om du vill återgå: ändra `files`/`character`/`leadIn` i
-`SHOT_SOURCES` tillbaka och uppdatera tillgångsinventeringen.
-
 ### Närfältsbearbetning i webbläsaren (spelarens skott)
 
 De nya tagningarna är redan trimmade till attacken (`leadIn: 0`) och märkta
 `'dry'` i `SHOT_SOURCES` i `src/audio/sample-bank.ts`, så `NearFieldVoice` spelar
 hela filen från början till slut med bara mjuka anti-klick-fades (1,5 ms in /
 50 ms ut). Inbakad tystnad hoppas inte över (det finns ingen). De tidigare
-Tabasco-filerna hade 21 / 13,5 / 20 ms tystnad före attacken och använde
+proven hade 21 / 13,5 / 20 ms tystnad före attacken och använde
 `leadIn`; den mekanismen finns kvar för källor som behöver den.
 
-Ovanpå provet läggs oförändrade kontrollerade **Web Audio-transienter** (kort
-bruscrack, mid-snap, lågmid-punch, chest-LP och kroppstoner) samt en kort
-fördröjd **mekanik-tick** per vapen (9/9/10 lager; toppsumma 0,406/0,3085/0,522).
-Hela rösten – prov, transienter och mekanik – går genom samma EQ (highpass →
-low shelf → presence-peak → nivåtrim) och samma master/limiter som tidigare.
-Eftersom de nya tagningarna RMS-matchats till samma nivåer som de gamla behöver
-`SAMPLE_LEVELS`, profilernas `trim`, EQ eller lager ingen omkalibrering.
-Hipfire har fylligare lågmid och lägre highpass (80/110/48 Hz) plus lyft low shelf
-(+2,0/+1,2/+2,8 dB) än tidigare; ADS sänker low-shelf och lyfter presence
-(2,1–2,6 kHz, under headshot-pingets 3,35/5,03 kHz) och trimmar nivån något.
+**Endast en WAV per skott (fix 2026-12-23):** `NearFieldVoice` spelar enbart
+den valda ElevenLabs-tagningen. De tidigare syntetiska attack-/mekaniklagren
+(crack, mid-snap, lågmid-punch, chest-LP, kroppstoner och mekanik-tick) är
+borttagna, liksom synth-fallbacken för playerskott. Det gör att ett skott inte
+längre låter som två samtidiga spår. Den enda ytterligare ljudkällan är den
+separata, fördröjda hylsklangen i `casing.ts` (0,16–0,34 s efter skottet).
+Inspektion av noderna per skott finns i `tests/audio-shot-trace.test.ts` och
+browser-QA-loggen `docs/qa/shot-audio-trace-qa.log`.
+
+Den ena WAV:en går genom en ren EQ- och nivåkedja: highpass (80/110/48 Hz) →
+low shelf (+2,0/+1,2/+2,8 dB i hip) → presence-peak (2,1–2,6 kHz, under
+headshot-pingets 3,35/5,03 kHz) → nivåtrim → befintlig master/limiter. Hipfire
+är fylligare; ADS sänker low shelf, lyfter presence och trimmar nivån något.
 Ingen reverb-sändning används för spelarens skott. `variation.ts`
 (detune/gain/cooldown), automateld-duckningen, `casing.ts` och master/limiter är
 oförändrade. Fientliga botar behåller hela filen, lowpass-dämpning och den
-gemensamma reverben. Detaljer och mätvärden finns i [`../HANDOFF.md`](../HANDOFF.md).
+gemensamma reverben (eller synthreserven om en WAV-grupp saknas). Detaljer och
+mätvärden finns i [`../HANDOFF.md`](../HANDOFF.md).
 
 ## Vapen — mekanik
 
@@ -214,10 +206,10 @@ uppdaterar det automatiskt.
 
 ## Mappning i spelet
 
-- Vapenskott: `carbine` → `carbine-dry-01/02/03.wav`, `smg` → `smg-dry-01/02/03.wav`, `marksman` → `marksman-dry-01/02/03.wav` (via `SHOT_SOURCES` i `sample-bank.ts`; en av tre tagningar väljs slumpmässigt per skott). Spelarens egna skott spelar hela den trimmade tagningen från attacken (`'dry'`, `leadIn: 0`) + syntetiska lager enligt ovan; fientliga skott spelar hela filen med avståndsdämpning, lowpass och reverb.
+- Vapenskott: `carbine` → `carbine-dry-01/02/03.wav`, `smg` → `smg-dry-01/02/03.wav`, `marksman` → `marksman-dry-01/02/03.wav` (via `SHOT_SOURCES` i `sample-bank.ts`; en av tre tagningar väljs slumpmässigt per skott). Spelarens egna skott spelar endast den valda tagningen från attacken (`'dry'`, `leadIn: 0`) genom EQ-kedjan; inga syntetiska skottlager eller synth-fallback. Fientliga skott spelar hela filen med avståndsdämpning, lowpass och reverb.
 - Omladdning: `carbine` → `carbine-reload.wav`, `smg` → `smg-reload.wav`, `marksman` → `marksman-reload.ogg`; avslutande klick `reload-end.wav`.
 - Tomt magasin: `empty-click.wav`. Träff: `hitmarker.ogg` (högre tonhöjd för headshot). Kill: `kill-confirm.ogg`.
 - Fotsteg: `concrete`/`hazard` → concrete, `dark` → wood, `metal`/`grate` → metal. Slumpmässig variation i fil, tonhöjd och nivå.
 - Fiskmåsar: `ambient-gulls.ts` spelar en slumpad av de fyra `gull-*.wav`-proven lågt ovanpå vind-/havsbädden, en mås var 6–15:e sekund och ibland med ett kort svar. Tystnar i paus/meny/slutskärm och kräver att ljudkontexten redan är upplåst av CTA-klicket.
-- Syntetiska röster i `src/audio/synth.ts`, `sfx-weapons.ts` och `sfx-feedback.ts` används endast som fallback om en provgrupp inte kunde laddas/dekodas, samt för jump/land, skada/död, respawn, start-/slutfanfarer och vapenbyte.
+- Syntetiska röster i `src/audio/synth.ts`, `sfx-weapons.ts` och `sfx-feedback.ts` används endast som fallback om en provgrupp inte kunde laddas/dekodas (vapenskottssyntesen endast för botar; playerskott är tysta utan WAV), samt för jump/land, skada/död, respawn, start-/slutfanfarer och vapenbyte.
 - Taktiska röster: `announcer-lines.ts` mappar de nio line-id:na mot engelska `audio/voice/<line-id>.mp3` via manifestet. `announcer.ts` äger kö/cooldown/duck/fallback och egen kanal; `audio.ts` skickar bara rena matchfakta (start/slut, HUD:ens ledning och tid, streak, ammo). Se [`voice-lines.md`](voice-lines.md).
