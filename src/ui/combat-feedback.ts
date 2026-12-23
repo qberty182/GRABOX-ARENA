@@ -1,18 +1,23 @@
 import type { GameEventMap } from '../core/events';
 import type { UiRefs } from './dom';
 import { el, headshotIcon } from './dom-util';
-
-const HIT_MS = 180;
-const KILL_MS = 1050;
-const FEED_MS = 5000;
-const FEED_MAX = 6;
+import {
+  FEED_FADE_MS,
+  FEED_LIFETIME_MS,
+  KILL_CONFIRM_MS,
+  feedFadeDelayMs,
+  feedOverflow,
+  hitFeedbackState,
+  killConfirmVariant,
+} from './hit-feedback-model';
 
 type KillEvent = GameEventMap['combat:kill'];
 type HitEvent = GameEventMap['combat:hit'];
 
 /**
  * Kortlivad stridsfeedback: hitmarker, kill-confirm och killflöde.
- * Alla timers ägs här och städas i dispose()/clearAll().
+ * Alla timers ägs här och städas i dispose()/clearAll(). CSS-animationerna är
+ * enbart dekoration – synligheten styrs av timers (ingen animationend-lyssnare).
  */
 export class CombatFeedback {
   private readonly doc: Document;
@@ -20,7 +25,7 @@ export class CombatFeedback {
   private readonly refs: UiRefs;
   private hitTimer: number | null = null;
   private killTimer: number | null = null;
-  private readonly feedTimers = new Map<HTMLLIElement, number>();
+  private readonly feedTimers = new Map<Element, number>();
 
   constructor(doc: Document, refs: UiRefs) {
     this.doc = doc;
@@ -28,12 +33,23 @@ export class CombatFeedback {
     this.refs = refs;
   }
 
-  /** Vit X-formad hitmarker; guldfärgad vid huvudskott. Endast för spelarens träffar. */
+  /**
+   * Hitmarker: vitt X för kropp, guld X + ring + HUVUD för huvudskott,
+   * orange puls för kill och guld + starkast ring för huvudskott-kill.
+   * Spelarens dödande träff kommer före combat:kill och syns därför även
+   * innan/parallellt med kill-confirm. Endast för spelarens träffar.
+   */
   showHit(hit: HitEvent): void {
     const { hitmarker } = this.refs;
+    const state = hitFeedbackState(hit);
     hitmarker.hidden = false;
-    hitmarker.dataset.headshot = hit.headshot ? 'true' : 'false';
-    hitmarker.classList.toggle('is-headshot', hit.headshot);
+    hitmarker.dataset.headshot = state.headshot ? 'true' : 'false';
+    hitmarker.dataset.kill = state.kill ? 'true' : 'false';
+    hitmarker.dataset.variant = state.variant;
+    hitmarker.style.setProperty('--hm-ms', `${state.durationMs}ms`);
+    hitmarker.classList.toggle('is-headshot', state.headshot);
+    hitmarker.classList.toggle('is-kill', state.kill);
+    // Reflow-tricket startar om animationen även när snabba träffar avlöser varandra.
     hitmarker.classList.remove('is-on');
     void hitmarker.offsetWidth;
     hitmarker.classList.add('is-on');
@@ -42,16 +58,22 @@ export class CombatFeedback {
       this.hitTimer = null;
       hitmarker.classList.remove('is-on');
       hitmarker.hidden = true;
-    }, HIT_MS);
+    }, state.durationMs);
   }
 
-  /** Större röd/orange kill-confirm med text – tydligt skild från en vanlig träff. */
+  /**
+   * Kill-confirm: dubbla pulserande ringar kring siktpunkten och ELIMINERAD
+   * (plus HUVUDSKYTT vid huvudskott) strax under. Guldvariant vid huvudskott.
+   */
   showKill(headshot: boolean): void {
     const { killConfirm, killConfirmSub } = this.refs;
+    const hs = headshot === true;
     killConfirm.hidden = false;
-    killConfirm.dataset.headshot = headshot ? 'true' : 'false';
-    killConfirm.classList.toggle('is-headshot', headshot);
-    killConfirmSub.hidden = !headshot;
+    killConfirm.dataset.headshot = hs ? 'true' : 'false';
+    killConfirm.dataset.variant = killConfirmVariant(hs);
+    killConfirm.style.setProperty('--kc-ms', `${KILL_CONFIRM_MS}ms`);
+    killConfirm.classList.toggle('is-headshot', hs);
+    killConfirmSub.hidden = !hs;
     killConfirm.classList.remove('is-on');
     void killConfirm.offsetWidth;
     killConfirm.classList.add('is-on');
@@ -60,28 +82,34 @@ export class CombatFeedback {
       this.killTimer = null;
       killConfirm.classList.remove('is-on');
       killConfirm.hidden = true;
-    }, KILL_MS);
+    }, KILL_CONFIRM_MS);
   }
 
-  /** Lägger till en rad i killflödet (nyast överst, max 6, auto-bort efter 5 s). */
+  /** Lägger till en rad i killflödet (nyast överst, max 4, auto-bort efter 4 s). */
   addKill(kill: KillEvent): void {
     const doc = this.doc;
     const row = el(doc, 'li', 'killfeed__row');
-    if (kill.playerKill) {
+    const playerKill = kill.playerKill === true;
+    const playerDied = kill.playerDied === true;
+    const headshot = kill.headshot === true;
+    if (playerKill) {
       row.classList.add('is-player-kill');
       row.dataset.playerKill = 'true';
     }
-    if (kill.playerDied) {
+    if (playerDied) {
       row.classList.add('is-player-death');
       row.dataset.playerDied = 'true';
     }
-    row.dataset.headshot = kill.headshot ? 'true' : 'false';
+    row.dataset.headshot = headshot ? 'true' : 'false';
+    // Fade-outens start och längd kommer från modellen så de hinner klart före timern.
+    row.style.setProperty('--feed-fade', `${FEED_FADE_MS}ms`);
+    row.style.setProperty('--feed-delay', `${feedFadeDelayMs()}ms`);
 
     const killer = el(doc, 'span', 'killfeed__killer', kill.killerName);
     const weapon = el(doc, 'span', 'killfeed__weapon', kill.weaponName);
     const victim = el(doc, 'span', 'killfeed__victim', kill.victimName);
     row.append(killer, weapon);
-    if (kill.headshot) {
+    if (headshot) {
       const badge = el(doc, 'span', 'killfeed__hs');
       badge.setAttribute('role', 'img');
       badge.setAttribute('aria-label', 'Huvudskott');
@@ -93,19 +121,20 @@ export class CombatFeedback {
 
     const { killfeed } = this.refs;
     killfeed.prepend(row);
-    while (killfeed.children.length > FEED_MAX) {
-      const oldest = killfeed.lastElementChild as HTMLLIElement | null;
-      if (!oldest) break;
+    const overflow = feedOverflow(killfeed.children.length);
+    for (let i = 0; i < overflow; i += 1) {
+      const oldest = killfeed.lastElementChild;
+      if (oldest === null) break;
       this.removeFeedRow(oldest);
     }
     const timer = this.win.setTimeout(() => {
       this.feedTimers.delete(row);
       row.remove();
-    }, FEED_MS);
+    }, FEED_LIFETIME_MS);
     this.feedTimers.set(row, timer);
   }
 
-  /** Dölj hitmarker/kill-confirm direkt (t.ex. vid död eller paus). */
+  /** Dölj hitmarker/kill-confirm direkt (t.ex. vid död eller paus) och nollställ attributen. */
   clearTransient(): void {
     if (this.hitTimer !== null) {
       this.win.clearTimeout(this.hitTimer);
@@ -116,10 +145,15 @@ export class CombatFeedback {
       this.killTimer = null;
     }
     const { hitmarker, killConfirm } = this.refs;
-    hitmarker.classList.remove('is-on', 'is-headshot');
+    hitmarker.classList.remove('is-on', 'is-headshot', 'is-kill');
     hitmarker.hidden = true;
+    hitmarker.dataset.headshot = 'false';
+    hitmarker.dataset.kill = 'false';
+    hitmarker.dataset.variant = 'body';
     killConfirm.classList.remove('is-on', 'is-headshot');
     killConfirm.hidden = true;
+    killConfirm.dataset.headshot = 'false';
+    killConfirm.dataset.variant = 'kill';
     this.refs.killConfirmSub.hidden = true;
   }
 
@@ -139,7 +173,8 @@ export class CombatFeedback {
     this.clearAll();
   }
 
-  private removeFeedRow(row: HTMLLIElement): void {
+  /** Tar bort en rad och avbryter dess timer så kartan aldrig håller döda noder. */
+  private removeFeedRow(row: Element): void {
     const timer = this.feedTimers.get(row);
     if (timer !== undefined) {
       this.win.clearTimeout(timer);

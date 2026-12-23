@@ -9,6 +9,9 @@ export interface OverlayRefs {
   menuActions: HTMLElement;
   pauseActions: HTMLElement;
   endedActions: HTMLElement;
+  /** Slottar för den delade inställningspanelen (samma nod flyttas mellan dem). */
+  menuSettings: HTMLElement;
+  pauseSettings: HTMLElement;
   startButton: HTMLButtonElement;
   startLabel: HTMLElement;
   restartButton: HTMLButtonElement;
@@ -81,6 +84,7 @@ function buildMenu(doc: Document): {
   view: HTMLElement;
   actions: HTMLElement;
   controls: HTMLElement;
+  settings: HTMLElement;
 } {
   const view = setTestId(el(doc, 'div', 'view view--menu'), 'menu');
 
@@ -117,11 +121,13 @@ function buildMenu(doc: Document): {
   );
   controls.append(controlsHead, buildControlList(doc, MENU_CONTROLS, 'controls__list'));
 
-  view.append(head, actions, note, controls);
-  return { view, actions, controls };
+  const settings = el(doc, 'div', 'overlay__settings-slot');
+  settings.dataset.settingsSlot = 'menu';
+  view.append(head, actions, note, settings, controls);
+  return { view, actions, controls, settings };
 }
 
-function buildPause(doc: Document): { view: HTMLElement; actions: HTMLElement } {
+function buildPause(doc: Document): { view: HTMLElement; actions: HTMLElement; settings: HTMLElement } {
   const view = setTestId(el(doc, 'div', 'view view--paused'), 'pause-panel');
   view.hidden = true;
   const card = el(doc, 'div', 'pause');
@@ -139,9 +145,11 @@ function buildPause(doc: Document): { view: HTMLElement; actions: HTMLElement } 
   note.append(el(doc, 'kbd', undefined, 'Esc'), ' släpper musen.');
   const tips = buildControlList(doc, PAUSE_TIPS, 'tips');
   tips.setAttribute('aria-label', 'Snabbtips');
-  card.append(kicker, title, lede, actions, note, tips);
+  const settings = el(doc, 'div', 'overlay__settings-slot');
+  settings.dataset.settingsSlot = 'pause';
+  card.append(kicker, title, lede, actions, note, settings, tips);
   view.append(card);
-  return { view, actions };
+  return { view, actions, settings };
 }
 
 
@@ -204,6 +212,8 @@ export function buildOverlay(doc: Document): OverlayRefs {
     menuActions: menu.actions,
     pauseActions: pause.actions,
     endedActions: ended.actions,
+    menuSettings: menu.settings,
+    pauseSettings: pause.settings,
     startButton,
     startLabel,
     restartButton,

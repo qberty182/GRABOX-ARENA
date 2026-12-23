@@ -1,0 +1,224 @@
+/*
+ * GRÅBOX — riktmedelsfärger för crosshair och RX-7-scope (data-reticle på .hud).
+ *
+ * Klassisk = oförändrade basregler i combat.css/scope.css (benvita streck och
+ * orange mittprick). Övriga paletter sätter CSS-variabler och vinner genom
+ * högre specificitet, utan att basfilerna ändras. Mörk kontur behålls alltid så
+ * strecken syns mot både himmel och skugga; mittpricken får palettens accent
+ * med matchande glöd.
+ */
+
+.hud[data-reticle="green"] {
+  --reticle-tick: #9dffbe;
+  --reticle-dot: #39ff88;
+  --reticle-dot-hi: #d2ffe2;
+  --reticle-dot-deep: #18c95f;
+  --reticle-glow: rgba(57, 255, 136, 0.55);
+  --reticle-glow-soft: rgba(57, 255, 136, 0.14);
+}
+
+.hud[data-reticle="amber"] {
+  --reticle-tick: #ffe2a0;
+  --reticle-dot: #ffb52e;
+  --reticle-dot-hi: #fff3cf;
+  --reticle-dot-deep: #e08a0a;
+  --reticle-glow: rgba(255, 181, 46, 0.55);
+  --reticle-glow-soft: rgba(255, 181, 46, 0.14);
+}
+
+.hud[data-reticle="cyan"] {
+  --reticle-tick: #b6f6ff;
+  --reticle-dot: #35e6ff;
+  --reticle-dot-hi: #e0fcff;
+  --reticle-dot-deep: #12b7d8;
+  --reticle-glow: rgba(53, 230, 255, 0.55);
+  --reticle-glow-soft: rgba(53, 230, 255, 0.14);
+}
+
+.hud[data-reticle="magenta"] {
+  --reticle-tick: #ffc2ec;
+  --reticle-dot: #ff4fd8;
+  --reticle-dot-hi: #ffe4f7;
+  --reticle-dot-deep: #d421b1;
+  --reticle-glow: rgba(255, 79, 216, 0.55);
+  --reticle-glow-soft: rgba(255, 79, 216, 0.14);
+}
+
+/* ---------- Crosshair: streck i palettens ljusa ton, prick i accenten ---------- */
+
+.hud:not([data-reticle="classic"]) .crosshair__tick {
+  background: var(--reticle-tick, #fbf7ee);
+  box-shadow: 0 0 0 1px rgba(5, 8, 10, 0.82), 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.hud:not([data-reticle="classic"]) .crosshair__dot {
+  background: var(--reticle-dot, #ff5b24);
+  box-shadow:
+    0 0 0 1.5px rgba(5, 8, 10, 0.88),
+    0 0 8px var(--reticle-glow, rgba(255, 91, 36, 0.55));
+}
+
+/* ---------- RX-7-scope: linjer, tick, mil-dot och mittprick ---------- */
+
+.hud:not([data-reticle="classic"]) .scope__line {
+  background: var(--reticle-tick, #fbf7ee);
+  box-shadow: 0 0 0 0.75px rgba(2, 5, 8, 0.58);
+}
+
+.hud:not([data-reticle="classic"]) .scope__tick {
+  background: var(--reticle-tick, #fbf7ee);
+  box-shadow: 0 0 0 0.75px rgba(2, 5, 8, 0.58);
+}
+
+.hud:not([data-reticle="classic"]) .scope__mil {
+  background: var(--reticle-tick, #fbf7ee);
+  box-shadow: 0 0 0 1px rgba(2, 5, 8, 0.82), 0 0 4px 1px rgba(2, 5, 8, 0.35);
+}
+
+.hud:not([data-reticle="classic"]) .scope__dot {
+  background: radial-gradient(
+    circle at 36% 32%,
+    var(--reticle-dot-hi, #ffc79f) 0,
+    var(--reticle-dot, #ff5b24) 48%,
+    var(--reticle-dot-deep, #e44f1a) 100%
+  );
+  box-shadow:
+    0 0 0 1.5px rgba(3, 6, 9, 0.92),
+    0 0 0 3px var(--reticle-glow-soft, rgba(255, 91, 36, 0.14)),
+    0 0 10px 1px var(--reticle-glow, rgba(255, 91, 36, 0.55));
+}
+
+/* ---------- Färgvalet i inställningspanelen (swatches) ---------- */
+
+.settings__colors {
+  min-width: 0;
+  margin: 11px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(243, 238, 227, 0.12);
+}
+
+.settings__legend {
+  margin: 0 0 7px;
+  padding: 0;
+  color: #d5d1c5;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.reticle-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.reticle-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px 2px 5px;
+  border: 1px solid rgba(243, 238, 227, 0.13);
+  border-radius: 2px;
+  background: rgba(5, 8, 10, 0.42);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reticle-option:hover {
+  border-color: rgba(243, 238, 227, 0.32);
+  background: rgba(243, 238, 227, 0.06);
+}
+
+.reticle-option[data-selected="true"] {
+  border-color: rgba(255, 138, 87, 0.62);
+  background: linear-gradient(180deg, rgba(255, 91, 36, 0.13), rgba(255, 91, 36, 0.04));
+}
+
+.reticle-option__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reticle-option__swatch {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--swatch-dot, #ff5b24) 0 27%,
+    #090c0e 29% 39%,
+    var(--swatch-tick, #fbf7ee) 41% 100%
+  );
+  box-shadow: 0 0 0 1px rgba(5, 8, 10, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 140ms ease, transform 140ms ease;
+}
+
+.reticle-option[data-selected="true"] .reticle-option__swatch {
+  box-shadow:
+    0 0 0 1px rgba(5, 8, 10, 0.9),
+    0 0 0 3px rgba(8, 11, 13, 0.95),
+    0 0 0 4px var(--swatch-dot, #ff5b24),
+    0 0 14px var(--swatch-glow, rgba(255, 91, 36, 0.55));
+  transform: scale(1.04);
+}
+
+.reticle-option__name {
+  max-width: 100%;
+  color: #c5c2b6;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.reticle-option[data-selected="true"] .reticle-option__name {
+  color: #fff6e8;
+}
+
+.reticle-option__input:focus-visible + .reticle-option__swatch {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 4px;
+}
+
+/* Telefon: lite mindre swatches så alla fem ryms i bredd. */
+@media (max-width: 760px) {
+  .reticle-options {
+    gap: 4px;
+  }
+
+  .reticle-option {
+    gap: 4px;
+    padding: 6px 1px 5px;
+  }
+
+  .reticle-option__swatch {
+    width: 20px;
+    height: 20px;
+  }
+
+  .reticle-option__name {
+    font-size: 0.48rem;
+    letter-spacing: 0.01em;
+  }
+}

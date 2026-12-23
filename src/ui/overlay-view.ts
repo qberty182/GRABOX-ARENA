@@ -3,23 +3,35 @@ import { renderEnd, type MatchEnd } from './end-view';
 
 export type OverlayScreen = 'menu' | 'paused' | 'ended';
 
+/** Alla kontroller som ska ingå i Tab-fällan (inte bara knappar). */
+const FOCUSABLE_SELECTOR = [
+  'button:not(:disabled)',
+  'input:not(:disabled):not([type="hidden"])',
+  'select:not(:disabled)',
+  'textarea:not(:disabled)',
+  'a[href]',
+].join(', ');
+
 /**
  * Äger överläggets vy, knapparnas placering och fokuseringen.
  * Knapparna flyttas mellan vyerna så att exakt en start-/menyknapp finns i DOM:en.
+ * Den delade inställningspanelen flyttas på samma sätt mellan menyns och pausens slott.
  */
 export class OverlayView {
   private readonly doc: Document;
   private readonly win: Window;
   private readonly refs: UiRefs;
+  private readonly settingsPanel: HTMLElement | null;
   private screen: OverlayScreen | null = null;
   private error: string | null = null;
   private focusTimer: number | null = null;
   private disposed = false;
 
-  constructor(doc: Document, refs: UiRefs) {
+  constructor(doc: Document, refs: UiRefs, settingsPanel?: HTMLElement | null) {
     this.doc = doc;
     this.win = doc.defaultView ?? window;
     this.refs = refs;
+    this.settingsPanel = settingsPanel ?? null;
   }
 
   get current(): OverlayScreen | null {
@@ -36,6 +48,7 @@ export class OverlayView {
     r.pauseView.hidden = true;
     r.endedView.hidden = true;
     r.menuActions.replaceChildren(r.startButton);
+    if (this.settingsPanel) r.menuSettings.replaceChildren(this.settingsPanel);
     r.startLabel.textContent = 'Spela';
     r.startButton.dataset.action = 'start';
     r.startButton.setAttribute('aria-describedby', 'gb-menu-note');
@@ -57,6 +70,7 @@ export class OverlayView {
     r.pauseView.hidden = false;
     r.endedView.hidden = true;
     r.pauseActions.replaceChildren(r.startButton, r.menuButton);
+    if (this.settingsPanel) r.pauseSettings.replaceChildren(this.settingsPanel);
     r.startLabel.textContent = 'Fortsätt';
     r.startButton.dataset.action = 'resume';
     r.startButton.setAttribute('aria-describedby', 'gb-pause-note');
@@ -78,6 +92,7 @@ export class OverlayView {
     r.pauseView.hidden = true;
     r.endedView.hidden = false;
     r.endedActions.replaceChildren(r.restartButton, r.menuButton);
+    this.settingsPanel?.remove();
     r.startButton.remove();
     r.overlay.setAttribute('aria-labelledby', 'gb-end-title');
     r.overlay.setAttribute('aria-describedby', 'gb-end-reason');
@@ -126,7 +141,7 @@ export class OverlayView {
     }
   }
 
-  /** Tab-fälla: cykla bara bland synliga, aktiva knappar i det öppna överlägget. */
+  /** Tab-fälla: cykla bland synliga, aktiva kontroller (knappar, reglage, radio, länkar). */
   handleTab(event: KeyboardEvent): void {
     if (this.disposed || this.screen === null) return;
     const items = this.focusables();
@@ -136,7 +151,7 @@ export class OverlayView {
     }
     event.preventDefault();
     const active = this.doc.activeElement;
-    let index = active instanceof HTMLButtonElement ? items.indexOf(active) : -1;
+    let index = active instanceof HTMLElement ? items.indexOf(active) : -1;
     if (event.shiftKey) index = index <= 0 ? items.length - 1 : index - 1;
     else index = index < 0 || index >= items.length - 1 ? 0 : index + 1;
     items[index]?.focus({ preventScroll: true });
@@ -155,15 +170,18 @@ export class OverlayView {
     r.error.hidden = !show;
   }
 
-  private focusables(): HTMLButtonElement[] {
+  private focusables(): HTMLElement[] {
     const all = Array.from(
-      this.refs.overlay.querySelectorAll<HTMLButtonElement>('button:not([disabled])'),
-    ).filter((button) => button.isConnected);
-    const rendered = all.filter((button) => button.getClientRects().length > 0);
+      this.refs.overlay.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+    ).filter(
+      (control) =>
+        control.isConnected &&
+        control.closest('[hidden]') === null &&
+        control.getAttribute('aria-disabled') !== 'true',
+    );
+    const rendered = all.filter((control) => control.getClientRects().length > 0);
     // Fallback för miljöer utan layout (t.ex. jsdom): lita på hidden-attribut i stället.
-    return rendered.length > 0
-      ? rendered
-      : all.filter((button) => button.closest('[hidden]') === null);
+    return rendered.length > 0 ? rendered : all;
   }
 
   private clearFocusTimer(): void {

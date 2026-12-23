@@ -114,7 +114,7 @@ Klicka **Spela** (eller aktivera knappen med tangentbordet) för att låsa muspe
 | Inmatning | Åtgärd |
 | --- | --- |
 | `W` `A` `S` `D` / piltangenter | Rörelse |
-| Mus | Sikta (yaw/pitch, känsligheten sänks i ADS) |
+| Mus | Sikta (yaw/pitch; känsligheten styrs av inställningarna för hipfire, ADS och RX-7-scope) |
 | Vänster musknapp | Skjut (helautomatiskt på karbin/SMG, enkelskott på marksman) |
 | Höger musknapp (håll) | ADS – mjuk zoom, tätare spridning, lägre gångfart, crosshair dold |
 | `R` | Manuell omladdning (automatisk omladdning sker också när magasinet tar slut och reserv finns) |
@@ -126,6 +126,19 @@ Klicka **Spela** (eller aktivera knappen med tangentbordet) för att låsa muspe
 | `Esc` | Pausa och släpp muspekaren |
 
 I meny, paus och slutskärm fungerar `Enter`/`Space` på fokuserad knapp och `Tab` håller fokus inom överlägget. Under spelet går det att gå uppför trapporna i Kajhotellet, Varvsverkstaden och Strandpaviljongen utan att hoppa. Dörrar och fönster är verkliga öppningar i kollisionen – man kan både gå, se och skjuta genom dem.
+
+### Inställningar
+
+Inställningspanelen finns i startmenyn och pausmenyn (samma nod flyttas mellan vyerna) och innehåller tre reglage, fem riktmedelsfärger och **Återställ standard**:
+
+| Inställning | Intervall | Standard | Effekt |
+| --- | --- | --- | --- |
+| Hipfire-känslighet | 30–250 % | 100 % | Musfaktor i höftläge |
+| ADS-känslighet | 20–200 % | 72 % | Egen musfaktor i ADS (karbin/SMG) |
+| Kikarsikte (scope-multiplikator) | 50–150 % | 100 % | Extra faktor ovanpå ADS-känsligheten, endast RX-7 i ADS |
+| Riktmedelsfärg | Klassisk / Grön / Bärnsten / Cyan / Magenta | Klassisk | Färg på crosshair (streck + mittprick) och RX-7-scopets hårkors, tick, mil-dots och mittprick |
+
+Ändringar gäller omedelbart (även mitt i en paus) och sparas lokalt under `localStorage`-nyckeln `grabox.settings.v1`. Standardvärdena motsvarar den tidigare känslan (hip 1,0 och ADS 0,72 – faktorn appliceras exakt en gång). Inläsningen är defensiv: korrupt JSON eller ogiltiga fält faller tillbaka på standard/clamp, och om lagringen är blockerad (t.ex. privat läge) fortsätter spelet i minnesläge med en tydlig notis i panelen. `window.__GRABOX__.getSettings()` ger en skrivskyddad kopia för QA.
 
 ## Vapen och strid
 
@@ -155,7 +168,7 @@ Koreografin är **tidsstyrd** och bor i `viewmodel-animation.ts` (rena kurvor) +
 `window.__GRABOX__.getViewModel()` exponerar skrivskyddad diagnostik (`state`, `reloadStage`, `leftTarget`, `switchKind`, `switchProgress`, `bolt`, `magDrop`, `sights` m.m.) för browser-QA.
 
 - **Träffar:** hitscan mot kartans AABB:er och soldaternas träffboxar; huvudzonen ger headshot-multiplikator. Skada faller av med avstånd enligt vapnets kurva.
-- **Feedback:** separat vit **hitmarker** (guldfärgad vid huvudskott) och större orange **ELIMINERAD**-kill-confirm, korta kamerarekylfjädrar, vapenkick, additiv mynningsflamma + ljuspuls, riktiga CC0-skottljud (syntetisk reserv vid laddfel), skottspår från både spelare och botar, utkastade mässingshylsor som studsar och försvinner, samt kulhål/dammdecals med livslängd på träffytorna.
+- **Feedback:** fyra tydligt skilda **hitmarkers** – vitt X för kropp, guld-X med ring + liten **HUVUD**-etikett för huvudskott, orange/vitt X med dubbel ringpuls för kill och ljusguld med största ringarna för headshot-kill – samt **ELIMINERAD**-kill-confirm med pulserande ringar och **HUVUDSKYTT** vid huvudskott. Korta kamerarekylfjädrar, vapenkick, additiv mynningsflamma + ljuspuls, riktiga CC0-skottljud (syntetisk reserv vid laddfel), skottspår från både spelare och botar, utkastade mässingshylsor som studsar och försvinner, samt kulhål/dammdecals med livslängd på träffytorna. Skott, träffar och hylsor får kontrollerad pitch-/gain-variation med cooldown (automateld duckas), headshots har en ljus extra ping och hylsorna klingar syntetiskt när de landar.
 - **Hälsa:** 100 HP. Efter 3,0 s utan skada regenererar spelaren 28 HP/s. Låg hälsa ger röd panel och puls; skada ger vignett, skak och riktningskänsla.
 - **Omladdning:** manuell `R`; torrt magasin ger torrklick och startar sedan automatisk omladdning om reserv finns. En guldring kring siktet visar exakt hur långt laddningen kommit (med procent, "LADDAR OM" och en kort "KLAR"-kvittens), utöver statusraden i vapenpanelen. Vapenbyte avbryter en pågående laddning och släcker ringen direkt.
 - **ADS:** mjuk övergång per vapen. Karbin/SMG siktar med sina järn-/reflexsikten; RX-7 visar ett scope-overlay och vapenmodellen sänks bort när ADS passerar 0,55. Crosshair döljs redan vid 0,2. Armarna hålls utanför siktlinjen i ADS.
@@ -167,7 +180,7 @@ Koreografin är **tidsstyrd** och bor i `viewmodel-animation.ts` (rena kurvor) +
 - **Respawn:** spelaren respawnar automatiskt efter 2,2 s på en säker punkt med full hälsa, fyllda vapen och 1,5 s respawnskydd. Botarna respawnar efter ca 3,6–5,0 s.
 - **Säker spawn:** 16 spawnpunkter (torg, gator, kaj och byggnadsinteriörer). Varje respawn poängsätter punkterna efter avstånd till fiender, fri sikt och om en fiende står vänd mot punkten – en punkt rakt framför en fiende med skottlinje väljs i praktiken aldrig. Se [`src/sim/spawn.ts`](src/sim/spawn.ts).
 - **Botar:** sex riggade SWAT-soldater med riktiga CC0-modeller och skelettanimationer (`Idle_Gun`, `Idle_Gun_Pointing`, `Walk`, `Run_Shoot`, `Gun_Shoot`, `Death`) plus en liten pistol i höger hand. De patrullerar på en deklarativ waypoint-graf (74 noder), söker mål med line-of-sight var 0,12 s, siktar mjukt, skjuter salvor med avstånds-/rörelseberoende spridning, strafar sidleds, söker skydd vid låg hälsa och byter mål med några sekunders intervall. De blir också aggressiva mot den som skadat dem. Se [`src/sim/bot.ts`](src/sim/bot.ts), [`src/render/bot-swat.ts`](src/render/bot-swat.ts) och [`src/render/bot-avatar-glb.ts`](src/render/bot-avatar-glb.ts).
-- **HUD:** timer + poängmål med progressbar, hälsa, ammunition/reserv, vapennamn, eldläge, magasinstorlek och tre vapenplatser, crosshair med dynamiskt gap, **omladdningsring med procent och "KLAR"-kvittens**, hitmarker, kill-confirm, killfeed (max 6 rader, 5 s), dödsöverlägg med nedräkning, scope-overlay och TAB-poängtavla.
+- **HUD:** timer + poängmål med progressbar, hälsa, ammunition/reserv, vapennamn, eldläge, magasinstorlek och tre vapenplatser, crosshair med dynamiskt gap (riktmedelsfärg enligt inställningarna), **omladdningsring med procent och "KLAR"-kvittens**, hitmarker med fyra varianter, kill-confirm, killfeed (max 4 rader, 4 s, uppe till höger), dödsöverlägg med nedräkning, scope-overlay och TAB-poängtavla.
 - **Överlägg:** startskärm med **Spela**, pausskärm med **Fortsätt**/**Till startskärmen**, slutskärm med vinnare, dina kills/dödsfall/placering, fullständig resultattabell, **Spela igen** och **Till startskärmen**.
 
 ## Kartan Hamnfront 01
@@ -195,15 +208,17 @@ Aktiv karta är [`src/data/maps/harbor-01.ts`](src/data/maps/harbor-01.ts) med d
 
 ```text
 src/
-  core/       engine.ts (fast 120 Hz-loop), input.ts (råinput + pointer lock), events.ts (typad buss),
-              asset-url.ts (publika sökvägar), asset-status.ts (live-status för QA)
+  core/       engine.ts (fast 120 Hz-loop), input.ts (råinput + pointer lock + känslighetsfaktor),
+              events.ts (typad buss), settings-store.ts (säker localStorage + prenumerationer),
+              look-sensitivity.ts (hip/ADS/scope-faktor), asset-url.ts, asset-status.ts
   sim/        player.ts, step.ts, collision.ts, motion-math.ts   rörelse, kollision, trappklättring
               weapon-system.ts (ammo, eld, ADS, omladdning, spridning)
               raycast.ts (AABB-hitscan, line-of-sight, spridning)
               bot.ts, bot-movement.ts, bot-targeting.ts, nav.ts (AI, rörelse, målval, waypoint-BFS)
               match.ts, match-base.ts, match-respawns.ts, match-targets.ts, match-view.ts
               spawn.ts, hud-state.ts, types.ts
-  data/       config.ts, types.ts, weapons.ts, match.ts, maps/harbor-01.ts + harbor-01/
+  data/       config.ts, types.ts, settings.ts (gränser, standardvärden, riktmedelspalett, sanitize),
+              weapons.ts, match.ts, maps/harbor-01.ts + harbor-01/
               (buildings, courtyard, enclosure, environs, shell, signs, spawns, waypoints, theme,
               streets, furniture, vehicles, greenery, window-dress, architecture, fx-anchors)
   render/     renderer.ts, motion.ts, viewmodel.ts + viewmodel-animation.ts +
@@ -221,15 +236,19 @@ src/
               floor-art.ts, harbor-floor.ts, harbor-floor-extras/markings/dressing/tools.ts,
               textures.ts, signs.ts, sky-shader.ts, details.ts …
   ui/         game-ui.ts + dom-*.ts, reload-indicator.ts, dom-reload-ring.ts, hud-view.ts,
-              overlay-view.ts, combat-feedback.ts, scoreboard-view.ts, standings.ts, end-view.ts
-              samt CSS-moduler (bl.a. reload-ring.css, hud-top.css)
+              overlay-view.ts, combat-feedback.ts + hit-feedback-model.ts (hitmarker-/killvarianter),
+              settings-panel.ts + settings-view.ts (delad meny/paus-panel), reticle.css,
+              scoreboard-view.ts, standings.ts, end-view.ts samt CSS-moduler
+              (bl.a. settings.css, combat.css, killfeed.css, reload-ring.css, hud-top.css)
   audio/      audio.ts, sample-bank.ts (29 riktiga CC0-prover), ambient-gulls.ts, rig.ts, bus.ts,
-              mix.ts, synth.ts, sfx-weapons.ts, sfx-feedback.ts, ambient.ts, reload-voice.ts
+              mix.ts, synth.ts, sfx-weapons.ts, sfx-feedback.ts, ambient.ts, reload-voice.ts,
+              variation.ts (detune/gain + cooldown), combat-audio.ts, casing.ts (syntetisk hylsklang)
   main.ts     kompositionsrot: kopplar ihop input, simulering, rendering, UI, ljud och eventbuss
   styles.css  globala tokens och appram
 tools/        blender_weapon_sights.py, generate_harbor_props.py, blender_harbor_common.py
 public/       favicon.svg, CREDITS.md; audio/ (29 CC0-prover), models/ (18 GLB: 11 externa + 3 sikten + 4 hamnprops), textures/ (15 JPG)
 tests/        vitest: rörelse, vapen, strålkastning, karta, botar, hela matcher, viewmodel-animation,
+              ljudvariation/cooldown/hylsor, hitmarker-/killfeedback, känslighet + inställningar,
               assets, Blender-pipeline, hamnprops-layout och gamla arenan
 docs/         skärmdumpar, QA-loggar samt credits-models.md, credits-audio.md, credits-textures.md
 ```
@@ -261,8 +280,8 @@ match:ended → game:phase 'ended' → input.exitLock() → slutskärm → "Spel
 
 ### Automatiska tester och bygge
 
-- **`npm run build`**: typkontroll (`tsc --noEmit`) + Vite-produktionsbygge – **grönt utan varningar** (171 moduler, JS 1 074,10 kB / 290,04 kB gzip, CSS 55,42 kB, byggtid 210 ms i slutkörningen; `chunkSizeWarningLimit` satt till 1 200 kB för den samlade spellastningen). Logg: [`docs/qa/github-pages-build.log`](docs/qa/github-pages-build.log).
-- **`npm test`**: **17 testfiler / 113 tester – alla gröna.** Testerna täcker bl.a.:
+- **`npm run build`**: typkontroll (`tsc --noEmit`) + Vite-produktionsbygge – **grönt utan varningar** (182 moduler, JS 1 089,23 kB / 294,70 kB gzip, CSS 68,72 kB, byggtid ~0,2 s i slutkörningen; `chunkSizeWarningLimit` satt till 1 200 kB för den samlade spellastningen). Logg: [`docs/qa/combat-feel-build.log`](docs/qa/combat-feel-build.log).
+- **`npm test`**: **25 testfiler / 192 tester – alla gröna.** Testerna täcker bl.a.:
   - rörelse, kollision, coyote/jump-buffer, crouch, ADS-broms, sprintboost, trappklättring;
   - tre vapens eldhastighet, magasin, omladdning, torrklick/auto-omladdning, ADS, spridning, vapenbyte;
   - ray-AABB, hitscan, line-of-sight, träffzoner och säker spawn;
@@ -273,9 +292,12 @@ match:ended → game:phase 'ended' → input.exitLock() → slutskärm → "Spel
   - **Blender-pipelinen** (`tests/blender-assets.test.ts`, 4 tester): giltig glTF 2.0-container, triangelbudget, materialprefix, mått, siktlinjeorigon, frånvaro av inbäddade texturer/bilder och att varje hamnprops matchar sin layout-specifikation;
   - **hamnproplagret** (`tests/harbor-prop-layout.test.ts`, 2 tester): alla fyra typer och minst 24 instanser, samt maskinell clearance mot solida kartboxar, spawns, waypoint-noder och -korridorer, kompassrosen, andra props och startkorridoren;
   - **asset-URL:er** (`tests/asset-url.test.ts`, 3 tester): `assetUrl()` respekterar Vite-basen `/GRABOX-ARENA/` (även bas utan avslutande slash), hanterar inledande `/` och `./` samt behåller relativ bas;
+  - **combat-feel:** `tests/audio-feel.test.ts` (16), `tests/audio-mix.test.ts` (3), `tests/audio-voice.test.ts` (7) och `tests/audio-combat.test.ts` (8) för variationsgate, cooldown/duckning, hylsdelay, syntes-/provdelning och headshot-ping; `tests/combat-feedback.test.ts` (12) för hitmarker-/kill-confirm-varianter och killfeed-gränser; `tests/look-sensitivity.test.ts` (11) för hip/ADS/scope-faktorn och att standard-ADS 0,72 appliceras exakt en gång; `tests/settings.test.ts` (9) + `tests/settings-store.test.ts` (13) för sanitize, korrupt JSON, kastande `getItem`/`setItem`, persistens och prenumerationer;
   - den gamla arenans rörelse-, kollisions- och kartinvariants (oförändrade).
 
 ### Browser-QA (Playwright + Chrome, mot produktionsbygget)
+
+**Combat-feel-passets bygge (branchen `feat/combat-feel`, `vite preview` på `http://127.0.0.1:4199/GRABOX-ARENA/`):** fokuserad QA **73/73 PASS** (inställningspanel/Tab/persistens/återställning, korrupt JSON, blockerad lagring, mobil 390×844, känslighetsmätningar hip/ADS/RX-7-scope, 14 skottprover med rates 0,993–1,016, 20 hyls-oscillatorer över 13 skott, body-/headshot-hitmarker, kill-confirm för body och headshot, killfeed 4 s) med 0 konsol-/pageerror/0 misslyckade anrop, se [`docs/qa/combat-feel-qa.log`](docs/qa/combat-feel-qa.log) och [`.json`](docs/qa/combat-feel-qa.json). Äldre **regressions-QA 40/40 PASS** och **feature-QA 33/33 PASS** återkördes mot samma bygge ([`combat-feel-regression-qa.log`](docs/qa/combat-feel-regression-qa.log), [`combat-feel-feature-qa.log`](docs/qa/combat-feel-feature-qa.log)).
 
 GitHub Pages-undermappen verifierades först lokalt med Playwright mot `vite preview` på `http://127.0.0.1:4199/GRABOX-ARENA/` (Chrome headless/GPU, `?kills=1&time=300&bots=1`): sidan laddade script, CSS och favicon under `/GRABOX-ARENA/`; alla 35 tillgångsstatusar blev `ready`; 59 publika assetanrop (15 GLB + 29 ljud + 15 texturer) gick till undermappen; 0 svar ≥400, 0 misslyckade anrop, 0 konsol-/pageerror och fasen blev `playing` med pointer lock. Resultat: [`docs/qa/github-pages-subpath-qa.json`](docs/qa/github-pages-subpath-qa.json). Statisk dist-kontroll (JS/CSS/HTML utan source maps) gav 0 root-absoluta `/models/`, `/audio/` eller `/textures/`-strängar: [`docs/qa/github-pages-static-verify.log`](docs/qa/github-pages-static-verify.log).
 
@@ -328,7 +350,7 @@ Den tidigare procedurella/syntetiska basen har uppgraderats: i huvudflödet anv�
 
 - **Modeller:** Förstapersonsvyn byggs av `viewmodel.ts` + `viewmodel-choreography.ts` + `viewmodel-animation.ts` + `viewmodel-carbine/smg/marksman.ts` + `viewmodel-hands.ts` med mjuka, ledade handskar/armar, magasin och slutstycken. Den nya `viewmodel-sights.ts` laddar de tre Blender-GLB:erna asynkront via `GLTFLoader` och monterar dem på siktlinjen (med en liten procedurell reserv om en fil skulle saknas). `viewmodel-assets.ts` finns kvar för de tre Quaternius CC0-GLB:erna (statiska enmesh-modeller; centrering/rotation/skalning enligt `WeaponViewModelAsset` i `src/data/weapons.ts`) som reserv/referens. `bot-swat.ts` + `bot-avatar-glb.ts` klonar SWAT-skelettet per bot och kör `AnimationMixer`. `asset-props.ts` placerar 73 Quaternius-instanser och `harbor-authored-props.ts` 28 Blender-instanser med `InstancedMesh` utanför kollisions- och waypoint-ytorna; alla modeller har riktiga material och kastar skuggor där det är relevant.
 - **Texturer:** `surface-textures.ts` + `material-texture-upgrade.ts` + `materials.ts` laddar Poly Haven-kartorna asynkront och byter in albedo/normal/roughness på betong, plåt, metall och galler; `roofMetal`-tak får korrugerad plåt och hamnens målade golv får en tiling asfaltsstruktur. De målade canvas-texturerna är kvar som fallback tills filerna anlänt (eller om en fil saknas).
-- **Ljud:** `sample-bank.ts` hämtar 29 CC0-filer vid sidladdning och dekoder dem först när spelaren klickat på Spela/Spela igen (AudioContext skapas aldrig före gesten). Skott, omladdning, tomklick, hitmarker, kill-confirm, fotsteg och fiskmåsar spelas från proven med slumpad variation, avståndsdämpning för fientliga skott och samma reverb/master/limiter som tidigare. Måsarna (`ambient-gulls.ts`) spelas glest och lågt ovanpå vind-/havsbädden. Syntetiska röster i `synth.ts`, `sfx-weapons.ts` och `sfx-feedback.ts` används endast som fallback samt för hopp/landning, skada/död, respawn, start-/slutfanfarer och vapenbyte.
+- **Ljud:** `sample-bank.ts` hämtar 29 CC0-filer vid sidladdning och dekoder dem först när spelaren klickat på Spela/Spela igen (AudioContext skapas aldrig före gesten). Skott, omladdning, tomklick, hitmarker, kill-confirm, fotsteg och fiskmåsar spelas från proven med avståndsdämpning för fientliga skott och samma reverb/master/limiter som tidigare. **Combat-feel:** `variation.ts` ger skott/hits/hylsor kontrollerad detune (±30/±15/±65 cents) och gain (±6/±7/±13 %) med cooldown – automateld duckar skott/träffar och skippar hylsor så nivåerna inte skenar; `combat-audio.ts` skickar samma värden till prov och synth-reserv, och `casing.ts` lägger en fördröjd syntetisk mässingsping (0,16–0,34 s) för spelarens skott. Ett headshot lägger en kort ljus ping ovanpå `hit`-provet; kill-confirm är en egen cue. Måsarna (`ambient-gulls.ts`) spelas glest och lågt ovanpå vind-/havsbädden. Syntetiska röster i `synth.ts`, `sfx-weapons.ts` och `sfx-feedback.ts` används som fallback samt för hopp/landning, skada/död, respawn, start-/slutfanfarer och vapenbyte.
 - **Avståndsdämpning & mix:** fientliga skott använder samma provgrupp som spelarens vapen men med `1/(1 + d/18)`-nivå och lowpass-dämpning; master/limiter är oförändrade. Se `src/audio/sample-bank.ts` och `src/audio/audio.ts`.
 - **Ingen base64-data i `.ts`-filer.** Tunga statiska resurser ligger i `public/`; enhetstestet `tests/assets.test.ts` vaktar både filerna och CREDITS-dokumentationen.
 - **Fallback:** om en enskild fil mot förmodan inte kan laddas behåller spelet den procedurella modellen/texturen eller syntesrösten för just den delen – utan konsolfel eller 404. Förstapersonsvapnen är alltid den ledade modulära riggen; de statiska GLB-vapnen laddas inte i huvudflödet. I den verifierade körningen var all status `ready` för samtliga laddade resurser.
@@ -348,4 +370,5 @@ Den tidigare procedurella/syntetiska basen har uppgraderats: i huvudflödet anv�
 - **Föregående steg (bevarat):** CC0-assetuppgraderingen med animerade SWAT-botar, riktiga utomhusprops, Poly Haven-texturer och inspelade ljudeffekter. De tre statiska Quaternius-vapen-GLB:erna finns kvar som reserv.
 - **Föregående steg (bevarat):** **AAA-lyftet** – ledad modulär förstapersonsrigg med handskar/ärmar och tidsstyrda animationer för idle, walk/sprint, ADS, fire, reload, equip/swap; reload-ring med procent och "KLAR"; hylsor, spår och decals; tätare Hamnfront 01 med 2 749 boxar (853 solida), 73 Quaternius-props, 10 fordon, 76 fönsterpartier, balkonger, brandtrappa, 9 övergångsställen, flaggor/vimplar, rök, gnistor, aska, varningsljus, fåglar och 29 CC0-ljudfiler.
 - **Föregående steg (bevarat):** **Visuellt lyft med Blender-pipeline** – tre fasad/ren Blender-GLB:er för VK-72:s tunna ghost-ring + främre korn och RX-7:s kikarsikte, inladdade via `GLTFLoader` med status och fallback; mjukare, rundade handskar/fingrar och tätare vänsterhandsstöd på VK-72, magasinföljande omladdningsgrepp och synlig mantelrörelse på alla tre vapen; större, ljusare RX-7 HUD-scope med skarpt duplex-hårkors, mil-dots och lätt metallring; fyra nya Blender-hamnprops (28 instanser; 5 400 tris, 16 instansierade mesh-delar) kring en nött kompassros med slitna gångstråk, oljefläckar, sprickor och tvålagers kontaktskuggor. Verifierat då med **16 testfiler / 110 tester**, **40/40 regressions-QA**, **33/33 feature-QA** och **16/16 visuell uppgraderings-QA**, 0 konsol-/pageerror, 0 misslyckade anrop/404, **299,5–299,9 fps** (6 botar, 300 Hz-tak) och oförändrad mobil layout.
-- **Nuvarande steg:** **GitHub Pages-deploy** – `base: '/GRABOX-ARENA/'` i Vite, `BASE_URL`-baserad `assetUrl()` för samtliga GLB-, ljud- och texturladdningar, `%BASE_URL%`-favicon, GitHub Actions-workflow för Pages (Node 22, `npm ci`, `npm run build`, `upload-pages-artifact@v3`, `deploy-pages@v4`). Spelet är livepublicerat och verifierat mot den riktiga adressen: workflow Build + Deploy gröna, **40/40 regressionschecks**, 35/35 resurser `ready`, 0 404/konsol-/pageerror under `/GRABOX-ARENA/`. **17 testfiler / 113 tester**; alla tidigare funktioner och visuella lyft är bevarade.
+- **Föregående steg (bevarat):** **GitHub Pages-deploy** – `base: '/GRABOX-ARENA/'` i Vite, `BASE_URL`-baserad `assetUrl()` för samtliga GLB-, ljud- och texturladdningar, `%BASE_URL%`-favicon, GitHub Actions-workflow för Pages (Node 22, `npm ci`, `npm run build`, `upload-pages-artifact@v3`, `deploy-pages@v4`). Spelet är livepublicerat och verifierat mot den riktiga adressen: workflow Build + Deploy gröna, **40/40 regressionschecks**, 35/35 resurser `ready`, 0 404/konsol-/pageerror under `/GRABOX-ARENA/`.
+- **Nuvarande steg:** **Combat-feel-pass** (branchen `feat/combat-feel`) – fyra hitmarker-varianter (body/headshot/kill/headshot-kill) med HUVUD-etikett och ringpulsar, renare ELIMINERAD-kill-confirm, killfeed max 4 rader / 4 s; kontrollerad pitch-/gain-variation med cooldown för skott, träffar och hylsor, syntetisk hylsklang och ljus headshot-ping; inställningar i meny/paus för hipfire-känslighet (30–250 %), ADS-känslighet (20–200 %), scope-multiplikator (50–150 %, bara RX-7 i ADS) och fem riktmedelsfärger, sparat säkert under `grabox.settings.v1` med fallback vid privat läge/korrupt data. `lookScale` bärs i `PlayerInputFrame` och appliceras exakt en gång i `PlayerController`; standard ADS är kvar på 0,72. **25 testfiler / 192 tester**, **73/73 fokuserad browser-QA**, **40/40 regressions-QA** och **33/33 feature-QA** mot slutbygget, 0 konsol-/pageerror/0 misslyckade anrop; alla tidigare funktioner och visuella lyft är bevarade.

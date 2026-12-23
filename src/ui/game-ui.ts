@@ -1,10 +1,13 @@
 import type { EventBus, GameEventMap, GamePhase } from '../core/events';
+import { SettingsStore } from '../core/settings-store';
+import type { ReticleColorId } from '../data/settings';
 import type { HudSnapshot } from '../sim/types';
 import { CombatFeedback } from './combat-feedback';
 import { buildUi, type UiRefs } from './dom';
 import { HudView } from './hud-view';
 import { OverlayView } from './overlay-view';
 import { ScoreboardView } from './scoreboard-view';
+import { SettingsView } from './settings-view';
 import '../styles.css';
 import './overlay.css';
 import './menu.css';
@@ -18,6 +21,7 @@ import './reload-ring.css';
 import './combat.css';
 import './damage.css';
 import './scope.css';
+import './reticle.css';
 import './killfeed.css';
 import './scoreboard.css';
 import './standings.css';
@@ -26,6 +30,7 @@ import './responsive-ended.css';
 import './responsive-hud.css';
 import './responsive-scoreboard.css';
 import './responsive.css';
+import './settings.css';
 
 const DEFAULT_FPS = 60;
 const FALLBACK_LOCK_ERROR = 'Muspekaren kunde inte låsas. Klicka i fönstret och försök igen.';
@@ -41,6 +46,7 @@ export class GameUi {
   private readonly events: EventBus<GameEventMap>;
   private readonly refs: UiRefs;
   private readonly overlay: OverlayView;
+  private readonly settingsView: SettingsView;
   private readonly hud: HudView;
   private readonly feedback: CombatFeedback;
   private readonly scoreboard: ScoreboardView;
@@ -50,20 +56,26 @@ export class GameUi {
   private lastEnd: GameEventMap['match:ended'] | null = null;
   private disposed = false;
 
-  constructor(root: HTMLElement, events: EventBus<GameEventMap>) {
+  constructor(root: HTMLElement, events: EventBus<GameEventMap>, settings?: SettingsStore) {
     this.root = root;
     this.doc = root.ownerDocument;
     this.events = events;
+    const store = settings ?? new SettingsStore(null);
     this.refs = buildUi(this.doc);
     root.append(this.refs.wrapper);
     root.dataset.phase = 'menu';
 
-    this.overlay = new OverlayView(this.doc, this.refs);
+    this.settingsView = new SettingsView(this.doc, store);
+    this.overlay = new OverlayView(this.doc, this.refs, this.settingsView.element);
     this.hud = new HudView(this.doc, this.refs);
     this.feedback = new CombatFeedback(this.doc, this.refs);
     this.scoreboard = new ScoreboardView(this.doc, this.refs);
 
+    this.refs.hud.dataset.reticle = store.current.reticleColor;
     this.off.push(
+      store.subscribe((current) => {
+        if (!this.disposed) this.applyReticle(current.reticleColor);
+      }),
       events.on('game:phase', ({ phase }) => this.setPhase(phase)),
       events.on('fps:update', ({ fps }) => this.setFps(fps)),
       events.on('game:lock-error', ({ message }) => this.onLockError(message)),
@@ -109,11 +121,17 @@ export class GameUi {
     this.feedback.dispose();
     this.hud.dispose();
     this.overlay.dispose();
+    this.settingsView.dispose();
     this.refs.wrapper.remove();
     delete this.root.dataset.phase;
   }
 
   // --- Fas, fokus och fel ---------------------------------------------------
+
+  /** Riktmedelsfärgen är ren CSS: data-reticle på HUD:en styr crosshair + scope. */
+  private applyReticle(color: ReticleColorId): void {
+    if (this.refs.hud.dataset.reticle !== color) this.refs.hud.dataset.reticle = color;
+  }
 
   private setPhase(next: GamePhase): void {
     if (this.disposed || next === this.phase) return;

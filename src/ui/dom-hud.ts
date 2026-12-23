@@ -63,9 +63,17 @@ function buildHitmarker(doc: Document): HTMLElement {
   const hitmarker = setTestId(el(doc, 'div', 'hitmarker'), 'hitmarker');
   hitmarker.hidden = true;
   hitmarker.setAttribute('aria-hidden', 'true');
+  hitmarker.dataset.headshot = 'false';
+  hitmarker.dataset.kill = 'false';
+  hitmarker.dataset.variant = 'body';
+  // Ringarna ligger bakom X:et och syns bara för huvudskott/kill (se combat.css).
+  hitmarker.append(el(doc, 'span', 'hitmarker__ring'));
+  hitmarker.append(el(doc, 'span', 'hitmarker__ring--outer'));
   for (const corner of CORNERS) {
     hitmarker.append(el(doc, 'span', `hitmarker__bar hitmarker__bar--${corner}`));
   }
+  // Liten fast svensk etikett vid sidan av X:et – aldrig över siktpunkten.
+  hitmarker.append(el(doc, 'span', 'hitmarker__tag', 'HUVUD'));
   return hitmarker;
 }
 
@@ -77,18 +85,17 @@ function buildKillConfirm(doc: Document): {
   const killConfirm = setTestId(el(doc, 'div', 'kill-confirm'), 'kill-confirm');
   killConfirm.hidden = true;
   killConfirm.setAttribute('aria-hidden', 'true');
-
-  const x = el(doc, 'span', 'kill-confirm__x');
-  x.setAttribute('aria-hidden', 'true');
-  for (const corner of CORNERS) {
-    x.append(el(doc, 'span', `kill-confirm__bar kill-confirm__bar--${corner}`));
-  }
+  killConfirm.dataset.headshot = 'false';
+  killConfirm.dataset.variant = 'kill';
+  // Dubbla ringpulser kring siktpunkten; hitmarkerns X ligger kvar i mitten.
+  killConfirm.append(el(doc, 'span', 'kill-confirm__ring'));
+  killConfirm.append(el(doc, 'span', 'kill-confirm__ring--outer'));
   const text = el(doc, 'span', 'kill-confirm__text');
   const label = setTestId(el(doc, 'span', 'kill-confirm__label', 'ELIMINERAD'), 'kill-confirm-label');
   const sub = setTestId(el(doc, 'span', 'kill-confirm__sub', 'HUVUDSKYTT'), 'kill-confirm-sub');
   sub.hidden = true;
   text.append(label, sub);
-  killConfirm.append(x, text);
+  killConfirm.append(text);
   return { killConfirm, killConfirmLabel: label, killConfirmSub: sub };
 }
 

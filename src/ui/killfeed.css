@@ -1,13 +1,14 @@
 /*
- * GRÅBOX — killflödet uppe till höger: max 6 rader, auto-bort efter 5 s,
+ * GRÅBOX — killflödet uppe till höger: max 4 rader, auto-bort efter 4 s,
  * tydlig orange highlight när spelaren dödar och röd när spelaren dör.
+ * Livstid och fade-delar kommer från hit-feedback-model.ts via --feed-delay/--feed-fade.
  */
 
 .killfeed {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 3px;
   width: 100%;
   margin: 0;
   padding: 0;
@@ -17,20 +18,22 @@
 .killfeed__row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   max-width: 100%;
-  padding: 4px 9px 3px;
-  border: 1px solid rgba(243, 238, 227, 0.09);
-  background: rgba(6, 9, 11, 0.78);
+  padding: 3px 8px 2px;
+  border: 1px solid rgba(243, 238, 227, 0.1);
+  background: rgba(6, 9, 11, 0.8);
   color: var(--bone);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.58rem;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.03em;
+  line-height: 1.2;
+  letter-spacing: 0.025em;
   white-space: nowrap;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-  animation: gb-feed-in 170ms ease-out both, gb-feed-out 320ms ease-in 4680ms forwards;
+  animation:
+    gb-feed-in 160ms var(--ease-out) both,
+    gb-feed-out var(--feed-fade, 360ms) ease-in var(--feed-delay, 3640ms) forwards;
 }
 
 .killfeed__killer {
@@ -41,10 +44,10 @@
 }
 
 .killfeed__weapon {
-  max-width: 15ch;
+  max-width: 14ch;
   overflow: hidden;
   color: var(--muted);
-  font-size: 0.56rem;
+  font-size: 0.52rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   text-overflow: ellipsis;
@@ -65,17 +68,21 @@
   color: var(--gold);
 }
 
+.killfeed__row[data-headshot="true"] .killfeed__hs {
+  filter: drop-shadow(0 0 4px rgba(255, 211, 92, 0.7));
+}
+
 .killfeed__hs .icon {
   display: block;
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
 }
 
 /* Spelaren dödade: orange ram, vänster accent och ljusare namn. */
 .killfeed__row.is-player-kill {
-  border-color: rgba(255, 91, 36, 0.7);
-  background: linear-gradient(90deg, rgba(255, 91, 36, 0.28), rgba(6, 9, 11, 0.84) 72%);
-  box-shadow: inset 2px 0 0 var(--accent);
+  border-color: rgba(255, 91, 36, 0.72);
+  background: linear-gradient(90deg, rgba(255, 91, 36, 0.32), rgba(6, 9, 11, 0.86) 74%);
+  box-shadow: inset 2px 0 0 var(--accent), 0 0 12px rgba(255, 91, 36, 0.18);
 }
 
 .killfeed__row.is-player-kill .killfeed__killer {
@@ -88,8 +95,8 @@
 
 /* Spelaren dog: röd ram och rödaktigt offernamn. */
 .killfeed__row.is-player-death {
-  border-color: rgba(255, 70, 54, 0.65);
-  background: linear-gradient(90deg, rgba(160, 22, 16, 0.42), rgba(6, 9, 11, 0.86) 74%);
+  border-color: rgba(255, 70, 54, 0.68);
+  background: linear-gradient(90deg, rgba(160, 22, 16, 0.44), rgba(6, 9, 11, 0.88) 76%);
   box-shadow: inset 2px 0 0 var(--danger);
 }
 
@@ -104,7 +111,7 @@
 @keyframes gb-feed-in {
   from {
     opacity: 0;
-    transform: translateX(10px);
+    transform: translateX(8px);
   }
   to {
     opacity: 1;
@@ -115,6 +122,13 @@
 @keyframes gb-feed-out {
   to {
     opacity: 0;
-    transform: translateX(8px);
+    transform: translateX(6px);
+  }
+}
+
+/* Utan rörelse: raderna syns direkt och tas bort av timern (ingen slide/fade). */
+@media (prefers-reduced-motion: reduce) {
+  .killfeed__row {
+    animation: none !important;
   }
 }

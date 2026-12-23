@@ -1,0 +1,36 @@
+npm notice run grabox-arena@0.1.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 C:/Users/ade2_/Desktop/FPS spel
+
+ ✓ tests/audio-feel.test.ts (16 tests) 28ms
+ ✓ tests/movement-advanced.test.ts (8 tests) 13ms
+ ✓ tests/sim.test.ts (7 tests) 16ms
+ ✓ tests/sim-feel.test.ts (9 tests) 14ms
+ ✓ tests/combat-core.test.ts (10 tests) 31ms
+ ✓ tests/blender-assets.test.ts (4 tests) 14ms
+ ✓ tests/assets.test.ts (6 tests) 51ms
+ ✓ tests/map.test.ts (7 tests) 22ms
+ ✓ tests/sim-movement.test.ts (5 tests) 12ms
+ ✓ tests/weapons.test.ts (9 tests) 19ms
+ ✓ tests/audio-voice.test.ts (7 tests) 12ms
+ ✓ tests/sim-arena.test.ts (3 tests) 116ms
+ ✓ tests/match.test.ts (6 tests) 43ms
+ ✓ tests/harbor-prop-layout.test.ts (2 tests) 113ms
+ ✓ tests/viewmodel-animation.test.ts (7 tests) 10ms
+ ✓ tests/audio-combat.test.ts (8 tests) 7ms
+ ✓ tests/look-sensitivity.test.ts (11 tests) 8ms
+ ✓ tests/settings-store.test.ts (13 tests) 10ms
+ ✓ tests/collision.test.ts (11 tests) 6ms
+ ✓ tests/settings.test.ts (9 tests) 10ms
+ ✓ tests/audio-mix.test.ts (3 tests) 6ms
+ ✓ tests/core.test.ts (7 tests) 6ms
+ ✓ tests/asset-url.test.ts (3 tests) 3ms
+ ✓ tests/combat-feedback.test.ts (12 tests) 3ms
+ ✓ tests/harbor-map.test.ts (9 tests) 263ms
+
+ Test Files  25 passed (25)
+      Tests  192 passed (192)
+   Start at  20:10:56
+   Duration  569ms (tests 39%, transform 31%, import 24%, worker 6%)
+

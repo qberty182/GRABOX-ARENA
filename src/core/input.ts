@@ -1,5 +1,9 @@
 import type { PlayerInputFrame } from '../sim/types';
+import { DEFAULT_SETTINGS } from '../data/settings';
+import type { WeaponId } from '../data/weapons';
 import type { EventBus, GameEventMap } from './events';
+import { lookScaleFor } from './look-sensitivity';
+import type { SettingsStore } from './settings-store';
 
 const MOVE_CODES = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD',
@@ -30,10 +34,13 @@ export const LOCK_ERROR_MESSAGE =
 export class InputController {
   private readonly canvas: HTMLCanvasElement;
   private readonly events: EventBus<GameEventMap>;
+  private readonly settings: Pick<SettingsStore, 'current'> | null;
+  private readonly off: Array<() => void> = [];
   private readonly pressed = new Set<string>();
   private readonly mouse = new Set<number>();
 
   private locked = false;
+  private activeWeapon: WeaponId = 'carbine';
   private jumpQueued = false;
   private reloadQueued = false;
   private slotQueued: number | null = null;
@@ -44,9 +51,14 @@ export class InputController {
   private lastErrorAt = -Infinity;
   private disposed = false;
 
-  constructor(canvas: HTMLCanvasElement, events: EventBus<GameEventMap>) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    events: EventBus<GameEventMap>,
+    settings?: Pick<SettingsStore, 'current'> | null,
+  ) {
     this.canvas = canvas;
     this.events = events;
+    this.settings = settings ?? null;
 
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
@@ -58,6 +70,17 @@ export class InputController {
     document.addEventListener('mouseup', this.onMouseUp);
     document.addEventListener('wheel', this.onWheel, { passive: false });
     document.addEventListener('contextmenu', this.onContextMenu);
+
+    // Aktivt vapen styr om scope-multiplikatorn gäller (endast RX-7 i ADS).
+    // Karbinen är alltid standard efter matchstart/ny match.
+    this.off.push(
+      events.on('weapon:switched', ({ weaponId }) => {
+        this.activeWeapon = weaponId;
+      }),
+      events.on('match:started', () => {
+        this.activeWeapon = 'carbine';
+      }),
+    );
   }
 
   /** Must be called from a user gesture (click/keyboard activation). */
@@ -93,6 +116,14 @@ export class InputController {
     const strafe =
       Number(this.isDown('KeyD') || this.isDown('ArrowRight')) -
       Number(this.isDown('KeyA') || this.isDown('ArrowLeft'));
+    const adsHeld = this.locked && this.mouse.has(2);
+    // Rå musaccumulering är orörd. Inställningarnas faktor följer med i ramen och
+    // appliceras exakt en gång i PlayerController.applyLook (legacy-fallback där).
+    const lookScale = lookScaleFor(
+      this.settings?.current ?? DEFAULT_SETTINGS,
+      adsHeld,
+      adsHeld && this.activeWeapon === 'marksman',
+    );
 
     const frame: PlayerInputFrame = {
       forward,
@@ -101,8 +132,9 @@ export class InputController {
       sprint: [...SPRINT_CODES].some((code) => this.pressed.has(code)),
       lookX: this.lookX,
       lookY: this.lookY,
+      lookScale,
       shoot: this.locked && this.mouse.has(0),
-      ads: this.locked && this.mouse.has(2),
+      ads: adsHeld,
       crouch: [...CROUCH_CODES].some((code) => this.pressed.has(code)),
       reload: this.reloadQueued,
       slot: this.slotQueued,
@@ -134,6 +166,8 @@ export class InputController {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    for (const unsubscribe of this.off) unsubscribe();
+    this.off.length = 0;
     window.removeEventListener('keydown', this.onKeyDown);
     window.removeEventListener('keyup', this.onKeyUp);
     window.removeEventListener('blur', this.onBlur);

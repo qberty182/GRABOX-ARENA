@@ -1,0 +1,75 @@
+PASS meny: inställningspanel synlig i menyn :: {"count":1,"hidden":false,"visible":true,"slot":"menu","inPause":false}
+PASS meny: standardvärden 100 % / 72 % / 100 % och klassisk reticle :: {"hip":"1","ads":"0.72","scope":"1","reticle":"classic"}
+PASS meny: getSettings() speglar standard :: {"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"reticleColor":"classic"}
+PASS meny: sparad-notis visas :: "Inställningarna sparas lokalt i den här webbläsaren."
+PASS meny: Tab når hip/ADS/scope-reglage, färgval och återställ :: ["setting-hip","setting-ads","setting-scope","reticle-classic","reticle-green","reticle-amber","reticle-cyan","reticle-magenta","setting-reset","start-button"]
+PASS meny: Tab-fällan stannar i överlägget och cirklar tillbaka :: ["setting-hip","setting-ads","setting-scope","reticle-classic","reticle-green","reticle-amber","reticle-cyan","reticle-magenta","setting-reset","start-button"]
+PASS meny: reglage uppdaterar live (185 % / 40 % / 135 %) :: {"ui":["185 %","40 %","135 %"],"s":{"hipSensitivity":1.85,"adsSensitivity":0.4,"scopeMultiplier":1.35,"reticleColor":"green"}}
+PASS meny: grön reticle sätts på HUD och crosshair :: {"tick":"rgb(157, 255, 190)","dot":"rgb(57, 255, 136)","attr":"green"}
+PASS meny: localStorage innehåller sparade värden :: "{\"hipSensitivity\":1.85,\"adsSensitivity\":0.4,\"scopeMultiplier\":1.35,\"reticleColor\":\"green\"}"
+PASS persistens: värden och färg laddas efter omstart :: {"ui":["1.85","0.4","1.35","green"],"s":{"hipSensitivity":1.85,"adsSensitivity":0.4,"scopeMultiplier":1.35,"reticleColor":"green"}}
+PASS meny: Återställ standard ger 100/72/100 + klassisk och sparar det :: {"s":{"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"reticleColor":"classic"},"resetStored":"{\"hipSensitivity\":1,\"adsSensitivity\":0.72,\"scopeMultiplier\":1,\"reticleColor\":\"classic\"}"}
+PASS spel: startad med pointer lock, HUD synlig och panelen dold i spel :: {"phase":"playing","locked":"viewport","panel":{"count":1,"hidden":false,"visible":false,"slot":"menu","inPause":false}}
+PASS spel: riktmedelsfärgen är grön i HUD (crosshair + scope-regler) :: {"tick":"rgb(157, 255, 190)","dot":"rgb(57, 255, 136)","scope":"rgb(157, 255, 190)"}
+PASS spel: defaultvapen och ammo orörda :: {"weapon":"carbine","mag":30}
+PASS paus: inställningspanelen syns i pauskortet :: {"phase":"paused","panel":{"count":1,"hidden":false,"visible":true,"slot":"pause","inPause":true},"start":"Fortsätt"}
+PASS paus: ändring av hipfire-reglaget gäller direkt och sparas :: {"hipSensitivity":1.6,"adsSensitivity":0.4,"scopeMultiplier":1.35,"reticleColor":"green"}
+PASS paus → fortsätt: tillbaka i playing med pointer lock :: {"phase":"playing","locked":"viewport"}
+PASS meny/paus: 0 konsol-/pageerror :: []
+PASS meny/paus: 0 misslyckade anrop :: []
+PASS känslighet: spelar med anpassade värden (2.0 / 0.5 / 0.5, cyan) :: {"alive":true,"weapon":"carbine"}
+PASS känslighet: cyan reticle tillämpad (tick + dot + scope) :: {"tick":"rgb(182, 246, 255)","dot":"rgb(53, 230, 255)","scope":"rgb(182, 246, 255)"}
+PASS känslighet hipfire: 200 % ger förväntad yaw-förändring (~0,44 rad) :: {"measured":-0.44,"expected":-0.44}
+PASS känslighet ADS (karbin): 50 % ADS ger förväntad yaw (~0,11 rad) :: {"measured":-0.11,"expected":-0.11}
+PASS känslighet: ADS är tydligt långsammare än hipfire (separata värden) :: {"hip":-0.44,"ads":-0.11}
+PASS känslighet scope (RX-7 ADS): 50 % scope-multiplikator halverar ADS-känsligheten (~0,055 rad) :: {"measured":-0.055,"expected":-0.055}
+PASS känslighet: scope-multiplikatorn påverkar bara RX-7 i ADS :: {"ads":-0.11,"scope":-0.055}
+PASS ljud: alla 15 ljudgrupper dekodade (29 filer) :: {"audioReady":15}
+PASS ljud: AudioContext skapad efter CTA :: {"contexts":1,"sampleRate":48000}
+PASS ljud: skotten spelades från CC0-prov med kontrollerad pitch-variation (flera olika rates, inom ±3 %) :: {"shots":14,"shotsFired":13,"rates":[0.99327,1.01568],"uniqueRates":14}
+PASS ljud: hylsklang hörs (syntetiska brass-partialer) och cooldown begränsar antalet :: {"shotsFired":13,"highOsc":20,"fundUnique":10,"oscTotal":20}
+PASS ljud: skotten gick mot skyn (ingen träff blandades in) :: {"beforePitch":1.45,"afterPitch":1.45}
+PASS känslighet/ljud: 0 konsol-/pageerror :: []
+PASS känslighet/ljud: 0 misslyckade anrop :: []
+PASS standard: hipfire 100 % ger yaw ~0,22 rad (oförändrad känsla) :: {"measured":-0.22,"expected":-0.22}
+PASS standard: ADS 72 % ger yaw ~0,1584 rad – ingen dubbelapplicering (0,72² = 0,5184) :: {"measured":-0.1584,"expected":-0.1584,"doubleApplied":-0.114}
+PASS standardkänslighet: 0 konsol-/pageerror :: []
+PASS standardkänslighet: 0 misslyckade anrop :: []
+PASS stridsfeedback/body försök 1: 0 konsol-/pageerror :: []
+PASS stridsfeedback/body försök 1: 0 misslyckade anrop :: []
+PASS stridsfeedback/head försök 1: 0 konsol-/pageerror :: []
+PASS stridsfeedback/head försök 1: 0 misslyckade anrop :: []
+PASS feedback/body: boten dödades med kroppsskott :: {"kills":1,"elapsed":5614}
+PASS feedback/body: body-hitmarker (data-variant=body) observerad :: ["body","kill"]
+PASS feedback/body: kill-hitmarker (data-variant=kill) observerad :: ["body","kill"]
+PASS feedback/body: kill-confirm "ELIMINERAD" utan HUVUDSKYTT :: {"variant":"kill","label":"ELIMINERAD","subText":"HUVUDSKYTT","subHidden":true,"full":"ELIMINERADHUVUDSKYTT","show":true}
+PASS feedback/body: killfeed-rad för spelaren (data-player-kill, headshot=false) :: {"playerKill":"true","playerDied":null,"headshot":"false","text":"DUVK-72 KarbinKORPEN"}
+PASS feedback/body: kill-confirm döljs efter ~1,1 s :: {"hidden":true}
+PASS feedback/body: killfeed-raden försvinner efter ~4 s :: {"cleared":true}
+PASS feedback/head: boten dödades med huvudskott :: {"kills":1,"hsHit":true,"elapsed":20982}
+PASS feedback/head: headshot-hitmarker (guld + HUVUD-etikett) observerad :: ["headshot","headshot-kill"]
+PASS feedback/head: headshot-kill-hitmarker (data-variant=headshot-kill) observerad :: ["headshot","headshot-kill"]
+PASS feedback/head: HUVUD-etiketten visas på headshot-markören :: {"tag":true}
+PASS feedback/head: kill-confirm "ELIMINERAD" + "HUVUDSKYTT" (guldvariant) :: {"variant":"headshot-kill","label":"ELIMINERAD","subText":"HUVUDSKYTT","subHidden":false,"full":"ELIMINERADHUVUDSKYTT","show":true}
+PASS feedback/head: killfeed-rad med headshot-ikon (data-headshot=true) :: {"playerKill":"true","playerDied":null,"headshot":"true","text":"DUVK-72 KarbinKORPEN"}
+PASS feedback/head: kill-confirm döljs efter ~1,1 s :: {"hidden":true}
+PASS feedback/head: killfeed-raden försvinner efter ~4 s :: {"cleared":true}
+PASS feedback: killfeed är kort – max 4 rader :: {"body":1,"head":1}
+PASS feedback: headshot-markören fångades i en skärmdump :: {"hsHitShot":true}
+PASS korrupt JSON: faller tillbaka på standardvärden och klassisk reticle :: {"s":{"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"reticleColor":"classic"},"ui":["1","0.72","1","classic"]}
+PASS ogiltiga fält: sträng→default, för stora/små tal kläms, okänd färg→classic :: {"s":{"hipSensitivity":1,"adsSensitivity":2,"scopeMultiplier":0.5,"reticleColor":"classic"},"ui":["1","2","0.5"]}
+PASS delvis giltig data: behåller giltigt fält, övriga→default :: {"hipSensitivity":1.5,"adsSensitivity":0.72,"scopeMultiplier":1,"reticleColor":"classic"}
+PASS korrupt data: 0 konsol-/pageerror :: []
+PASS korrupt data: 0 misslyckade anrop :: []
+PASS blockerad storage: sidan laddar med standardvärden :: {"phase":"menu","s":{"hipSensitivity":1,"adsSensitivity":0.72,"scopeMultiplier":1,"reticleColor":"classic"}}
+PASS blockerad storage: fallback-notis visas (sparas bara denna gång) :: {"note":"Lokalt sparande är otillgängligt – inställningarna gäller bara den här gången.","attr":"false"}
+PASS blockerad storage: ändringar fungerar i minnet (150 %, amber) :: {"s":{"hipSensitivity":1.5,"adsSensitivity":0.72,"scopeMultiplier":1,"reticleColor":"amber"},"ui":["150 %","amber"]}
+PASS blockerad storage: 0 konsol-/pageerror :: []
+PASS blockerad storage: 0 misslyckade anrop :: []
+PASS mobil: inställningspanelen syns och ryms inom viewporten :: {"panel":{"left":16,"right":374,"width":358,"top":334.21875,"bottom":727.71875},"viewport":390}
+PASS mobil: ingen horisontell overflow i meny/panel :: {"doc":{"scrollWidth":390,"innerWidth":390},"body":{"scrollWidth":390,"innerWidth":390},"overlay":{"scrollWidth":390,"clientWidth":390,"scrollHeight":844,"clientHeight":844}}
+PASS mobil: reglage, färgval och återställ syns :: {"hip":"1","reticle":"classic"}
+PASS mobil: 0 konsol-/pageerror :: []
+PASS mobil: 0 misslyckade anrop :: []
+
+COMBAT-FEEL QA: 73/73 PASS

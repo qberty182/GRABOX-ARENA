@@ -143,7 +143,15 @@ export class PlayerController {
 
   private applyLook(input: PlayerInputFrame): void {
     const ads = input.ads === true;
-    const looks = PLAYER.lookSensitivity * (ads ? PLAYER.adsLookScale : 1) * (this.crouching ? PLAYER.crouchLookScale : 1);
+    // Ny väg: InputController räknar redan ut hip/ADS/scope-faktorn och skickar
+    // den som lookScale. Direktanrop utan lookScale behåller äldre beteende.
+    const fallback = ads ? PLAYER.adsLookScale : 1;
+    const lookScale = input.lookScale;
+    const scale =
+      typeof lookScale === 'number' && Number.isFinite(lookScale) && lookScale > 0
+        ? lookScale
+        : fallback;
+    const looks = PLAYER.lookSensitivity * scale * (this.crouching ? PLAYER.crouchLookScale : 1);
     this.yaw -= finite(input.lookX) * looks;
     this.pitch = clamp(this.pitch - finite(input.lookY) * looks, -PLAYER.maxPitch, PLAYER.maxPitch);
   }

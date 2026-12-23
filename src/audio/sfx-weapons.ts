@@ -8,6 +8,7 @@ import {
   type ToneHit,
   type VoiceBus,
 } from './bus';
+import { centsToRate } from './variation';
 
 /**
  * GRÅBOX — weapon voices.
@@ -28,6 +29,17 @@ export interface ShotOptions {
   muffle?: number;
   /** Multiplier for the recipe's own reverb sends. */
   wet?: number;
+  /**
+   * Explicit pitch shift in cents from the combat gate. When set, the recipe's
+   * own random gain/pitch jitter is switched off so the controlled variation
+   * lands exactly once (the sample path gets the same cents via `rate`).
+   */
+  detuneCents?: number;
+  /**
+   * Relative random spread for the noise-layer playback rate; 0 disables it.
+   * Defaults to 0.03 for direct calls and to 0 when `detuneCents` is set.
+   */
+  rateJitter?: number;
 }
 
 interface ShotRecipe {
@@ -94,10 +106,15 @@ const RECIPES: Record<WeaponId, ShotRecipe> = {
 /** Player or bot shot. Returns nothing; bad input simply produces silence. */
 export function playShot(bus: VoiceBus, weaponId: WeaponId, options: ShotOptions = {}): void {
   const recipe = RECIPES[weaponId] ?? RECIPES.carbine;
-  const gain = clamp(Number.isFinite(options.gain) ? (options.gain ?? 1) : 1, 0, 2) * recipe.level * jitter(0.06);
-  const pitch = jitter(0.03);
+  // A controlled detune (from CombatGate) replaces the recipe's own random
+  // gain/pitch jitter; otherwise direct callers keep the original loose feel.
+  const controlled = Number.isFinite(options.detuneCents);
+  const gain = clamp(Number.isFinite(options.gain) ? (options.gain ?? 1) : 1, 0, 2) * recipe.level * (controlled ? 1 : jitter(0.06));
+  const pitch = controlled ? centsToRate(options.detuneCents ?? 0) : jitter(0.03);
   const muffle = clamp(Number.isFinite(options.muffle) ? (options.muffle ?? 0) : 0, 0, 0.85);
   const wetScale = Number.isFinite(options.wet) ? (options.wet ?? 1) : 1;
+  const spread = Number.isFinite(options.rateJitter) ? clamp(options.rateJitter ?? 0, 0, 0.2) : controlled ? 0 : 0.03;
+  const layerJitter = (): number => (spread > 0 ? jitter(spread) : 1);
   // Distance eats the highs first: a far shot is mostly body and room.
   const colour = (freq: number): number => freq * (freq > 800 ? 1 - muffle * 0.5 : 1 - muffle * 0.12);
   for (const layer of recipe.noise) {
@@ -106,7 +123,7 @@ export function playShot(bus: VoiceBus, weaponId: WeaponId, options: ShotOptions
       freq: colour(layer.freq * pitch),
       toFreq: layer.toFreq === undefined ? undefined : colour(layer.toFreq * pitch),
       gain: layer.gain * gain,
-      rate: (layer.rate ?? 1) * jitter(0.03) * (1 - muffle * 0.1),
+      rate: (layer.rate ?? 1) * layerJitter() * (1 - muffle * 0.1),
       wet: (layer.wet ?? 0.8) * wetScale,
     });
   }

@@ -1,10 +1,12 @@
 import { clamp, jitter, noiseHit, toneHit, type VoiceBus } from './bus';
+import { centsToRate } from './variation';
 
 /**
  * GRÅBOX — combat and match feedback.
  *
  * The player must be able to tell these apart with eyes on the crosshair:
- *   hitmarker    crisp high tick + short tonal "tock" (~45 ms)
+ *   hitmarker    crisp high tick + short tonal "tock" (~45 ms); a headshot
+ *                lifts it and adds a bright ping layer (`playHeadshotPing`)
  *   kill         dull metallic thunk + bright two-tone chime (~0.27 s)
  *   damaged      hard low thud + gritty noise, scaled by damage
  *   died         sub drop + a fading ear-ring (~1.1 s)
@@ -20,26 +22,55 @@ function bell(bus: VoiceBus, freq: number, at: number, gain: number, decay: numb
   toneHit(bus, { freq: freq * 2, gain: gain * 0.28, attack: 0.004, decay: decay * 0.62, at, type: 'sine', wet: wet + 0.1 });
 }
 
-/** Crisp hit confirmation. Headshots lift both the tick and the tonal "tock". */
-export function playHitmarker(bus: VoiceBus, headshot: boolean): void {
+/** Controlled variation from the combat gate, applied to the synth feedback voices. */
+export interface HitVoiceOptions {
+  /** Pitch shift in cents (0 = unshifted). */
+  detuneCents?: number;
+  /** Gain multiplier on the calibrated synth level (1 = unchanged). */
+  gain?: number;
+}
+
+/**
+ * Crisp hit confirmation. Headshots lift both the tick and the tonal "tock".
+ * `options` carries the same gate detune/gain the sample path used; without
+ * it the voice behaves exactly as before.
+ */
+export function playHitmarker(bus: VoiceBus, headshot: boolean, options: HitVoiceOptions = {}): void {
+  const rate = centsToRate(Number.isFinite(options.detuneCents) ? (options.detuneCents ?? 0) : 0);
+  const trim = clamp(Number.isFinite(options.gain) ? (options.gain ?? 1) : 1, 0, 1.4);
   const lift = headshot ? 1.16 : 1;
-  const tock = headshot ? 1900 : 1560;
+  const tock = (headshot ? 1900 : 1560) * rate;
   noiseHit(bus, {
     type: 'highpass',
-    freq: 3600 * lift,
-    toFreq: 2600 * lift,
+    freq: 3600 * lift * rate,
+    toFreq: 2600 * lift * rate,
     q: 0.7,
-    gain: 0.31 * lift,
+    gain: 0.31 * lift * trim,
     attack: 0.0008,
     decay: 0.014,
     rate: 1.2,
     wet: 0.12,
   });
-  toneHit(bus, { freq: tock, toFreq: tock * 0.9, gain: 0.35 * lift, attack: 0.001, decay: 0.036, type: 'triangle', wet: 0.15 });
-  toneHit(bus, { freq: tock * 1.48, toFreq: tock * 1.34, gain: 0.155 * lift, attack: 0.001, decay: 0.026, at: 0.002, wet: 0.15 });
+  toneHit(bus, { freq: tock, toFreq: tock * 0.9, gain: 0.35 * lift * trim, attack: 0.001, decay: 0.036, type: 'triangle', wet: 0.15 });
+  toneHit(bus, { freq: tock * 1.48, toFreq: tock * 1.34, gain: 0.155 * lift * trim, attack: 0.001, decay: 0.026, at: 0.002, wet: 0.15 });
   if (headshot) {
-    toneHit(bus, { freq: tock * 2, toFreq: tock * 1.85, gain: 0.065, attack: 0.001, decay: 0.03, at: 0.004, wet: 0.2 });
+    toneHit(bus, { freq: tock * 2, toFreq: tock * 1.85, gain: 0.065 * trim, attack: 0.001, decay: 0.03, at: 0.004, wet: 0.2 });
   }
+}
+
+/**
+ * Extra bright ping layered on every headshot on top of the CC0 `hit` sample,
+ * so a headshot reads clearly brighter and more metallic than a body hit. It
+ * is deliberately quiet and short (layer sum ≤ 0.118, ~50 ms) and uses the
+ * same gate detune/gain as the hit that triggered it, so the hit/kill samples
+ * stay primary and the limiter never has to rescue the stack.
+ */
+export function playHeadshotPing(bus: VoiceBus, options: HitVoiceOptions = {}): void {
+  const rate = centsToRate(Number.isFinite(options.detuneCents) ? (options.detuneCents ?? 0) : 0);
+  const trim = clamp(Number.isFinite(options.gain) ? (options.gain ?? 1) : 1, 0, 1.25);
+  toneHit(bus, { freq: 3350 * rate, toFreq: 3150 * rate, gain: 0.055 * trim, attack: 0.001, decay: 0.042, at: 0.001, type: 'triangle', wet: 0.28 });
+  toneHit(bus, { freq: 5030 * rate, toFreq: 4860 * rate, gain: 0.028 * trim, attack: 0.001, decay: 0.03, at: 0.003, type: 'sine', wet: 0.32 });
+  noiseHit(bus, { type: 'highpass', freq: 6200 * rate, toFreq: 5200 * rate, q: 0.8, gain: 0.035 * trim, attack: 0.0008, decay: 0.014, at: 0.001, wet: 0.2 });
 }
 
 /**

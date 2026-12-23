@@ -4,238 +4,254 @@
  * Skopet bor i scope.css, killflödet i killfeed.css.
  */
 
-.hud__center {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-}
+.hud__center { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
 
 /* ---------- Crosshair: 4 streck + prick, gapet = --spread ---------- */
 
 .crosshair {
   --spread: 8px;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 96px;
-  height: 96px;
-  z-index: 2;
+  position: absolute; left: 50%; top: 50%;
+  width: 96px; height: 96px; z-index: 2;
   transform: translate(-50%, -50%);
 }
 
 .crosshair__dot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--accent);
+  position: absolute; left: 50%; top: 50%;
+  width: 4px; height: 4px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--accent);
   box-shadow: 0 0 0 1.5px rgba(5, 8, 10, 0.88), 0 0 8px rgba(255, 91, 36, 0.55);
 }
 
 .crosshair__tick {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: block;
-  border-radius: 1px;
-  background: #fbf7ee;
+  position: absolute; left: 50%; top: 50%; display: block;
+  border-radius: 1px; background: #fbf7ee;
   box-shadow: 0 0 0 1px rgba(5, 8, 10, 0.82), 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
-.crosshair__tick--n {
-  width: 2px;
-  height: 7px;
-  transform: translate(-50%, calc(-100% - var(--spread)));
-}
+.crosshair__tick--n { width: 2px; height: 7px; transform: translate(-50%, calc(-100% - var(--spread))); }
+.crosshair__tick--s { width: 2px; height: 7px; transform: translate(-50%, var(--spread)); }
+.crosshair__tick--w { width: 7px; height: 2px; transform: translate(calc(-100% - var(--spread)), -50%); }
+.crosshair__tick--e { width: 7px; height: 2px; transform: translate(var(--spread), -50%); }
 
-.crosshair__tick--s {
-  width: 2px;
-  height: 7px;
-  transform: translate(-50%, var(--spread));
-}
-
-.crosshair__tick--w {
-  width: 7px;
-  height: 2px;
-  transform: translate(calc(-100% - var(--spread)), -50%);
-}
-
-.crosshair__tick--e {
-  width: 7px;
-  height: 2px;
-  transform: translate(var(--spread), -50%);
-}
-
-/* ---------- Hitmarker: litet vitt X (guld vid huvudskott) ---------- */
+/* ---------- Hitmarker: vitt X, guld + ring för huvudskott, orange puls för kill ---------- */
 
 .hitmarker {
   --hm-color: #ffffff;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 42px;
-  height: 42px;
-  z-index: 4;
-  transform: translate(-50%, -50%);
+  --hm-glow: rgba(0, 0, 0, 0.45);
+  --hm-end: 1;
+  position: absolute; left: 50%; top: 50%;
+  width: 42px; height: 42px; z-index: 4;
+  transform: translate(-50%, -50%); pointer-events: none;
 }
 
 .hitmarker__bar {
-  position: absolute;
-  width: 13px;
-  height: 2.5px;
-  border-radius: 1px;
+  position: absolute; width: 13px; height: 2.5px; border-radius: 1px;
   background: var(--hm-color);
-  box-shadow: 0 0 0 1px rgba(4, 7, 9, 0.55), 0 0 8px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(4, 7, 9, 0.62), 0 0 9px var(--hm-glow);
 }
 
-.hitmarker__bar--tl {
-  left: 3px;
-  top: 8px;
-  transform: rotate(45deg);
+.hitmarker__bar--tl { left: 3px; top: 8px; transform: rotate(45deg); }
+.hitmarker__bar--tr { right: 3px; top: 8px; transform: rotate(-45deg); }
+.hitmarker__bar--bl { left: 3px; bottom: 8px; transform: rotate(-45deg); }
+.hitmarker__bar--br { right: 3px; bottom: 8px; transform: rotate(45deg); }
+
+/* Ringarna är osynliga för kroppsträffar och ritas bara för huvud/kill. */
+.hitmarker__ring,
+.hitmarker__ring--outer {
+  position: absolute; left: 50%; top: 50%;
+  border-radius: 50%; opacity: 0; pointer-events: none;
+  transform: scale(0.58);
 }
 
-.hitmarker__bar--tr {
-  right: 3px;
-  top: 8px;
-  transform: rotate(-45deg);
+.hitmarker__ring {
+  --hm-ring-d: var(--hm-ring-size, 58px);
+  width: var(--hm-ring-d); height: var(--hm-ring-d);
+  margin: calc(var(--hm-ring-d) * -0.5) 0 0 calc(var(--hm-ring-d) * -0.5);
+  border: var(--hm-ring-width, 2px) solid var(--hm-ring-color, var(--gold));
+  box-shadow: 0 0 12px var(--hm-ring-glow, rgba(255, 211, 92, 0.55));
 }
 
-.hitmarker__bar--bl {
-  left: 3px;
-  bottom: 8px;
-  transform: rotate(-45deg);
+.hitmarker__ring--outer {
+  --hm-ring-d: calc(var(--hm-ring-size, 58px) + 26px);
+  display: none;
+  width: var(--hm-ring-d); height: var(--hm-ring-d);
+  margin: calc(var(--hm-ring-d) * -0.5) 0 0 calc(var(--hm-ring-d) * -0.5);
+  border: 1.5px solid var(--hm-ring-color, var(--gold));
 }
 
-.hitmarker__bar--br {
-  right: 3px;
-  bottom: 8px;
-  transform: rotate(45deg);
+.hitmarker[data-variant="body"] .hitmarker__ring { display: none; }
+.hitmarker:is([data-variant="kill"], [data-variant="headshot-kill"]) .hitmarker__ring--outer { display: block; }
+
+/* Liten HUVUD-etikett till höger om X:et – aldrig ovanpå siktpunkten. */
+.hitmarker__tag {
+  display: none; position: absolute; left: calc(100% + 8px); top: 50%;
+  align-items: center; transform: translateY(-50%);
+  padding: 2px 5px 1px; border: 1px solid rgba(255, 211, 92, 0.5); border-radius: 2px;
+  background: rgba(9, 8, 5, 0.76); color: var(--gold-hi);
+  font-family: var(--font-mono); font-size: 0.5rem; font-weight: 700;
+  line-height: 1.2; letter-spacing: 0.16em; white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
-.hitmarker.is-headshot {
-  --hm-color: var(--gold);
+.hitmarker:is([data-variant="headshot"], [data-variant="headshot-kill"]) .hitmarker__tag { display: inline-flex; }
+
+/* Varianter: färg, ringstorlek och hur mycket X:et växer. X förblir ≤ ~47 px. */
+.hitmarker[data-variant="headshot"] {
+  --hm-color: var(--gold); --hm-glow: rgba(255, 211, 92, 0.85);
+  --hm-ring-size: 58px; --hm-ring-color: var(--gold); --hm-ring-peak: 0.92;
+}
+.hitmarker[data-variant="headshot"] .hitmarker__bar { height: 3px; }
+
+.hitmarker[data-variant="kill"] {
+  --hm-color: var(--accent-hi); --hm-glow: rgba(255, 91, 36, 0.9);
+  --hm-ring-size: 70px; --hm-ring-color: var(--accent-hi); --hm-ring-peak: 0.92;
+  --hm-ring-outer-peak: 0.6; --hm-end: 1.08;
+}
+.hitmarker[data-variant="kill"] .hitmarker__bar { height: 3.25px; }
+
+.hitmarker[data-variant="headshot-kill"] {
+  --hm-color: var(--gold-hi); --hm-glow: rgba(255, 211, 92, 0.95);
+  --hm-ring-size: 76px; --hm-ring-width: 2.5px; --hm-ring-color: var(--gold);
+  --hm-ring-peak: 1; --hm-ring-outer-peak: 0.72; --hm-end: 1.12;
+}
+.hitmarker[data-variant="headshot-kill"] .hitmarker__bar { height: 3.25px; }
+
+/* is-on startar om animationerna (reflow i showHit). Timern äger livstiden. */
+.hitmarker.is-on { animation: gb-hitmarker-pop var(--hm-ms, 180ms) var(--ease-out) both; }
+.hitmarker:is([data-variant="headshot"], [data-variant="kill"], [data-variant="headshot-kill"]).is-on .hitmarker__ring {
+  animation: gb-hit-ring var(--hm-ms, 240ms) var(--ease-out) both;
+}
+.hitmarker:is([data-variant="kill"], [data-variant="headshot-kill"]).is-on .hitmarker__ring--outer {
+  animation: gb-hit-ring-outer var(--hm-ms, 340ms) var(--ease-out) both;
 }
 
-.hitmarker.is-headshot .hitmarker__bar {
-  height: 3px;
-  box-shadow: 0 0 0 1px rgba(4, 7, 9, 0.55), 0 0 10px rgba(255, 207, 74, 0.8);
+@keyframes gb-hitmarker-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.32); }
+  22% { opacity: 1; transform: translate(-50%, -50%) scale(0.95); }
+  42%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--hm-end, 1)); }
+}
+@keyframes gb-hit-ring {
+  0% { opacity: 0; transform: scale(0.58); }
+  30% { opacity: var(--hm-ring-peak, 0.9); transform: scale(0.98); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes gb-hit-ring-outer {
+  0% { opacity: 0; transform: scale(0.62); }
+  26% { opacity: var(--hm-ring-outer-peak, 0.55); transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(1.42); }
 }
 
-.hitmarker.is-on {
-  animation: gb-hitmarker 180ms var(--ease-out) both;
-}
-
-/* ---------- Kill-confirm: större orange/röd X + ELIMINERAD ---------- */
+/* ---------- Kill-confirm: dubbla ringar + ELIMINERAD strax under siktpunkten ---------- */
 
 .kill-confirm {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  transform: translate(-50%, -50%);
+  --kc-ring: var(--accent);
+  --kc-glow: rgba(255, 91, 36, 0.6);
+  position: absolute; left: 50%; top: 50%;
+  width: 0; height: 0; z-index: 5; pointer-events: none;
 }
 
-.kill-confirm__x {
-  position: relative;
-  flex: none;
-  width: 86px;
-  height: 86px;
-  filter: drop-shadow(0 0 12px rgba(255, 91, 36, 0.6));
+.kill-confirm__ring,
+.kill-confirm__ring--outer {
+  position: absolute; left: 0; top: 0; border-radius: 50%;
+  opacity: 0; pointer-events: none; transform: scale(0.68);
 }
 
-.kill-confirm__bar {
-  position: absolute;
-  width: 28px;
-  height: 5px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #ff4b1c, #ff8a4d);
-  box-shadow: 0 0 0 1px rgba(10, 5, 3, 0.6), 0 0 16px rgba(255, 91, 36, 0.9);
+.kill-confirm__ring {
+  width: 84px; height: 84px; margin: -42px 0 0 -42px;
+  border: 2px solid var(--kc-ring);
+  box-shadow: 0 0 18px var(--kc-glow), inset 0 0 12px var(--kc-glow);
 }
 
-.kill-confirm__bar--tl {
-  left: 8px;
-  top: 17px;
-  transform: rotate(45deg);
-}
-
-.kill-confirm__bar--tr {
-  right: 8px;
-  top: 17px;
-  transform: rotate(-45deg);
-}
-
-.kill-confirm__bar--bl {
-  left: 8px;
-  bottom: 17px;
-  transform: rotate(-45deg);
-}
-
-.kill-confirm__bar--br {
-  right: 8px;
-  bottom: 17px;
-  transform: rotate(45deg);
-}
-
-.kill-confirm.is-headshot .kill-confirm__bar {
-  box-shadow: 0 0 0 1px rgba(10, 5, 3, 0.6), 0 0 20px rgba(255, 140, 70, 0.95);
+.kill-confirm__ring--outer {
+  width: 112px; height: 112px; margin: -56px 0 0 -56px;
+  border: 1.5px solid rgba(255, 138, 87, 0.6);
+  box-shadow: 0 0 22px var(--kc-glow);
 }
 
 .kill-confirm__text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
+  position: absolute; left: 0; top: 52px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  transform: translateX(-50%); white-space: nowrap; text-align: center;
+}
+
+.kill-confirm__text::before {
+  content: ""; width: 36px; height: 2px; margin-bottom: 5px;
+  background: linear-gradient(90deg, transparent, var(--kc-ring), transparent);
+  box-shadow: 0 0 8px var(--kc-glow);
 }
 
 .kill-confirm__label {
-  color: #fff4e8;
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.9vw, 1.4rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.13em;
-  text-shadow: 0 0 16px rgba(255, 91, 36, 0.95), 0 2px 4px rgba(0, 0, 0, 0.95);
+  color: #fff4e8; font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem); font-weight: 900;
+  line-height: 1; letter-spacing: 0.13em;
+  text-shadow: 0 0 16px rgba(255, 91, 36, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95);
 }
 
 .kill-confirm__sub {
-  color: var(--gold);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  color: var(--gold); font-family: var(--font-mono);
+  font-size: 0.58rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.2em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 211, 92, 0.5);
 }
 
-.kill-confirm.is-on {
-  animation: gb-kill-confirm 220ms var(--ease-out) both;
+/* Huvudskott-kill: guldringar, guldbeteckning och starkare glöd. */
+.kill-confirm[data-variant="headshot-kill"] {
+  --kc-ring: var(--gold);
+  --kc-glow: rgba(255, 211, 92, 0.66);
+}
+.kill-confirm[data-variant="headshot-kill"] .kill-confirm__ring {
+  border-width: 2.5px;
+  box-shadow: 0 0 22px var(--kc-glow), inset 0 0 14px var(--kc-glow);
+}
+.kill-confirm[data-variant="headshot-kill"] .kill-confirm__ring--outer { border-color: rgba(255, 211, 92, 0.72); }
+.kill-confirm[data-variant="headshot-kill"] .kill-confirm__label {
+  color: var(--gold-hi);
+  text-shadow: 0 0 18px rgba(255, 191, 62, 0.95), 0 2px 4px rgba(0, 0, 0, 0.95);
+}
+
+.kill-confirm.is-on { animation: gb-kill-confirm-life var(--kc-ms, 1100ms) linear both; }
+.kill-confirm.is-on .kill-confirm__ring { animation: gb-kill-confirm-ring 520ms var(--ease-out) both; }
+.kill-confirm.is-on .kill-confirm__ring--outer { animation: gb-kill-confirm-ring 600ms var(--ease-out) 80ms both; }
+.kill-confirm.is-on .kill-confirm__label { animation: gb-kill-confirm-pop 280ms var(--ease-out) both; }
+.kill-confirm.is-on .kill-confirm__sub { animation: gb-kill-confirm-pop 240ms var(--ease-out) 80ms both; }
+
+@keyframes gb-kill-confirm-life { 0% { opacity: 0; } 8%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gb-kill-confirm-ring {
+  0% { opacity: 0; transform: scale(0.68); }
+  20% { opacity: 0.95; transform: scale(0.98); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes gb-kill-confirm-pop {
+  0% { opacity: 0; transform: translateY(5px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* ---------- Ställning: SPRINT / CROUCH ---------- */
 
 .stance {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(22px, 3.6vh, 34px);
-  transform: translateX(-50%);
-  padding: 3px 9px 2px;
-  border: 1px solid rgba(243, 238, 227, 0.16);
-  background: rgba(6, 9, 11, 0.62);
-  color: var(--bone-dim);
-  font-family: var(--font-mono);
-  font-size: 0.52rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  position: absolute; left: 50%; bottom: clamp(22px, 3.6vh, 34px);
+  transform: translateX(-50%); padding: 3px 9px 2px;
+  border: 1px solid rgba(243, 238, 227, 0.16); background: rgba(6, 9, 11, 0.62);
+  color: var(--bone-dim); font-family: var(--font-mono);
+  font-size: 0.52rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.2em;
+  text-transform: uppercase; white-space: nowrap;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+
+/* Rörelse är dekorativ: behåll tillstånden synliga men stäng av pulsar och skalning. */
+@media (prefers-reduced-motion: reduce) {
+  .hitmarker.is-on,
+  .hitmarker.is-on .hitmarker__ring,
+  .hitmarker.is-on .hitmarker__ring--outer,
+  .kill-confirm.is-on,
+  .kill-confirm.is-on .kill-confirm__ring,
+  .kill-confirm.is-on .kill-confirm__ring--outer,
+  .kill-confirm.is-on .kill-confirm__label,
+  .kill-confirm.is-on .kill-confirm__sub {
+    animation: none !important;
+  }
+
+  .hitmarker.is-on .hitmarker__ring { opacity: var(--hm-ring-peak, 0.9); transform: scale(1); }
+  .hitmarker.is-on .hitmarker__ring--outer { opacity: var(--hm-ring-outer-peak, 0.55); transform: scale(1); }
+  .kill-confirm.is-on .kill-confirm__ring { opacity: 0.9; transform: scale(1); }
+  .kill-confirm.is-on .kill-confirm__ring--outer { opacity: 0.55; transform: scale(1); }
 }

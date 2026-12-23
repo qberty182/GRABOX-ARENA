@@ -13,6 +13,12 @@ export interface PlayerInputFrame {
   /** Mouse movement accumulated since the previous simulation tick, in pixels. */
   lookX: number;
   lookY: number;
+  /**
+   * Färdigräknad musfaktor för det här ticket (hip/ADS/scope från inställningarna).
+   * PlayerController använder den i stället för legacy-faktorn
+   * `ads ? PLAYER.adsLookScale : 1`. Saknas/felaktigt värde → äldre beteende.
+   */
+  lookScale?: number;
   /** Held left mouse button (fire). Optional so movement tests stay minimal. */
   shoot?: boolean;
   /** Held right mouse button (ADS). */

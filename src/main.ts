@@ -4,6 +4,7 @@ import { assetStatus, type AssetState } from './core/asset-status';
 import { FixedStepEngine } from './core/engine';
 import { events, type GamePhase } from './core/events';
 import { InputController } from './core/input';
+import { SettingsStore } from './core/settings-store';
 import {
   FIXED_DT,
   MAX_FRAME_DELTA,
@@ -11,6 +12,7 @@ import {
 } from './data/config';
 import { resolveMatchRules } from './data/match';
 import { HARBOR_01 } from './data/maps';
+import type { GameSettings } from './data/settings';
 import { GameRenderer } from './render/renderer';
 import type { ViewModelDebug } from './render/viewmodel';
 import { MatchController } from './sim/match';
@@ -26,6 +28,8 @@ interface GraboxDebugApi {
   getViewModel: () => ViewModelDebug;
   /** Read-only combat effect pool usage (casings, decals, tracers). */
   getEffects: () => ReturnType<GameRenderer['getCombatFxDebug']>;
+  /** Read-only copy of the player's current settings (hip/ADS/scope sensitivity + reticle). */
+  getSettings: () => GameSettings;
 }
 
 declare global {
@@ -67,9 +71,10 @@ function boot(): void {
     return;
   }
 
-  const ui = new GameUi(uiRoot, events);
+  const settings = new SettingsStore();
+  const ui = new GameUi(uiRoot, events, settings);
   const audio = new AudioManager(events);
-  const input = new InputController(canvas, events);
+  const input = new InputController(canvas, events, settings);
   const rules = resolveMatchRules(window.location.search);
   const match = new MatchController(HARBOR_01, rules);
 
@@ -153,6 +158,7 @@ function boot(): void {
     getAssets: () => assetStatus.snapshot(),
     getViewModel: () => renderer.getViewModelDebug(),
     getEffects: () => renderer.getCombatFxDebug(),
+    getSettings: () => settings.snapshot(),
   };
   window.__GRABOX__ = debug;
 

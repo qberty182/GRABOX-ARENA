@@ -1,6 +1,6 @@
 import { assetUrl } from '../core/asset-url';
 import { assetStatus } from '../core/asset-status';
-import { clamp, jitter, type VoiceBus } from './bus';
+import { clamp, type VoiceBus } from './bus';
 
 /**
  * GRÅBOX — inspelade CC0-prover (se `public/CREDITS.md`).
@@ -18,6 +18,12 @@ export interface SamplePlayOptions {
   gain?: number;
   /** Tonhöjdsfaktor (1 = original). */
   rate?: number;
+  /**
+   * Relative random spread (±) on the final playback rate; 0 disables it.
+   * Defaults to `DEFAULT_RATE_JITTER` (0.025) for the legacy feel. Combat
+   * channels pass 0 because they already carry a controlled detune in `rate`.
+   */
+  rateJitter?: number;
   /** Om satt: sträck/komprimera provet så att det ryms inom `fitTo` sekunder. */
   fitTo?: number;
   /** 0..1 distansdämpning: sänker diskanten för fientliga skott på håll. */
@@ -96,6 +102,28 @@ const LEVELS: Readonly<Record<string, number>> = {
 };
 
 const ALL_FILES: readonly string[] = [...new Set(Object.values(SAMPLE_FILES).flat())];
+
+/** Legacy random rate spread for ordinary callers (footsteps, gulls, reloads). */
+export const DEFAULT_RATE_JITTER = 0.025;
+
+/**
+ * Final playback-rate factor for one sample: an explicit `rate`, an optional
+ * `fitTo` stretch, and a random spread of ±`rateJitter` around it. `roll` is
+ * one 0..1 RNG sample (non-finite → 0.5, i.e. no shift). Combat channels pass
+ * `rateJitter: 0` so the gate's rate is applied exactly once.
+ */
+export function sampleRate(bufferDuration: number, options: SamplePlayOptions, roll: number): number {
+  let rate = Number.isFinite(options.rate) ? (options.rate ?? 1) : 1;
+  if (options.fitTo !== undefined && options.fitTo > 0.1 && bufferDuration > 0.05) {
+    rate = bufferDuration / options.fitTo;
+  }
+  if (!Number.isFinite(rate)) rate = 1;
+  const spread = Number.isFinite(options.rateJitter) ? clamp(options.rateJitter ?? 0, 0, 0.2) : DEFAULT_RATE_JITTER;
+  const pick = Number.isFinite(roll) ? clamp(roll, 0, 1) : 0.5;
+  const vary = spread > 0 ? 1 + (pick * 2 - 1) * spread : 1;
+  const value = clamp(rate * vary, 0.65, 1.5);
+  return Number.isFinite(value) ? value : 1;
+}
 
 export class SampleBank {
   private readonly raw = new Map<string, Promise<ArrayBuffer | null>>();
@@ -195,12 +223,7 @@ export class SampleBank {
       if (!buffer) return false;
       const source = ctx.createBufferSource();
       source.buffer = buffer;
-      const baseRate = options.rate ?? 1;
-      let rate = baseRate;
-      if (options.fitTo !== undefined && options.fitTo > 0.1 && buffer.duration > 0.05) {
-        rate = buffer.duration / options.fitTo;
-      }
-      source.playbackRate.value = clamp(rate * jitter(0.025), 0.65, 1.5);
+      source.playbackRate.value = sampleRate(buffer.duration, options, Math.random());
       const muffle = clamp(options.muffle ?? 0, 0, 0.85);
       let tail: AudioNode = source;
       if (muffle > 0.01) {
