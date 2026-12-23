@@ -1,0 +1,223 @@
+/* GRÅBOX — responsivt överlägg: meny, paus och gemensam topp/sidfot (≤760 px). */
+
+@media (max-width: 760px) {
+  .overlay {
+    padding: max(10px, env(safe-area-inset-top)) 16px max(10px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 62% at 12% 100%, rgba(255, 91, 36, 0.14), transparent 70%),
+      linear-gradient(
+        180deg,
+        rgba(4, 7, 9, 0.94) 0%,
+        rgba(4, 7, 9, 0.86) 34%,
+        rgba(4, 7, 9, 0.7) 60%,
+        rgba(4, 7, 9, 0.92) 100%
+      );
+  }
+
+  .overlay__scroll {
+    padding: 14px 0;
+  }
+
+  .overlay__top {
+    gap: 8px;
+    padding-bottom: 8px;
+    font-size: 0.54rem;
+  }
+
+  .brand {
+    gap: 0.42rem;
+  }
+
+  .brand__mark {
+    width: 7px;
+    height: 7px;
+    box-shadow: 0 0 0 2px rgba(255, 91, 36, 0.18);
+  }
+
+  .brand__name {
+    font-size: 0.7rem;
+  }
+
+  .brand__rule {
+    display: none;
+  }
+
+  .brand__map {
+    font-size: 0.62rem;
+  }
+
+  .overlay__chip {
+    gap: 0.32rem;
+    padding: 0.28rem 0.4rem 0.22rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+  }
+
+  .overlay__foot {
+    font-size: 0.48rem;
+    letter-spacing: 0.08em;
+  }
+
+  .overlay__foot-mid,
+  .overlay__foot-right {
+    display: none;
+  }
+
+  .error {
+    gap: 0.5rem;
+    margin-top: 8px;
+    padding: 0.55rem 0.6rem;
+  }
+
+  .error__text {
+    font-size: 0.74rem;
+  }
+
+
+  /* --- Meny --- */
+  .menu__kicker {
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+
+  .badge {
+    padding: 0.36rem 0.52rem 0.3rem 0.44rem;
+    font-size: 0.54rem;
+  }
+
+  .menu__map {
+    font-size: 0.86rem;
+  }
+
+  .title {
+    font-size: clamp(3.4rem, 16vw, 6rem);
+  }
+
+  .menu__tagline {
+    gap: 0.3rem;
+    margin-top: 12px;
+  }
+
+  .menu__tagline-main {
+    font-size: 1.02rem;
+  }
+
+  .menu__tagline-sub {
+    font-size: 0.86rem;
+  }
+
+  .menu__rules {
+    margin-top: 11px;
+    font-size: 0.52rem;
+    letter-spacing: 0.05em;
+  }
+
+  .menu__actions {
+    margin-top: 16px;
+  }
+
+  .menu__actions .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 3.3rem;
+  }
+
+  .view__note {
+    font-size: 0.52rem;
+  }
+
+  .controls {
+    margin-top: 18px;
+    padding: 10px 10px 11px;
+  }
+
+  .controls__head {
+    margin-bottom: 8px;
+  }
+
+  .controls__title {
+    font-size: 0.54rem;
+  }
+
+  .controls__meta {
+    font-size: 0.46rem;
+  }
+
+  .controls__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 8px;
+  }
+
+  .controls__list__item {
+    gap: 0.34rem;
+  }
+
+  .controls__list__label {
+    font-size: 0.66rem;
+  }
+
+  .controls kbd {
+    min-width: 1.42rem;
+    height: 1.36rem;
+    padding: 0.1rem 0.28rem 0.08rem;
+    font-size: 0.5rem;
+  }
+
+  .keys {
+    gap: 2px;
+  }
+
+  .keys__alt {
+    font-size: 0.44rem;
+  }
+
+
+  /* --- Paus --- */
+  .overlay[data-view="paused"] {
+    background:
+      radial-gradient(120% 90% at 50% 46%, rgba(4, 7, 9, 0.9) 0%, rgba(4, 7, 9, 0.84) 52%, rgba(4, 7, 9, 0.78) 100%);
+  }
+
+  .pause {
+    padding: 22px 18px 22px;
+  }
+
+  .pause__kicker {
+    margin-bottom: 9px;
+    font-size: 0.52rem;
+  }
+
+  .pause__title {
+    font-size: clamp(2.7rem, 14vw, 4rem);
+  }
+
+  .pause__lede {
+    margin-top: 10px;
+    font-size: 0.92rem;
+  }
+
+  .pause .view__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .pause .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 3.15rem;
+  }
+
+  .tips {
+    gap: 7px 12px;
+    margin-top: 16px;
+    padding-top: 10px;
+  }
+
+  .tips__label {
+    font-size: 0.66rem;
+  }
+
+}
+

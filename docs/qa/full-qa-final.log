@@ -1,0 +1,42 @@
+PASS meny: fasen är menu och startknappen heter Spela :: {"phase":"menu","start":"Spela"}
+PASS meny: kontrollguide och overlay finns
+PASS start: spelar med pointer lock, HUD synlig och 1 bot (QA-kort match) :: {"phase":"playing","locked":"viewport","time":238.6,"bots":1}
+PASS HUD: startvärden (hälsa 100, ammo 30/120, timer, 0/4 kills) :: {"health":"100","mag":"30","obj":"0 / 4 KILLS","weapon":"VK-72 Karbin"}
+PASS FPS-mätning rapporteras :: 298 FPS
+PASS rörelse: sprint + W förflyttar spelaren :: {"sawSprint":true,"pos":["27.58","32.77"]}
+PASS karta: gick in genom tornets västra dörr och står i rummet :: {"pos":["27.58","32.77"],"health":100}
+PASS karta: gick ut igen och står på torget :: {"pos":["22.74","30.51"]}
+PASS crouch: C sänker spelaren :: {"crouching":true,"stance":"CROUCH"}
+PASS crouch: reser sig när C släpps
+PASS hopp: Space lyfter spelaren :: {"y":1.350416666666667,"grounded":false}
+PASS hopp: landar igen :: {"y":0}
+PASS vapenbyte: 3 väljer RX-7 Marksman :: {"id":"marksman","name":"RX-7 Marksman"}
+PASS marksman ADS: stark zoom och scope-overlay :: {"ads":1,"scopeDisplay":"block","scopeOpacity":"1","cross":"1","crossHidden":true}
+PASS ADS: crosshair göms :: {"hidden":true,"display":"none","opacity":"1","visibility":"visible"}
+PASS vapenbyte: 2 väljer M9 Vessla (SMG) :: {"id":"smg","name":"M9 Vessla","mag":"32"}
+PASS vapenbyte: 1 väljer tillbaka VK-72
+PASS karbin ADS: adsProgress full och crosshair dold :: {"ads":1,"hidden":true,"display":"none","opacity":"1"}
+PASS skytte: vänster musknapp minskar ammo :: {"before":30,"after":24}
+PASS omladdning: R startar laddning och HUD visar status :: {"reloading":true,"hudState":"LADDAR…","ammo":"24"}
+PASS omladdning: magasinet fylls efter laddtid :: {"mag":30,"reserve":120}
+PASS TAB: scoreboard visas med rader för DU och boten :: {"hidden":false,"rows":2,"text":"POÄNGTAVLADEATHMATCH · HAMNFRONT 01TID3:45POÄNGRÄNS4 killsDINA KILLS0 / 4#SPELAREKILLSDÖDSFALLPOÄNG1KORPENLEDER1012DU010SLÄPP TAB FÖR ATT ÅTERGÅ TILL STRIDENFÖRST TILL POÄNGRÄNSEN VINNER"}
+PASS TAB: scoreboard döljs när tangenten släpps och pointer lock består :: {"hidden":true,"tabLocked":"viewport"}
+PASS bot: patrullerar och får synkontakt (engage/strafe/cover) :: {"bot":{"id":"bot-korpen","name":"KORPEN","x":12.759827489710093,"y":0,"z":21.88126193168544,"yaw":4.988835003008923,"health":100,"alive":true,"mode":"engage"}}
+PASS strid: träff gav hitmarker :: {"sawHit":true}
+PASS strid: kill gav kill-confirm (skild från hitmarker) :: {"text":"ELIMINERADHUVUDSKYTT","domText":"ELIMINERADHUVUDSKYTT","killClass":"kill-confirm is-on"}
+PASS strid: första boten eliminerad, poäng +1 och killfeed :: {"kills":1,"feed":"DUVK-72 KarbinKORPENKORPENVK-72 KarbinDU","count":2}
+PASS HUD: poäng uppdaterad till 1 / 4 :: {"objective":"1 / 4 KILLS"}
+PASS död: boten dödar en stillastående spelare :: {"waitedMs":19602,"hp":0,"bot":"patrol"}
+PASS död: dödsöverlägg med nedräkning visas :: {"hidden":false,"text":"DU ÄR NERETAGEN AV KORPEN3sÅTERUPPSTÅR…","timer":"3:22","respawn":"3"}
+PASS respawn: spelaren återuppstår med full hälsa :: {"alive":true,"health":100,"deaths":2,"pos":["10.4","20.8"]}
+PASS respawn: dödsöverlägget döljs och spelet fortsätter :: {"hidden":true,"phase":"playing","locked":"viewport"}
+PASS slutmatch: boten får synkontakt även i den korta matchen :: {"bot":{"id":"bot-korpen","name":"KORPEN","x":-42.23210716493773,"y":0,"z":-17.729087886147067,"yaw":-2.7417329750837283,"health":100,"alive":true,"mode":"engage"}}
+PASS matchslut: matchen avslutas när spelaren når poänggränsen :: {"ended":true,"phase":"ended","kills":1,"deaths":0,"sawKill":false}
+PASS matchslut: slutskärm visar vinst, resultat och fullständig tabell :: {"title":"DU VANN","winner":"DU","reason":"Poänggräns · först till 1 kills","kills":"1","deaths":"0","rows":2,"text":"VINST · MATCHEN ÄR ÖVERDU VANNVINNARE DUPoänggräns · först till 1 killsKILLS1DÖDSFALL0PLACERING#1Spela igenTill startskärmenSLUTRESULTATDEATHMATCH · HAMNFRONT 01#SPELAREKILLSDÖDSFALLPOÄNG1DUVINNARE1012KORPEN010"}
+PASS matchslut: pointer lock släpps så slutskärmen går att klicka :: {"locked":null}
+PASS spela igen: ny match startar med nollställd poäng och tid :: {"phase":"playing","kills":0,"time":118,"locked":"viewport"}
+PASS paus: ESC visar pausskärmen och släpper musen :: {"phase":"paused","locked":null,"pause":"PAUSAD"}
+PASS fortsätt: återupptar samma match med pointer lock :: {"phase":"playing","locked":"viewport","overlayHidden":true,"hudHidden":false,"start":"Fortsätt"}
+PASS konsol: inga console.error eller pageerror under hela flödet :: []
+
+SUMMARY 40/40 passed; failures: none

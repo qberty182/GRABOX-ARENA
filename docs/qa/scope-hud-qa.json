@@ -1,0 +1,827 @@
+{
+  "tag": "final",
+  "url": "http://127.0.0.1:4173/?time=300&bots=2",
+  "desktop": {
+    "hip": {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scroll": {
+        "sw": 1440,
+        "sh": 900
+      },
+      "scope": {
+        "hidden": true,
+        "display": "none",
+        "opacity": "1",
+        "zIndex": "14",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "lens": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ring": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "reticle": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "dot": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "lines": {
+        "h": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "v": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "ticks": 4,
+      "mils": 8,
+      "posts": 4,
+      "reticleChildren": [
+        "scope__line scope__line--h",
+        "scope__line scope__line--v",
+        "scope__post scope__post--l",
+        "scope__post scope__post--r",
+        "scope__post scope__post--u",
+        "scope__post scope__post--d",
+        "scope__tick scope__tick--l",
+        "scope__tick scope__tick--r",
+        "scope__tick scope__tick--u",
+        "scope__tick scope__tick--d",
+        "scope__mil scope__mil--l scope__mil--2",
+        "scope__mil scope__mil--r scope__mil--2",
+        "scope__mil scope__mil--u scope__mil--2",
+        "scope__mil scope__mil--d scope__mil--2",
+        "scope__mil scope__mil--l scope__mil--3",
+        "scope__mil scope__mil--r scope__mil--3",
+        "scope__mil scope__mil--u scope__mil--3",
+        "scope__mil scope__mil--d scope__mil--3",
+        "scope__dot"
+      ],
+      "crosshair": {
+        "hidden": false,
+        "display": "block"
+      },
+      "reloadRing": {
+        "hidden": true,
+        "z": "3",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "centerEl": "CANVAS",
+      "centerStack": [
+        "CANVAS",
+        "MAIN",
+        "BODY",
+        "HTML"
+      ],
+      "hud": {
+        "weapon": "marksman",
+        "ads": 0,
+        "reloading": false,
+        "ammo": 8,
+        "scope": true,
+        "alive": true
+      },
+      "innerHTMLUses": 0
+    },
+    "adsDiag": {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scroll": {
+        "sw": 1440,
+        "sh": 900
+      },
+      "scope": {
+        "hidden": false,
+        "display": "block",
+        "opacity": "1",
+        "zIndex": "14",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        }
+      },
+      "lens": {
+        "x": 315,
+        "y": 45,
+        "w": 810,
+        "h": 810
+      },
+      "ring": {
+        "x": 143.8,
+        "y": -126.2,
+        "w": 1152.4,
+        "h": 1152.4
+      },
+      "reticle": {
+        "x": 315,
+        "y": 45,
+        "w": 810,
+        "h": 810
+      },
+      "dot": {
+        "x": 717.3,
+        "y": 447.3,
+        "w": 6.5,
+        "h": 6.5
+      },
+      "lines": {
+        "h": {
+          "x": 329,
+          "y": 450,
+          "w": 782,
+          "h": 1
+        },
+        "v": {
+          "x": 720,
+          "y": 59,
+          "w": 1,
+          "h": 782
+        }
+      },
+      "ticks": 4,
+      "mils": 8,
+      "posts": 4,
+      "reticleChildren": [
+        "scope__line scope__line--h",
+        "scope__line scope__line--v",
+        "scope__post scope__post--l",
+        "scope__post scope__post--r",
+        "scope__post scope__post--u",
+        "scope__post scope__post--d",
+        "scope__tick scope__tick--l",
+        "scope__tick scope__tick--r",
+        "scope__tick scope__tick--u",
+        "scope__tick scope__tick--d",
+        "scope__mil scope__mil--l scope__mil--2",
+        "scope__mil scope__mil--r scope__mil--2",
+        "scope__mil scope__mil--u scope__mil--2",
+        "scope__mil scope__mil--d scope__mil--2",
+        "scope__mil scope__mil--l scope__mil--3",
+        "scope__mil scope__mil--r scope__mil--3",
+        "scope__mil scope__mil--u scope__mil--3",
+        "scope__mil scope__mil--d scope__mil--3",
+        "scope__dot"
+      ],
+      "crosshair": {
+        "hidden": true,
+        "display": "none"
+      },
+      "reloadRing": {
+        "hidden": true,
+        "z": "3",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "centerEl": "CANVAS",
+      "centerStack": [
+        "CANVAS",
+        "MAIN",
+        "BODY",
+        "HTML"
+      ],
+      "hud": {
+        "weapon": "marksman",
+        "ads": 1,
+        "reloading": false,
+        "ammo": 7,
+        "scope": true,
+        "alive": true
+      },
+      "innerHTMLUses": 0
+    },
+    "reloadDiag": {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scroll": {
+        "sw": 1440,
+        "sh": 900
+      },
+      "scope": {
+        "hidden": true,
+        "display": "none",
+        "opacity": "1",
+        "zIndex": "14",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "lens": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ring": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "reticle": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "dot": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "lines": {
+        "h": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "v": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "ticks": 4,
+      "mils": 8,
+      "posts": 4,
+      "reticleChildren": [
+        "scope__line scope__line--h",
+        "scope__line scope__line--v",
+        "scope__post scope__post--l",
+        "scope__post scope__post--r",
+        "scope__post scope__post--u",
+        "scope__post scope__post--d",
+        "scope__tick scope__tick--l",
+        "scope__tick scope__tick--r",
+        "scope__tick scope__tick--u",
+        "scope__tick scope__tick--d",
+        "scope__mil scope__mil--l scope__mil--2",
+        "scope__mil scope__mil--r scope__mil--2",
+        "scope__mil scope__mil--u scope__mil--2",
+        "scope__mil scope__mil--d scope__mil--2",
+        "scope__mil scope__mil--l scope__mil--3",
+        "scope__mil scope__mil--r scope__mil--3",
+        "scope__mil scope__mil--u scope__mil--3",
+        "scope__mil scope__mil--d scope__mil--3",
+        "scope__dot"
+      ],
+      "crosshair": {
+        "hidden": false,
+        "display": "block"
+      },
+      "reloadRing": {
+        "hidden": false,
+        "z": "3",
+        "rect": {
+          "x": 720,
+          "y": 450,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "centerEl": "CANVAS",
+      "centerStack": [
+        "CANVAS",
+        "MAIN",
+        "BODY",
+        "HTML"
+      ],
+      "hud": {
+        "weapon": "marksman",
+        "ads": 0,
+        "reloading": true,
+        "ammo": 7,
+        "scope": true,
+        "alive": true
+      },
+      "innerHTMLUses": 0
+    },
+    "reloadState": {
+      "ringHidden": false,
+      "ringVisible": true,
+      "ringDisplay": "block",
+      "ringAria": "35",
+      "ringLabel": "LADDAR OM",
+      "scopeHidden": true,
+      "scopeVisible": false,
+      "crossHidden": false,
+      "ads": 0,
+      "reloading": true,
+      "weapon": "marksman",
+      "ringZ": "3",
+      "ringParentZ": "20",
+      "scopeZ": "14",
+      "dialRect": {
+        "x": 662,
+        "y": 392,
+        "w": 117,
+        "h": 117
+      }
+    },
+    "reloadOverlap": {
+      "samples": 194,
+      "ringVisibleSamples": 194,
+      "overlapSamples": 21,
+      "firstOverlap": {
+        "t": 7,
+        "ads": 0.957,
+        "ringHidden": false,
+        "scopeHidden": false,
+        "scopeOpacity": "1",
+        "crossHidden": true
+      },
+      "lastOverlap": {
+        "t": 126,
+        "ads": 0.31,
+        "ringHidden": false,
+        "scopeHidden": false,
+        "scopeOpacity": "1",
+        "crossHidden": true
+      },
+      "maxAdsInOverlap": 0.957,
+      "ringVisibleWhileScopeHiddenSamples": 173
+    },
+    "afterReload": {
+      "ads": 1,
+      "reloading": false,
+      "ammo": 8,
+      "scopeHidden": false,
+      "ringHidden": true
+    },
+    "afterAds": {
+      "ads": 0,
+      "scopeHidden": true,
+      "crossHidden": false,
+      "scopeDisplay": "none"
+    },
+    "transition": {
+      "samples": 447,
+      "aimInSamples": 134,
+      "firstScopeVisible": {
+        "t": 205,
+        "ads": 0.714,
+        "reloading": false,
+        "scopeHidden": false,
+        "scopeOpacity": "0",
+        "crossHidden": true
+      },
+      "minAdsWhenScopeVisibleDuringAimIn": 0.714,
+      "maxAdsWhileScopeHiddenBeforeAimIn": 0.685,
+      "badVisibleAtOrBelow055BeforeReload": 0,
+      "crosshairVisibleWhileScope": 0,
+      "scopeVisibleSamplesDuringAimIn": 118,
+      "lastScopeVisibleInAimIn": {
+        "t": 1608,
+        "ads": 1,
+        "reloading": false,
+        "scopeHidden": false,
+        "scopeOpacity": "1",
+        "crossHidden": true
+      },
+      "fadeInOpacitySamples": [
+        {
+          "t": 205,
+          "ads": 0.714,
+          "opacity": "0"
+        },
+        {
+          "t": 216,
+          "ads": 0.714,
+          "opacity": "0"
+        },
+        {
+          "t": 229,
+          "ads": 0.833,
+          "opacity": "0.502708"
+        },
+        {
+          "t": 242,
+          "ads": 0.863,
+          "opacity": "0.662987"
+        },
+        {
+          "t": 253,
+          "ads": 0.893,
+          "opacity": "0.747229"
+        },
+        {
+          "t": 265,
+          "ads": 0.952,
+          "opacity": "0.827748"
+        },
+        {
+          "t": 279,
+          "ads": 1,
+          "opacity": "0.882541"
+        },
+        {
+          "t": 288,
+          "ads": 1,
+          "opacity": "0.912255"
+        }
+      ],
+      "scopeVisibleSamplesDuringReloadDecay": 99
+    }
+  },
+  "mobile": {
+    "hip": {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scroll": {
+        "sw": 390,
+        "sh": 844
+      },
+      "scope": {
+        "hidden": true,
+        "display": "none",
+        "opacity": "1",
+        "zIndex": "14",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "lens": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ring": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "reticle": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "dot": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "lines": {
+        "h": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "v": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "ticks": 4,
+      "mils": 8,
+      "posts": 4,
+      "reticleChildren": [
+        "scope__line scope__line--h",
+        "scope__line scope__line--v",
+        "scope__post scope__post--l",
+        "scope__post scope__post--r",
+        "scope__post scope__post--u",
+        "scope__post scope__post--d",
+        "scope__tick scope__tick--l",
+        "scope__tick scope__tick--r",
+        "scope__tick scope__tick--u",
+        "scope__tick scope__tick--d",
+        "scope__mil scope__mil--l scope__mil--2",
+        "scope__mil scope__mil--r scope__mil--2",
+        "scope__mil scope__mil--u scope__mil--2",
+        "scope__mil scope__mil--d scope__mil--2",
+        "scope__mil scope__mil--l scope__mil--3",
+        "scope__mil scope__mil--r scope__mil--3",
+        "scope__mil scope__mil--u scope__mil--3",
+        "scope__mil scope__mil--d scope__mil--3",
+        "scope__dot"
+      ],
+      "crosshair": {
+        "hidden": false,
+        "display": "block"
+      },
+      "reloadRing": {
+        "hidden": true,
+        "z": "3",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "centerEl": "CANVAS",
+      "centerStack": [
+        "CANVAS",
+        "MAIN",
+        "BODY",
+        "HTML"
+      ],
+      "hud": {
+        "weapon": "marksman",
+        "ads": 0,
+        "reloading": false,
+        "ammo": 8,
+        "scope": true,
+        "alive": true
+      },
+      "innerHTMLUses": 0
+    },
+    "adsDiag": {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scroll": {
+        "sw": 390,
+        "sh": 844
+      },
+      "scope": {
+        "hidden": false,
+        "display": "block",
+        "opacity": "1",
+        "zIndex": "14",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        }
+      },
+      "lens": {
+        "x": 11.7,
+        "y": 238.7,
+        "w": 366.6,
+        "h": 366.6
+      },
+      "ring": {
+        "x": -68.1,
+        "y": 158.9,
+        "w": 526.2,
+        "h": 526.2
+      },
+      "reticle": {
+        "x": 11.7,
+        "y": 238.7,
+        "w": 366.6,
+        "h": 366.6
+      },
+      "dot": {
+        "x": 193,
+        "y": 420,
+        "w": 5,
+        "h": 5
+      },
+      "lines": {
+        "h": {
+          "x": 22.7,
+          "y": 422,
+          "w": 344.6,
+          "h": 1
+        },
+        "v": {
+          "x": 195,
+          "y": 249.7,
+          "w": 1,
+          "h": 344.6
+        }
+      },
+      "ticks": 4,
+      "mils": 8,
+      "posts": 4,
+      "reticleChildren": [
+        "scope__line scope__line--h",
+        "scope__line scope__line--v",
+        "scope__post scope__post--l",
+        "scope__post scope__post--r",
+        "scope__post scope__post--u",
+        "scope__post scope__post--d",
+        "scope__tick scope__tick--l",
+        "scope__tick scope__tick--r",
+        "scope__tick scope__tick--u",
+        "scope__tick scope__tick--d",
+        "scope__mil scope__mil--l scope__mil--2",
+        "scope__mil scope__mil--r scope__mil--2",
+        "scope__mil scope__mil--u scope__mil--2",
+        "scope__mil scope__mil--d scope__mil--2",
+        "scope__mil scope__mil--l scope__mil--3",
+        "scope__mil scope__mil--r scope__mil--3",
+        "scope__mil scope__mil--u scope__mil--3",
+        "scope__mil scope__mil--d scope__mil--3",
+        "scope__dot"
+      ],
+      "crosshair": {
+        "hidden": true,
+        "display": "none"
+      },
+      "reloadRing": {
+        "hidden": true,
+        "z": "3",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "centerEl": "CANVAS",
+      "centerStack": [
+        "CANVAS",
+        "MAIN",
+        "BODY",
+        "HTML"
+      ],
+      "hud": {
+        "weapon": "marksman",
+        "ads": 1,
+        "reloading": false,
+        "ammo": 7,
+        "scope": true,
+        "alive": true
+      },
+      "innerHTMLUses": 0
+    },
+    "reloadDiag": {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scroll": {
+        "sw": 390,
+        "sh": 844
+      },
+      "scope": {
+        "hidden": true,
+        "display": "none",
+        "opacity": "1",
+        "zIndex": "14",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "lens": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ring": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "reticle": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "dot": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "lines": {
+        "h": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "v": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "ticks": 4,
+      "mils": 8,
+      "posts": 4,
+      "reticleChildren": [
+        "scope__line scope__line--h",
+        "scope__line scope__line--v",
+        "scope__post scope__post--l",
+        "scope__post scope__post--r",
+        "scope__post scope__post--u",
+        "scope__post scope__post--d",
+        "scope__tick scope__tick--l",
+        "scope__tick scope__tick--r",
+        "scope__tick scope__tick--u",
+        "scope__tick scope__tick--d",
+        "scope__mil scope__mil--l scope__mil--2",
+        "scope__mil scope__mil--r scope__mil--2",
+        "scope__mil scope__mil--u scope__mil--2",
+        "scope__mil scope__mil--d scope__mil--2",
+        "scope__mil scope__mil--l scope__mil--3",
+        "scope__mil scope__mil--r scope__mil--3",
+        "scope__mil scope__mil--u scope__mil--3",
+        "scope__mil scope__mil--d scope__mil--3",
+        "scope__dot"
+      ],
+      "crosshair": {
+        "hidden": false,
+        "display": "block"
+      },
+      "reloadRing": {
+        "hidden": false,
+        "z": "3",
+        "rect": {
+          "x": 195,
+          "y": 422,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "centerEl": "CANVAS",
+      "centerStack": [
+        "CANVAS",
+        "MAIN",
+        "BODY",
+        "HTML"
+      ],
+      "hud": {
+        "weapon": "marksman",
+        "ads": 0,
+        "reloading": true,
+        "ammo": 7,
+        "scope": true,
+        "alive": true
+      },
+      "innerHTMLUses": 0
+    },
+    "afterReload": {
+      "ads": 1,
+      "reloading": false,
+      "ammo": 8,
+      "scopeHidden": false,
+      "ringHidden": true
+    }
+  },
+  "consoleLogs": [],
+  "errors": []
+}

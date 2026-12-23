@@ -1,0 +1,26 @@
+npm notice run grabox-arena@0.1.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 <projektmapp>
+
+ ✓ tests/viewmodel-animation.test.ts (7 tests) 10ms
+ ✓ tests/core.test.ts (7 tests) 8ms
+ ✓ tests/sim-movement.test.ts (5 tests) 10ms
+ ✓ tests/blender-assets.test.ts (4 tests) 42ms
+ ✓ tests/movement-advanced.test.ts (8 tests) 13ms
+ ✓ tests/sim-feel.test.ts (9 tests) 15ms
+ ✓ tests/sim.test.ts (7 tests) 17ms
+ ✓ tests/weapons.test.ts (9 tests) 13ms
+ ✓ tests/combat-core.test.ts (10 tests) 25ms
+ ✓ tests/sim-arena.test.ts (3 tests) 67ms
+ ✓ tests/collision.test.ts (11 tests) 6ms
+ ✓ tests/match.test.ts (6 tests) 29ms
+ ✓ tests/map.test.ts (7 tests) 15ms
+ ✓ tests/harbor-prop-layout.test.ts (2 tests) 59ms
+ ✓ tests/assets.test.ts (6 tests) 206ms
+ ✓ tests/harbor-map.test.ts (9 tests) 191ms
+
+ Test Files  16 passed (16)
+      Tests  110 passed (110)
+   Start at  18:31:56
+   Duration  828ms (transform 51%, tests 24%, import 13%, worker 11%)

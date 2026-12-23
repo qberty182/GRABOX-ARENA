@@ -1,0 +1,13 @@
+PASS 4 harbor status keys ready after start :: {"model:harbor-prop:cable-drum":"ready","model:harbor-prop:corrugated-barrier":"ready","model:harbor-prop:scrap-pile":"ready","model:harbor-prop:supply-crate":"ready"}
+PASS 0 failed HTTP requests :: []
+PASS 0 console/page errors :: []
+PASS all 4 harbor GLBs served 200 (2 page loads = 8 fetches) :: ["200 corrugated-barrier.glb","200 supply-crate.glb","200 scrap-pile.glb","200 cable-drum.glb","200 corrugated-barrier.glb","200 supply-crate.glb","200 cable-drum.glb","200 scrap-pile.glb"]
+PASS no asset not-ready after start :: []
+PASS FPS walk (6 bots) >= 60 fps, p95 < 24 ms :: {"name":"A: walk from spawn, 6 bots, 2400ms","frames":715,"avgMs":3.359,"fps":297.7,"p50":3.3,"p95":3.5,"p99":3.6,"max":20.2,"hudFps":"300 FPS"}
+PASS FPS walk (1 bot) >= 60 fps, p95 < 24 ms :: {"name":"B: walk from spawn, 1 bot, 2400ms","frames":721,"avgMs":3.329,"fps":300.4,"p50":3.3,"p95":3.4,"p99":3.5,"max":3.6,"hudFps":"300 FPS"}
+PASS FPS idle >= 60 fps, p95 < 24 ms :: {"name":"B: idle outdoors, 1 bot, 2400ms","frames":721,"avgMs":3.332,"fps":300.1,"p50":3.3,"p95":3.4,"p99":3.5,"max":3.5,"hudFps":"300 FPS"}
+ASSETS beforeStart: {"harbor":{"model:harbor-prop:cable-drum":"ready","model:harbor-prop:corrugated-barrier":"ready","model:harbor-prop:scrap-pile":"ready","model:harbor-prop:supply-crate":"ready"},"notReady":["audio:ambient:gull:pending","audio:empty:pending","audio:hit:pending","audio:kill:pending","audio:reload-end:pending","audio:reload:carbine:pending","audio:reload:marksman:pending","audio:reload:smg:pending","audio:shot:carbine:pending","audio:shot:marksman:pending","audio:shot:smg:pending","audio:step:concrete:pending","audio:step:dark:pending","audio:step:grate:pending","audio:step:metal:pending","model:prop:barrierLarge:pending","model:prop:palm:pending","model:prop:trafficBarrier:pending"],"total":35}
+ASSETS afterStart: {"harbor":{"model:harbor-prop:cable-drum":"ready","model:harbor-prop:corrugated-barrier":"ready","model:harbor-prop:scrap-pile":"ready","model:harbor-prop:supply-crate":"ready"},"notReady":[],"total":35}
+FPS: [{"name":"A: walk from spawn, 6 bots, 2400ms","frames":715,"avgMs":3.359,"fps":297.7,"p50":3.3,"p95":3.5,"p99":3.6,"max":20.2,"hudFps":"300 FPS"},{"name":"B: walk from spawn, 1 bot, 2400ms","frames":721,"avgMs":3.329,"fps":300.4,"p50":3.3,"p95":3.4,"p99":3.5,"max":3.6,"hudFps":"300 FPS"},{"name":"B: idle outdoors, 1 bot, 2400ms","frames":721,"avgMs":3.332,"fps":300.1,"p50":3.3,"p95":3.4,"p99":3.5,"max":3.5,"hudFps":"300 FPS"}]
+WARNINGS: []
+ERRORS: []

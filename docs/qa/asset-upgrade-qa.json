@@ -1,0 +1,279 @@
+{
+  "when": "2026-12-23T14:54:28.945Z",
+  "url": "http://127.0.0.1:4173",
+  "checks": [
+    {
+      "name": "menyfas utan tidigare AudioContext",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "alla 11 modeller ready före start",
+      "pass": true,
+      "detail": 11
+    },
+    {
+      "name": "5 texturer ready före start",
+      "pass": true,
+      "detail": 5
+    },
+    {
+      "name": "14 ljudgrupper pending före CTA",
+      "pass": true,
+      "detail": 14
+    },
+    {
+      "name": "25 ljudfiler hämtade (HTTP 200)",
+      "pass": true,
+      "detail": 25
+    },
+    {
+      "name": "15 texturer hämtade (HTTP 200)",
+      "pass": true,
+      "detail": 15
+    },
+    {
+      "name": "11 modeller hämtade (HTTP 200)",
+      "pass": true,
+      "detail": 11
+    },
+    {
+      "name": "Spela-klick → playing + pointer lock",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "locked": "viewport"
+      }
+    },
+    {
+      "name": "HUD synlig, crosshair aktiv",
+      "pass": true,
+      "detail": {
+        "opacity": "1",
+        "display": "block",
+        "hidden": false
+      }
+    },
+    {
+      "name": "25/25 ljud dekodade utan fel",
+      "pass": true,
+      "detail": {
+        "contexts": 1,
+        "decoded": 25,
+        "decodeErrors": 0,
+        "starts": [
+          3.2,
+          4.1,
+          2,
+          0.7,
+          0.7,
+          0.7
+        ]
+      }
+    },
+    {
+      "name": "alla 14 ljudgrupper ready efter unlock",
+      "pass": true
+    },
+    {
+      "name": "AudioContext skapad endast efter CTA (1 st)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "karbin ADS: adsProgress > 0,95",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "karbin ADS: crosshair dold",
+      "pass": true,
+      "detail": {
+        "opacity": "1",
+        "display": "none",
+        "hidden": true
+      }
+    },
+    {
+      "name": "karbin skjuter (ammo minskar)",
+      "pass": true,
+      "detail": {
+        "before": 30,
+        "after": 26
+      }
+    },
+    {
+      "name": "karbin skottprov (0,70 s) spelas",
+      "pass": true,
+      "detail": [
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    {
+      "name": "rörelse fungerar (position ändras)",
+      "pass": true,
+      "detail": {
+        "before": {
+          "x": 0,
+          "z": 37
+        },
+        "after": {
+          "x": 0,
+          "z": 33.67833333333328
+        }
+      }
+    },
+    {
+      "name": "fotstegsprov (0,10–0,12 s) spelas",
+      "pass": true,
+      "detail": [
+        0.1
+      ]
+    },
+    {
+      "name": "omladdning startar",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "omladdning klar, magasin fullt",
+      "pass": true,
+      "detail": {
+        "mag": 30
+      }
+    },
+    {
+      "name": "omladdningsprov (1,56 s) + reload-end (0,21 s) spelas",
+      "pass": true,
+      "detail": [
+        1.56,
+        0.21
+      ]
+    },
+    {
+      "name": "alla 30 tillgångsstatusar ready i huvudflödet",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "byte till SMG (M9)",
+      "pass": true,
+      "detail": "smg"
+    },
+    {
+      "name": "SMG ADS: adsProgress > 0,95",
+      "pass": true,
+      "detail": {
+        "ads": 1,
+        "alive": true
+      }
+    },
+    {
+      "name": "SMG skottprov (0,67 s) spelas",
+      "pass": true,
+      "detail": [
+        0.7,
+        0.7,
+        0.7,
+        0.67,
+        0.67,
+        0.67,
+        0.67
+      ]
+    },
+    {
+      "name": "byte till Marksman (RX-7)",
+      "pass": true,
+      "detail": {
+        "weapon": "marksman",
+        "alive": true
+      }
+    },
+    {
+      "name": "marksman ADS: adsProgress > 0,90",
+      "pass": true,
+      "detail": {
+        "ads": 1,
+        "alive": true
+      }
+    },
+    {
+      "name": "marksman ADS: scope-overlay synligt",
+      "pass": true,
+      "detail": {
+        "display": "block",
+        "opacity": "1",
+        "hidden": false
+      }
+    },
+    {
+      "name": "marksman skottprov (0,96 s) spelas",
+      "pass": true,
+      "detail": [
+        0.96
+      ]
+    },
+    {
+      "name": "TAB-scoreboard synlig",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Esc → pausad + pause-panel",
+      "pass": true,
+      "detail": {
+        "phase": "paused",
+        "pauseHidden": false
+      }
+    },
+    {
+      "name": "Fortsätt → playing igen",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "locked": "viewport"
+      }
+    },
+    {
+      "name": "markman-sida: alla tillgångar ready",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "tidsslut → ended + slutpanel",
+      "pass": true,
+      "detail": {
+        "phase": "ended",
+        "endHidden": false
+      }
+    },
+    {
+      "name": "tillgångar fortsatt ready vid matchslut",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "inga konsol- eller pageerror",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "inga misslyckade nätverksanrop/404",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "pass": 37,
+  "total": 37,
+  "errors": [],
+  "failedRequests": [],
+  "audioRequests": 100,
+  "textureRequests": 60,
+  "modelRequests": 44
+}

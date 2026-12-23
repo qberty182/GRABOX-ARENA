@@ -1,0 +1,200 @@
+/* GRÅBOX — skadevignett, HUD-skak och dödsöverlägg (inuti HUD, fasen är kvar i playing). */
+
+/* ---------- Skadevignett + låg-hälsa-puls ---------- */
+
+.damage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: min(1, calc(var(--hurt, 0) * 0.62 + var(--hit, 0) * 0.9));
+  transition: opacity 100ms linear;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(130, 10, 8, 0) 50%,
+    rgba(168, 16, 12, 0.3) 78%,
+    rgba(196, 20, 14, 0.8) 100%
+  );
+}
+
+.damage-vignette__pulse {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(160, 12, 10, 0) 54%, rgba(196, 20, 14, 0.46) 100%);
+}
+
+.hud.is-low .damage-vignette__pulse {
+  animation: gb-low-pulse 1.15s ease-in-out infinite;
+}
+
+/* Lätt skak i hela HUD:en vid träff – avstängs av reduced motion. */
+.hud.is-hit {
+  animation: gb-hud-shake 190ms linear;
+}
+
+/* ---------- Dödsöverlägg (ligger inuti HUD, fasen är kvar i playing) ---------- */
+
+.death-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  padding: 0 18px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 56% 46% at 50% 50%,
+    rgba(5, 7, 9, 0.86) 0%,
+    rgba(5, 7, 9, 0.62) 52%,
+    rgba(5, 7, 9, 0) 100%
+  );
+  animation: gb-fade-in 200ms ease-out both;
+}
+
+.death-screen__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.death__kicker {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 14px);
+  margin: 0;
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.4vw, 4rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
+}
+
+.death__line {
+  flex: none;
+  width: clamp(16px, 4vw, 48px);
+  height: 3px;
+  background: var(--accent);
+}
+
+.death__by {
+  margin: 8px 0 0;
+  color: var(--bone-dim);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.death__by-name {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.death__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 14px 0 0;
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+}
+
+.death__unit {
+  color: var(--bone-dim);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.death__label {
+  margin: 5px 0 0;
+  color: var(--bone-dim);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Rörelser ---------- */
+
+@keyframes gb-hitmarker {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes gb-kill-confirm {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes gb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gb-low-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes gb-hud-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  36% {
+    transform: translate3d(3px, -2px, 0);
+  }
+  54% {
+    transform: translate3d(-2px, -1px, 0);
+  }
+  72% {
+    transform: translate3d(2px, 1px, 0);
+  }
+}

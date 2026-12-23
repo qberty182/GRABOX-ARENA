@@ -1,0 +1,223 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "startedAt": "2026-12-23T17:17:04.919Z",
+  "errors": [],
+  "consoleWarnings": [],
+  "failed": [],
+  "harborRequests": [
+    {
+      "url": "corrugated-barrier.glb",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "supply-crate.glb",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "scrap-pile.glb",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "cable-drum.glb",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "corrugated-barrier.glb",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "supply-crate.glb",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "cable-drum.glb",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "scrap-pile.glb",
+      "status": 200,
+      "type": "fetch"
+    }
+  ],
+  "fps": [
+    {
+      "name": "A: walk from spawn, 6 bots, 2400ms",
+      "frames": 715,
+      "avgMs": 3.359,
+      "fps": 297.7,
+      "p50": 3.3,
+      "p95": 3.5,
+      "p99": 3.6,
+      "max": 20.2,
+      "hudFps": "300 FPS"
+    },
+    {
+      "name": "B: walk from spawn, 1 bot, 2400ms",
+      "frames": 721,
+      "avgMs": 3.329,
+      "fps": 300.4,
+      "p50": 3.3,
+      "p95": 3.4,
+      "p99": 3.5,
+      "max": 3.6,
+      "hudFps": "300 FPS"
+    },
+    {
+      "name": "B: idle outdoors, 1 bot, 2400ms",
+      "frames": 721,
+      "avgMs": 3.332,
+      "fps": 300.1,
+      "p50": 3.3,
+      "p95": 3.4,
+      "p99": 3.5,
+      "max": 3.5,
+      "hudFps": "300 FPS"
+    }
+  ],
+  "assets": {
+    "beforeStart": {
+      "harbor": {
+        "model:harbor-prop:cable-drum": "ready",
+        "model:harbor-prop:corrugated-barrier": "ready",
+        "model:harbor-prop:scrap-pile": "ready",
+        "model:harbor-prop:supply-crate": "ready"
+      },
+      "notReady": [
+        "audio:ambient:gull:pending",
+        "audio:empty:pending",
+        "audio:hit:pending",
+        "audio:kill:pending",
+        "audio:reload-end:pending",
+        "audio:reload:carbine:pending",
+        "audio:reload:marksman:pending",
+        "audio:reload:smg:pending",
+        "audio:shot:carbine:pending",
+        "audio:shot:marksman:pending",
+        "audio:shot:smg:pending",
+        "audio:step:concrete:pending",
+        "audio:step:dark:pending",
+        "audio:step:grate:pending",
+        "audio:step:metal:pending",
+        "model:prop:barrierLarge:pending",
+        "model:prop:palm:pending",
+        "model:prop:trafficBarrier:pending"
+      ],
+      "total": 35
+    },
+    "afterStart": {
+      "harbor": {
+        "model:harbor-prop:cable-drum": "ready",
+        "model:harbor-prop:corrugated-barrier": "ready",
+        "model:harbor-prop:scrap-pile": "ready",
+        "model:harbor-prop:supply-crate": "ready"
+      },
+      "notReady": [],
+      "total": 35
+    }
+  },
+  "checks": [
+    {
+      "name": "4 harbor status keys ready after start",
+      "pass": true,
+      "detail": {
+        "model:harbor-prop:cable-drum": "ready",
+        "model:harbor-prop:corrugated-barrier": "ready",
+        "model:harbor-prop:scrap-pile": "ready",
+        "model:harbor-prop:supply-crate": "ready"
+      }
+    },
+    {
+      "name": "0 failed HTTP requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "0 console/page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "all 4 harbor GLBs served 200 (2 page loads = 8 fetches)",
+      "pass": true,
+      "detail": [
+        "200 corrugated-barrier.glb",
+        "200 supply-crate.glb",
+        "200 scrap-pile.glb",
+        "200 cable-drum.glb",
+        "200 corrugated-barrier.glb",
+        "200 supply-crate.glb",
+        "200 cable-drum.glb",
+        "200 scrap-pile.glb"
+      ]
+    },
+    {
+      "name": "no asset not-ready after start",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "FPS walk (6 bots) >= 60 fps, p95 < 24 ms",
+      "pass": true,
+      "detail": {
+        "name": "A: walk from spawn, 6 bots, 2400ms",
+        "frames": 715,
+        "avgMs": 3.359,
+        "fps": 297.7,
+        "p50": 3.3,
+        "p95": 3.5,
+        "p99": 3.6,
+        "max": 20.2,
+        "hudFps": "300 FPS"
+      }
+    },
+    {
+      "name": "FPS walk (1 bot) >= 60 fps, p95 < 24 ms",
+      "pass": true,
+      "detail": {
+        "name": "B: walk from spawn, 1 bot, 2400ms",
+        "frames": 721,
+        "avgMs": 3.329,
+        "fps": 300.4,
+        "p50": 3.3,
+        "p95": 3.4,
+        "p99": 3.5,
+        "max": 3.6,
+        "hudFps": "300 FPS"
+      }
+    },
+    {
+      "name": "FPS idle >= 60 fps, p95 < 24 ms",
+      "pass": true,
+      "detail": {
+        "name": "B: idle outdoors, 1 bot, 2400ms",
+        "frames": 721,
+        "avgMs": 3.332,
+        "fps": 300.1,
+        "p50": 3.3,
+        "p95": 3.4,
+        "p99": 3.5,
+        "max": 3.5,
+        "hudFps": "300 FPS"
+      }
+    }
+  ],
+  "navigations": 2,
+  "initialState": {
+    "phase": "playing",
+    "hudFps": "288 FPS",
+    "bounds": 1
+  },
+  "afterState": {
+    "hudFps": "300 FPS",
+    "phase": "playing",
+    "assetsNotReady": []
+  },
+  "finishedAt": "2026-12-23T17:17:27.241Z"
+}

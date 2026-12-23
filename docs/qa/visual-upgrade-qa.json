@@ -1,0 +1,173 @@
+{
+  "at": "2026-12-23T17:25:24.771Z",
+  "base": "http://127.0.0.1:4173",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "name": "start: spelfas, pointer lock och HUD",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "locked": "viewport"
+      }
+    },
+    {
+      "name": "tillgångar: alla modeller ready, 0 failed",
+      "pass": true,
+      "detail": {
+        "models": 15,
+        "failed": []
+      }
+    },
+    {
+      "name": "nya Blender-tillgångar: alla siktes-/hamn-GLB ready",
+      "pass": true,
+      "detail": {
+        "expected": [
+          "model:viewmodel-sight:vk72-rear-sight",
+          "model:viewmodel-sight:vk72-front-sight",
+          "model:viewmodel-sight:rx7-scope",
+          "model:harbor-prop:corrugated-barrier",
+          "model:harbor-prop:supply-crate",
+          "model:harbor-prop:cable-drum",
+          "model:harbor-prop:scrap-pile"
+        ],
+        "missingOrNotReady": []
+      }
+    },
+    {
+      "name": "viewmodel-debug: siktenas laddstatus ready",
+      "pass": true,
+      "detail": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    {
+      "name": "tillgångar efter start: inga pending/failed",
+      "pass": true,
+      "detail": {
+        "pending": [],
+        "failed": []
+      }
+    },
+    {
+      "name": "karbin ADS: ads-state, crosshair dold, nytt sikte synligt (inget HUD-scope)",
+      "pass": true,
+      "detail": {
+        "state": "ads",
+        "ads": 1,
+        "cross": true,
+        "scopeHidden": true
+      }
+    },
+    {
+      "name": "karbin reload: alla faser fångade (mag-out → mag-in → rack)",
+      "pass": true,
+      "detail": {
+        "stages": [
+          "mag-out",
+          "mag-in",
+          "rack"
+        ]
+      }
+    },
+    {
+      "name": "marksman ADS: scope-overlay syns, crosshair dold, ads-state",
+      "pass": true,
+      "detail": {
+        "scopeHidden": false,
+        "scopeDisplay": "block",
+        "adsl": 1,
+        "state": "ads"
+      }
+    },
+    {
+      "name": "marksman-rigg: nytt kikarsikte-GLB laddat och modellen aktiv",
+      "pass": true,
+      "detail": {
+        "weapon": "marksman"
+      }
+    },
+    {
+      "name": "marksman reload: alla faser fångade (mag-out → mag-in → rack)",
+      "pass": true,
+      "detail": {
+        "stages": [
+          "mag-out",
+          "mag-in",
+          "rack"
+        ]
+      }
+    },
+    {
+      "name": "SMG reload: alla faser fångade (mag-out → mag-in → rack)",
+      "pass": true,
+      "detail": {
+        "stages": [
+          "mag-out",
+          "mag-in",
+          "rack"
+        ]
+      }
+    },
+    {
+      "name": "FPS utomhus (standardmatch, 6 botar): rAF-medel ≥ 60 fps, p95 < 24 ms",
+      "pass": true,
+      "detail": {
+        "frames": 839,
+        "avgMs": 3.34,
+        "fps": 299.5,
+        "p95": 3.4,
+        "max": 6.7,
+        "hudFps": "298 FPS"
+      }
+    },
+    {
+      "name": "mobil 390×844: ingen horisontell scroll i meny/HUD",
+      "pass": true,
+      "detail": {
+        "menu": [
+          390,
+          390
+        ],
+        "scope": [
+          390,
+          390
+        ]
+      }
+    },
+    {
+      "name": "mobil: marksman-scope syns, crosshair dold och linsen ryms",
+      "pass": true,
+      "detail": {
+        "sw": 390,
+        "iw": 390,
+        "scopeHidden": false,
+        "scopeDisplay": "block",
+        "crossHidden": true,
+        "lens": {
+          "x": 12,
+          "y": 239,
+          "w": 367,
+          "h": 367
+        },
+        "innerH": 844
+      }
+    },
+    {
+      "name": "konsol: inga console.error eller pageerror",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "nätverk: inga misslyckade anrop eller HTTP ≥ 400",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

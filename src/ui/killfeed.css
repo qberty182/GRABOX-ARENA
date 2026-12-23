@@ -1,0 +1,120 @@
+/*
+ * GRÅBOX — killflödet uppe till höger: max 6 rader, auto-bort efter 5 s,
+ * tydlig orange highlight när spelaren dödar och röd när spelaren dör.
+ */
+
+.killfeed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.killfeed__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 9px 3px;
+  border: 1px solid rgba(243, 238, 227, 0.09);
+  background: rgba(6, 9, 11, 0.78);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  animation: gb-feed-in 170ms ease-out both, gb-feed-out 320ms ease-in 4680ms forwards;
+}
+
+.killfeed__killer {
+  max-width: 10ch;
+  overflow: hidden;
+  color: var(--bone);
+  text-overflow: ellipsis;
+}
+
+.killfeed__weapon {
+  max-width: 15ch;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+}
+
+.killfeed__victim {
+  max-width: 10ch;
+  overflow: hidden;
+  color: var(--bone-dim);
+  text-overflow: ellipsis;
+}
+
+.killfeed__hs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--gold);
+}
+
+.killfeed__hs .icon {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+
+/* Spelaren dödade: orange ram, vänster accent och ljusare namn. */
+.killfeed__row.is-player-kill {
+  border-color: rgba(255, 91, 36, 0.7);
+  background: linear-gradient(90deg, rgba(255, 91, 36, 0.28), rgba(6, 9, 11, 0.84) 72%);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.killfeed__row.is-player-kill .killfeed__killer {
+  color: #ffd9c8;
+}
+
+.killfeed__row.is-player-kill .killfeed__victim {
+  color: var(--bone);
+}
+
+/* Spelaren dog: röd ram och rödaktigt offernamn. */
+.killfeed__row.is-player-death {
+  border-color: rgba(255, 70, 54, 0.65);
+  background: linear-gradient(90deg, rgba(160, 22, 16, 0.42), rgba(6, 9, 11, 0.86) 74%);
+  box-shadow: inset 2px 0 0 var(--danger);
+}
+
+.killfeed__row.is-player-death .killfeed__victim {
+  color: #ffb8b1;
+}
+
+.killfeed__row.is-player-death.is-player-kill {
+  border-color: var(--accent);
+}
+
+@keyframes gb-feed-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gb-feed-out {
+  to {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}

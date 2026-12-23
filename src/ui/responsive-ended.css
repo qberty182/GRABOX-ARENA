@@ -1,0 +1,114 @@
+/* GRÅBOX — slutskärmen på telefon (≤760 px). Tabellraderna delar regler med scoreboard. */
+
+@media (max-width: 760px) {
+  /* --- Slutskärm --- */
+  .overlay[data-view="ended"] {
+    background:
+      radial-gradient(110% 54% at 50% -4%, rgba(255, 91, 36, 0.16), transparent 62%),
+      linear-gradient(180deg, rgba(4, 7, 9, 0.95) 0%, rgba(4, 7, 9, 0.92) 60%, rgba(4, 7, 9, 0.92) 100%);
+  }
+
+  .end__kicker {
+    margin-bottom: 6px;
+    font-size: 0.52rem;
+  }
+
+  .end__title {
+    font-size: clamp(2.7rem, 13vw, 3.7rem);
+  }
+
+  .end__meta {
+    gap: 6px 10px;
+    margin-top: 9px;
+  }
+
+  .end__winner {
+    gap: 0.4rem;
+    padding: 0.28rem 0.48rem 0.24rem;
+  }
+
+  .end__meta-label {
+    font-size: 0.46rem;
+  }
+
+  .end__winner-name {
+    font-size: 0.76rem;
+  }
+
+  .end__reason {
+    font-size: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .end__summary {
+    gap: 9px;
+    margin-top: 9px;
+  }
+
+  .end__stats {
+    flex: 1 1 100%;
+    max-width: none;
+    gap: 6px;
+  }
+
+  .end-stat {
+    padding: 6px 8px 7px;
+  }
+
+  .end-stat__label {
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+  }
+
+  .end-stat__value {
+    font-size: 1.25rem;
+  }
+
+  .end__actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  .end__actions .btn {
+    flex: 1 1 140px;
+    min-width: 0;
+    min-height: 2.95rem;
+    padding: 0 0.55rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .end__board {
+    margin-top: 9px;
+  }
+
+  .end__board-head {
+    gap: 8px;
+    padding: 8px 10px 7px;
+  }
+
+  .end__board-title {
+    font-size: 0.54rem;
+  }
+
+  .end__board-sub {
+    font-size: 0.42rem;
+    letter-spacing: 0.04em;
+  }
+
+  .end__table-wrap {
+    padding: 2px 2px 5px;
+  }
+
+  .end__table-wrap .standings th {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .end__table-wrap .standings td {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+}

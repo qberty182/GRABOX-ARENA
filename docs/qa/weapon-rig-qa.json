@@ -1,0 +1,315 @@
+{
+  "shots": {
+    "game-carbine-idle": {
+      "state": "idle",
+      "ads": 0,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "carbine",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-carbine-ads": {
+      "state": "ads",
+      "ads": 1,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "carbine",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-carbine-reload-magout": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "mag-out",
+      "magDrop": 0.58,
+      "bolt": 0,
+      "reloadProgress": 0.26,
+      "weaponId": "carbine",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-carbine-reload-magin": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "mag-in",
+      "magDrop": 0.79,
+      "bolt": 0,
+      "reloadProgress": 0.61,
+      "weaponId": "carbine",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-carbine-reload-rack": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "rack",
+      "magDrop": 0,
+      "bolt": 0.5,
+      "reloadProgress": 0.87,
+      "weaponId": "carbine",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-carbine-after-reload": {
+      "state": "idle",
+      "ads": 0,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "carbine",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-smg-idle": {
+      "state": "idle",
+      "ads": 0,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "smg",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-smg-ads": {
+      "state": "ads",
+      "ads": 1,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "smg",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-smg-reload-magout": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "mag-out",
+      "magDrop": 0.59,
+      "bolt": 0,
+      "reloadProgress": 0.26,
+      "weaponId": "smg",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-smg-reload-magin": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "mag-in",
+      "magDrop": 0.77,
+      "bolt": 0,
+      "reloadProgress": 0.61,
+      "weaponId": "smg",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-smg-reload-rack": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "rack",
+      "magDrop": 0,
+      "bolt": 0.63,
+      "reloadProgress": 0.87,
+      "weaponId": "smg",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-marksman-idle": {
+      "state": "idle",
+      "ads": 0,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "marksman",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-marksman-ads-mid": {
+      "state": "ads",
+      "ads": 0.83,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "marksman",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-marksman-ads": {
+      "state": "ads",
+      "ads": 1,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "marksman",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-marksman-reload-magout": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "mag-out",
+      "magDrop": 0.56,
+      "bolt": 0,
+      "reloadProgress": 0.26,
+      "weaponId": "marksman",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-marksman-reload-magin": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "mag-in",
+      "magDrop": 0.78,
+      "bolt": 0,
+      "reloadProgress": 0.61,
+      "weaponId": "marksman",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-marksman-reload-rack": {
+      "state": "reload",
+      "ads": 0,
+      "reloadStage": "rack",
+      "magDrop": 0,
+      "bolt": 0.46,
+      "reloadProgress": 0.87,
+      "weaponId": "marksman",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    },
+    "game-marksman-after-reload": {
+      "state": "idle",
+      "ads": 0,
+      "reloadStage": "ready",
+      "magDrop": 0,
+      "bolt": 0,
+      "reloadProgress": 0,
+      "weaponId": "marksman",
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "ready",
+        "model:viewmodel-sight:vk72-front-sight": "ready",
+        "model:viewmodel-sight:rx7-scope": "ready"
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failed": [],
+  "states": {},
+  "debugApi": {
+    "keys": [
+      "getState",
+      "getHud",
+      "getAssets",
+      "getViewModel",
+      "getEffects"
+    ],
+    "vmKeys": [
+      "state",
+      "weaponId",
+      "reloadStage",
+      "leftTarget",
+      "switchKind",
+      "switchProgress",
+      "reloadProgress",
+      "ads",
+      "sprint",
+      "walk",
+      "fire",
+      "bolt",
+      "magDrop",
+      "arms",
+      "sights"
+    ],
+    "assetsKeys": [
+      "model:viewmodel-sight:rx7-scope",
+      "model:viewmodel-sight:vk72-front-sight",
+      "model:viewmodel-sight:vk72-rear-sight"
+    ]
+  },
+  "fallback": {
+    "before": {
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "fallback",
+        "model:viewmodel-sight:vk72-front-sight": "fallback",
+        "model:viewmodel-sight:rx7-scope": "fallback"
+      },
+      "assets": {
+        "model:viewmodel-sight:rx7-scope": "failed",
+        "model:viewmodel-sight:vk72-front-sight": "failed",
+        "model:viewmodel-sight:vk72-rear-sight": "failed"
+      },
+      "state": "idle"
+    },
+    "after": {
+      "sights": {
+        "model:viewmodel-sight:vk72-rear-sight": "fallback",
+        "model:viewmodel-sight:vk72-front-sight": "fallback",
+        "model:viewmodel-sight:rx7-scope": "fallback"
+      },
+      "weaponId": "marksman"
+    },
+    "pageErrors": []
+  }
+}

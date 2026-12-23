@@ -1,0 +1,34 @@
+PASS standardmatch: 25 kills / 10:00 / 6 botar (inga URL-parametrar) :: {"kills":25,"time":600,"bots":6}
+PASS meny: fas menu, Spela-knapp och HUD dold :: {"phase":"menu","start":"Spela"}
+PASS meny: texten visar 25 kills, 10:00 och 6 botar :: {"menu":"DEATHMATCHHamnfront 01GRÅBOXIngen lagkamrat. Ingen ursäkt.Först till 25 kills. Sista man står.Först till 25 kills · 10:00 · 6 botarSpelaMusen låses när passet startar. Esc pausar.K"}
+PASS meny: ingen horisontell scroll (1440×900) :: {"scrollW":1440,"innerW":1440}
+PASS tillgångar före start: ljudgrupper pending, 0 failed, måsgruppen finns :: {"groups":15,"gull":"pending","failed":[]}
+PASS start: pointer lock, HUD och spel fas inom 1,5 s :: {"phase":"playing","locked":"viewport"}
+PASS viewmodel: equip-tillståndet spelas upp när matchen börjar :: {"equipAtMs":0,"equipProgress":0.11344827588262231,"state":"equip"}
+PASS viewmodel: idle efter equip, ledade armar aktiva för alla vapenriggar :: {"state":"idle","arms":true,"weapon":"carbine"}
+PASS start: standardmatchen visar 6 botar, 0/25 och 9:5x :: {"bots":6,"objective":"0 / 25 KILLS","timer":"9:57"}
+PASS tillgångar efter start: alla grupper ready (inkl. 29 ljudfiler + måsar) :: {"ready":35,"failed":[],"gull":"ready","total":35}
+PASS tillgångar: alla 6 CC0-props och 5 texture-set är ready (inga viewmodel-GLB-statusar längre) :: {"props":6,"textures":5}
+PASS walk: W förflyttar spelaren och ger walk-tillstånd + bob :: {"moved":3.1,"state":"walk","walk":0.87}
+PASS sprint: Shift+W ger sprint-tillstånd, hög sprint-blend och SPRINT i HUD :: {"state":"sprint","sprint":0.99,"stance":"SPRINT"}
+PASS sprint förflyttar spelaren vidare :: {"moved":9.11}
+PASS fire: vänster musknapp avfyrar, ammo minskar och viewmodel går i fire :: {"alive":true,"state":true,"before":30,"after":23}
+PASS fire: mantel/slutstycke rör sig och hylsor + spår/decals skapas :: {"bolt":true,"maxFx":{"casings":7,"decals":7,"tracers":1},"base":{"casings":0,"casingsCapacity":40,"decals":0,"decalsCapacity":48,"tracers":0}}
+PASS reload: KLAR-kvittens visas när magasinet är fyllt :: {"sawComplete":true,"completeHidden":false}
+PASS reload-ring: syns under hela laddningen, role=progressbar och svensk etikett :: {"samples":132,"samplesTotal":134,"role":true,"label":"LADDAR OM"}
+PASS reload-ring: aria-valuenow och stroke-dashoffset följer progress uppåt :: {"ariaFirst":0,"ariaLast":99,"fillFirst":289.03,"fillLast":3.52}
+PASS reload: animationsstegen reach → mag-out → mag-in → rack (och settle efteråt) :: {"stages":["ready","reach","mag-out","mag-in","seat","rack","settle"]}
+PASS reload: vänsterhanden går till magasin och sedan mantel; magasin ut/in + mantelrörelse :: {"targets":["support","magazine","charge"],"sawMagOut":true,"sawMagHidden":true,"sawBolt":true}
+PASS reload: ringen försvinner och magasinet är fyllt efteråt :: {"ringHidden":true,"reloading":false,"ammo":30,"state":"idle"}
+PASS ADS karbin: mjuk ADS, viewmodel-state ads, crosshair dold, inget scope :: {"state":"ads","ads":1,"crossHidden":true,"crossDisplay":"none","scopeHidden":true}
+PASS vapenbyte 2: swap-tillstånd spelas upp och M9 Vessla blir aktiv :: {"mid":"swap","progress":0.28,"weapon":"smg","name":"M9 Vessla"}
+PASS reload avbryts av vapenbyte: ringen försvinner direkt och reloading blir false :: {"visibleBefore":true,"loadingBefore":true,"ringHiddenAfter":true,"loadingAfter":false}
+PASS marksman ADS: scope-overlay syns, crosshair dold och viewmodel-state ads :: {"scopeHidden":false,"scopeDisplay":"block","crossHidden":true,"ads":1,"state":"ads"}
+PASS marksman: enkelskott minskar ammo och slutstycket cyklar :: {"before":8,"after":7,"after2":6,"bolt":0.9192320455617365}
+PASS marksman-omladdning: reload-ringen syns och magasinet animeras :: {"ringHidden":false,"state":"reload","stage":"mag-out","magDrop":0.86}
+PASS FPS utomhus: rAF-medel ≥ 60 fps och jämn (p95 < 24 ms) :: {"frames":720,"avgMs":3.33,"fps":299.9,"p95":3.5,"max":6.8,"hudFps":"300 FPS"}
+PASS mobil 390×844: ingen horisontell scroll i meny eller HUD :: {"menu":[390,390],"play":[390,390]}
+PASS mobil: start fungerar och reload-ringen syns i HUD :: {"phase":"playing","locked":"viewport","ring":{"hidden":false,"w":0,"h":0,"label":"LADDAR OM"}}
+PASS konsol: inga console.error eller pageerror under hela feature-QA :: []
+PASS nätverk: inga misslyckade anrop eller HTTP ≥ 400 :: []
+SUMMARY 33/33 passed; failures: (none)

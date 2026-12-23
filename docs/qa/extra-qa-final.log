@@ -1,0 +1,15 @@
+PASS standard: menyn visar 6 botar / Deathmatch / Hamnfront 01 :: {"bots":6,"limit":25,"duration":600}
+PASS standard: 6 botar, 0/25 kills och 10:00-timer i HUD :: {"timer":"9:59","obj":"0 / 25 KILLS","bots":6,"locked":"viewport"}
+PASS standard: alla sex botar har unika namn (en kan redan ha dött i strid) :: {"names":["KORPEN","BLIXTEN","SKUGGAN","VARGEN","RÄVEN","ORREN"],"alive":6}
+PASS standard: ESC pausar med pausskärm :: {"phase":"paused","locked":null,"text":"PASSET STÅR STILLPAUSADArenan står kvar. Ta ett andetag – kliv in igen när du är redo.FortsättTill startskärmenMusen låses igen när du fortsätter. Esc släpper m"}
+PASS standard: Fortsätt återupptar utan att nollställa matchen :: {"phase":"playing","locked":"viewport","time":595,"kills":0}
+PASS tidsslut: kort QA-match visar 10 s och 0/25 :: {"timer":"0:09","obj":"0 / 25 KILLS","phase":"playing"}
+PASS tidsslut: matchen avslutas när tiden går ut :: {"phase":"ended","locked":null,"time":0,"ended":true}
+PASS tidsslut: slutskärm visar orsak "Tiden ute" och resultat :: {"title":"DU VANN","winner":"DU","reason":"Tiden ute · 0:10","rows":2,"text":"VINST · MATCHEN ÄR ÖVERDU VANNVINNARE DUTiden ute · 0:10KILLS0DÖDSFALL0PLACERING#1Spela igenTill startskärmenSLUTRESULTATDEATHMATCH · HAMNFRONT 01#SPELAREKILLSDÖDSFALLPOÄNG1DUVINNARE0002KORPEN000"}
+PASS till startskärmen: återgår till menyn och nollställer matchen :: {"phase":"menu","menuHidden":false,"hudHidden":true,"start":"Spela","ended":false}
+PASS mobil: menyn ryms utan horisontell scroll (390×844) :: {"scrollW":390,"innerW":390,"btn":{"x":16,"y":363.1875,"width":358,"height":52.796875,"top":363.1875,"right":374,"bottom":415.984375,"left":16},"scrollH":844,"innerH":844}
+PASS mobil: HUD synlig och utan horisontell scroll i spel :: {"scrollW":390,"innerW":390,"phase":"playing","locked":"viewport","timer":"9:59","ammo":"30","health":"92"}
+PASS mobil: pausskärmen ritas korrekt :: {"phase":"paused","pause":true,"sw":390,"iw":390}
+PASS extra-QA: inga console.error/pageerror :: []
+
+EXTRA SUMMARY 13/13 passed; failures: none

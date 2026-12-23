@@ -1,0 +1,8 @@
+PASS corrugated-barrier.glb: 1572 tris, 2628 verts, 4 primitives, 4 materials, 2.74 x 1.34 x 0.945 m, 74.7 kB
+   materials: HarborBarrierFrame, HarborBarrierHazard, HarborBarrierRust, HarborBarrierSteel
+PASS supply-crate.glb: 1088 tris, 2272 verts, 4 primitives, 4 materials, 1.054 x 0.93 x 0.927 m, 63.4 kB
+   materials: HarborCrateMark, HarborCrateMetal, HarborCrateWood, HarborCrateWoodDark
+PASS cable-drum.glb: 1440 tris, 1448 verts, 4 primitives, 4 materials, 1.287 x 0.975 x 1.254 m, 46.1 kB
+   materials: HarborDrumCable, HarborDrumSteel, HarborDrumWood, HarborDrumWoodDark
+PASS scrap-pile.glb: 1300 tris, 2002 verts, 4 primitives, 4 materials, 1.988 x 1.015 x 1.286 m, 58.3 kB
+   materials: HarborScrapIron, HarborScrapRust, HarborScrapSheet, HarborScrapWood

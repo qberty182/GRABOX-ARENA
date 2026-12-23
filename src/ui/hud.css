@@ -1,0 +1,90 @@
+/*
+ * GRÅBOX — in-game HUD: grund, bottenrad (hälsa/vapen) och panelglas.
+ * Toppraden, filmkornet och hörnvinjetten bor i hud-top.css.
+ * Allt är pointer-events:none så canvasen behåller varje klick.
+ */
+
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  isolation: isolate;
+  color: var(--bone);
+  font-family: var(--font-sans);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Bottenrad ---------- */
+
+.hud__bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 clamp(12px, 2vw, 26px) max(clamp(12px, 2vw, 24px), env(safe-area-inset-bottom));
+}
+
+.hud__panel {
+  position: relative;
+  min-width: 0;
+  background: var(--hud-glass);
+  border: 1px solid var(--hud-edge);
+  -webkit-backdrop-filter: blur(9px) saturate(1.08);
+  backdrop-filter: blur(9px) saturate(1.08);
+  box-shadow: var(--hud-shadow), var(--hud-highlight);
+}
+
+/* Taktiska hörnparenteser på hälso- och vapenpanelen. */
+.hud__panel::before,
+.hud__panel::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.hud__panel::before {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid rgba(243, 238, 227, 0.62);
+  border-right: 1px solid rgba(243, 238, 227, 0.62);
+}
+
+.hud__panel::after {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1px solid rgba(243, 238, 227, 0.62);
+  border-left: 1px solid rgba(243, 238, 227, 0.62);
+}
+
+/* ---------- HUD-rörelser ---------- */
+
+@keyframes gb-hud-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gb-health-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

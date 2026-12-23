@@ -1,0 +1,211 @@
+/* GRÅBOX — delad resultattabell för TAB-tavlan och slutskärmen. */
+
+/* ---------- Delad resultattabell (TAB + slutskärm) ---------- */
+
+.standings {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.standings th {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  color: #cbc7bb;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.standings th.standings__col-rank {
+  width: 46px;
+}
+
+.standings th.standings__col-num {
+  width: 78px;
+  text-align: right;
+}
+
+.standings th:nth-child(4) {
+  width: 92px;
+}
+
+.standings td {
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(243, 238, 227, 0.09);
+  color: #e6e1d6;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.standings tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.standings__rank {
+  color: #c2bfb3;
+  font-size: 0.68rem;
+}
+
+.standings__pos {
+  font-variant-numeric: tabular-nums;
+}
+
+.standings__crown {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 6px solid var(--gold);
+  vertical-align: 1px;
+}
+
+.standings__player {
+  overflow: hidden;
+}
+
+.standings__player-inner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.standings__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--row-accent, var(--accent));
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.22);
+}
+
+.standings__name {
+  min-width: 0;
+  overflow: hidden;
+  color: #f0ebe0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.standings__tags {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.standings__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px 1px;
+  font-size: 0.46rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.standings__tag--leader {
+  border: 1px solid rgba(255, 207, 74, 0.32);
+  background: rgba(255, 207, 74, 0.14);
+  color: var(--gold);
+}
+
+.standings__tag--you {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #140a06;
+}
+
+.standings__num {
+  text-align: right;
+}
+
+.standings__kills {
+  color: var(--bone);
+}
+
+.standings__score {
+  color: var(--bone);
+  font-weight: 700;
+}
+
+/* Ledare, spelare och vinnare markeras visuellt såväl som med data-attribut. */
+
+.standings__row.is-down .standings__name,
+.standings__row.is-down .standings__num {
+  color: var(--muted);
+}
+
+.standings__row.is-down .standings__dot {
+  opacity: 0.35;
+}
+
+.standings__row.is-leader .standings__pos {
+  color: var(--gold);
+}
+
+.standings__row.is-leader .standings__name {
+  color: var(--bone);
+}
+
+.standings__row.is-player {
+  background: linear-gradient(90deg, rgba(255, 91, 36, 0.16), rgba(255, 91, 36, 0.05));
+}
+
+.standings__row.is-player td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.standings__row.is-player .standings__name,
+.standings__row.is-player .standings__num {
+  color: var(--bone);
+}
+
+.standings__row.is-winner {
+  background: linear-gradient(90deg, rgba(255, 207, 74, 0.13), rgba(255, 207, 74, 0.03));
+}
+
+.standings__row.is-winner td:first-child {
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.standings__row.is-winner .standings__name {
+  color: var(--bone);
+}
+
+.standings__row.is-winner .standings__score {
+  color: var(--gold);
+}
+
+.standings__row.is-winner.is-player {
+  background: linear-gradient(90deg, rgba(255, 91, 36, 0.2), rgba(255, 91, 36, 0.06));
+}
+
+.standings__row.is-winner.is-player td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+@keyframes gb-sb-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

@@ -1,0 +1,113 @@
+/*
+ * GRÅBOX — TAB-tavlan och den delade resultattabellen.
+ * Tavlan är central, pointer-events:none och rör aldrig fokus/pointer lock.
+ */
+
+/* Med tavlan öppen döljs mittlagret (crosshair, hitmarker, kill-confirm, stance). */
+.hud.is-board .hud__center {
+  opacity: 0;
+}
+
+.scoreboard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 50;
+  width: min(820px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 10, 12, 0.985), rgba(5, 8, 10, 0.985));
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+  scrollbar-width: none;
+  animation: gb-sb-in 160ms var(--ease-out) both;
+}
+
+.scoreboard::-webkit-scrollbar {
+  display: none;
+}
+
+.sb__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 18px 22px 14px;
+  border-top: 3px solid var(--accent);
+}
+
+.sb__titles {
+  min-width: 0;
+}
+
+.sb__kicker {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.sb__title {
+  margin: 0;
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.sb__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.sb__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sb__meta-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.sb__meta-value {
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sb__table-wrap {
+  padding: 0 10px;
+}
+
+.sb__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+.vite
+*.local
+*.log
+!docs/qa/*.log
+.DS_Store
+Thumbs.db
+playwright-report
+test-results
+__pycache__/
+tools/__pycache__/

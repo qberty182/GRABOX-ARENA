@@ -1,0 +1,23 @@
+PASS start: spelfas, pointer lock och HUD :: {"phase":"playing","locked":"viewport"}
+PASS tillgångar: alla modeller ready, 0 failed :: {"models":15,"failed":[]}
+PASS nya Blender-tillgångar: alla siktes-/hamn-GLB ready :: {"expected":["model:viewmodel-sight:vk72-rear-sight","model:viewmodel-sight:vk72-front-sight","model:viewmodel-sight:rx7-scope","model:harbor-prop:corrugated-barrier","model:harbor-prop:supply-crate","model:harbor-prop:cable-drum","model:harbor-prop:scrap-pile"],"missingOrNotReady":[]}
+PASS viewmodel-debug: siktenas laddstatus ready :: {"model:viewmodel-sight:vk72-rear-sight":"ready","model:viewmodel-sight:vk72-front-sight":"ready","model:viewmodel-sight:rx7-scope":"ready"}
+PASS tillgångar efter start: inga pending/failed :: {"pending":[],"failed":[]}
+STATE start {"player":{"x":0,"y":0,"z":37,"yaw":0,"pitch":0,"health":100,"alive":true,"grounded":true,"crouching":false,"sprinting":false,"ads":false,"adsProgress":0,"reloading":false,"weaponId":"carbine","ammoMag":30,"ammoReserve":120,"respawnIn":0},"yaw":0,"assets":15}
+STATE walked {"x":0,"z":31.704999999999888,"yaw":0}
+PASS karbin ADS: ads-state, crosshair dold, nytt sikte synligt (inget HUD-scope) :: {"state":"ads","ads":1,"cross":true,"scopeHidden":true}
+RELOAD 06-carbine stages=["mag-out","mag-in","rack"] end={"state":"idle","ammo":30,"alive":true}
+PASS karbin reload: alla faser fångade (mag-out → mag-in → rack) :: {"stages":["mag-out","mag-in","rack"]}
+SCOPE ui {"lens":{"x":315,"y":45,"w":810,"h":810},"ring":{"x":144,"y":-126,"w":1152,"h":1152},"lines":2,"ticks":4,"mil":8,"children":3,"bg":"radial-gradient(circle, rgba(3, 6, 9, 0) 0px, rgba(3, 6, 9, 0) 404px, rgba(3, 6, 9, 0.52) 408px, rgba(3, 6, 9, 0.69) 427px, rgba(3, 6, 9, 0.81) 505px, rgba(2, 4, 7, 0.9) 735px)"}
+PASS marksman ADS: scope-overlay syns, crosshair dold, ads-state :: {"scopeHidden":false,"scopeDisplay":"block","adsl":1,"state":"ads"}
+PASS marksman-rigg: nytt kikarsikte-GLB laddat och modellen aktiv :: {"weapon":"marksman"}
+RELOAD 09-marksman stages=["mag-out","mag-in","rack"] end={"state":"idle","ammo":8,"alive":true}
+PASS marksman reload: alla faser fångade (mag-out → mag-in → rack) :: {"stages":["mag-out","mag-in","rack"]}
+RELOAD 11-smg stages=["mag-out","mag-in","rack"] end={"state":"idle","ammo":32,"alive":true}
+PASS SMG reload: alla faser fångade (mag-out → mag-in → rack) :: {"stages":["mag-out","mag-in","rack"]}
+PASS FPS utomhus (standardmatch, 6 botar): rAF-medel ≥ 60 fps, p95 < 24 ms :: {"frames":839,"avgMs":3.34,"fps":299.5,"p95":3.4,"max":6.7,"hudFps":"298 FPS"}
+PASS mobil 390×844: ingen horisontell scroll i meny/HUD :: {"menu":[390,390],"scope":[390,390]}
+PASS mobil: marksman-scope syns, crosshair dold och linsen ryms :: {"sw":390,"iw":390,"scopeHidden":false,"scopeDisplay":"block","crossHidden":true,"lens":{"x":12,"y":239,"w":367,"h":367},"innerH":844}
+PASS konsol: inga console.error eller pageerror :: []
+PASS nätverk: inga misslyckade anrop eller HTTP ≥ 400 :: []
+SUMMARY 16/16 passed; failures: (none)

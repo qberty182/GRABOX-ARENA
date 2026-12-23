@@ -1,0 +1,242 @@
+/* GRÅBOX — kompakt HUD på telefon (≤640 px). */
+
+@media (max-width: 640px) {
+  .hud__top {
+    gap: 6px;
+    padding: max(8px, env(safe-area-inset-top)) 8px 0;
+  }
+
+  .hud__place {
+    gap: 6px;
+    padding: 6px 8px 5px 6px;
+  }
+
+  .hud__beacon {
+    width: 4px;
+    height: 4px;
+    box-shadow: none;
+  }
+
+  .hud__place-map {
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hud__place-sub {
+    display: none;
+  }
+
+  .hud__objective {
+    min-width: 0;
+    padding: 5px 10px 7px;
+  }
+
+  .hud__mode {
+    gap: 0.3rem;
+    font-size: 0.42rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hud__timer {
+    font-size: 1.38rem;
+  }
+
+  .hud__kills {
+    font-size: 0.54rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hud__killbar {
+    height: 2px;
+    margin-top: 4px;
+  }
+
+  .hud__right {
+    position: static;
+    max-width: none;
+  }
+
+  .hud__perf {
+    padding: 2px 5px;
+    font-size: 0.46rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hud__perf-dot {
+    width: 3px;
+    height: 3px;
+  }
+
+  .killfeed {
+    position: absolute;
+    top: 76px;
+    right: 8px;
+    width: auto;
+    max-width: 64vw;
+    gap: 3px;
+  }
+
+  .killfeed__row {
+    gap: 4px;
+    padding: 3px 6px 2px;
+    font-size: 0.54rem;
+  }
+
+  .killfeed__weapon {
+    max-width: 17ch;
+    font-size: 0.48rem;
+  }
+
+  .killfeed__killer,
+  .killfeed__victim {
+    max-width: 8ch;
+  }
+
+  .killfeed__hs .icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .hud__bottom {
+    gap: 6px;
+    padding: 0 8px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .health {
+    width: 146px;
+    padding: 7px 9px 8px 10px;
+  }
+
+  .health__head {
+    gap: 5px;
+  }
+
+  .health__cross {
+    width: 10px;
+    height: 10px;
+  }
+
+  .health__cross::before {
+    width: 2.5px;
+  }
+
+  .health__cross::after {
+    height: 2.5px;
+  }
+
+  .health__label {
+    font-size: 0.46rem;
+    letter-spacing: 0.12em;
+  }
+
+  .health__state {
+    font-size: 0.42rem;
+    letter-spacing: 0.04em;
+  }
+
+  .health__value {
+    font-size: 1.55rem;
+  }
+
+  .health__slash,
+  .health__max {
+    font-size: 0.52rem;
+  }
+
+  .health__bar {
+    height: 4px;
+    margin-top: 5px;
+  }
+
+  .weapon {
+    width: 204px;
+    padding: 7px 8px 8px 9px;
+  }
+
+  .weapon__head {
+    gap: 5px;
+  }
+
+  .weapon__name {
+    font-size: 0.7rem;
+  }
+
+  .weapon__role {
+    gap: 3px;
+    font-size: 0.42rem;
+    letter-spacing: 0.03em;
+  }
+
+  .weapon__mag {
+    font-size: 1.55rem;
+  }
+
+  .weapon__slash {
+    font-size: 0.64rem;
+  }
+
+  .weapon__reserve {
+    font-size: 0.62rem;
+  }
+
+  .weapon__status {
+    min-height: 0.95rem;
+    margin-top: 1px;
+  }
+
+  .weapon__maglabel {
+    font-size: 0.42rem;
+    letter-spacing: 0.05em;
+  }
+
+  .weapon__state {
+    font-size: 0.48rem;
+    letter-spacing: 0.05em;
+  }
+
+  .weapon__reload {
+    margin-top: 4px;
+  }
+
+  .weapon__slots {
+    gap: 3px;
+    margin-top: 5px;
+  }
+
+  .slot {
+    gap: 2px;
+    padding: 2px 3px 1px;
+    font-size: 0.42rem;
+    letter-spacing: 0.02em;
+  }
+
+  .slot__key {
+    font-size: 0.4rem;
+  }
+
+  .stance {
+    bottom: 112px;
+    font-size: 0.46rem;
+    letter-spacing: 0.14em;
+  }
+
+  .death__kicker {
+    font-size: clamp(1.85rem, 9vw, 2.6rem);
+  }
+
+  .death__by {
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+  }
+
+  .death__count {
+    margin-top: 11px;
+    font-size: 2.2rem;
+  }
+
+  .death__label {
+    font-size: 0.52rem;
+    letter-spacing: 0.18em;
+  }
+
+}

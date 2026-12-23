@@ -1,0 +1,213 @@
+/*
+ * GRÅBOX — laddningsindikatorn vid siktet.
+ * En guldring runt crosshair som fylls med reloadProgress (20 Hz-snapshot +
+ * mjuk stroke-transition), med etikett och procent i en mörk plakett under.
+ * Ligger i .hud__center (z-index 20) så den syns ovanpå kikarsiktesoverlayn
+ * (z-index 14) i ADS/scope. Ringen döljs av hud-view när laddningen är klar
+ * eller avbruten; "KLAR" visas då som en kort separat puls.
+ */
+
+.reload-ring {
+  --ring-size: clamp(108px, 13vmin, 136px);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  color: var(--gold);
+  pointer-events: none;
+  animation: gb-ring-in 170ms var(--ease-out) both;
+}
+
+.reload-ring__dial {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  overflow: visible;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+}
+
+.reload-ring__halo {
+  fill: rgba(4, 7, 9, 0.56);
+  stroke: none;
+}
+
+.reload-ring__outer {
+  stroke: rgba(243, 238, 227, 0.34);
+  stroke-width: 1;
+  stroke-dasharray: 1.5 3.5;
+  transform-origin: 60px 60px;
+  transform-box: view-box;
+  animation: gb-ring-spin 7s linear infinite;
+}
+
+.reload-ring__track {
+  stroke: rgba(243, 238, 227, 0.3);
+  stroke-width: 5;
+}
+
+.reload-ring__inner {
+  stroke: rgba(243, 238, 227, 0.28);
+  stroke-width: 1;
+  stroke-dasharray: 1 5;
+}
+
+.reload-ring__fill {
+  stroke: var(--gold);
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(255, 207, 74, 0.95));
+  transition: stroke-dashoffset 90ms linear;
+}
+
+.reload-ring__info {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.38rem 0.62rem 0.32rem 0.68rem;
+  border: 1px solid rgba(255, 207, 74, 0.42);
+  border-left: 2px solid var(--gold);
+  background: linear-gradient(180deg, rgba(8, 11, 13, 0.94), rgba(6, 9, 11, 0.84));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transform: translate(-50%, calc(var(--ring-size) * 0.5 + 14px));
+  white-space: nowrap;
+}
+
+.reload-ring__label {
+  color: #ffe4a6;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.reload-ring__value {
+  min-width: 2.9em;
+  color: #fffaf0;
+  font-family: var(--font-tech, var(--font-mono));
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- KLAR-kvittens (ringen är redan borttagen) ---------- */
+
+.reload-complete {
+  --done-y: 44px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 4px 11px;
+  border: 1px solid rgba(158, 227, 125, 0.68);
+  background: linear-gradient(180deg, rgba(10, 22, 13, 0.94), rgba(6, 13, 8, 0.86));
+  color: #e9ffdf;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 0 22px rgba(158, 227, 125, 0.28), 0 8px 20px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, var(--done-y));
+}
+
+.reload-complete::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid var(--ok);
+  border-bottom: 2px solid var(--ok);
+  transform: rotate(-45deg);
+}
+
+.reload-complete.is-on {
+  animation: gb-reload-complete 760ms var(--ease-out) both;
+}
+
+@keyframes gb-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gb-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gb-reload-complete {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, calc(var(--done-y) + 8px)) scale(0.9);
+  }
+  14%,
+  72% {
+    opacity: 1;
+    transform: translate(-50%, var(--done-y)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(var(--done-y) - 6px)) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .reload-ring {
+    --ring-size: 104px;
+  }
+
+  .reload-ring__info {
+    gap: 0.4rem;
+    padding: 0.32rem 0.5rem 0.28rem 0.54rem;
+    transform: translate(-50%, calc(var(--ring-size) * 0.5 + 10px));
+  }
+
+  .reload-ring__label {
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+  }
+
+  .reload-ring__value {
+    font-size: 0.72rem;
+  }
+
+  .reload-complete {
+    --done-y: 38px;
+    font-size: 0.56rem;
+    padding: 4px 9px 4px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reload-ring__fill {
+    transition: none;
+  }
+}

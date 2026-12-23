@@ -1,0 +1,43 @@
+PASS menyfas utan tidigare AudioContext :: 0
+PASS alla 11 modeller ready före start :: 11
+PASS 5 texturer ready före start :: 5
+PASS 14 ljudgrupper pending före CTA :: 14
+PASS 25 ljudfiler hämtade (HTTP 200) :: 25
+PASS 15 texturer hämtade (HTTP 200) :: 15
+PASS 11 modeller hämtade (HTTP 200) :: 11
+PASS Spela-klick → playing + pointer lock :: {"phase":"playing","locked":"viewport"}
+PASS HUD synlig, crosshair aktiv :: {"opacity":"1","display":"block","hidden":false}
+PASS 25/25 ljud dekodade utan fel :: {"contexts":1,"decoded":25,"decodeErrors":0,"starts":[3.2,4.1,2,0.7,0.7,0.7]}
+PASS alla 14 ljudgrupper ready efter unlock
+PASS AudioContext skapad endast efter CTA (1 st) :: 1
+PASS karbin ADS: adsProgress > 0,95 :: 1
+PASS karbin ADS: crosshair dold :: {"opacity":"1","display":"none","hidden":true}
+PASS karbin skjuter (ammo minskar) :: {"before":30,"after":26}
+PASS karbin skottprov (0,70 s) spelas :: [0.7,0.7,0.7,0.7,0.7,0.7,0.7]
+PASS rörelse fungerar (position ändras) :: {"before":{"x":0,"z":37},"after":{"x":0,"z":33.67833333333328}}
+PASS fotstegsprov (0,10–0,12 s) spelas :: [0.1]
+PASS omladdning startar :: true
+PASS omladdning klar, magasin fullt :: {"mag":30}
+PASS omladdningsprov (1,56 s) + reload-end (0,21 s) spelas :: [1.56,0.21]
+PASS alla 30 tillgångsstatusar ready i huvudflödet :: []
+PASS byte till SMG (M9) :: "smg"
+PASS SMG ADS: adsProgress > 0,95 :: {"ads":1,"alive":true}
+PASS SMG skottprov (0,67 s) spelas :: [0.7,0.7,0.7,0.67,0.67,0.67,0.67]
+PASS byte till Marksman (RX-7) :: {"weapon":"marksman","alive":true}
+PASS marksman ADS: adsProgress > 0,90 :: {"ads":1,"alive":true}
+PASS marksman ADS: scope-overlay synligt :: {"display":"block","opacity":"1","hidden":false}
+PASS marksman skottprov (0,96 s) spelas :: [0.96]
+PASS TAB-scoreboard synlig :: true
+PASS Esc → pausad + pause-panel :: {"phase":"paused","pauseHidden":false}
+PASS Fortsätt → playing igen :: {"phase":"playing","locked":"viewport"}
+PASS markman-sida: alla tillgångar ready :: []
+PASS tidsslut → ended + slutpanel :: {"phase":"ended","endHidden":false}
+PASS tillgångar fortsatt ready vid matchslut :: []
+PASS inga konsol- eller pageerror :: []
+PASS inga misslyckade nätverksanrop/404 :: []
+ERRORS: none
+FAILED REQUESTS: none
+
+SUMMARY 37/37 checks passed; failures: none
+ERRORS: none
+FAILED REQUESTS: none

@@ -1,0 +1,268 @@
+/*
+ * GRÅBOX — RX-7 Marksman: HUD-kikarsikte.
+ *
+ * Stor, ren glaslins med mjuk yttre falloff (världen skymtar även utanför
+ * linsen), tunn mörk metallring med subtil highlight och ett skarpt
+ * duplex-hårkors med tick + två nivåer mil-dots runt en tydlig mittpunkt.
+ * Linsens mitt är helt genomskinlig; crosshairen döljs av hud-view.
+ * Endast gradienter/skuggor — inga filter eller backdrop-filter.
+ */
+
+.scope {
+  --scope-r: min(45vh, 46vw);
+  --scope-inset: 14px;
+  --scope-tick: 0.115; /* nivå 1: korsmarkering */
+  --scope-mil-2: 0.23; /* nivå 2: mil-dot */
+  --scope-mil-3: 0.345; /* nivå 3: mil-dot */
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(3, 6, 9, 0) 0,
+    rgba(3, 6, 9, 0) calc(var(--scope-r) - 1px),
+    rgba(3, 6, 9, 0.52) calc(var(--scope-r) + 3px),
+    rgba(3, 6, 9, 0.69) calc(var(--scope-r) + 22px),
+    rgba(3, 6, 9, 0.81) calc(var(--scope-r) + 100px),
+    rgba(2, 4, 7, 0.9) calc(var(--scope-r) + 330px)
+  );
+  animation: gb-scope-in 190ms cubic-bezier(0.22, 0.72, 0.24, 1) both;
+}
+
+/* ---------- Lins: glas, mjuk inre falloff, tunn ring ---------- */
+
+.scope__lens {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--scope-r) * 2);
+  height: calc(var(--scope-r) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 44% 28% at 31% 19%, rgba(205, 230, 255, 0.13) 0, rgba(205, 230, 255, 0.04) 42%, rgba(205, 230, 255, 0) 74%),
+    radial-gradient(circle at 72% 84%, rgba(255, 170, 110, 0.06) 0, rgba(255, 170, 110, 0) 44%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 66%, rgba(1, 3, 5, 0.06) 88%, rgba(1, 3, 5, 0.22) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 247, 250, 0.1),
+    inset 0 0 16px 2px rgba(0, 0, 0, 0.28),
+    inset 0 0 70px 10px rgba(0, 0, 0, 0.16),
+    0 0 0 2px rgba(2, 4, 6, 0.9),
+    0 0 0 3px rgba(175, 187, 198, 0.22),
+    0 0 0 4px rgba(2, 4, 6, 0.7),
+    0 0 22px 5px rgba(0, 0, 0, 0.5),
+    0 0 68px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Metallisk lyster ovanpå ringen: sval highlight uppe till vänster, varm
+ * återstuds nere till höger. Fyra tonade border-bågar roterade -42° ger samma
+ * glansfulla skarv utan gradient/mask — stora gradienter eller masker på just
+ * den här ytan kostade ~130 ms första-paint i Chrome och gav en ADS-hackning. */
+.scope__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: calc(var(--scope-r) * 2 + 6px);
+  height: calc(var(--scope-r) * 2 + 6px);
+  transform: translate(-50%, -50%) rotate(-42deg);
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(232, 242, 252, 0.5);
+  border-right-color: rgba(232, 242, 252, 0.05);
+  border-bottom-color: rgba(255, 246, 234, 0.34);
+  border-left-color: rgba(232, 242, 252, 0.02);
+}
+
+/* ---------- Hårkors ---------- */
+
+.scope__reticle {
+  --mil-size: clamp(3.5px, calc(var(--scope-r) * 0.0105), 4.5px);
+  --dot-size: clamp(5px, calc(var(--scope-r) * 0.016), 6.5px);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--scope-r) * 2);
+  height: calc(var(--scope-r) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Tunna hårlinjer: ljus kärna med mörk kant så de syns mot både himmel och skugga. */
+.scope__line {
+  position: absolute;
+  background: rgba(251, 247, 237, 0.9);
+  box-shadow: 0 0 0 0.75px rgba(2, 5, 8, 0.58);
+}
+
+.scope__line--h {
+  left: var(--scope-inset);
+  right: var(--scope-inset);
+  top: 50%;
+  height: 1px;
+}
+
+.scope__line--v {
+  top: var(--scope-inset);
+  bottom: var(--scope-inset);
+  left: 50%;
+  width: 1px;
+}
+
+/* Duplex-poster: mörka, lätta ytterst längs linjerna så ögat dras mot mitten. */
+.scope__post {
+  position: absolute;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(38, 46, 54, 0.94) 0, rgba(13, 18, 22, 0.96) 38%, rgba(6, 9, 12, 0.97) 100%);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 0 6px rgba(0, 0, 0, 0.32);
+}
+
+.scope__post--l,
+.scope__post--r {
+  top: calc(50% - 1px);
+  height: 3px;
+  width: calc(50% - var(--scope-inset) - var(--scope-r) * 0.56);
+}
+
+.scope__post--l {
+  left: var(--scope-inset);
+}
+
+.scope__post--r {
+  right: var(--scope-inset);
+}
+
+.scope__post--u,
+.scope__post--d {
+  left: calc(50% - 1px);
+  width: 3px;
+  height: calc(50% - var(--scope-inset) - var(--scope-r) * 0.56);
+  background: linear-gradient(90deg, rgba(38, 46, 54, 0.94) 0, rgba(13, 18, 22, 0.96) 38%, rgba(6, 9, 12, 0.97) 100%);
+}
+
+.scope__post--u {
+  top: var(--scope-inset);
+}
+
+.scope__post--d {
+  bottom: var(--scope-inset);
+}
+
+/* Nivå 1: fina korsmarkeringar som bryter linjen. */
+.scope__tick {
+  position: absolute;
+  background: rgba(251, 247, 237, 0.92);
+  box-shadow: 0 0 0 0.75px rgba(2, 5, 8, 0.58);
+}
+
+.scope__tick--l,
+.scope__tick--r {
+  top: calc(50% - 3px);
+  width: 1px;
+  height: 7px;
+}
+
+.scope__tick--l {
+  left: calc(50% - var(--scope-r) * var(--scope-tick));
+}
+
+.scope__tick--r {
+  left: calc(50% + var(--scope-r) * var(--scope-tick));
+}
+
+.scope__tick--u,
+.scope__tick--d {
+  left: calc(50% - 3px);
+  width: 7px;
+  height: 1px;
+}
+
+.scope__tick--u {
+  top: calc(50% - var(--scope-r) * var(--scope-tick));
+}
+
+.scope__tick--d {
+  top: calc(50% + var(--scope-r) * var(--scope-tick));
+}
+
+/* Nivå 2 & 3: runda mil-dots med tunn mörk kant. */
+.scope__mil {
+  position: absolute;
+  left: calc(50% + 0.5px);
+  top: calc(50% + 0.5px);
+  width: var(--mil-size);
+  height: var(--mil-size);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #f8f4e9;
+  box-shadow: 0 0 0 1px rgba(2, 5, 8, 0.82), 0 0 4px 1px rgba(2, 5, 8, 0.35);
+}
+
+.scope__mil--2 {
+  --mil: var(--scope-mil-2);
+}
+
+.scope__mil--3 {
+  --mil: var(--scope-mil-3);
+}
+
+.scope__mil--l {
+  left: calc(50% + 0.5px - var(--scope-r) * var(--mil));
+}
+
+.scope__mil--r {
+  left: calc(50% + 0.5px + var(--scope-r) * var(--mil));
+}
+
+.scope__mil--u {
+  top: calc(50% + 0.5px - var(--scope-r) * var(--mil));
+}
+
+.scope__mil--d {
+  top: calc(50% + 0.5px + var(--scope-r) * var(--mil));
+}
+
+/* Tydlig mittpunkt i accentfärg med mörk ring och en svag glöd. */
+.scope__dot {
+  position: absolute;
+  left: calc(50% + 0.5px);
+  top: calc(50% + 0.5px);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #ffc79f 0, var(--accent) 48%, #e44f1a 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(3, 6, 9, 0.92),
+    0 0 0 3px rgba(255, 91, 36, 0.14),
+    0 0 10px 1px rgba(255, 91, 36, 0.5);
+}
+
+/* ---------- Rörelse & responsivitet ---------- */
+
+@keyframes gb-scope-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Telefon: låt linsen växa nästan ut till kanten så svarta banden minskar. */
+@media (max-width: 640px) {
+  .scope {
+    --scope-r: min(45vh, 47vw);
+    --scope-inset: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scope {
+    animation: none;
+  }
+}

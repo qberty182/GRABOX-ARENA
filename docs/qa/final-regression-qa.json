@@ -1,0 +1,372 @@
+{
+  "url": "http://127.0.0.1:4173/?kills=4&time=240&bots=1",
+  "passed": 40,
+  "total": 40,
+  "failed": [],
+  "checks": [
+    {
+      "name": "meny: fasen är menu och startknappen heter Spela",
+      "pass": true,
+      "detail": {
+        "phase": "menu",
+        "start": "Spela"
+      }
+    },
+    {
+      "name": "meny: kontrollguide och overlay finns",
+      "pass": true
+    },
+    {
+      "name": "start: spelar med pointer lock, HUD synlig och 1 bot (QA-kort match)",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "locked": "viewport",
+        "time": 238.59166666666667,
+        "bots": 1
+      }
+    },
+    {
+      "name": "HUD: startvärden (hälsa 100, ammo 30/120, timer, 0/4 kills)",
+      "pass": true,
+      "detail": {
+        "health": "100",
+        "mag": "30",
+        "obj": "0 / 4 KILLS",
+        "weapon": "VK-72 Karbin"
+      }
+    },
+    {
+      "name": "FPS-mätning rapporteras",
+      "pass": true,
+      "detail": "300 FPS"
+    },
+    {
+      "name": "rörelse: sprint + W förflyttar spelaren",
+      "pass": true,
+      "detail": {
+        "sawSprint": true,
+        "pos": [
+          "27.57",
+          "32.77"
+        ]
+      }
+    },
+    {
+      "name": "karta: gick in genom tornets västra dörr och står i rummet",
+      "pass": true,
+      "detail": {
+        "pos": [
+          "27.57",
+          "32.77"
+        ],
+        "health": 100
+      }
+    },
+    {
+      "name": "karta: gick ut igen och står på torget",
+      "pass": true,
+      "detail": {
+        "pos": [
+          "22.36",
+          "30.57"
+        ]
+      }
+    },
+    {
+      "name": "crouch: C sänker spelaren",
+      "pass": true,
+      "detail": {
+        "crouching": true,
+        "stance": "CROUCH"
+      }
+    },
+    {
+      "name": "crouch: reser sig när C släpps",
+      "pass": true
+    },
+    {
+      "name": "hopp: Space lyfter spelaren",
+      "pass": true,
+      "detail": {
+        "y": 1.394791666666667,
+        "grounded": false
+      }
+    },
+    {
+      "name": "hopp: landar igen",
+      "pass": true,
+      "detail": {
+        "y": 0
+      }
+    },
+    {
+      "name": "vapenbyte: 3 väljer RX-7 Marksman",
+      "pass": true,
+      "detail": {
+        "id": "marksman",
+        "name": "RX-7 Marksman"
+      }
+    },
+    {
+      "name": "marksman ADS: stark zoom och scope-overlay",
+      "pass": true,
+      "detail": {
+        "ads": 1,
+        "scopeDisplay": "block",
+        "scopeOpacity": "1",
+        "cross": "1",
+        "crossHidden": true
+      }
+    },
+    {
+      "name": "ADS: crosshair göms",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "display": "none",
+        "opacity": "1",
+        "visibility": "visible"
+      }
+    },
+    {
+      "name": "vapenbyte: 2 väljer M9 Vessla (SMG)",
+      "pass": true,
+      "detail": {
+        "id": "smg",
+        "name": "M9 Vessla",
+        "mag": "32"
+      }
+    },
+    {
+      "name": "vapenbyte: 1 väljer tillbaka VK-72",
+      "pass": true
+    },
+    {
+      "name": "karbin ADS: adsProgress full och crosshair dold",
+      "pass": true,
+      "detail": {
+        "ads": 1,
+        "hidden": true,
+        "display": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "name": "skytte: vänster musknapp minskar ammo",
+      "pass": true,
+      "detail": {
+        "before": 30,
+        "after": 24
+      }
+    },
+    {
+      "name": "omladdning: R startar laddning och HUD visar status",
+      "pass": true,
+      "detail": {
+        "reloading": true,
+        "hudState": "LADDAR…",
+        "ammo": "24"
+      }
+    },
+    {
+      "name": "omladdning: magasinet fylls efter laddtid",
+      "pass": true,
+      "detail": {
+        "mag": 30,
+        "reserve": 114
+      }
+    },
+    {
+      "name": "TAB: scoreboard visas med rader för DU och boten",
+      "pass": true,
+      "detail": {
+        "hidden": false,
+        "rows": 2,
+        "text": "POÄNGTAVLADEATHMATCH · HAMNFRONT 01TID3:44POÄNGRÄNS4 killsDINA KILLS0 / 4#SPELAREKILLSDÖDSFALLPOÄNG1DULEDER0002KORPEN000SLÄPP TAB FÖR ATT ÅTERGÅ TILL STRIDENFÖRST TILL POÄNGRÄNSEN VINNER"
+      }
+    },
+    {
+      "name": "TAB: scoreboard döljs när tangenten släpps och pointer lock består",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "tabLocked": "viewport"
+      }
+    },
+    {
+      "name": "bot: patrullerar och får synkontakt (engage/strafe/cover)",
+      "pass": true,
+      "detail": {
+        "bot": {
+          "id": "bot-korpen",
+          "name": "KORPEN",
+          "x": -43.79646718348598,
+          "y": 0,
+          "z": 18.27578192753603,
+          "yaw": -2.1761672861882806,
+          "health": 100,
+          "alive": true,
+          "mode": "engage"
+        }
+      }
+    },
+    {
+      "name": "strid: träff gav hitmarker",
+      "pass": true,
+      "detail": {
+        "sawHit": true
+      }
+    },
+    {
+      "name": "strid: kill gav kill-confirm (skild från hitmarker)",
+      "pass": true,
+      "detail": {
+        "text": "ELIMINERADHUVUDSKYTT",
+        "domText": "ELIMINERADHUVUDSKYTT",
+        "killClass": "kill-confirm is-on"
+      }
+    },
+    {
+      "name": "strid: första boten eliminerad, poäng +1 och killfeed",
+      "pass": true,
+      "detail": {
+        "kills": 1,
+        "feed": "DUVK-72 KarbinKORPEN",
+        "count": 1
+      }
+    },
+    {
+      "name": "HUD: poäng uppdaterad till 1 / 4",
+      "pass": true,
+      "detail": {
+        "objective": "1 / 4 KILLS"
+      }
+    },
+    {
+      "name": "död: boten dödar en stillastående spelare",
+      "pass": true,
+      "detail": {
+        "waitedMs": 17115,
+        "hp": 0,
+        "bot": "patrol"
+      }
+    },
+    {
+      "name": "död: dödsöverlägg med nedräkning visas",
+      "pass": true,
+      "detail": {
+        "hidden": false,
+        "text": "DU ÄR NERETAGEN AV KORPEN3sÅTERUPPSTÅR…",
+        "timer": "3:19",
+        "respawn": "3"
+      }
+    },
+    {
+      "name": "respawn: spelaren återuppstår med full hälsa",
+      "pass": true,
+      "detail": {
+        "alive": true,
+        "health": 100,
+        "deaths": 1,
+        "pos": [
+          "44.0",
+          "-10.0"
+        ]
+      }
+    },
+    {
+      "name": "respawn: dödsöverlägget döljs och spelet fortsätter",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "phase": "playing",
+        "locked": "viewport"
+      }
+    },
+    {
+      "name": "slutmatch: boten får synkontakt även i den korta matchen",
+      "pass": true,
+      "detail": {
+        "bot": {
+          "id": "bot-korpen",
+          "name": "KORPEN",
+          "x": 44.03160916268029,
+          "y": 0,
+          "z": -5.811785944827321,
+          "yaw": 2.352332443956375,
+          "health": 100,
+          "alive": true,
+          "mode": "engage"
+        }
+      }
+    },
+    {
+      "name": "matchslut: matchen avslutas när spelaren når poänggränsen",
+      "pass": true,
+      "detail": {
+        "ended": true,
+        "phase": "ended",
+        "kills": 1,
+        "deaths": 0,
+        "sawKill": false
+      }
+    },
+    {
+      "name": "matchslut: slutskärm visar vinst, resultat och fullständig tabell",
+      "pass": true,
+      "detail": {
+        "title": "DU VANN",
+        "winner": "DU",
+        "reason": "Poänggräns · först till 1 kills",
+        "kills": "1",
+        "deaths": "0",
+        "rows": 2,
+        "text": "VINST · MATCHEN ÄR ÖVERDU VANNVINNARE DUPoänggräns · först till 1 killsKILLS1DÖDSFALL0PLACERING#1Spela igenTill startskärmenSLUTRESULTATDEATHMATCH · HAMNFRONT 01#SPELAREKILLSDÖDSFALLPOÄNG1DUVINNARE1012KORPEN010"
+      }
+    },
+    {
+      "name": "matchslut: pointer lock släpps så slutskärmen går att klicka",
+      "pass": true,
+      "detail": {
+        "locked": null
+      }
+    },
+    {
+      "name": "spela igen: ny match startar med nollställd poäng och tid",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "kills": 0,
+        "time": 118,
+        "locked": "viewport"
+      }
+    },
+    {
+      "name": "paus: ESC visar pausskärmen och släpper musen",
+      "pass": true,
+      "detail": {
+        "phase": "paused",
+        "locked": null,
+        "pause": "PAUSAD"
+      }
+    },
+    {
+      "name": "fortsätt: återupptar samma match med pointer lock",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "locked": "viewport",
+        "overlayHidden": true,
+        "hudHidden": false,
+        "start": "Fortsätt"
+      }
+    },
+    {
+      "name": "konsol: inga console.error eller pageerror under hela flödet",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

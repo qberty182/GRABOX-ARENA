@@ -1,0 +1,335 @@
+# GRÅBOX — Deathmatch på Hamnfront 01
+
+En webbläsarbaserad förstapersonsskjutare i Call of Duty-anda, byggd från grunden med **Vite + TypeScript + Three.js**. Du möter sex botar i en öppen kuststad i sen eftermiddag: rör dig tight, sikta med ADS, byt mellan tre vapen och var först till 25 kills – eller led när 10:00 rinner ut.
+
+Kartan, byggnaderna, trapporna, fordonen och den ledade förstapersonsriggen byggs i TypeScript. Botar, utomhusprops, ljudeffekter och yttexturer är **riktiga CC0-tillgångar** som laddas asynkront från `public/`; de tre CC0-vapnen finns kvar som statiska reservmodeller eftersom originalen saknar separata magasin/slutstycken och animationer. Siktena till VK-72 och RX-7 samt en serie detaljerade hamnprops är **egenproducerade CC0-modeller som genereras och exporteras i Blender** med skripten i `tools/`. Se [`public/CREDITS.md`](public/CREDITS.md) och avsnittet [Tillgångar och ljud](#tillgångar-och-ljud).
+
+## Skärmdumpar
+
+| Startskärm | I spel – Hamnfront 01 |
+| --- | --- |
+| ![Startskärmen för GRÅBOX](docs/screenshots/01-start.png) | ![Deathmatch i Hamnfront 01](docs/screenshots/02-gameplay.png) |
+
+| RX-7 Marksman med kikarsikte | Tab-scoreboard |
+| --- | --- |
+| ![RX-7 i ADS med scope-overlay](docs/screenshots/03-marksman-scope.png) | ![Poängtavla med spelare och botar](docs/screenshots/04-scoreboard.png) |
+
+| Slutskärm med resultat | Pausskärm |
+| --- | --- |
+| ![Slutskärmen efter vinst](docs/screenshots/05-end-screen.png) | ![Pausskärmen](docs/screenshots/06-paused.png) |
+
+| Lotsutkiken från torget | Träff- och killbekräftelse |
+| --- | --- |
+| ![Lotsutkiken från torget](docs/screenshots/07-tower-inside.png) | ![Hitmarker och ELIMINERAD-bekräftelse](docs/screenshots/10-kill-confirm.png) |
+
+| Mobil meny (390×844) | Mobil HUD |
+| --- | --- |
+| ![Mobilmenyn](docs/screenshots/08-mobile-menu.png) | ![Mobil HUD](docs/screenshots/09-mobile-hud.png) |
+
+### Förstapersonsrigg, omladdning och stridseffekter
+
+| Ledade armar, vapen och animationer (kontaktblad) | Hylsor, mynningsflamma och skottspår |
+| --- | --- |
+| ![VK-72 Karbin, M9 Vessla och RX-7 Marksman i höftläge, ADS, kikarsikte och omladdning](docs/screenshots/11-viewmodels.jpg) | ![Eld, mynningsflamma och utkastade mässingshylsor](docs/screenshots/19-fire-casings.png) |
+
+| Omladdning – magasin ut, ring 18 % | Omladdning – mantel/slutstycke, ring 87 % |
+| --- | --- |
+| ![Vänsterhanden drar ut magasinet medan reload-ringen fylls](docs/screenshots/16-reload-mag-out.png) | ![Vänsterhanden drar manteln bakåt, ringen nästan full](docs/screenshots/17-reload-rack.png) |
+
+| Omladdning – nytt magasin på väg in, ring 66 % | M9 Vessla i ADS |
+| --- | --- |
+| ![Vänsterhanden bär in det nya magasinet med orange bottenplatta](docs/screenshots/16b-reload-mag-in.png) | ![M9 Vessla med reflexsikte i ADS](docs/screenshots/21b-smg-ads.png) |
+
+| Karbin-ADS – siktet i mitten, armarna ur vägen | Marksman-omladdning |
+| --- | --- |
+| ![Karbin i ADS med järnsikte och ren siktlinje](docs/screenshots/20-carbine-ads.png) | ![RX-7 Marksman laddar om med scope och reload-ring](docs/screenshots/23-marksman-reload.png) |
+
+### Hamnfront 01 – kompassrosen och de nya Blender-propsen
+
+| Kompassrosen med nya barriärer, lådor, kabeltrummor och skrothögar | Slitna marklinjer, olja och barriärer vid caféet |
+| --- | --- |
+| ![Översikt över kompassrosen med 28 nya Blenderprops och mjukare kontaktskuggor](docs/screenshots/34-compass-props-overview.png) | ![Nötta gångstråk, oljefläckar och korrugerade barriärer kring torget](docs/screenshots/35-compass-ground-wear.png) |
+
+### Hamnfront 01 – nya vyer
+
+| Kajhotellet från söder | Norra kajen |
+| --- | --- |
+| ![Kajhotellet med balkonger, brandtrappa och fönsterkarmar](docs/screenshots/24-world-hotel.png) | ![Norra kajen med kajbräda, lyktor och utsikt](docs/screenshots/25-world-quay.png) |
+
+| Brandtrappa och balkonger | Utbränd bil vid östra gatan |
+| --- | --- |
+| ![Hotellets brandtrappa, landningar och blomlådor](docs/screenshots/26-world-fire-escape.png) | ![Utbränd bil med öppet motorrum vid östra gatan](docs/screenshots/27-world-burnt-car.png) |
+
+| Innergård med kiosk, bänk och plantering | Östra gatan med trottoar, övergångsställe och lyktor |
+| --- | --- |
+| ![Innergård med kiosk, bänk, plantering och skylt](docs/screenshots/28-world-courtyard.png) | ![Östra gatan med trottoar, övergångsställe, lyktor och kablar](docs/screenshots/30-world-east-street.png) |
+
+| Marknad och uteservering | Stadsporten mot kajen |
+| --- | --- |
+| ![Marknadsstånd, uteservering och vimplar på torget](docs/screenshots/31-world-market.png) | ![Stadsporten och vimplar mot kajen](docs/screenshots/32-world-gate.png) |
+
+Bilderna 01–10 och 15–23 är tagna mot det byggda spelet i Chrome (1440×900 respektive 390×844); 16, 16b, 17, 18 och 23 visar den nya omladdningen och reload-ringen mitt i förloppet. Bild 24–35 är tagna i världens QA-läge utan HUD mot samma bygge (1440×900). Kontaktbladet 11 visar den nya ledade vapenriggen med Blender-siktena, mjukare handskar och de nya hamnpropsen i bakgrunden; 12 är en isolerad SWAT-bot-QA från asset-uppgraderingen.
+
+## Kom igång
+
+Krav: **Node.js 22.12 eller nyare** (utvecklat och verifierat med Node 24).
+
+```bash
+npm install
+npm run dev       # http://127.0.0.1:5180
+npm run build     # typkontroll + produktionsbygge i dist/
+npm run preview   # förhandsvisa det byggda spelet
+npm test          # enhets- och invarianttester
+```
+
+### Blender-pipeline (headless)
+
+Siktesmodellerna och hamnpropsen är rena `.glb`-filer i `public/models/` – inga
+base64-data i TypeScript. De genereras med `bpy` i Blender 5.3.1. Kontrollera
+sökvägen till `blender.exe` (här `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`)
+och kör från reporoten:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --background --python tools/blender_weapon_sights.py
+& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --background --python tools/generate_harbor_props.py
+```
+
+Det första skriptet exporterar `vk72-rear-sight.glb`, `vk72-front-sight.glb` och
+`rx7-scope.glb`; det andra exporterar `corrugated-barrier.glb`,
+`supply-crate.glb`, `cable-drum.glb` och `scrap-pile.glb`. Skripten är
+deterministiska, bevelar kanterna och skriver ut triangelantal, mått, material
+och bounding box efter export. `tools/blender_harbor_common.py` är delad
+mesh-/materialhjälp. Se [`HANDOFF.md`](HANDOFF.md) för detaljer och QA.
+
+Klicka **Spela** (eller aktivera knappen med tangentbordet) för att låsa muspekaren och starta matchen. Esc släpper muspekaren och pausar.
+
+## Styrning
+
+| Inmatning | Åtgärd |
+| --- | --- |
+| `W` `A` `S` `D` / piltangenter | Rörelse |
+| Mus | Sikta (yaw/pitch, känsligheten sänks i ADS) |
+| Vänster musknapp | Skjut (helautomatiskt på karbin/SMG, enkelskott på marksman) |
+| Höger musknapp (håll) | ADS – mjuk zoom, tätare spridning, lägre gångfart, crosshair dold |
+| `R` | Manuell omladdning (automatisk omladdning sker också när magasinet tar slut och reserv finns) |
+| `1` `2` `3` / scrollhjul | Byt vapen: VK-72 Karbin / M9 Vessla / RX-7 Marksman |
+| `Shift` (håll, framåt) | Sprint – snabb vapensänkning, kameratilt och lite vidare FOV |
+| `C` / `Ctrl` (håll) | Crouch – lägre kamera och kollisionsbox, långsammare gång, tätare spridning |
+| `Space` | Hoppa (coyote time och buffrat hopp) |
+| `Tab` (håll) | Poängtavla (släpper inte muspekaren) |
+| `Esc` | Pausa och släpp muspekaren |
+
+I meny, paus och slutskärm fungerar `Enter`/`Space` på fokuserad knapp och `Tab` håller fokus inom överlägget. Under spelet går det att gå uppför trapporna i Kajhotellet, Varvsverkstaden och Strandpaviljongen utan att hoppa. Dörrar och fönster är verkliga öppningar i kollisionen – man kan både gå, se och skjuta genom dem.
+
+## Vapen och strid
+
+All balans ligger i [`src/data/weapons.ts`](src/data/weapons.ts). Vapnen har egna modeller, ljud, rekyl, kick, spridningskurvor och skadefalloff.
+
+| Vapen | Roll | Skada (kropp / huvud) | Eldhastighet | Magasin / reserv | Laddtid | ADS-FOV | Karaktär |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **VK-72 Karbin** | Automatkarbin | 26 / 42,9 | 640 rpm, helauto | 30 / 120 | 2,05 s | 52° | Allround, stadig rekyl, falloff 34–72 m |
+| **M9 Vessla** | Kulsprutepistol | 15,5 / 24,0 | 920 rpm, helauto | 32 / 160 | 1,70 s | 58° | Snabbast eld, ADS (0,12 s) och sprint (+6 %), falloff 14–38 m |
+| **RX-7 Marksman** | Prickskyttegevär | 70 / 126 | 260 rpm, enkelskott | 8 / 32 | 2,55 s | 26° | Stark kikarzoom (HUD-scope), stor rekyl; 1 skott i huvudet |
+
+### Förstapersonsrigg och animationer
+
+Förstapersonsvyn är en riktig **modulär arm-/handrigg kopplad till varje vapens ankarpunkter** – inte ett statiskt vapen med en lös hand. Varje vapen i `viewmodel-carbine.ts`, `viewmodel-smg.ts` och `viewmodel-marksman.ts` äger sin högerhandsgrepp, vänsterhandens stöd, magasinets fästpunkt, slutstyckets/mantelns rörelseaxel, armbågspunkter och separata magasin-/slutstyckesgrupper. Handskar, fingrar, tummar, knogskydd, handleder och manschetter byggs i `viewmodel-hands.ts` med rundade kapselsegment (`softRod` i `viewmodel-kit.ts`) och sfäriska leder – inga platta cylinderändar. Ärmen har rullad krage, mjuka veckringar, resårband med spänne och sträcks från handleden till armbågen så att den följer handen när den lämnar handskyddet. Riggen ritas i en egen scen efter världen, så den kan aldrig klippa in i väggar.
+
+**Siktena är Blender-GLB:er:** `viewmodel-sights.ts` laddar `vk72-rear-sight.glb`, `vk72-front-sight.glb` och `rx7-scope.glb` asynkront via `GLTFLoader` + `assetUrl`, rapporterar `model:viewmodel-sight:*` till `getAssets()` och monterar dem på siktlinjen. VK-72 har ett tunt ghost-ring-sikte (18 mm öppning, 2 mm gods, låg bas och diskret vindratt) och ett koncentriskt, öppet främre korn med orange självlysande prick; RX-7 har en fasad tub med mjuka klockor, solskydd, indragna belagda linser, räfflade torn och integrerat dubbelfäste. Procedurgeometrin är borttagen från karbinen/marksmannen; om en fil skulle saknas byggs en liten reserv i samma origo och spelet fortsätter utan 404.
+
+Koreografin är **tidsstyrd** och bor i `viewmodel-animation.ts` (rena kurvor) + `viewmodel-choreography.ts` (poseberäkning). `viewmodel.ts` äger tillståndet och läser simuleringens `reload`-progress, vapen-id, ADS, sprint, gångbob, rekyl och mynningsflamma:
+
+- **Idle** – andning, långsam viktförskjutning och mikroskopisk siktvandring.
+- **Walk / Sprint** – stegsynkad bob, dubbelstuds, sidoroll och armfördröjning; sprint sänker vapnet, roterar det över kroppen och ger bredare steg.
+- **ADS** – mjuk easing från höftläge till det nya Blender-siktet/optiken; andning och sway dämpas, kameran zoomar och crosshairen göms. Marksmannens kikare lämnar över till HUD-scopet vid 0,55: en större lins (810 px @ 1440×900, tidigare 738), mjuk yttre falloff utan tung svart vinjettering, tunn metallisk ring, duplex-hårkors med mittpunkt och två nivåer mil-dots.
+- **Fire** – rekylpuls bakåt/uppåt med sidovick, mantel-/slutstyckescykel (karbin/SMG: snabb retur per skott; marksman: fördröjd hel cykel) samt mynningsflamma och ljus.
+- **Reload** – 0–100 %: tilt → vänsterhand till magasinet → magasin ut → handen bär ut det ur bild → nytt magasin in → handen sätter det → handen går till manteln → manteln dras bak och stängs → handen tillbaka. Vänsterhanden roterar och följer magasinets translation hela vägen ut/in i stället för att sväva vid magbrunnen; karbin/SMG greppar laddhandtaget uppifrån och RX-7:s slutstycke ligger på vänster sida så att mantelrörelsen syns i kameran. Magasinet döljs när det är utanför ramen, och stegen följer `reloadProgress` som också styr ljudet och HUD-ringen.
+- **Equip / Swap** – ett nytt vapen reser sig in underifrån med roll och sätter sig; vapenbyte har tyngre roll och kan avbryta en pågående omladdning.
+
+`window.__GRABOX__.getViewModel()` exponerar skrivskyddad diagnostik (`state`, `reloadStage`, `leftTarget`, `switchKind`, `switchProgress`, `bolt`, `magDrop`, `sights` m.m.) för browser-QA.
+
+- **Träffar:** hitscan mot kartans AABB:er och soldaternas träffboxar; huvudzonen ger headshot-multiplikator. Skada faller av med avstånd enligt vapnets kurva.
+- **Feedback:** separat vit **hitmarker** (guldfärgad vid huvudskott) och större orange **ELIMINERAD**-kill-confirm, korta kamerarekylfjädrar, vapenkick, additiv mynningsflamma + ljuspuls, riktiga CC0-skottljud (syntetisk reserv vid laddfel), skottspår från både spelare och botar, utkastade mässingshylsor som studsar och försvinner, samt kulhål/dammdecals med livslängd på träffytorna.
+- **Hälsa:** 100 HP. Efter 3,0 s utan skada regenererar spelaren 28 HP/s. Låg hälsa ger röd panel och puls; skada ger vignett, skak och riktningskänsla.
+- **Omladdning:** manuell `R`; torrt magasin ger torrklick och startar sedan automatisk omladdning om reserv finns. En guldring kring siktet visar exakt hur långt laddningen kommit (med procent, "LADDAR OM" och en kort "KLAR"-kvittens), utöver statusraden i vapenpanelen. Vapenbyte avbryter en pågående laddning och släcker ringen direkt.
+- **ADS:** mjuk övergång per vapen. Karbin/SMG siktar med sina järn-/reflexsikten; RX-7 visar ett scope-overlay och vapenmodellen sänks bort när ADS passerar 0,55. Crosshair döljs redan vid 0,2. Armarna hålls utanför siktlinjen i ADS.
+
+## Deathmatch – Free-for-All
+
+- **Läge:** spelaren (`DU`) mot sex botar: **KORPEN**, **BLIXTEN**, **SKUGGAN**, **VARGEN**, **RÄVEN** och **ORREN** (karbin, SMG, marksman blandat). Alla är fiender.
+- **Regler:** först till **25 kills** eller högst **10:00**. Matchen avslutas direkt vid poänggräns eller när tiden tar slut; vinnaren är den med flest kills (färre dödsfall vid lika ställning).
+- **Respawn:** spelaren respawnar automatiskt efter 2,2 s på en säker punkt med full hälsa, fyllda vapen och 1,5 s respawnskydd. Botarna respawnar efter ca 3,6–5,0 s.
+- **Säker spawn:** 16 spawnpunkter (torg, gator, kaj och byggnadsinteriörer). Varje respawn poängsätter punkterna efter avstånd till fiender, fri sikt och om en fiende står vänd mot punkten – en punkt rakt framför en fiende med skottlinje väljs i praktiken aldrig. Se [`src/sim/spawn.ts`](src/sim/spawn.ts).
+- **Botar:** sex riggade SWAT-soldater med riktiga CC0-modeller och skelettanimationer (`Idle_Gun`, `Idle_Gun_Pointing`, `Walk`, `Run_Shoot`, `Gun_Shoot`, `Death`) plus en liten pistol i höger hand. De patrullerar på en deklarativ waypoint-graf (74 noder), söker mål med line-of-sight var 0,12 s, siktar mjukt, skjuter salvor med avstånds-/rörelseberoende spridning, strafar sidleds, söker skydd vid låg hälsa och byter mål med några sekunders intervall. De blir också aggressiva mot den som skadat dem. Se [`src/sim/bot.ts`](src/sim/bot.ts), [`src/render/bot-swat.ts`](src/render/bot-swat.ts) och [`src/render/bot-avatar-glb.ts`](src/render/bot-avatar-glb.ts).
+- **HUD:** timer + poängmål med progressbar, hälsa, ammunition/reserv, vapennamn, eldläge, magasinstorlek och tre vapenplatser, crosshair med dynamiskt gap, **omladdningsring med procent och "KLAR"-kvittens**, hitmarker, kill-confirm, killfeed (max 6 rader, 5 s), dödsöverlägg med nedräkning, scope-overlay och TAB-poängtavla.
+- **Överlägg:** startskärm med **Spela**, pausskärm med **Fortsätt**/**Till startskärmen**, slutskärm med vinnare, dina kills/dödsfall/placering, fullständig resultattabell, **Spela igen** och **Till startskärmen**.
+
+## Kartan Hamnfront 01
+
+Aktiv karta är [`src/data/maps/harbor-01.ts`](src/data/maps/harbor-01.ts) med deklarativa moduler i `src/data/maps/harbor-01/`. Den gamla 36×36-arenan (`ARENA_01`) finns kvar som regressionskarta för steg 1-testerna men används inte i spelet.
+
+- **Yta:** 96 × 96 m spelbar yta (x,z ∈ [−48, 48]) på ett 100 × 100 m golv, slutna kajmurar och fyra kvarter. Totalt **2749 boxar varav 853 solida**; resten är dekor, skyltar och en hamnkuliss utanför muren.
+- **Kajhotellet (NV):** två våningar i varm puts med skiffertak. Lobby med receptionsdisk och lådor, övre loft via trappa, två södra entréer och en östlig entré. 6,4 m höga väggar, fönster i två plan.
+- **Varvsverkstaden (NO):** hög röd tegelsal med plåt-/tegeltak, stora portar i söder och väster, östlig dörr, verktygsbänk, maskin och en övre mezzanin med trappa längs norra väggen.
+- **Strandpaviljongen (SV):** tvåvåningspaviljong med koppartak, kafébord, disk och loft. Entréer från norr (två dörrar) och öster; markis och fönster i två plan.
+- **Lotsutkiken (SO):** stentorn med observationsrum, tre entréer, stora fönster i två plan, lykthus, tak och spira – kartans tydligaste vertikala landmärke.
+- **Torget:** HAMNFRONT-fontänen med bronsbåt i mitten, marknadsstånd med randiga markiser, containrar, låg täckning i form av betongbarriärer och GRÅBOX-lådor, planteringslådor med träd och häckar, gatlyktor, uteserveringar, kiosker, sandlådor, bänkar, cykelställ, sandsäckar och stadsporten mot norra kajen. Flera nya gångvägar och sidopassager gör att torget kan korsas på flera sätt.
+- **Stadsväv och gator:** trottoarer med kantsten längs kvarteren och yttermurarna, **9 målade övergångsställen**, 7 parkeringsbåsar, 12 brunnar/galler, uteserveringsmattor, gångstråk, kompassros och målade detaljer i `harbor-floor-extras.ts` (mörkare asfalt skiljer gata från stenplaza). Sidogatorna runt kvarteren binder ihop södra torget, kajen, östgatan och västgatan; skåpbilen och de utbrända bilarna står längs gatorna som täckning och miljöberättande.
+- **Fordon och möblering:** **10 fordon** (6 personbilar, 2 skåpbilar, 2 utbrända bilar med öppet motorrum, sot, rost och glöd), 11 gatlyktor med varma ljuspölar, 8 bänkar, 5 soptunnor, kiosker, cafébord, dumpstrar, lastpallar, bråte, cykelställ, svetsbord med gnistor och en eldtunna i hotellets bakgård.
+- **Vertikalitet:** tre innertrappor med 12 steg à 0,25 m (totalt 13 nivåer inklusive däcket på 3,25 m) och nya yttre detaljer: tre balkonger med räcken och blomlådor på Kajhotellet och Strandpaviljongen, en brandtrappa med landning, stege och tio steg upp mot hotellet tak, skorstenar, takkupor, takfönster, vattentank och stuprör. Trapporna är AABB-baserade och spelaren klättrar dem automatiskt via stegklättring (max 0,30 m) utan rampor; varje trappa har kontrollerad takhöjd och räcken.
+- **Fönster/dörrar:** väggarna delas i segment kring varje öppning, så dörrar och fönster är helt öppna i både kollision och rendering. 13 dörröppningar (2,2–2,6 m breda) leder in i byggnaderna; fönstren är 1,8–3,6 m breda.
+- **Fasad & fönster:** **76 fönsterpartier** har fått karm, spröjs, glas, luckor och blomlådor i `window-dress.ts`; 18 vägglyktor, tända fönster, markiser, klätterväxter och takdetaljer ger fasaderna djup. Tre innergårdspocketar (hotellets baksida, kajen och sydvästra hörnet) är möblerade med fordon, bråte och eldtunna.
+- **Spawns/nav:** 16 spawns, 74 waypoint-noder med symmetriska kanter; alla noder och kanter är maskinellt verifierade fria för en botradie på 0,45 m. Alla byggnaders dörröppningar är testade med samma radie.
+- **Liv & rörelse:** 8 vajande flaggor, 3 vimpellinor (104 vimplar) och 6 hängkablar (`world-flags.ts`, `world-bunting.ts`), GPU-rök från 8 källor (skorstenar, utbrända bilar och eldtunnan), 66 svetsgnistor, 130 askflingor/damm, 7 blinkande varningsljus, 16 fönsterglimmer, 16 fåglar och 49 kontaktskuggor (`world-smoke.ts`, `world-sparks.ts`, `world-glints.ts`, `world-life.ts`). Allt drivs av en världsklocka och påverkar inte simuleringen.
+- **Utseende:** sen eftermiddag med lägre, varmare sol från sydväst, långa mjuka PCF-skuggor, sval motljusfyllnad, varm studs, varm dimma, sex praktiska lamp-pooler och egen PMREM-miljö för metall. Fasader och detaljer (puts, tegel, sten, trä, skiffer, koppar, markiser, containrar, grönska) är procedurella, men bärande ytor har riktiga CC0-texturer från Poly Haven: formbetong på murar/barriärer, korrugerad plåt på plåttak och `dark`-ytor, diamantplåt på metalldelar, rostigt galler samt en asfaltsstruktur över den målade hamnmarken (gångstråk, fontänring, kajbräda och vägmarkeringar ligger kvar).
+- **Utomhusprops:** **73 riktiga Quaternius-CC0-instanser** (palmer, containrar, trafikbarriärer, staketbarriärer, trälådor, tunnor) längs kajmurar, containrar, torgkanter och i innergårdar med `InstancedMesh` – ett fåtal draw calls för hela uppsättningen. Dessutom **28 Blender-byggda GRÅBOX-props** (5 korrugerade barriärer, 10 trälådor varav 2 staplade par, 8 kabeltrummor, 5 skrot-/bråtehögar) i fickorna kring kompassrosen och torget, också instansierade (`src/render/harbor-authored-props.ts`). De nya propsen är dekorationer; kartans kollision är oförändrad, och layouten är maskinellt kontrollerad mot solida boxar, spawns, waypoint-korridorer och kompassrosen (`tests/harbor-prop-layout.test.ts`).
+- **Kompassrosen och marken:** runt startens kompassros bryts den stora stenytan upp av slitna gångstråk, gamla målade linjer, oljefläckar, skrap och patina (`src/render/compass-ground-wear.ts`). Mjuka, instansade kontaktskuggor (`src/render/harbor-authored-shadows.ts`, två draw calls) ankrar de nya propsen, fordonen och möblerna i underlaget; markmodulerna ritar på samma befintliga golvcanvas, så kostnaden är en textur och inga nya ljus eller skuggkartor.
+
+## Arkitektur
+
+```text
+src/
+  core/       engine.ts (fast 120 Hz-loop), input.ts (råinput + pointer lock), events.ts (typad buss),
+              asset-url.ts (publika sökvägar), asset-status.ts (live-status för QA)
+  sim/        player.ts, step.ts, collision.ts, motion-math.ts   rörelse, kollision, trappklättring
+              weapon-system.ts (ammo, eld, ADS, omladdning, spridning)
+              raycast.ts (AABB-hitscan, line-of-sight, spridning)
+              bot.ts, bot-movement.ts, bot-targeting.ts, nav.ts (AI, rörelse, målval, waypoint-BFS)
+              match.ts, match-base.ts, match-respawns.ts, match-targets.ts, match-view.ts
+              spawn.ts, hud-state.ts, types.ts
+  data/       config.ts, types.ts, weapons.ts, match.ts, maps/harbor-01.ts + harbor-01/
+              (buildings, courtyard, enclosure, environs, shell, signs, spawns, waypoints, theme,
+              streets, furniture, vehicles, greenery, window-dress, architecture, fx-anchors)
+  render/     renderer.ts, motion.ts, viewmodel.ts + viewmodel-animation.ts +
+              viewmodel-choreography.ts + viewmodel-hands/kit/carbine/smg/marksman/fx/materials +
+              viewmodel-sights.ts (GLTFLoader för VK-72/RX-7-sikten med reserv),
+              viewmodel-assets.ts (statiska CC0-vapen som reserv), bot-*.ts,
+              bot-swat.ts + bot-avatar-glb.ts (SWAT + animationer), effects.ts + fx-player-shot.ts +
+              fx-bot-shot.ts + casings.ts + combat-decals.ts + decal-textures.ts + combat-fx.ts,
+              map-builder.ts, atmosphere.ts, world-life.ts, world-flags.ts, world-flag-paint.ts,
+              world-bunting.ts, world-smoke.ts, world-sparks.ts, world-glints.ts,
+              materials.ts, surface-textures.ts + material-texture-upgrade.ts (Poly Haven),
+              asset-props.ts + asset-prop-layout.ts (Quaternius-instanser),
+              harbor-authored-props.ts + harbor-authored-layout.ts (Blender-byggda hamnprops),
+              compass-ground-wear.ts, finish-materials.ts,
+              floor-art.ts, harbor-floor.ts, harbor-floor-extras/markings/dressing/tools.ts,
+              textures.ts, signs.ts, sky-shader.ts, details.ts …
+  ui/         game-ui.ts + dom-*.ts, reload-indicator.ts, dom-reload-ring.ts, hud-view.ts,
+              overlay-view.ts, combat-feedback.ts, scoreboard-view.ts, standings.ts, end-view.ts
+              samt CSS-moduler (bl.a. reload-ring.css, hud-top.css)
+  audio/      audio.ts, sample-bank.ts (29 riktiga CC0-prover), ambient-gulls.ts, rig.ts, bus.ts,
+              mix.ts, synth.ts, sfx-weapons.ts, sfx-feedback.ts, ambient.ts, reload-voice.ts
+  main.ts     kompositionsrot: kopplar ihop input, simulering, rendering, UI, ljud och eventbuss
+  styles.css  globala tokens och appram
+tools/        blender_weapon_sights.py, generate_harbor_props.py, blender_harbor_common.py
+public/       favicon.svg, CREDITS.md; audio/ (29 CC0-prover), models/ (18 GLB: 11 externa + 3 sikten + 4 hamnprops), textures/ (15 JPG)
+tests/        vitest: rörelse, vapen, strålkastning, karta, botar, hela matcher, viewmodel-animation,
+              assets, Blender-pipeline, hamnprops-layout och gamla arenan
+docs/         skärmdumpar, QA-loggar samt credits-models.md, credits-audio.md, credits-textures.md
+```
+
+Läs [`AGENTS.md`](AGENTS.md) för de bindande reglerna. Kort:
+
+- **`src/sim/` är helt fritt från Three.js, DOM och WebGL.** Simuleringen läser `src/data/`, emitterar på `events` och returnerar rena snapshots. Den enda kopplingen till renderingen är den rena `RenderFrame`-typen i `src/sim/types.ts`; UI läser `HudSnapshot` via `hud:update`.
+- **Allt deklarativt innehåll ligger i `src/data/`:** vapen/balans i `weapons.ts`, matchregler och botroster i `match.ts`, kartor + spawns/waypoints i `maps/`.
+- **Händelsebussen** i `src/core/events.ts` är kontraktet mellan lager: `game:phase`, `hud:update`, `weapon:fired/empty/reload-*/switched`, `combat:hit/kill/impact`, `player:damaged/died/respawned`, `bot:fired`, `match:started/ended`, `ui:start/restart/menu-requested`, `input:scoreboard-changed`, `input:lock-changed/error`, `fps:update` m.fl.
+- **Rendering:** `GameRenderer` äger WebGL-kontext, scen, kamera och viewmodel-pass. `renderer.render(frame)` tar en `RenderFrame` (spelarstate, stance, vapen, ADS/sprint/reload, botar). Skuggor uppdateras varannan bildruta (30 Hz) eftersom soldaterna rör sig; scenen är batchad per material och CC0-propsen instansierade. Viewmodel-, hyls-/decal- och världslivsdiagnostik nås skrivskyddat via `window.__GRABOX__` (`getViewModel()`, `getEffects()`, `getAssets()`).
+- **UI:** byggs med `createElement`/`textContent` (ingen `innerHTML` med data), `#ui-root[data-phase]` speglar fasen, alla primärelement har stabila `data-testid` (se `src/ui/`).
+- **Ljud:** riktiga CC0-prover från `public/audio/` (vapenskott, omladdning, tomklick, hitmarker, kill-confirm, fotsteg och fiskmåsar) hämtas och dekodas asynkront av `sample-bank.ts`. Web Audio-syntesen i `synth.ts`/`sfx-*.ts` finns kvar som fallback och för hopp/landning, skada/död, respawn, fanfarer och vapenbyte. Måsarna spelas glest av `ambient-gulls.ts` ovanpå vind-/havsbädden. Inga base64-ljud; AudioContext skapas först vid ett klick på Spela/Spela igen.
+- **Filer:** modulerna är små och fokuserade (de flesta ≤ ~300 rader). Inga `any` i gränssnitt, strikt TypeScript.
+
+### Flöde
+
+```text
+klick "Spela" → ui:start-requested → main: match.start() + requestPointerLock
+              → input:lock-changed {locked:true} → game:phase 'playing' → engine startar
+varje 120 Hz-tick: input.sample() → match.update(dt, frame)
+              → spelarens PlayerController + WeaponSystem + botar + respawns + timer
+              → events: weapon:*, bot:fired, combat:*, player:*, hud:update (ca 20 Hz)
+varje rAF: match.getRenderFrame() → renderer.render(frame)
+              → kamerarörelse, botar, effekter, viewmodel + HUD via events
+match:ended → game:phase 'ended' → input.exitLock() → slutskärm → "Spela igen" → ny match
+```
+
+## Verifiering
+
+### Automatiska tester och bygge
+
+- **`npm run build`**: typkontroll (`tsc --noEmit`) + Vite-produktionsbygge – **grönt utan varningar** (171 moduler, JS 1 074,08 kB / 290,01 kB gzip, CSS 55,42 kB, byggtid 912 ms i slutkörningen; `chunkSizeWarningLimit` satt till 1 200 kB för den samlade spellastningen). Logg: [`docs/qa/visual-upgrade-build.log`](docs/qa/visual-upgrade-build.log).
+- **`npm test`**: **16 testfiler / 110 tester – alla gröna.** Testerna täcker bl.a.:
+  - rörelse, kollision, coyote/jump-buffer, crouch, ADS-broms, sprintboost, trappklättring;
+  - tre vapens eldhastighet, magasin, omladdning, torrklick/auto-omladdning, ADS, spridning, vapenbyte;
+  - ray-AABB, hitscan, line-of-sight, träffzoner och säker spawn;
+  - kartdata: 96 × 96 m, fyra byggnader, 16 spawns, 74 waypoints, symmetri/sammanhang, fria kanter och dörrar, riktiga fönsterhål, 12-stegs­trappor och att spelaren faktiskt går uppför alla tre;
+  - Deathmatch: botrörelse, målval, skytte, täckning, poänggräns, tidsslut, död/respawn, hälsoregenerering, HUD-snapshots och skrivskyddade debug-snapshots;
+  - **viewmodel-animation:** 7 tester för omladdningskurvan (magasin ut/in, dold magasinwindow, handmål, mantelrack, kroppstilt) samt tillståndsprioritet och equip/swap-kurva;
+  - tillgångsinventering: att alla **18 GLB-modeller** (11 Quaternius varav 3 statiska vapenreserver + 3 Blender-sikten + 4 Blender-hamnprops), **29 ljudfiler** (inkl. 4 måsar) och 15 texturer finns på disk, har rätt filformat, är dokumenterade i `public/CREDITS.md` och att inga tunga base64-data-URI:er finns i källkoden;
+  - **Blender-pipelinen** (`tests/blender-assets.test.ts`, 4 tester): giltig glTF 2.0-container, triangelbudget, materialprefix, mått, siktlinjeorigon, frånvaro av inbäddade texturer/bilder och att varje hamnprops matchar sin layout-specifikation;
+  - **hamnproplagret** (`tests/harbor-prop-layout.test.ts`, 2 tester): alla fyra typer och minst 24 instanser, samt maskinell clearance mot solida kartboxar, spawns, waypoint-noder och -korridorer, kompassrosen, andra props och startkorridoren;
+  - den gamla arenans rörelse-, kollisions- och kartinvariants (oförändrade).
+
+### Browser-QA (Playwright + Chrome, mot produktionsbygget)
+
+Körningarna gjordes mot `vite preview` på `http://127.0.0.1:4173` med hårdvaruaccelererad Chrome (headless, AMD/ANGLE, 300 FPS) på det slutliga produktionsbygget:
+
+- **Regressions-QA: 40/40 PASS, 0 konsol-/pageerror** – [`docs/qa/final-regression-qa.log`](docs/qa/final-regression-qa.log). Täcker meny → Spela → pointer lock/HUD; W/Shift-sprint, C-crouch, Space-hopp; fri väg genom nya kartan in i Lotsutkiken och ut igen; vapenbyte 1–3; karbin- och marksman-ADS/scope; skytte; R-omladdning med `LADDAR…`; TAB-scoreboard; bot som patrullerar/engagerar; hitmarker, ELIMINERAD, killfeed och poäng; död → nedräkning → respawn med 100 HP; poänggräns → slutskärm; Spela igen med nollställd poäng/tid; Esc-paus och Fortsätt.
+- **Feature-QA: 33/33 PASS, 0 konsol-/pageerror, 0 misslyckade anrop** – [`docs/qa/final-feature-qa.log`](docs/qa/final-feature-qa.log) och [`docs/qa/final-feature-qa.json`](docs/qa/final-feature-qa.json). Verifierade de nya delarna:
+  - **viewmodel:** equip vid matchstart, idle/walk/sprint, fire med `bolt`-rörelse, ADS, swap med `switchKind: 'swap'`, avbruten omladdning och hela kedjan `reach → mag-out → mag-in → seat → rack → settle`; vänsterhanden går till `magazine` och därefter `charge`; magasinet når `magDrop > 0.98` och döljs, slutstycket passerar 0,4 under rackningen.
+  - **reload-ring:** 132 av 134 sampel under laddningen visade ringen; `aria-valuenow` steg 0→99, `stroke-dashoffset` minskade 289,03→3,52, `role=progressbar` och "LADDAR OM" fanns; "KLAR" visades vid slut och ringen försvann; ammo fylldes till 30. Vapenbyte mitt i laddningen släcker ringen direkt och `reloading` blir false.
+  - **effekter:** en kort karbinsalva gav max 7 hylsor, 7 nya decals och 1 spår; marksmanskottet minskade ammo 8→7→6 och slutstycket cyklade (max 0,92); marksman-omladdning visade ringen vid mag-out.
+  - **assets:** 35/35 statusar `ready` efter start: 6 Quaternius-props, 5 texturer, 15 ljudgrupper inkl. `audio:ambient:gull`, 2 botmodeller, 4 Blender-hamnprops och 3 siktes-GLB:er. Före start var alla 15 ljudgrupper `pending`; inga `model:viewmodel:*`-reservvapen laddas i huvudvyn.
+  - **FPS:** 720 bildrutor över 2,4 s i utomhusmiljön, medel 3,33 ms = **299,9 fps**, p95 3,5 ms, max 6,8 ms (HUD: 300 FPS).
+  - **mobil 390×844:** ingen horisontell scroll i meny eller HUD; reload-ringen syns och layouten håller; skärmdumpar 13–15 i feature-körningen.
+- **Visuell uppgraderings-QA: 16/16 PASS, 0 konsol-/pageerror, 0 misslyckade anrop/404** – [`docs/qa/visual-upgrade-qa.log`](docs/qa/visual-upgrade-qa.log) och [`docs/qa/visual-upgrade-qa.json`](docs/qa/visual-upgrade-qa.json). Verifierar alla sju nya GLB-statusar (`model:viewmodel-sight:*` + `model:harbor-prop:*`) och 15 modellnycklar `ready`, `getViewModel().sights`, karbinens nya ghost-ring-sikte i ADS, RX-7-kikaren och HUD-scopets 810 px-lins, alla reloadfaser (`mag-out → mag-in → rack`) för karbin, SMG och marksman, mobil 390×844 utan horisontell scroll, samt FPS med standardmatch (6 botar): **839 bildrutor, 3,34 ms = 299,5 fps**, p95 3,4 ms.
+- **Blender- och komponent-QA:** [`docs/qa/blender-glb-verify.log`](docs/qa/blender-glb-verify.log) (4 props: 5 400 tris, 0 texturer, giltiga GLB:er), [`docs/qa/harbor-layout-clearance.log`](docs/qa/harbor-layout-clearance.log) (0 anmärkningar: min solid 0,28 m, botrutt 1,16 m, spawn 1,74 m, kompasskant 0,72 m, prop-gap 0,34 m), [`docs/qa/harbor-props-qa.log`](docs/qa/harbor-props-qa.log) (8/8 PASS; 0 konsol-/404-fel; 6 botar: **297,7 fps**, p95 3,5 ms; alla 35 resurser ready), [`docs/qa/weapon-rig-qa.json`](docs/qa/weapon-rig-qa.json) (18 spelmätningar, 0 konsol-/pageerror, 0 misslyckade anrop; fallback utan GLB-filer ger 0 pageerrors och centrerad reservsikt) och [`docs/qa/scope-hud-qa.json`](docs/qa/scope-hud-qa.json) (stor lins, crosshair dold, reload-ring ovanpå scopet; första ADS-inpaint 7–30 ms efter att gradient-ringen bytts mot border-bågar).
+
+Tidigare QA-loggar (före denna uppgradering) finns kvar i [`docs/qa/`](docs/qa/): `full-qa-assets.log`, `asset-upgrade-qa.log` m.fl. QA-skripten ligger i `%TEMP%\grabox-qa` (inte i repot; `final-regression-qa.mjs`, `final-feature-qa.mjs`, `visual-upgrade-qa.mjs`, `final-visual-shots.mjs` m.fl.) och resultaten är kopierade till `docs/qa/`. Bygg- och testloggar för slutkörningen: [`docs/qa/visual-upgrade-build.log`](docs/qa/visual-upgrade-build.log), [`docs/qa/visual-upgrade-test.log`](docs/qa/visual-upgrade-test.log).
+
+#### Kortare QA-matcher
+
+Standardvärdena är alltid 25 kills / 10:00 / 6 botar. För snabb rök- och slutskärmstestning kan URL:en överstyra reglerna (endast för QA, aldrig spel-logik):
+
+```text
+/?kills=4&time=240&bots=1     # kort match till 4 kills
+/?kills=1&time=120&bots=1     # testa slutskärm/Spela igen direkt
+/?time=10&kills=25&bots=1     # testa tidsslut
+```
+
+För automatiserad diagnostik finns `window.__GRABOX__` (skrivskyddat): `getState()` returnerar fas, spelarposition/hälsa/vapen, botarnas position/hälsa/läge, poäng, timer m.m.; `getHud()` returnerar senaste HUD-snapshoten; `getAssets()` returnerar live-status (`pending`/`ready`/`failed`) för varje laddad resurs (props, botar, texturer, ljudgrupper); `getViewModel()` returnerar viewmodel-state, reloadStage, handmål, magasin/mantel och byte; `getEffects()` returnerar antal aktiva hylsor/decals/spår och deras kapacitet. `#ui-root[data-phase]`, `[data-testid=…]` och `hidden`-attribut används av QA-skripten. `?kills`, `?time` och `?bots` påverkar bara matchreglerna – inte vapen, karta eller AI.
+
+## Tillgångar och ljud
+
+Den tidigare procedurella/syntetiska basen har uppgraderats: i huvudflödet används **riktiga CC0-tillgångar** som laddas asynkront från `public/`. Alla externa filer som spelet pekar på laddas; de tre CC0-vapen-GLB:erna är kvar som dokumenterade statiska reservmodeller eftersom de saknar animerbara magasin/slutstycken (förstapersonsvyn använder den ledade riggen ovan). Samtliga filer, upphovspersoner, käll-URL:er och licenser listas i [`public/CREDITS.md`](public/CREDITS.md) (bearbetning i [`docs/credits-models.md`](docs/credits-models.md), [`docs/credits-audio.md`](docs/credits-audio.md) och [`docs/credits-textures.md`](docs/credits-textures.md)).
+
+| Kategori | I spelet | Mängd | Källa | Licens |
+| --- | --- | --- | --- | --- |
+| Förstapersonsvapen | VK-72 karbin, M9 Vessla, RX-7 Marksman – ledad modulär arm-/vapenrigg i huvudvyn; 3 statiska CC0-GLB finns kvar som reserv/referens | 3 GLB (reserv) | Quaternius via Poly Pizza | CC0 1.0 |
+| Sikten i förstapersonsvyn | VK-72 bakre ghost-ring + främre korn, RX-7 fasad kikartub med belagda linser och fäste – laddade via `GLTFLoader` | 3 GLB (original) | GRÅBOX, genererade i Blender 5.3.1 (`tools/blender_weapon_sights.py`) | CC0 1.0 |
+| Fiender | SWAT-soldat med skelettanimationer + pistol i höger hand | 2 GLB | Quaternius via Poly Pizza | CC0 1.0 |
+| Utomhusprops | Palmer, sjöcontainrar, trafikbarriärer, staketbarriärer, trälådor, tunnor – 73 instanser på Hamnfront 01 | 6 GLB | Quaternius via Poly Pizza | CC0 1.0 |
+| Hamnprops (Blender) | Korrugerade barriärer, trälådor, kabeltrummor och skrot-/bråtehögar – 28 instanser kring kompassrosen och torget | 4 GLB (original) | GRÅBOX, genererade i Blender 5.3.1 (`tools/generate_harbor_props.py`) | CC0 1.0 |
+| Yttexturer | Betong (murar), korrugerad plåt (tak/dark), metallplatta, rostigt galler, asfalt (golv-overlay) – albedo + normal + roughness | 5 set / 15 JPG | Poly Haven | CC0 1.0 |
+| Ljud | Skott per vapen, omladdning per vapen, reload-end, tomklick, hitmarker, kill-confirm, 5+5+5 fotsteg, 4 fiskmåsar | 29 filer (WAV/OGG) | OpenGameArt (Tabasco, SpringySpringo, StarNinjas, BMacZero, LFA, Thimras, Rango Mango) + Kenney | CC0 1.0 |
+
+- **Modeller:** Förstapersonsvyn byggs av `viewmodel.ts` + `viewmodel-choreography.ts` + `viewmodel-animation.ts` + `viewmodel-carbine/smg/marksman.ts` + `viewmodel-hands.ts` med mjuka, ledade handskar/armar, magasin och slutstycken. Den nya `viewmodel-sights.ts` laddar de tre Blender-GLB:erna asynkront via `GLTFLoader` och monterar dem på siktlinjen (med en liten procedurell reserv om en fil skulle saknas). `viewmodel-assets.ts` finns kvar för de tre Quaternius CC0-GLB:erna (statiska enmesh-modeller; centrering/rotation/skalning enligt `WeaponViewModelAsset` i `src/data/weapons.ts`) som reserv/referens. `bot-swat.ts` + `bot-avatar-glb.ts` klonar SWAT-skelettet per bot och kör `AnimationMixer`. `asset-props.ts` placerar 73 Quaternius-instanser och `harbor-authored-props.ts` 28 Blender-instanser med `InstancedMesh` utanför kollisions- och waypoint-ytorna; alla modeller har riktiga material och kastar skuggor där det är relevant.
+- **Texturer:** `surface-textures.ts` + `material-texture-upgrade.ts` + `materials.ts` laddar Poly Haven-kartorna asynkront och byter in albedo/normal/roughness på betong, plåt, metall och galler; `roofMetal`-tak får korrugerad plåt och hamnens målade golv får en tiling asfaltsstruktur. De målade canvas-texturerna är kvar som fallback tills filerna anlänt (eller om en fil saknas).
+- **Ljud:** `sample-bank.ts` hämtar 29 CC0-filer vid sidladdning och dekoder dem först när spelaren klickat på Spela/Spela igen (AudioContext skapas aldrig före gesten). Skott, omladdning, tomklick, hitmarker, kill-confirm, fotsteg och fiskmåsar spelas från proven med slumpad variation, avståndsdämpning för fientliga skott och samma reverb/master/limiter som tidigare. Måsarna (`ambient-gulls.ts`) spelas glest och lågt ovanpå vind-/havsbädden. Syntetiska röster i `synth.ts`, `sfx-weapons.ts` och `sfx-feedback.ts` används endast som fallback samt för hopp/landning, skada/död, respawn, start-/slutfanfarer och vapenbyte.
+- **Avståndsdämpning & mix:** fientliga skott använder samma provgrupp som spelarens vapen men med `1/(1 + d/18)`-nivå och lowpass-dämpning; master/limiter är oförändrade. Se `src/audio/sample-bank.ts` och `src/audio/audio.ts`.
+- **Ingen base64-data i `.ts`-filer.** Tunga statiska resurser ligger i `public/`; enhetstestet `tests/assets.test.ts` vaktar både filerna och CREDITS-dokumentationen.
+- **Fallback:** om en enskild fil mot förmodan inte kan laddas behåller spelet den procedurella modellen/texturen eller syntesrösten för just den delen – utan konsolfel eller 404. Förstapersonsvapnen är alltid den ledade modulära riggen; de statiska GLB-vapnen laddas inte i huvudflödet. I den verifierade körningen var all status `ready` för samtliga laddade resurser.
+
+## Felsökning
+
+- **Muspekaren låser sig inte:** klicka igen och tillåt pointer lock för sidan; vissa inbäddade vyer blockerar den. Felbanner visas i överlägget. Efter Esc kan webbläsaren kräva en kort paus innan nästa låsning.
+- **3D-vyn startar inte:** kontrollera WebGL 2 och hårdvaruacceleration. Renderaren visar en läsbar felpanel och loggar felet.
+- **Ljud hörs inte:** ljudet startar först efter ett klick på Spela/Spela igen (webbläsarnas autoplay-regler). Kontrollera flikens ljud och systemvolymen.
+- **Låg FPS:** skuggor och 3D kräver GPU. Webbplatsen fungerar i mjukvarurendering men blir mycket långsam; använd en webbläsare med hårdvaruacceleration.
+- **Porten 5180 är upptagen:** ändra `server.port` i `vite.config.ts`.
+- **Fönstret är litet/smal:** HUD och överlägg är responsiva; spelet är främst avsett för tangentbord + mus. Touchstyrning finns inte.
+
+## Historik / omfattning
+
+- **Steg 1 (bevarat):** Vite + TypeScript + Three.js, gråboxarena, fast tidssteg, pointer lock, WASD/hopp, HUD. Den gamla kartan `ARENA_01` och dess tester ligger kvar för regressionskontroll.
+- **Föregående steg (bevarat):** CC0-assetuppgraderingen med animerade SWAT-botar, riktiga utomhusprops, Poly Haven-texturer och inspelade ljudeffekter. De tre statiska Quaternius-vapen-GLB:erna finns kvar som reserv.
+- **Föregående steg (bevarat):** **AAA-lyftet** – ledad modulär förstapersonsrigg med handskar/ärmar och tidsstyrda animationer för idle, walk/sprint, ADS, fire, reload, equip/swap; reload-ring med procent och "KLAR"; hylsor, spår och decals; tätare Hamnfront 01 med 2 749 boxar (853 solida), 73 Quaternius-props, 10 fordon, 76 fönsterpartier, balkonger, brandtrappa, 9 övergångsställen, flaggor/vimplar, rök, gnistor, aska, varningsljus, fåglar och 29 CC0-ljudfiler.
+- **Nuvarande steg:** **Visuellt lyft med Blender-pipeline** – tre fasad/ren Blender-GLB:er för VK-72:s tunna ghost-ring + främre korn och RX-7:s kikarsikte, inladdade via `GLTFLoader` med status och fallback; mjukare, rundade handskar/fingrar och tätare vänsterhandsstöd på VK-72, magasinföljande omladdningsgrepp och synlig mantelrörelse på alla tre vapen; större, ljusare RX-7 HUD-scope med skarpt duplex-hårkors, mil-dots och lätt metallring; fyra nya Blender-hamnprops (28 instanser; 5 400 tris, 16 instansierade mesh-delar) kring en nött kompassros med slitna gångstråk, oljefläckar, sprickor och tvålagers kontaktskuggor. Verifierat med **16 testfiler / 110 tester**, **40/40 regressions-QA**, **33/33 feature-QA** och **16/16 visuell uppgraderings-QA**, 0 konsol-/pageerror, 0 misslyckade anrop/404, **299,5–299,9 fps** (6 botar, 300 Hz-tak) och oförändrad mobil layout.

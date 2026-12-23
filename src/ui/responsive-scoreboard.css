@@ -1,0 +1,98 @@
+/* GRÅBOX — TAB-tavlan på telefon (≤640 px). */
+
+@media (max-width: 640px) {
+  /* --- TAB-tavla --- */
+  .scoreboard {
+    width: calc(100% - 16px);
+    max-height: calc(100% - 24px);
+  }
+
+  .sb__head {
+    gap: 8px;
+    padding: 12px 12px 10px;
+  }
+
+  .sb__kicker {
+    margin-bottom: 4px;
+    font-size: 0.46rem;
+  }
+
+  .sb__title {
+    font-size: 0.92rem;
+  }
+
+  .sb__meta {
+    gap: 6px 12px;
+  }
+
+  .sb__meta-label {
+    font-size: 0.42rem;
+    letter-spacing: 0.08em;
+  }
+
+  .sb__meta-value {
+    font-size: 0.64rem;
+  }
+
+  .sb__table-wrap {
+    padding: 0 4px;
+  }
+
+  .sb__foot {
+    gap: 8px;
+    padding: 8px 12px 9px;
+    font-size: 0.42rem;
+    letter-spacing: 0.05em;
+  }
+
+  .standings th {
+    padding: 6px 4px;
+    font-size: 0.44rem;
+    letter-spacing: 0.05em;
+  }
+
+  .standings th.standings__col-rank {
+    width: 28px;
+  }
+
+  .standings th.standings__col-num {
+    width: 46px;
+  }
+
+  .standings th:nth-child(4) {
+    width: 62px;
+  }
+
+  .standings td {
+    padding: 6px 4px;
+    font-size: 0.6rem;
+  }
+
+  .standings__name {
+    font-size: 0.6rem;
+  }
+
+  .standings__rank {
+    font-size: 0.56rem;
+  }
+
+  .standings__dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .standings__player-inner {
+    gap: 5px;
+  }
+
+  .standings__tags {
+    display: none;
+  }
+
+  .standings__crown {
+    margin-left: 2px;
+    border-left-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 5px;
+  }
+}

@@ -1,0 +1,95 @@
+/* GRÅBOX — responsiva basregler: mellanbredd, kort laptop och mycket smal telefon. */
+
+@media (max-width: 1180px) {
+  .overlay__top-note {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .overlay {
+    padding-left: clamp(16px, 4vw, 34px);
+    padding-right: clamp(16px, 4vw, 34px);
+  }
+
+  .overlay__foot-mid {
+    display: none;
+  }
+}
+
+/* ---------- Mycket smal telefon (≤380 px) ---------- */
+
+@media (max-width: 380px) {
+  .controls__list {
+    gap: 8px 6px;
+  }
+
+  .controls kbd {
+    min-width: 1.34rem;
+    height: 1.3rem;
+    padding: 0.08rem 0.2rem 0.06rem;
+    font-size: 0.46rem;
+  }
+
+  .controls__list__label {
+    font-size: 0.62rem;
+  }
+
+  .health {
+    width: 136px;
+  }
+
+  .weapon {
+    width: 194px;
+  }
+}
+
+/* ---------- Kort laptopskärm (≤760 px hög, ≥761 px bred) ---------- */
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .overlay {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .overlay__scroll {
+    padding: 12px 0;
+  }
+
+  .title {
+    font-size: clamp(3.4rem, 13.5vh, 8.6rem);
+  }
+
+  .menu__tagline {
+    margin-top: 12px;
+  }
+
+  .menu__rules {
+    margin-top: 10px;
+  }
+
+  .menu__actions {
+    margin-top: 14px;
+  }
+
+  .controls {
+    margin-top: 16px;
+  }
+
+  .end__title {
+    font-size: clamp(2.6rem, 8vh, 4.6rem);
+  }
+
+  .end__board {
+    margin-top: 10px;
+  }
+
+  .end__summary {
+    margin-top: 9px;
+  }
+
+  .end__table-wrap .standings td {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+}
