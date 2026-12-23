@@ -2,7 +2,7 @@
 
 **Status:** Klart och verifierat på branchen `feat/elevenlabs-audio-pack` (skapad från `feat/audio-overhaul-voices`; det tidigare ocommittade ljudoverhaul-arbetet ligger i samma arbetsträd och ingår i branchens leverans). Senaste leveransen: **ElevenLabs-ljudpaket – engelska announcer-röster & torra vapenskott**. Nio engelska tactical callouts (TTS) och tre torra vapen-SFX-tagningar per vapen (VK-72, M9, RX-7) genereras av `tools/fetch-elevenlabs.mjs` och laddas av announcer/sample-bank utan 404:or; saknade röstfiler ger tyst fallback i spelet. Den begärda Voice Library-rösten (Jacob L.) avvisas av gratisplanen (`402 paid_plan_required`) → filerna är genererade med fallback-rösten Adam; verktygets standardvärde är fortfarande den begärda rösten. Tidigare leveranser: Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
 **Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-23
-**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-DOfty_RX.js` 1 115,58 kB / 302,28 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip, ~0,2 s) · `npm test` **29 filer / 273 tester gröna** · HTTP-kontroll mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, nytt `dist/`): **22 PASS, 0 FAIL** – index, bundle, CSS, manifest (9 filer), 9 MP3 och 9 WAV svarade 200; inga svar ≥400. Ingen browser-/lyssnar-QA i detta pass (Chrome kunde inte användas; röstinnehållet är inte transkriberat). Loggar: [`docs/qa/elevenlabs-pack-generation.log`](docs/qa/elevenlabs-pack-generation.log), [`elevenlabs-pack-generation.json`](docs/qa/elevenlabs-pack-generation.json), [`elevenlabs-pack-build.log`](docs/qa/elevenlabs-pack-build.log), [`elevenlabs-pack-test.log`](docs/qa/elevenlabs-pack-test.log), [`elevenlabs-pack-http-check.log`](docs/qa/elevenlabs-pack-http-check.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
+**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-DOfty_RX.js` 1 115,58 kB / 302,28 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip, ~0,2 s) · `npm test` **29 filer / 273 tester gröna** · HTTP-kontroll mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, nytt `dist/`): **22 PASS, 0 FAIL** – index, bundle, CSS, manifest (9 filer), 9 MP3 och 9 WAV svarade 200; inga svar ≥400. Ingen browser-/lyssnar-QA i detta pass (Chrome kunde inte användas; röstinnehållet är inte transkriberat). Loggar: [`docs/qa/elevenlabs-pack-generation.log`](docs/qa/elevenlabs-pack-generation.log), [`elevenlabs-pack-generation.json`](docs/qa/elevenlabs-pack-generation.json), [`elevenlabs-pack-build.log`](docs/qa/elevenlabs-pack-build.log), [`elevenlabs-pack-test.log`](docs/qa/elevenlabs-pack-test.log), [`elevenlabs-pack-http-check.log`](docs/qa/elevenlabs-pack-http-check.log), [`elevenlabs-pack-git-check.log`](docs/qa/elevenlabs-pack-git-check.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
 
 ## ElevenLabs-ljudpaket – engelska announcer-röster & torra vapenskott (senaste leveransen)
 
@@ -182,7 +182,9 @@ kanonisk WAV.
   `git log --all -- .env` tom; nyckelvärdet förekommer inte i någon källfil,
   logg, rapport eller bundle (kontrollerat med värdejämförelse utan att skriva ut
   nyckeln). `dist/` innehåller ingen `.env` och bundle saknar
-  `ELEVENLABS_API_KEY`/`xi-api-key`/`@elevenlabs`-strängar.
+  `ELEVENLABS_API_KEY`/`xi-api-key`/`@elevenlabs`-strängar. Fullständig
+  utskrift efter commit:
+  [`docs/qa/elevenlabs-pack-git-check.log`](docs/qa/elevenlabs-pack-git-check.log).
 - **Inte gjort:** browser-/audio-QA med uppspelning av de nya rösterna (Chrome
   gick inte att använda i denna session; ingen lyssning/transkribering). Rösterna
   är verifierade som MP3-filer med rätt storlek/magic; WAV:erna även med

@@ -1,0 +1,48 @@
+GRÅBOX — ElevenLabs audio pack: git + .env verification (2026-12-23 22:45:31)
+branch: feat/elevenlabs-audio-pack
+HEAD: 0ea9898 feat: ElevenLabs English audio pack (announcer + dry weapon SFX)
+
+git status --short:
+  (clean)
+
+git status --porcelain --ignored -- .env:
+  !! .env
+git check-ignore -v .env:
+  .gitignore:14:/.env	.env
+
+git ls-files -- .env:
+  (empty — .env is not tracked)
+git log --all --oneline -- .env:
+  (empty — .env has never been committed)
+
+Files in HEAD (selected):
+  public/audio/voice/defeat.mp3
+  public/audio/voice/final-60.mp3
+  public/audio/voice/killstreak-3.mp3
+  public/audio/voice/killstreak-5.mp3
+  public/audio/voice/lead-lost.mp3
+  public/audio/voice/lead-taken.mp3
+  public/audio/voice/low-ammo.mp3
+  public/audio/voice/manifest.json
+  public/audio/voice/match-start.mp3
+  public/audio/voice/victory.mp3
+  public/audio/weapons/carbine-dry-01.wav
+  public/audio/weapons/carbine-dry-02.wav
+  public/audio/weapons/carbine-dry-03.wav
+  public/audio/weapons/marksman-dry-01.wav
+  public/audio/weapons/marksman-dry-02.wav
+  public/audio/weapons/marksman-dry-03.wav
+  public/audio/weapons/smg-dry-01.wav
+  public/audio/weapons/smg-dry-02.wav
+  public/audio/weapons/smg-dry-03.wav
+  tools/elevenlabs-spec.mjs
+  tools/elevenlabs-wav.mjs
+  tools/fetch-elevenlabs.mjs
+
+Key-value scan (secret value never printed):
+  files scanned: 422 | files containing the key (excluding .env): 0
+
+Web bundle check:
+  bundle: index-DOfty_RX.js (1115582 bytes)
+  no ELEVENLABS_API_KEY / xi-api-key / @elevenlabs / elevenlabs-js strings in the web bundle
+  dist/.env files: 0
