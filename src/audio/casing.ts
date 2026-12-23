@@ -5,6 +5,10 @@ import { centsToRate, randomUnit } from './variation';
 /**
  * GRÅBOX — brass casing clink (synthesised, no binary assets).
  *
+ * OFF BY DEFAULT: `ENABLE_CASING_AUDIO` is false, so `CombatAudio` never
+ * schedules the clink and direct `playCasingClink` calls return without making
+ * a node. The voice is kept intact behind the flag for an easy opt-in later.
+ *
  * A fired case lands on the concrete a beat after the shot: a tiny bright
  * contact tick, a few inharmonic brass partials that ring for ~0.06–0.13 s and
  * one quieter bounce. Per weapon:
@@ -20,6 +24,13 @@ import { centsToRate, randomUnit } from './variation';
  * never stacks them. Never throws: a missing bus/context or broken node simply
  * means silence.
  */
+
+/**
+ * Master switch for the synthetic casing clink. Off: no delayed noise or
+ * oscillator nodes are created after a shot. Flip to true to re-enable the
+ * old brass sound; `CombatAudio` already has the gated call site ready.
+ */
+export const ENABLE_CASING_AUDIO: boolean = false;
 
 /** Delay window after the shot for the case to land, in seconds. */
 export const CASING_DELAY_MIN_S = 0.16;
@@ -52,6 +63,11 @@ export interface CasingOptions {
   detuneCents?: number;
   /** Gain multiplier from the combat gate. */
   gain?: number;
+  /**
+   * Test-only override: run the synthesis even while `ENABLE_CASING_AUDIO` is
+   * false. Runtime callers never set this, so the master switch stays binding.
+   */
+  force?: boolean;
 }
 
 /** Landing delay for one casing, clamped to [CASING_DELAY_MIN_S, CASING_DELAY_MAX_S]. */
@@ -68,6 +84,7 @@ export function casingDelaySeconds(weaponId: WeaponId, rng: () => number = Math.
  * than throwing.
  */
 export function playCasingClink(bus: VoiceBus, weaponId: WeaponId, options: CasingOptions = {}): void {
+  if (!ENABLE_CASING_AUDIO && !options.force) return;
   if (!bus || !bus.ctx) return;
   try {
     const recipe = RECIPES[weaponId] ?? RECIPES.carbine;

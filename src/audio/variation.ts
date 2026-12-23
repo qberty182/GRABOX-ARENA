@@ -11,6 +11,7 @@
  *   botShot     ±30 cents, gain ±6 %  → ducked ×0.86 gain, detune ×0.35  (130 ms)
  *   hit         ±15 cents, gain ±7 %  → ducked ×0.82 gain, detune ×0.40  (110 ms)
  *   casing      ±65 cents, gain ±13 % → SKIPPED inside cooldown          (150 ms)
+ *               (only used if ENABLE_CASING_AUDIO in casing.ts is flipped on)
  *
  * Ducked channels still sound every trigger, but their loudest possible gain
  * stays below the quietest fresh trigger: 1.06 × 0.84 = 0.890 < 0.94 (shots)
@@ -19,8 +20,8 @@
  *
  * Typical fire cadence: SMG 65 ms, carbine 93–100 ms, marksman 231 ms. The
  * 110 ms shot/hit window therefore ducks every automatic carbine/SMG retrigger
- * while spaced marksman shots keep the full spread. Casing lands every second
- * shot for carbine and every third for the SMG.
+ * while spaced marksman shots keep the full spread. If optional casing audio is
+ * enabled, it lands every second shot for carbine and every third for the SMG.
  */
 
 export type CombatChannel = 'playerShot' | 'botShot' | 'hit' | 'casing';

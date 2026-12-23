@@ -14,9 +14,10 @@ import { allNodes, chain, CLOCK, envelopes, fakeBank, makeRig, type FakeFilter }
  *
  * Hard invariant since the double-audio fix: one player shot triggers exactly
  * ONE AudioBufferSourceNode (the recorded ElevenLabs WAV) and ZERO oscillators;
- * the old attack/mech layers and the synthetic shot fallback are gone. The only
- * extra sound a player shot schedules is the separate delayed casing in
- * `CombatAudio` (covered in audio-shot-trace.test.ts).
+ * the old attack/mech layers and the synthetic shot fallback are gone. Synthetic
+ * casing audio is disabled too (`ENABLE_CASING_AUDIO = false`), so a player
+ * shot schedules no delayed node of any kind (covered in
+ * audio-shot-trace.test.ts).
  */
 
 function singleTakeBank(weaponId: WeaponId, buffer: AudioBuffer): SampleBank {

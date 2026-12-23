@@ -65,12 +65,17 @@ export class FakeSource extends FakeNode {
   stop(): void {}
 }
 
+export class FakePanner extends FakeNode {
+  readonly pan = new FakeParam();
+}
+
 export class FakeContext {
   currentTime = CLOCK;
   readonly oscillators: FakeOscillator[] = [];
   readonly sources: FakeSource[] = [];
   readonly gains: FakeGain[] = [];
   readonly filters: FakeFilter[] = [];
+  readonly panners: FakePanner[] = [];
   createOscillator(): FakeOscillator {
     const oscillator = new FakeOscillator();
     this.oscillators.push(oscillator);
@@ -90,6 +95,11 @@ export class FakeContext {
     const gain = new FakeGain();
     this.gains.push(gain);
     return gain;
+  }
+  createStereoPanner(): FakePanner {
+    const panner = new FakePanner();
+    this.panners.push(panner);
+    return panner;
   }
 }
 
@@ -142,5 +152,5 @@ export function chain(rig: Rig): { input: FakeGain; level: FakeGain; filters: Fa
 }
 
 export function allNodes(rig: Rig): FakeNode[] {
-  return [...rig.ctx.gains, ...rig.ctx.filters, ...rig.ctx.oscillators, ...rig.ctx.sources];
+  return [...rig.ctx.gains, ...rig.ctx.filters, ...rig.ctx.panners, ...rig.ctx.oscillators, ...rig.ctx.sources];
 }

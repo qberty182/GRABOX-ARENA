@@ -11,9 +11,10 @@ import type { WeaponId } from '../data/weapons';
  *
  * The recorded WAV is the only shot track. The old additive crack/body/punch/
  * mech synth layers were removed (they played on top of the ElevenLabs take and
- * sounded like two shots at once); `sfx-weapons.playShot` is now only the bots'
- * fallback when a sample group is missing. What remains here is linear EQ and
- * level only: high-pass → low shelf → presence peak → hip↔ADS level trim.
+ * sounded like two shots at once), and the synthetic bot-shot fallback is gone
+ * too: bots play the same recorded takes through a distance path. What remains
+ * here is linear EQ and level only: high-pass → low shelf → presence peak →
+ * hip↔ADS level trim.
  *
  * The EQ below was tuned in the earlier CC0-shot pass; the ElevenLabs takes are
  * RMS-matched to the same -16/-14/-15 dBFS targets, so the gain budget and EQ

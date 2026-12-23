@@ -8,14 +8,15 @@ import { sampleWindow } from './sample-window';
  * (se `public/CREDITS.md`).
  *
  * Filerna hämtas asynkront (ingen AudioContext förrän Spela), dekodas med
- * riggens kontext och spelas via `bus` in i samma master/limiter som syntesreserven.
+ * riggens kontext och spelas via `bus` in i samma master/limiter som övriga röster.
  * `play()` returnerar false om gruppen saknas; `startAt`/`playFor`/`fadeIn`/`fadeOut`
  * är frivilliga (närfältsrösten styr hel-/fönster; övriga anrop spelar hela filen).
  */
 
 /**
  * ── SÅ BYTER DU VAPENLJUD (VK-72 Karbin, M9 Vessla, RX-7 Marksman) ──────────
- * Allt som styr vilka filer spelarens närfältsröst använder bor i `SHOT_SOURCES`.
+ * Allt som styr vilka filer spelarens närfältsröst och botarnas avståndsröst
+ * använder bor i `SHOT_SOURCES`.
  *   1. Lägg filen i `public/audio/weapons/` (dokumentera nya filer i CREDITS.md).
  *   2. Ändra `files` (relativt `public/`). Flera tagningar = flera sökvägar; en
  *      väljs slumpmässigt per skott. `.wav`, `.mp3` och `.ogg` avkodas av
@@ -104,6 +105,12 @@ export interface SamplePlayOptions {
   muffle?: number;
   /** Reverbsändning relativt torrsignalen. */
   wet?: number;
+  /**
+   * Enkel stereoposition -1..1 (vänster..höger) för icke-positionella röster.
+   * Utelämnad/0 = centrerat utan panner; botarnas skott skickar en fast pan per
+   * bot. Spelarens närfältsröst är alltid centrerad.
+   */
+  pan?: number;
 }
 
 /** Filnamn relativt `public/`. Flera filer i en grupp väljs slumpmässigt. */
@@ -248,7 +255,7 @@ export class SampleBank {
     return (this.buffers.get(key)?.length ?? 0) > 0;
   }
 
-  /** Spela ett prov ur gruppen; false om gruppen saknas (→ syntetisk fallback). */
+  /** Spela ett prov ur gruppen; false om gruppen saknas (→ tystnad för skott). */
   play(bus: VoiceBus, key: string, options: SamplePlayOptions = {}): boolean {
     if (this.disposed) return false;
     const list = this.buffers.get(key);
@@ -294,12 +301,23 @@ export class SampleBank {
         gain.gain.value = level;
       }
       tail.connect(gain);
-      gain.connect(bus.master);
+      // Bots get a simple stereo spread via a StereoPanner; the player's
+      // near-field voice passes no pan, so its signal still reaches master
+      // directly and stays centered/dry.
+      const pan = Number.isFinite(options.pan) ? clamp(options.pan ?? 0, -1, 1) : 0;
+      let out: AudioNode = gain;
+      if (Math.abs(pan) > 0.001 && typeof ctx.createStereoPanner === 'function') {
+        const panner = ctx.createStereoPanner();
+        panner.pan.value = pan;
+        gain.connect(panner);
+        out = panner;
+      }
+      out.connect(bus.master);
       const wet = clamp(options.wet ?? 0.35, 0, 3);
       if (wet > 0.001) {
         const send = ctx.createGain();
         send.gain.value = wet;
-        gain.connect(send);
+        out.connect(send);
         send.connect(bus.reverb);
       }
       source.start(startAt, clip.offset, clip.duration);

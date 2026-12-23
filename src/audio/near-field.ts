@@ -16,16 +16,16 @@ import { centsToRate } from './variation';
  *   → HP → low shelf → presence peak → aim trim → master.
  * No synthetic crack/body/punch/tail layer, no mechanical tick and no synth
  * fallback are added here: those old layers made the recorded take sound like
- * two shots at once. The separate, delayed casing clink is scheduled by
- * `CombatAudio.playerShot` (not by this voice) and remains optional.
- * No reverb send is used for the player. Bots keep the distance-damped,
- * reverb-fed sample path in `CombatAudio.botShot`.
+ * two shots at once. Synthetic casing audio is disabled in `casing.ts`
+ * (`ENABLE_CASING_AUDIO = false`), so a player shot creates only this one
+ * source. No reverb send is used for the player. Bots use the same recorded
+ * takes through the distance-damped, reverb-fed path in `CombatAudio.botShot`.
  *
  * The combat gate still owns pitch/gain and automatic-fire ducking: its gain
  * scales the one sample and its detune lands exactly once on the sample rate.
  * `adsProgress` comes from the pure `weapon:fired` payload and only blends
  * EQ/level. If the WAV group is missing the shot is silent (never a synth
- * overlay); `sfx-weapons.playShot` is only the bots' fallback.
+ * overlay); there is no synthetic shot fallback anywhere.
  */
 
 export interface PlayerShotOptions {

@@ -1,16 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import type { VoiceBus } from '../src/audio/bus';
-import { CASING_DELAY_MAX_S, CASING_DELAY_MIN_S, playCasingClink } from '../src/audio/casing';
+import {
+  CASING_DELAY_MAX_S,
+  CASING_DELAY_MIN_S,
+  ENABLE_CASING_AUDIO,
+  playCasingClink,
+} from '../src/audio/casing';
 import { playHeadshotPing, playHitmarker } from '../src/audio/sfx-feedback';
-import { playShot } from '../src/audio/sfx-weapons';
 import { centsToRate } from '../src/audio/variation';
 import type { WeaponId } from '../src/data/weapons';
 
 /**
  * GRÅBOX — audio feel, voice level: a tiny in-memory WebAudio recorder checks
- * that the casing clink, synth shot fallback, hitmarker and headshot ping
- * receive the gated values exactly once. No DOM, no real AudioContext.
- * CombatAudio's gate/sample/casing orchestration lives in `audio-combat.test.ts`.
+ * the casing voice (kept behind its default-off flag), hitmarker and headshot
+ * ping. No DOM, no real AudioContext. CombatAudio's gate/sample orchestration
+ * lives in `audio-combat.test.ts`; bot WAV routing lives in
+ * `audio-bot-shot.test.ts`.
  */
 
 const CLOCK = 10;
@@ -135,9 +140,21 @@ function peakSum(rig: Rig): number {
 describe('casing clink voice', () => {
   const at = 0.22;
   const landing = CLOCK + 0.002 + at;
+
+  it('is off at runtime: the default flag is false and an unforced call makes no node', () => {
+    expect(ENABLE_CASING_AUDIO).toBe(false);
+    for (const weaponId of ['carbine', 'smg', 'marksman'] as const) {
+      const rig = makeRig();
+      playCasingClink(rig.bus, weaponId, { at, gain: 1, detuneCents: 0 });
+      expect(rig.ctx.oscillators).toHaveLength(0);
+      expect(rig.ctx.sources).toHaveLength(0);
+      expect(rig.ctx.gains).toHaveLength(0);
+    }
+  });
+
   const render = (weaponId: WeaponId): Rig => {
     const rig = makeRig();
-    playCasingClink(rig.bus, weaponId, { at, gain: 1, detuneCents: 0 });
+    playCasingClink(rig.bus, weaponId, { at, gain: 1, detuneCents: 0, force: true });
     return rig;
   };
 
@@ -177,14 +194,14 @@ describe('casing clink voice', () => {
   it('applies gate detune/gain and stays subtle in the mix', () => {
     const plain = render('carbine');
     const detuned = makeRig();
-    playCasingClink(detuned.bus, 'carbine', { at, gain: 1.13, detuneCents: 65 });
+    playCasingClink(detuned.bus, 'carbine', { at, gain: 1.13, detuneCents: 65, force: true });
     const rate = centsToRate(65);
     expect(frequencies(detuned.ctx)[0]).toBeCloseTo(3250 * rate, 9);
     expect(peakSum(detuned)).toBeGreaterThan(peakSum(plain));
     expect(peakSum(plain)).toBeCloseTo(0.1692, 9);
     for (const weaponId of ['carbine', 'smg', 'marksman'] as const) {
       const loud = makeRig();
-      playCasingClink(loud.bus, weaponId, { at, gain: 1.13, detuneCents: 65 });
+      playCasingClink(loud.bus, weaponId, { at, gain: 1.13, detuneCents: 65, force: true });
       // Worst-case sum of layer peaks stays under 0.30 (shot samples are 0.70–0.86).
       expect(peakSum(loud)).toBeGreaterThan(0);
       expect(peakSum(loud)).toBeLessThan(0.3);
@@ -196,8 +213,8 @@ describe('casing clink voice', () => {
   });
 
   it('never throws when the bus or context is unavailable or options are garbage', () => {
-    expect(() => playCasingClink(null as unknown as VoiceBus, 'carbine')).not.toThrow();
-    expect(() => playCasingClink({} as VoiceBus, 'carbine')).not.toThrow();
+    expect(() => playCasingClink(null as unknown as VoiceBus, 'carbine', { force: true })).not.toThrow();
+    expect(() => playCasingClink({} as VoiceBus, 'carbine', { force: true })).not.toThrow();
     const brokenCtx = {
       get currentTime(): number {
         return CLOCK;
@@ -221,60 +238,28 @@ describe('casing clink voice', () => {
       reverb: {} as ConvolverNode,
       noise: {} as AudioBuffer,
     };
-    expect(() => playCasingClink(brokenBus, 'smg', { at })).not.toThrow();
+    expect(() => playCasingClink(brokenBus, 'smg', { at, force: true })).not.toThrow();
 
     const garbage = makeRig();
     expect(() =>
-      playCasingClink(garbage.bus, 'marksman', { at: Number.NaN, detuneCents: Number.POSITIVE_INFINITY, gain: Number.NaN }),
+      playCasingClink(garbage.bus, 'marksman', {
+        at: Number.NaN,
+        detuneCents: Number.POSITIVE_INFINITY,
+        gain: Number.NaN,
+        force: true,
+      }),
     ).not.toThrow();
     expect(frequencies(garbage.ctx)[0]).toBeCloseTo(2300, 9); // bad detune/gain → neutral
     expect(garbage.ctx.oscillators[0]?.starts[0]).toBeCloseTo(CLOCK + 0.002 + 0.2, 9); // bad `at` → 0.2 s default
     for (const oscillator of garbage.ctx.oscillators) expect(Number.isFinite(oscillator.starts[0])).toBe(true);
 
     const late = makeRig();
-    playCasingClink(late.bus, 'smg', { at: 99 });
+    playCasingClink(late.bus, 'smg', { at: 99, force: true });
     expect(late.ctx.oscillators[0]?.starts[0]).toBeCloseTo(CLOCK + 0.002 + 0.6, 9); // at is clamped to 0.6 s
   });
 });
 
-describe('synth voices share the gated values', () => {
-  it('playShot applies an explicit detune once and disables its inner jitter', () => {
-    const a = makeRig();
-    playShot(a.bus, 'carbine', { gain: 1.06, detuneCents: 30 });
-    const rate = centsToRate(30);
-    expect(frequencies(a.ctx)).toEqual([152 * rate, 86 * rate, 1860 * rate]);
-    // Noise-layer playback rates are the recipe's exact rates (no extra jitter).
-    expect(a.ctx.sources.map((source) => source.playbackRate.value)).toEqual([1.04, 1, 0.85, 1.12, 0.8]);
-    const expected = [0.6, 0.5, 0.22, 0.1, 0.055, 0.42, 0.16, 0.06].map((base) => base * 1.06).sort((x, y) => x - y);
-    const peaks = [...a.peaks()].sort((x, y) => x - y);
-    expect(peaks.length).toBe(expected.length);
-    expected.forEach((value, index) => expect(peaks[index]).toBeCloseTo(value, 12));
-    // Two controlled calls are bit-for-bit identical (nothing random left inside).
-    const b = makeRig();
-    playShot(b.bus, 'carbine', { gain: 1.06, detuneCents: 30 });
-    expect(frequencies(b.ctx)).toEqual(frequencies(a.ctx));
-    expect(b.peaks()).toEqual(a.peaks());
-  });
-
-  it('keeps direct playShot callers on the original loose jitter', () => {
-    const gains = new Set<number>();
-    for (let i = 0; i < 24; i += 1) {
-      const rig = makeRig();
-      playShot(rig.bus, 'carbine');
-      const freqs = frequencies(rig.ctx);
-      const bases = [152, 86, 1860];
-      const pitch = (freqs[0] ?? 0) / 152;
-      expect(pitch).toBeGreaterThanOrEqual(0.97 - 1e-9);
-      expect(pitch).toBeLessThanOrEqual(1.03 + 1e-9);
-      for (let layer = 0; layer < 3; layer += 1) expect((freqs[layer] ?? 0) / (bases[layer] ?? 1)).toBeCloseTo(pitch, 9);
-      const gain = Math.max(...rig.peaks()) / 0.6;
-      expect(gain).toBeGreaterThanOrEqual(0.94 - 1e-9);
-      expect(gain).toBeLessThanOrEqual(1.06 + 1e-9);
-      gains.add(gain);
-    }
-    expect(gains.size).toBeGreaterThan(1);
-  });
-
+describe('hit feedback voices share the gated values', () => {
   it('playHitmarker uses the gate detune/gain and keeps the headshot lift', () => {
     const body = makeRig();
     playHitmarker(body.bus, false, { detuneCents: 15, gain: 0.93 });

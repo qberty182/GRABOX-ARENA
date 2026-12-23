@@ -1,10 +1,93 @@
 # HANDOFF — GRÅBOX
 
-**Status:** Klart och verifierat på branchen `fix/single-wav-player-shots` (skapad från `feat/english-game-text`). Senaste leveransen: **Single-WAV playerskott – dubbelljudet borttaget** (se nedan). Tidigare leveranser: Engelsk spellokalisering, ElevenLabs-ljudpaket, Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
-**Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-23
-**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-Cit1wQq6.js` 1 112,68 kB / 301,36 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **31 filer / 292 tester gröna** · fokuserad WebAudio-/browser-QA **75 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 9 accepterade skott: 3 vapen × hip/ADS): 1 WAV + 0 oscillatorer/brus vid skottet, endast fördröjd hylsa efteråt, 0 konsol-/pageerror/warning, 0 misslyckade anrop, 0 HTTP≥400, 35/35 sample-tillgångar `ready`, byte-identisk serverad bundle. Loggar: [`docs/qa/shot-audio-trace-qa.log`](docs/qa/shot-audio-trace-qa.log), [`shot-audio-trace-qa.json`](docs/qa/shot-audio-trace-qa.json), [`shot-audio-build.log`](docs/qa/shot-audio-build.log), [`shot-audio-test.log`](docs/qa/shot-audio-test.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
+**Status:** Klart och verifierat på branchen `fix/casing-off-bot-wavs` (skapad från `fix/single-wav-player-shots`). Senaste leveransen: **Casing av + botarnas ElevenLabs-WAV-röst** (se nedan). Tidigare leveranser: Single-WAV playerskott, Engelsk lokalisering, ElevenLabs-ljudpaket, Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
+**Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-24
+**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-CjyYfwe9.js` 1 110,02 kB / 300,75 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **32 filer / 299 tester gröna** · fokuserad WebAudio-/browser-QA **143/143 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 2 sessioner): 9/9 accepterade spelarskott = 1 WAV + 0 oscillatorer/brus/fördröjda noder per P-taggad skottgrupp (1400 ms fönster; casing av), 12/12 giltiga riktiga `bot:fired` = 1 WAV + 0 oscillatorer/brus + lowpass + lägre gain + reverb + StereoPanner (3 botar/2 vapen, pan −0,5/−0,42/+0,5); 35/35 sample-tillgångar `ready`, 0 konsol-/pageerror/warning, 0 misslyckade anrop, 0 HTTP≥400; byte-identisk serverad bundle. Loggar: [`docs/qa/casing-off-bot-wav-qa.log`](docs/qa/casing-off-bot-wav-qa.log), [`casing-off-bot-wav-qa.json`](docs/qa/casing-off-bot-wav-qa.json), [`casing-off-bot-wav-test.log`](docs/qa/casing-off-bot-wav-test.log), [`casing-off-bot-wav-build.log`](docs/qa/casing-off-bot-wav-build.log); skärmdump [`69-casing-off-bot-wav-hud.png`](docs/screenshots/69-casing-off-bot-wav-hud.png). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
 
-## Single-WAV playerskott – dubbelljudet borttaget (senaste leveransen)
+## Casing av + botarnas ElevenLabs-WAV-röst (senaste leveransen)
+
+Branchen `fix/casing-off-bot-wavs` (från `fix/single-wav-player-shots`). Två
+ändringar: det syntetiska hylsljudet är avstängt, och botarnas vapenskott är
+helt WAV-baserade i stället för att ha en syntetisk reserv.
+
+### Hylsljudet avstängt
+
+- `src/audio/casing.ts`: `ENABLE_CASING_AUDIO: boolean = false` är en
+  huvudströmbrytare. `playCasingClink` returnerar innan någon nod skapas när
+  flaggan är false (test-overriden `force: true` finns bara för att kunna
+  fortsätta testa den sparade syntesen). Hela den gamla hylskedjan och
+  `casingDelaySeconds` finns kvar oförändrade bakom flaggan.
+- `src/audio/combat-audio.ts`: `playerShot` anropar bara `this.casing(...)` när
+  WAV:en faktiskt spelades **och** `ENABLE_CASING_AUDIO` är true. Med false görs
+  ingen casing-gate-roll, ingen hylsdelay och inga fördröjda brus- eller
+  oscillatornoder skapas. Botar har aldrig schemalagt hylsor.
+- Hylskanalen i `variation.ts` och dess enhetstester finns kvar för framtida
+  opt-in (`ENABLE_CASING_AUDIO = true` räcker för att slå på den gamla
+  0,16–0,34 s-fördröjningen igen).
+- Tester: `audio-shot-trace.test.ts` kräver **1 WAV + 0 oscillatorer/brus och
+  inga fördröjda hylsnoder**; `audio-voice.test.ts` kräver att standardflaggan
+  är false och att en oforcerad `playCasingClink` skapar 0 noder (syntestesterna
+  körs med `force: true`); `audio-combat.test.ts` kräver att inga casing-anrop
+  sker för spelar- eller botskott.
+
+### Botar – endast ElevenLabs-WAV
+
+- `src/audio/combat-audio.ts`: `botShot(bus, weaponId, distance, nowMs, botId)`
+  spelar exakt en `samples.play(bus, 'shot:' + weaponId, ...)`. Syntetiska
+  `playShot`, `ShotOptions`, `ShotRecipe` och de gamla skottrecepten är borttagna
+  ur `src/audio/sfx-weapons.ts`; saknas WAV-gruppen blir botskottet tyst.
+- Oförändrad distanskaraktär: `BOT_BASE_GAIN 0.62`, `BOT_TRIM 0.97`,
+  `1/(1 + d/18)`-falloff, `muffle = min(0.85, d/90)` → lowpass i `SampleBank`,
+  reverb `wet: 1.05`, gatens gain/rate och 100 ms/10-skottfönstret.
+- Ny enkel stereospridning: `botPan(botId)` ger fasta pan-slots i
+  `BOT_ROSTER`-ordning: KORPEN −0,5, BLIXTEN +0,5, SKUGGAN −0,3, VARGEN +0,3,
+  RÄVEN −0,42, ORREN +0,42; okänt id hamnar i mitten (0). `SampleBank.play` har
+  fått `pan?: number` och sätter en `StereoPannerNode` mellan gain och
+  master/reverb. Spelaren skickar ingen pan och är fortfarande centrerad/torr.
+- `src/audio/audio.ts` skickar `botId` från `bot:fired` till `botShot`.
+  `src/audio/sfx-weapons.ts` innehåller nu bara syntetiska hanteringsljud
+  (tomklick, omladdning, vapenbyte). `src/sim/` är orörd och ett nytt statiskt
+  test kräver att simlagret är fritt från ljud, Three.js och DOM.
+- Nytt `tests/audio-bot-shot.test.ts` (6 tester): riktig WebAudio-graf per vapen
+  (1 WAV, 0 oscillatorer, lowpass, gain, reverb, panner), pan-tabell och
+  statiska guarder.
+
+### Verifiering
+
+- `npm test`: **32 filer / 299 tester gröna** (logg:
+  [`docs/qa/casing-off-bot-wav-test.log`](docs/qa/casing-off-bot-wav-test.log)).
+- `npm run build`: grönt, 191 moduler, JS `index-CjyYfwe9.js`
+  1 110,02 kB / 300,75 kB gzip, CSS `index-BplyqgFI.css` oförändrad (logg:
+  [`docs/qa/casing-off-bot-wav-build.log`](docs/qa/casing-off-bot-wav-build.log)).
+- Browser-QA (oberoende, Playwright + Chrome headless/GPU mot befintliga previewn, 2 sessioner):
+  **143/143 PASS, 0 FAIL**. Serverad JS `index-CjyYfwe9.js` är byte-identisk med `dist/` (sha256
+  `39fd58be75f341b4284c5fde851656d5c18bd9c5d4be7b5feaa30c9da68799b7`), CSS oförändrad.
+  - **Spelarskott:** 9/9 accepterade (VK-72/M9/RX-7 × hip/ADS/hip), ammo −1 och alla WAV:er
+    SHA-256-mappade till rätt `audio/weapons/<vapen>-dry-0N.wav`. Varje P-taggad skottgrupp
+    (noder skapade i `weapon:fired`-lyssnaren) hade **1 WAV, 0 oscillatorer, 0 syntetiska
+    brusbuffertar och 0 noder >150 ms efter skottet** i ett 1400 ms-fönster (max schemalagt
+    +2 ms); ingen hylsa, ingen panner/lowpass/konvolver på playerskottet. Källflaggan är false
+    och `playerShot` anropar bara casing bakom flaggan.
+  - **Botskott:** 12/12 giltiga riktiga `bot:fired` (3 botar: bot-raven −0,42, bot-blixten +0,5, bot-korpen −0,5) med 2 vapen (SMG, karbin), 24,5–72,5 m. Varje: exakt 1 dry
+    WAV för rätt vapen, 0 B-taggade oscillatorer/brus/synth, exakt en distans-lowpass
+    (696,8–6959,4 Hz, matchar formeln inom 2 Hz), lägre gain (max 0,16034 < spelarens min
+    0,57171), reverb-sändning 1,05 och en `StereoPannerNode` med pan −0,5/−0,42/+0,5 (båda
+    tecknen, spännvidd 1,00). Ingen casing.
+  - **Resurser/fel:** 35/35 sample-tillgångar `ready` (15/15 grupper) och 44/44 avkodningar
+    SHA-256-matchade; 83 svar per session, alla 200, 0 HTML-fallback för ljud, 0 gamla
+    `*-shot.wav`-förfrågningar, 0 konsol-/pageerror/warning, 0 misslyckade anrop/HTTP≥400.
+  - **Ärliga gränser:** 2/9 spelarfönster var helt tysta från all annan samtidig ljudaktivitet;
+    i övriga fanns samtidiga B-taggade botskott (19 st, var och en verifierad som 1 WAV + 0
+    oscillatorer/synth) och/eller annan återkoppling (t.ex. player-damage-synth) i samma
+    fönster. "1 WAV + 0 andra noder" gäller alltså spelarskottets P-taggade grupp, inte bokstavlig
+    tystnad i hela fönstret. Inte lyssnat (nodnivå, virtuell ljudenhet); botmätningen täckte
+    3 av 6 botar och 2 av 3 vapen (ingen marksman-träff); saknad-WAV-vägen är enhetstestad,
+    inte browser-exercerad. QA-loggen har fullständiga tabeller, metod och JSON-bevis:
+    [`docs/qa/casing-off-bot-wav-qa.log`](docs/qa/casing-off-bot-wav-qa.log),
+    [`casing-off-bot-wav-qa.json`](docs/qa/casing-off-bot-wav-qa.json); skärmdump
+    [`69-casing-off-bot-wav-hud.png`](docs/screenshots/69-casing-off-bot-wav-hud.png).
+
+## Single-WAV playerskott – dubbelljudet borttaget (föregående leverans)
 
 Branchen `fix/single-wav-player-shots` (från `feat/english-game-text`). Anledning:
 användaren hörde två samtidiga vapenspår för VK-72/M9/RX-7. Felsökningen är gjord

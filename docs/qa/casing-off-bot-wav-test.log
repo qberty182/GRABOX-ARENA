@@ -1,0 +1,70 @@
+npm notice run grabox-arena@0.1.0 test
+npm notice run node tools/voice-manifest.mjs && vitest run
+
+ RUN  v5.1.2 C:/Users/ade2_/Desktop/FPS spel
+
+ ✓ tests/audio-feel.test.ts (16 tests) 38ms
+ ✓ tests/combat-core.test.ts (10 tests) 43ms
+ ✓ tests/map.test.ts (7 tests) 25ms
+ ✓ tests/sim.test.ts (7 tests) 22ms
+ ✓ tests/sim-feel.test.ts (9 tests) 22ms
+ ✓ tests/movement-advanced.test.ts (8 tests) 16ms
+ ✓ tests/audio-announcer.test.ts (39 tests) 37ms
+ ✓ tests/assets.test.ts (8 tests) 121ms
+ ✓ tests/harbor-prop-layout.test.ts (2 tests) 116ms
+ ✓ tests/sim-arena.test.ts (3 tests) 108ms
+ ✓ tests/english-copy.test.ts (6 tests) 34ms
+ ✓ tests/match.test.ts (6 tests) 42ms
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > carbine take 1: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"carbine","file":"audio/weapons/carbine-dry-01.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@80Hz","lowshelf@180Hz","peaking@2300Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/carbine-dry-01.wav","when":0,"offset":0,"duration":0.5,"rate":1}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > carbine take 2: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"carbine","file":"audio/weapons/carbine-dry-02.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@80Hz","lowshelf@180Hz","peaking@2300Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/carbine-dry-02.wav","when":0,"offset":0,"duration":0.84,"rate":1}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > carbine take 3: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"carbine","file":"audio/weapons/carbine-dry-03.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@80Hz","lowshelf@180Hz","peaking@2300Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/carbine-dry-03.wav","when":0,"offset":0,"duration":0.67,"rate":1}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > smg take 1: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"smg","file":"audio/weapons/smg-dry-01.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@110Hz","lowshelf@195Hz","peaking@2600Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/smg-dry-01.wav","when":0,"offset":0,"duration":0.53,"rate":1}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > smg take 2: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"smg","file":"audio/weapons/smg-dry-02.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@110Hz","lowshelf@195Hz","peaking@2600Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/smg-dry-02.wav","when":0,"offset":0,"duration":0.37,"rate":1}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > smg take 3: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"smg","file":"audio/weapons/smg-dry-03.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@110Hz","lowshelf@195Hz","peaking@2600Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/smg-dry-03.wav","when":0,"offset":0,"duration":0.74,"rate":1}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > marksman take 1: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"marksman","file":"audio/weapons/marksman-dry-01.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@48Hz","lowshelf@150Hz","peaking@2100Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/marksman-dry-01.wav","when":0,"offset":0,"duration":0.66,"rate":1}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > marksman take 2: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"marksman","file":"audio/weapons/marksman-dry-02.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@48Hz","lowshelf@150Hz","peaking@2100Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/marksman-dry-02.wav","when":0,"offset":0,"duration":1.04,"rate":1}]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons × 3 takes, casing off) > marksman take 3: 1 WAV at shot time and 0 other nodes, no delayed casing
+SHOT_TRACE {"weapon":"marksman","file":"audio/weapons/marksman-dry-03.wav","shotAt":10.002,"bufferSources":1,"oscillators":0,"eqFilters":["highpass@48Hz","lowshelf@150Hz","peaking@2100Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/marksman-dry-03.wav","when":0,"offset":0,"duration":0.74,"rate":1}]}
+
+ ✓ tests/audio-shot-trace.test.ts (11 tests) 19ms
+ ✓ tests/elevenlabs-tool.test.mjs (11 tests) 333ms
+ ✓ tests/blender-assets.test.ts (4 tests) 20ms
+ ✓ tests/audio-mix.test.ts (7 tests) 11ms
+ ✓ tests/viewmodel-animation.test.ts (7 tests) 13ms
+ ✓ tests/weapons.test.ts (10 tests) 15ms
+ ✓ tests/settings-store.test.ts (16 tests) 15ms
+ ✓ tests/sim-movement.test.ts (5 tests) 13ms
+ ✓ tests/audio-bot-shot.test.ts (6 tests) 13ms
+ ✓ tests/audio-nearfield.test.ts (7 tests) 9ms
+ ✓ tests/audio-voice.test.ts (6 tests) 10ms
+ ✓ tests/settings.test.ts (13 tests) 12ms
+ ✓ tests/audio-combat.test.ts (12 tests) 13ms
+ ✓ tests/harbor-map.test.ts (9 tests) 449ms
+ ✓ tests/audio-nearfield-voice.test.ts (10 tests) 10ms
+ ✓ tests/look-sensitivity.test.ts (11 tests) 6ms
+ ✓ tests/core.test.ts (7 tests) 7ms
+ ✓ tests/collision.test.ts (11 tests) 5ms
+ ✓ tests/asset-url.test.ts (3 tests) 2ms
+ ✓ tests/combat-feedback.test.ts (12 tests) 4ms
+
+ Test Files  32 passed (32)
+      Tests  299 passed (299)
+   Start at  00:20:42
+   Duration  810ms (tests 43%, transform 28%, import 23%, worker 5%)
+

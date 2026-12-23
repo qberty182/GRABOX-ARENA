@@ -37,17 +37,19 @@ import { playJump, playLand, playStep } from './synth';
  *    until the pass is actually `playing` (a failed pointer lock stays silent)
  *    and still works while the context is waking; the end cue is held awake
  *    until it has rung out.
- *  - Bot shots are distance-damped and rate limited; kills between bots are silent.
- *  - Combat voices (player/bot shots, hits, casing) go through `combat-audio.ts`:
- *    one controlled variation + cooldown gate feeds the sample (and, only for
- *    bots when a sample group is missing, the synth fallback). The player's
- *    shots use the dry near-field voice: exactly one recorded
- *    ElevenLabs WAV through the hip↔ADS EQ chain (`near-field.ts`), with no
- *    synthetic shot layers and no synth fallback. Bots keep the distant sample
- *    (or a synth fallback only when the sample group is missing); no audio
- *    subscriber other than this manager handles `weapon:fired`. Player shots
- *    schedule a separate, gated brass clink; a headshot layers a quiet ping on
- *    the hit sample. Kill-confirm stays a separate, distinct cue.
+ *  - Bot shots use exactly one recorded ElevenLabs WAV, distance-damped (low
+ *    gain, lowpass, reverb) with a stable per-bot stereo pan, and are rate
+ *    limited; kills between bots are silent.
+ *  - Combat voices (player/bot shots, hits) go through `combat-audio.ts`: one
+ *    controlled variation + cooldown gate feeds the sample. The player's shots
+ *    use the dry near-field voice: exactly one recorded ElevenLabs WAV through
+ *    the hip↔ADS EQ chain (`near-field.ts`), with no synthetic shot layers and
+ *    no synth fallback. Bots use the same WAV set with the distant treatment
+ *    and have no synthetic shot fallback either. No audio subscriber other than
+ *    this manager handles `weapon:fired`. Synthetic casing audio is disabled
+ *    (`ENABLE_CASING_AUDIO = false`), so a shot schedules no delayed clink; a
+ *    headshot layers a quiet ping on the hit sample. Kill-confirm stays a
+ *    separate, distinct cue.
  *  - Every handler is isolated: a broken voice degrades to silence.
  *  - Tactical callouts live in the standalone `announcer.ts`: it owns its
  *    priority queue, cooldowns and own voice channel, and asks the rig to
@@ -193,8 +195,8 @@ export class AudioManager {
       this.reload.cancel();
       this.play((bus) => playSwitch(bus, weaponId));
     });
-    on('bot:fired', ({ weaponId, distance }) => {
-      this.play((bus) => this.combat.botShot(bus, weaponId, distance, Date.now()));
+    on('bot:fired', ({ botId, weaponId, distance }) => {
+      this.play((bus) => this.combat.botShot(bus, weaponId, distance, Date.now(), botId));
     });
 
     // --- combat feedback ---

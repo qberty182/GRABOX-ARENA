@@ -35,19 +35,18 @@ vi.mock('../src/audio/rig', () => ({
 import { AudioManager } from '../src/audio/audio';
 
 /**
- * GRÅBOX — QA trace for the double-shot-audio bug.
+ * GRÅBOX — per-shot QA trace for player shots.
  *
  * One player `weapon:fired` event must reach ONE audio handler and produce ONE
- * recorded ElevenLabs WAV buffer source at shot time. Zero oscillators and zero
- * synthetic noise sources may start with that shot; the only later sound is the
- * separate, quiet casing clink (2 noise buffers + 4/5 oscillators, 0.16–0.34 s
- * after the shot). These tests log the exact triggered set for all 3 weapons ×
- * 3 takes, so `npm test` output itself is the per-shot QA log.
+ * recorded ElevenLabs WAV buffer source, with ZERO oscillators and ZERO other
+ * buffer sources — at shot time and afterwards. Synthetic casing audio is off
+ * (`ENABLE_CASING_AUDIO = false`), so nothing may be scheduled in the delayed
+ * 0.16–0.34 s window either. These tests log the exact triggered set for all
+ * 3 weapons × 3 takes, so `npm test` output itself is the per-shot QA log.
  */
 
 interface TraceEntry {
   kind: 'bufferSource' | 'oscillator';
-  role: 'shot' | 'casing';
   file: string | null;
   type?: string;
   freq?: number;
@@ -61,18 +60,13 @@ interface ShotTrace {
   weapon: WeaponId;
   file: string;
   shotAt: number;
-  shotBufferSources: number;
-  shotOscillators: number;
-  casingBufferSources: number;
-  casingOscillators: number;
-  casingDelay: number;
+  bufferSources: number;
+  oscillators: number;
   eqFilters: string[];
   nodes: TraceEntry[];
 }
 
 const SHOT_OFFSET = CLOCK + 0.002;
-const CASING_DELAY = { carbine: 0.23, smg: 0.2, marksman: 0.29 } as const;
-const CASING_OSCILLATORS = { carbine: 4, smg: 4, marksman: 5 } as const;
 const WAV_DURATION: Record<WeaponId, readonly [number, number, number]> = {
   carbine: [0.5, 0.84, 0.67],
   smg: [0.53, 0.37, 0.74],
@@ -104,7 +98,6 @@ function describeRig(ctx: FakeContext): TraceEntry[] {
     const file = (source.buffer as { tag?: string } | null)?.tag ?? null;
     nodes.push({
       kind: 'bufferSource',
-      role: start.when <= SHOT_OFFSET + 0.05 ? 'shot' : 'casing',
       file: file ?? 'noise-buffer',
       when: rounded(start.when - SHOT_OFFSET),
       offset: rounded(start.offset),
@@ -116,7 +109,6 @@ function describeRig(ctx: FakeContext): TraceEntry[] {
     const when = oscillator.starts[0];
     nodes.push({
       kind: 'oscillator',
-      role: when !== undefined && when <= SHOT_OFFSET + 0.05 ? 'shot' : 'casing',
       file: null,
       type: oscillator.type,
       freq: rounded(oscillator.frequency.sets[0]?.value ?? 0),
@@ -132,27 +124,23 @@ function traceShot(weaponId: WeaponId, pick: number): ShotTrace {
   const random = Math.random;
   let trace: ShotTrace;
   try {
-    // The take choice is the only Math.random use with rateJitter 0; gate and
-    // casing delay are driven by CombatAudio's deterministic 0.5 RNG.
+    // The take choice is the only Math.random use with rateJitter 0; the gate
+    // is driven by CombatAudio's deterministic 0.5 RNG. Casing is off, so it
+    // draws no RNG and schedules no delayed nodes.
     Math.random = () => pick;
     combat.playerShot(rig.bus, weaponId, 0, 0);
     const nodes = describeRig(rig.ctx);
-    const files = SAMPLE_FILES[`shot:${weaponId}`] ?? [];
-    const shot = nodes.filter((node) => node.kind === 'bufferSource' && node.role === 'shot');
-    const casing = nodes.filter((node) => node.role === 'casing');
+    const shot = nodes.filter((node) => node.kind === 'bufferSource');
     trace = {
       weapon: weaponId,
       file: shot[0]?.file ?? '(missing)',
       shotAt: SHOT_OFFSET,
-      shotBufferSources: shot.length,
-      shotOscillators: nodes.filter((node) => node.kind === 'oscillator' && node.role === 'shot').length,
-      casingBufferSources: casing.filter((node) => node.kind === 'bufferSource').length,
-      casingOscillators: casing.filter((node) => node.kind === 'oscillator').length,
-      casingDelay: CASING_DELAY[weaponId],
+      bufferSources: shot.length,
+      oscillators: nodes.filter((node) => node.kind === 'oscillator').length,
       eqFilters: rig.ctx.filters.slice(0, 3).map((filter) => `${filter.type}@${rounded(filter.frequency.value)}Hz`),
       nodes,
     };
-    expect(files).toHaveLength(3);
+    expect(SAMPLE_FILES[`shot:${weaponId}`]).toHaveLength(3);
   } finally {
     Math.random = random;
   }
@@ -198,11 +186,11 @@ describe('AudioManager routing: one weapon:fired event → one shot voice', () =
       expect(botShot).not.toHaveBeenCalled();
 
       events.emit('bot:fired', {
-        botId: 'bot-1', weaponId: 'marksman', distance: 12,
+        botId: 'bot-blixten', weaponId: 'marksman', distance: 12,
         from: { x: 0, y: 0, z: 0 }, to: { x: 1, y: 0, z: 0 }, hitPlayer: false,
       });
       expect(botShot).toHaveBeenCalledTimes(1);
-      expect(botShot).toHaveBeenCalledWith(rigStub.bus, 'marksman', 12, expect.any(Number));
+      expect(botShot).toHaveBeenCalledWith(rigStub.bus, 'marksman', 12, expect.any(Number), 'bot-blixten');
       expect(playerShot).toHaveBeenCalledTimes(2);
     } finally {
       manager.dispose();
@@ -224,41 +212,33 @@ describe('AudioManager routing: one weapon:fired event → one shot voice', () =
   });
 });
 
-describe('CombatAudio per-shot trace (3 weapons × 3 takes)', () => {
+describe('CombatAudio player-shot trace (3 weapons × 3 takes, casing off)', () => {
   for (const weaponId of ['carbine', 'smg', 'marksman'] as const) {
     for (const [take, pick] of [[0, 0.1], [1, 0.5], [2, 0.9]] as const) {
-      it(`${weaponId} take ${take + 1}: 1 WAV at shot time, 0 shot oscillators, only delayed casing after`, () => {
+      it(`${weaponId} take ${take + 1}: 1 WAV at shot time and 0 other nodes, no delayed casing`, () => {
         const trace = traceShot(weaponId, pick);
         const files = SAMPLE_FILES[`shot:${weaponId}`] ?? [];
         expect(trace.file).toBe(files[take]);
-        // The shot itself: exactly one buffer source, no oscillators/noise, no
-        // scripted synth crack/body/punch/tail. Casing starts ≥ 160 ms later.
-        expect(trace.shotBufferSources).toBe(1);
-        expect(trace.shotOscillators).toBe(0);
-        expect(trace.nodes.filter((node) => node.role === 'shot').map((node) => node.kind)).toEqual(['bufferSource']);
-        const shot = trace.nodes.find((node) => node.role === 'shot')!;
+
+        // The shot itself: exactly one recorded buffer source, no oscillators
+        // and no synthetic noise buffer. Nothing is scheduled after the shot.
+        expect(trace.bufferSources).toBe(1);
+        expect(trace.oscillators).toBe(0);
+        expect(trace.nodes.map((node) => node.kind)).toEqual(['bufferSource']);
+        expect(trace.nodes).toHaveLength(1);
+        const shot = trace.nodes[0]!;
+        expect(shot.file).toBe(files[take]);
         expect(shot.when).toBe(0);
         expect(shot.offset).toBe(0);
         expect(shot.duration).toBe(WAV_DURATION[weaponId][take]);
         expect(shot.rate).toBe(1);
+
         // Only the EQ chain (3 filters) shapes the sample at shot time.
-        expect(trace.eqFilters).toEqual(['highpass@' + { carbine: 80, smg: 110, marksman: 48 }[weaponId] + 'Hz', expect.stringMatching(/^lowshelf@/), expect.stringMatching(/^peaking@/)]);
-        // Optional casing: exactly 2 noise buffers + 4 (marksman: 5) oscillators,
-        // all scheduled at the same delayed landing time; nothing else.
-        expect(trace.casingBufferSources).toBe(2);
-        expect(trace.casingOscillators).toBe(CASING_OSCILLATORS[weaponId]);
-        expect(trace.casingDelay).toBeGreaterThanOrEqual(0.16);
-        expect(trace.casingDelay).toBeLessThanOrEqual(0.34);
-        const casing = trace.nodes.filter((node) => node.role === 'casing');
-        expect(casing).toHaveLength(2 + CASING_OSCILLATORS[weaponId]);
-        for (const node of casing) {
-          expect(node.when).toBeGreaterThanOrEqual(trace.casingDelay - 1e-9);
-          // The first contact lands at the delay; the small bounce follows it
-          // (0.045–0.082 s later, plus the partial offsets).
-          expect(node.when).toBeLessThanOrEqual(trace.casingDelay + 0.09);
-        }
-        // No unexpected extra node of any kind.
-        expect(trace.nodes).toHaveLength(1 + 2 + CASING_OSCILLATORS[weaponId]);
+        expect(trace.eqFilters).toEqual([
+          'highpass@' + { carbine: 80, smg: 110, marksman: 48 }[weaponId] + 'Hz',
+          expect.stringMatching(/^lowshelf@/),
+          expect.stringMatching(/^peaking@/),
+        ]);
       });
     }
   }
