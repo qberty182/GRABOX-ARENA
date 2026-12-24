@@ -250,6 +250,8 @@ export function paintFloor(theme: ArenaTheme, centerX: number, centerZ: number, 
   // --- 5. Grime, skid marks, puddles on the colour canvas -------------------
   blotches(ctx, rnd, 26, COL, COL, 'rgba(38,34,30,A)', 0.2, 230);
   blotches(ctx, rnd, 14, COL, COL, 'rgba(22,25,30,A)', 0.22, 190);
+  // Fuktiga, kyliga partier även på reservgolvet (regn efter skymningen).
+  blotches(ctx, rnd, 12, COL, COL, 'rgba(24,34,42,A)', 0.2, 210);
   for (let i = 0; i < 4; i++) {
     const sx = 3 + rnd() * 7;
     const sz = 4 + rnd() * 5;
@@ -269,7 +271,8 @@ export function paintFloor(theme: ArenaTheme, centerX: number, centerZ: number, 
   const rx = (x: number): number => ((x - centerX + width / 2) / width) * ROUGH;
   const rz = (z: number): number => ((z - centerZ + depth / 2) / depth) * ROUGH;
   const rctx = ctx2d(rc);
-  rctx.fillStyle = 'rgb(196,196,196)';
+  // Fuktigare mark: torra partier är matta men inte kritvita, pölar mycket blanka.
+  rctx.fillStyle = 'rgb(178,178,178)';
   rctx.fillRect(0, 0, ROUGH, ROUGH);
   for (let v = -16.8; v <= 16.81; v += 2.4) {
     rctx.strokeStyle = 'rgba(226,226,226,0.9)';
@@ -281,7 +284,7 @@ export function paintFloor(theme: ArenaTheme, centerX: number, centerZ: number, 
     rctx.lineTo(rx(v), rz(18.6));
     rctx.stroke();
   }
-  paintPuddles(rctx, rx, rz, ROUGH / width, theme, mulberry(77), true);
+  paintPuddles(rctx, rx, rz, ROUGH / width, theme, mulberry(77), true, 172);
   rctx.globalCompositeOperation = 'multiply';
   rctx.globalAlpha = 0.55;
   rctx.fillStyle = rctx.createPattern(makeGrainTile(128, 53), 'repeat') ?? '#ccc';

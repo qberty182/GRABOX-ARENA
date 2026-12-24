@@ -160,31 +160,110 @@ export function paintWindow(): HTMLCanvasElement {
   return c;
 }
 
-/** Equirectangular dusk sky used to build the PMREM environment for reflections. */
+/**
+ * Equirectangular overcast sky used to build the PMREM environment for
+ * reflections: tungt skiffergrått molntäcke, blek horisontdis, mörk våt mark
+ * och några varma natriumsmörjor vid horisonten som ger pölar och metall en
+ * svag amberreflex i stället för kvällssol.
+ */
 export function paintEquirect(theme: ArenaTheme): HTMLCanvasElement {
-  const W = 512;
-  const H = 256;
+  const W = 768;
+  const H = 384;
   const c = makeCanvas(W, H);
   const ctx = ctx2d(c);
+  const rnd = mulberry(814);
+  const skyTop = css(theme.skyTop);
+  const skyHorizon = css(theme.skyHorizon);
+
+  // --- Himmel: mörk topp, ljusare grå dis mot horisonten ---------------------
   const sky = ctx.createLinearGradient(0, 0, 0, H / 2);
-  sky.addColorStop(0, css(theme.skyTop));
-  sky.addColorStop(0.55, css(theme.skyTop));
-  sky.addColorStop(1, css(theme.skyHorizon));
+  sky.addColorStop(0, skyTop);
+  sky.addColorStop(0.5, css(theme.skyTop, 0.92));
+  sky.addColorStop(0.86, skyHorizon);
+  sky.addColorStop(1, skyHorizon);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H / 2);
-  const mid = ctx.createLinearGradient(0, H * 0.16, 0, H * 0.5);
-  mid.addColorStop(0, css(theme.skyHorizon, 0));
-  mid.addColorStop(1, css(theme.skyHorizon, 0.8));
-  ctx.fillStyle = mid;
-  ctx.fillRect(0, H * 0.16, W, H * 0.34);
+
+  // --- Tunga molnbankar: mörka undersidor + ljusare revor --------------------
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, W, H / 2);
+  ctx.clip();
+  for (let i = 0; i < 64; i++) {
+    const x = rnd() * W;
+    const y = rnd() * H * 0.48;
+    const rx = 50 + rnd() * 170;
+    const ry = rx * (0.16 + rnd() * 0.2);
+    const dark = rnd() < 0.6;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rx);
+    if (dark) {
+      g.addColorStop(0, `rgba(24,30,38,${(0.14 + rnd() * 0.2).toFixed(3)})`);
+      g.addColorStop(0.6, `rgba(28,34,42,${(0.06 + rnd() * 0.1).toFixed(3)})`);
+    } else {
+      g.addColorStop(0, `rgba(206,214,220,${(0.1 + rnd() * 0.16).toFixed(3)})`);
+      g.addColorStop(0.65, `rgba(190,200,208,${(0.04 + rnd() * 0.08).toFixed(3)})`);
+    }
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1, ry / rx);
+    ctx.translate(-x, -y);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - rx, y - rx, rx * 2, rx * 2);
+    ctx.restore();
+  }
+  // Blekt disband precis över horisonten.
+  const band = ctx.createLinearGradient(0, H * 0.36, 0, H * 0.5);
+  band.addColorStop(0, css(theme.skyHorizon, 0));
+  band.addColorStop(1, css(0xc2ccd2, 0.7));
+  ctx.fillStyle = band;
+  ctx.fillRect(0, H * 0.36, W, H * 0.14);
+  ctx.restore();
+
+  // --- Mark: mörk, blöt betong/asfalt under horisonten ------------------------
   const ground = ctx.createLinearGradient(0, H / 2, 0, H);
-  ground.addColorStop(0, css(theme.skyHorizon, 0.9));
-  ground.addColorStop(0.08, '#3b312f');
-  ground.addColorStop(0.5, '#241f20');
-  ground.addColorStop(1, '#131214');
+  ground.addColorStop(0, css(theme.skyHorizon, 0.95));
+  ground.addColorStop(0.06, '#4a5054');
+  ground.addColorStop(0.3, '#2d3236');
+  ground.addColorStop(0.7, '#1b1e21');
+  ground.addColorStop(1, '#0e1012');
   ctx.fillStyle = ground;
   ctx.fillRect(0, H / 2, W, H / 2);
-  // Sun hotspot mapped to equirect UV (u from atan2(z, x), v from elevation).
+  // Våta, glansiga stråk i marken (låg roughness tål mörka, kalla toner).
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * W;
+    const y = H * (0.53 + rnd() * 0.5);
+    const rx = 40 + rnd() * 150;
+    const ry = 3 + rnd() * 12;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rx);
+    g.addColorStop(0, `rgba(126,138,148,${(0.05 + rnd() * 0.1).toFixed(3)})`);
+    g.addColorStop(1, 'rgba(126,138,148,0)');
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1, ry / rx);
+    ctx.translate(-x, -y);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - rx, y - rx, rx * 2, rx * 2);
+    ctx.restore();
+  }
+  // Varma natriumsmörjor vid horisonten -> amberreflex i våt asfalt/metall.
+  for (const [u, strength] of [[0.09, 0.34], [0.3, 0.24], [0.62, 0.2], [0.83, 0.28]] as const) {
+    const x = u * W;
+    const y = H * 0.5;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 62);
+    g.addColorStop(0, `rgba(255,158,84,${strength})`);
+    g.addColorStop(0.35, `rgba(255,150,76,${(strength * 0.42).toFixed(3)})`);
+    g.addColorStop(1, 'rgba(255,148,70,0)');
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1, 0.55);
+    ctx.translate(-x, -y);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - 62, y - 62, 124, 124);
+    ctx.restore();
+  }
+
+  // --- Diffus ljusöppning där solen sitter bakom molnen -----------------------
   const [sx, sy, sz] = theme.sunPosition;
   const len = Math.hypot(sx, sy, sz) || 1;
   const dx = sx / len;
@@ -194,12 +273,23 @@ export function paintEquirect(theme: ArenaTheme): HTMLCanvasElement {
   const v = Math.asin(Math.max(-1, Math.min(1, dy))) / Math.PI + 0.5;
   const px = u * W;
   const py = (1 - v) * H;
-  const sun = ctx.createRadialGradient(px, py, 0, px, py, 96);
-  sun.addColorStop(0, css(theme.sunColor, 0.95));
-  sun.addColorStop(0.2, css(theme.sunColor, 0.55));
-  sun.addColorStop(0.55, css(theme.sunColor, 0.18));
-  sun.addColorStop(1, css(theme.sunColor, 0));
+  const sun = ctx.createRadialGradient(px, py, 0, px, py, 190);
+  sun.addColorStop(0, css(0xd9e1e5, 0.28));
+  sun.addColorStop(0.35, css(0xc2ccd2, 0.14));
+  sun.addColorStop(1, css(0xc2ccd2, 0));
   ctx.fillStyle = sun;
-  ctx.fillRect(px - 96, py - 96, 192, 192);
+  ctx.fillRect(px - 190, py - 190, 380, 380);
+  // Ett par ljusare revor i täcket nära ljusöppningen.
+  ctx.save();
+  for (let i = 0; i < 5; i++) {
+    const gx = px + (rnd() - 0.5) * 190;
+    const gy = py + (rnd() - 0.5) * 70;
+    const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, 46 + rnd() * 40);
+    g.addColorStop(0, `rgba(214,222,226,${(0.06 + rnd() * 0.08).toFixed(3)})`);
+    g.addColorStop(1, 'rgba(214,222,226,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(gx - 96, gy - 96, 192, 192);
+  }
+  ctx.restore();
   return c;
 }

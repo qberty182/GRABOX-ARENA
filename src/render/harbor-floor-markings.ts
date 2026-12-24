@@ -86,8 +86,8 @@ export function paintHarborMarkings(t: MarkTools): void {
   mc.beginPath();
   mc.rect(px(27.4), pz(-21.5), (36.8 - 27.4) * ppm, 1.2 * ppm);
   mc.clip();
-  mc.fillStyle = '#e7b03e';
-  mc.globalAlpha = 0.55;
+  mc.fillStyle = '#c9ad6d';
+  mc.globalAlpha = 0.46;
   mc.fillRect(px(27.4), pz(-21.5), 9.4 * ppm, 1.2 * ppm);
   mc.fillStyle = '#25231f';
   for (let sx = px(27.4) - 2.2 * ppm; sx < px(36.8) + 2 * ppm; sx += 1.3 * ppm) {
@@ -110,20 +110,20 @@ export function paintHarborMarkings(t: MarkTools): void {
     mc.save();
     mc.translate(px(0), pz(cz));
     const g = mc.createRadialGradient(0, 0, 0, 0, 0, R * ppm);
-    g.addColorStop(0, 'rgba(246,234,208,0.28)');
-    g.addColorStop(0.8, 'rgba(228,212,180,0.16)');
-    g.addColorStop(1, 'rgba(228,212,180,0)');
+    g.addColorStop(0, 'rgba(212,210,198,0.2)');
+    g.addColorStop(0.8, 'rgba(192,194,188,0.11)');
+    g.addColorStop(1, 'rgba(192,194,188,0)');
     mc.fillStyle = g;
     mc.beginPath();
     mc.arc(0, 0, R * ppm, 0, Math.PI * 2);
     mc.fill();
-    mc.strokeStyle = 'rgba(74,62,46,0.46)';
+    mc.strokeStyle = 'rgba(22,30,36,0.62)';
     mc.lineWidth = 0.18 * ppm;
     mc.beginPath();
     mc.arc(0, 0, R * ppm, 0, Math.PI * 2);
     mc.stroke();
     for (const rr of [0.55, 1.2, 2.05]) {
-      mc.strokeStyle = 'rgba(86,70,48,0.34)';
+      mc.strokeStyle = 'rgba(26,34,40,0.46)';
       mc.lineWidth = rr === 2.05 ? 2.6 : 1.8;
       mc.beginPath();
       mc.arc(0, 0, rr * ppm, 0, Math.PI * 2);
@@ -135,7 +135,7 @@ export function paintHarborMarkings(t: MarkTools): void {
       const w = long ? 0.34 : 0.26;
       mc.save();
       mc.rotate((i / 8) * Math.PI * 2 - Math.PI / 2);
-      mc.fillStyle = long ? (i === 0 ? 'rgba(240,138,60,0.78)' : 'rgba(88,72,50,0.58)') : 'rgba(242,234,215,0.66)';
+      mc.fillStyle = long ? (i === 0 ? 'rgba(214,144,80,0.76)' : 'rgba(38,44,48,0.62)') : 'rgba(214,212,198,0.62)';
       mc.beginPath();
       mc.moveTo(0, -rad * ppm);
       mc.lineTo(w * ppm, 0);
@@ -144,11 +144,11 @@ export function paintHarborMarkings(t: MarkTools): void {
       mc.fill();
       mc.restore();
     }
-    mc.fillStyle = 'rgba(240,138,60,0.8)';
+    mc.fillStyle = 'rgba(214,144,80,0.8)';
     mc.beginPath();
     mc.arc(0, 0, 0.36 * ppm, 0, Math.PI * 2);
     mc.fill();
-    mc.fillStyle = 'rgba(248,240,222,0.96)';
+    mc.fillStyle = 'rgba(224,222,210,0.92)';
     mc.beginPath();
     mc.arc(0, 0, 0.2 * ppm, 0, Math.PI * 2);
     mc.fill();

@@ -1,6 +1,12 @@
 import * as THREE from 'three';
 import type { MapDefinition } from '../data/types';
 import { createHarborContactShadows } from './harbor-authored-shadows';
+import { createOvercastBackdrop } from './overcast-backdrop';
+import { createOvercastLamps } from './overcast-lamps';
+import { createOvercastProps } from './overcast-props';
+import { createOvercastRain } from './overcast-rain';
+import { createNordicTrees } from './overcast-trees';
+import { createOvercastWater } from './overcast-water';
 import { mulberry } from './paint-kit';
 import { createWorldBunting } from './world-bunting';
 import { createWorldFlags } from './world-flags';
@@ -11,7 +17,9 @@ import { createWorldSparks } from './world-sparks';
 /**
  * Levande värld i Hamnfront 01: fågelflockar över hamnen, mjuka kontaktskuggor
  * under fordon och möbler, vajande textilier, rök, glöd, aska och glimtande
- * fönster. Helt fristående från simuleringen – allt drivs av update(time).
+ * fönster. Sedan overcast-passet även natrium-/amberbelysning, hamndekor,
+ * regndis, krusat hav/fontändamm och nordiska träd. Helt fristående från
+ * simuleringen – allt drivs av update(time).
  */
 
 export interface WorldLife {
@@ -67,6 +75,13 @@ export function createWorldLife(scene: THREE.Scene, map: MapDefinition): WorldLi
   const smoke = createWorldSmoke(scene, map.theme);
   const sparks = createWorldSparks(scene);
   const glints = createWorldGlints(scene);
+  // --- Mulen nordisk hamn: varm natriumkontrast, regn, hamndekor och vatten --
+  const overcastLamps = createOvercastLamps(scene, map);
+  const overcastRain = createOvercastRain(scene);
+  const overcastProps = createOvercastProps(scene, map);
+  const overcastWater = createOvercastWater(scene, map);
+  const overcastTrees = createNordicTrees(scene, map);
+  const overcastBackdrop = createOvercastBackdrop(scene, map);
 
   // --- Kontaktskuggor: kärna + mjuk penumbra/patina, två instansierade lager --
   // (befintliga fordon/möbler + nya Blenderprops + patina kring kompassrosen).
@@ -132,6 +147,12 @@ export function createWorldLife(scene: THREE.Scene, map: MapDefinition): WorldLi
     smoke.update(time);
     sparks.update(time);
     glints.update(time);
+    overcastLamps.update(time);
+    overcastRain.update(time);
+    overcastProps.update(time);
+    overcastWater.update(time);
+    overcastTrees.update(time);
+    overcastBackdrop.update(time);
     if (Math.abs(time - lastBirdTime) >= 1 / 60) {
       lastBirdTime = time;
       updateBirds(time);
@@ -147,6 +168,12 @@ export function createWorldLife(scene: THREE.Scene, map: MapDefinition): WorldLi
       smoke.dispose();
       sparks.dispose();
       glints.dispose();
+      overcastLamps.dispose();
+      overcastRain.dispose();
+      overcastProps.dispose();
+      overcastWater.dispose();
+      overcastTrees.dispose();
+      overcastBackdrop.dispose();
       group.removeFromParent();
       group.clear();
       shadows.dispose();

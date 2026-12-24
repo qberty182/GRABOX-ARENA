@@ -4,8 +4,9 @@ import { mulberry, type Ctx } from './paint-kit';
 type Pt = readonly [number, number];
 type RGB = readonly [number, number, number];
 
-const CREAM = '#f2ead7';
-const WARM = '#f08a3c';
+// Blekta, nedkylda pigment (samma som harbor-floor-tools) för den våta marken.
+const CREAM = '#d7d5c9';
+const WARM = '#d99a5d';
 
 /**
  * Markvariation kring kompassrosen och de nya hamnpropsen. Ritas på samma
@@ -106,8 +107,8 @@ export function paintCompassGroundWear(
   };
 
   const crackPath = (pts: readonly Pt[], wM: number, alpha: number): void => {
-    polyline(pts.map(([x, z]) => [x + 0.028, z + 0.032] as Pt), wM * 0.8, '#f6ecd8', alpha * 0.3);
-    polyline(pts, wM, '#2b241d', alpha);
+    polyline(pts.map(([x, z]) => [x + 0.028, z + 0.032] as Pt), wM * 0.8, '#c2c6c0', alpha * 0.28);
+    polyline(pts, wM, '#141a1e', alpha);
   };
 
   /** Spricka med en liten förgrening; vandrar ojämnt mellan a och b. */
@@ -149,8 +150,8 @@ export function paintCompassGroundWear(
       soft(x + Math.cos(a) * d, z + Math.sin(a) * d, r * (0.22 + rnd() * 0.4) * el, r * (0.12 + rnd() * 0.22), [30, 26, 21], strength * (0.34 + rnd() * 0.5), smear + (rnd() - 0.5) * 1.1);
     }
     // Oljig, varm hinna i ena änden – mjuk och låg, utan ljus ring.
-    soft(x + Math.cos(smear) * r * 0.34, z + Math.sin(smear) * r * 0.34, r * 0.42, r * 0.18, [104, 84, 54], strength * 0.24, smear);
-    soft(x - Math.cos(smear) * r * 0.3, z - Math.sin(smear) * r * 0.3, r * 0.2, r * 0.1, [156, 156, 146], strength * 0.1, smear + 0.2);
+    soft(x + Math.cos(smear) * r * 0.34, z + Math.sin(smear) * r * 0.34, r * 0.42, r * 0.18, [70, 66, 56], strength * 0.24, smear);
+    soft(x - Math.cos(smear) * r * 0.3, z - Math.sin(smear) * r * 0.3, r * 0.2, r * 0.1, [142, 148, 148], strength * 0.1, smear + 0.2);
     // Ett par små, utdragna droppar i spridningsriktningen.
     for (let i = 0; i < 3; i++) {
       const a = smear + (rnd() - 0.5) * 1.6;
@@ -196,14 +197,14 @@ export function paintCompassGroundWear(
   }
 
   // --- 3. Patina, fukt och nött stendamm kring rosen --------------------------
-  soft(0.2, 32.0, 3.4, 2.1, [60, 52, 40], 0.065, 0.2);
-  soft(-1.3, 32.8, 2.1, 1.7, [50, 44, 34], 0.07, -0.4);
-  soft(1.9, 31.6, 2.2, 1.3, [72, 64, 46], 0.06, 0.5);
+  soft(0.2, 32.0, 3.4, 2.1, [38, 46, 52], 0.07, 0.2);
+  soft(-1.3, 32.8, 2.1, 1.7, [32, 42, 48], 0.075, -0.4);
+  soft(1.9, 31.6, 2.2, 1.3, [52, 62, 68], 0.065, 0.5);
   for (const [a, rr, ax, az, al, rot] of [[0.6, 3.1, 0.7, 0.34, 0.11, 0.5], [2.2, 3.3, 0.55, 0.32, 0.09, -0.3], [3.6, 2.95, 0.5, 0.4, 0.085, 0.2], [4.8, 3.35, 0.75, 0.34, 0.09, -0.6], [5.6, 3.1, 0.45, 0.28, 0.08, 0.4]] as const) {
-    soft(C.x + Math.cos(a) * rr, C.z + Math.sin(a) * rr, ax, az, [72, 68, 44], al, rot);
+    soft(C.x + Math.cos(a) * rr, C.z + Math.sin(a) * rr, ax, az, [46, 58, 56], al, rot);
   }
-  soft(-1.7, 33.9, 0.95, 0.52, [248, 236, 214], 0.07, 0.4);
-  soft(2.1, 34.3, 0.8, 0.45, [250, 238, 216], 0.06, -0.3);
+  soft(-1.7, 33.9, 0.95, 0.52, [186, 190, 188], 0.065, 0.4);
+  soft(2.1, 34.3, 0.8, 0.45, [190, 194, 192], 0.055, -0.3);
 
   // --- 4. Nötta gångstråk runt rosen (mörk gruskant + ljusare slitet parti) ---
   const trails: readonly (readonly Pt[])[] = [
@@ -217,8 +218,8 @@ export function paintCompassGroundWear(
     [[6.4, 34.6], [8.2, 33.7], [10.0, 32.9], [11.5, 32.0]],
   ];
   for (const pts of trails) {
-    trail(pts, 0.82, [66, 55, 42], 0.055);
-    trail(pts, 0.46, [246, 236, 218], 0.08);
+    trail(pts, 0.82, [34, 44, 50], 0.055);
+    trail(pts, 0.46, [184, 188, 186], 0.072);
   }
   for (const [a0, a1] of [[0.5, 1.35], [1.55, 2.2], [2.35, 3.0]] as const) {
     const pts: Pt[] = [];
@@ -227,8 +228,8 @@ export function paintCompassGroundWear(
       const r = 2.95 + (rnd() - 0.5) * 0.12;
       pts.push([C.x + Math.cos(a) * r, C.z + Math.sin(a) * r]);
     }
-    trail(pts, 0.4, [72, 60, 46], 0.042);
-    trail(pts, 0.24, [246, 236, 218], 0.052);
+    trail(pts, 0.4, [36, 46, 52], 0.044);
+    trail(pts, 0.24, [184, 188, 186], 0.048);
   }
 
   // --- 5. Olja, rost och markslitage under de nya propsen ---------------------
@@ -244,21 +245,21 @@ export function paintCompassGroundWear(
         soft(p.x + Math.cos(ang) * (0.8 + k * 0.19) * s, p.z + Math.sin(ang) * (0.8 + k * 0.19) * s, (0.12 - k * 0.028) * s, (0.05 - k * 0.01) * s, [32, 28, 23], 0.15 - k * 0.04, ang);
       }
     } else if (p.kind === 'scrapPile') {
-      soft(p.x, p.z, 1.3 * s, 0.92 * s, [58, 44, 30], 0.15, p.yaw);
-      soft(p.x + 0.18, p.z - 0.08, 0.92 * s, 0.62 * s, [124, 68, 34], 0.1, p.yaw + 0.3);
-      soft(p.x - 0.35, p.z + 0.3, 0.55 * s, 0.4 * s, [34, 29, 23], 0.15, p.yaw - 0.4);
+      soft(p.x, p.z, 1.3 * s, 0.92 * s, [44, 42, 36], 0.15, p.yaw);
+      soft(p.x + 0.18, p.z - 0.08, 0.92 * s, 0.62 * s, [108, 68, 42], 0.1, p.yaw + 0.3);
+      soft(p.x - 0.35, p.z + 0.3, 0.55 * s, 0.4 * s, [20, 24, 26], 0.16, p.yaw - 0.4);
     } else if (p.kind === 'corrugatedBarrier') {
       for (const u of [-1.02, -0.58, -0.1, 0.42, 0.86, 1.1]) {
-        soft(p.x + u * c * s, p.z - u * sn * s + 0.14, 0.56 * s, 0.3 * s, [62, 50, 36], 0.14, p.yaw);
-        if (rnd() < 0.55) soft(p.x + u * c * s + 0.08, p.z - u * sn * s - 0.1, 0.36 * s, 0.2 * s, [128, 72, 34], 0.075, p.yaw + 0.3);
+        soft(p.x + u * c * s, p.z - u * sn * s + 0.14, 0.56 * s, 0.3 * s, [42, 44, 42], 0.14, p.yaw);
+        if (rnd() < 0.55) soft(p.x + u * c * s + 0.08, p.z - u * sn * s - 0.1, 0.36 * s, 0.2 * s, [108, 68, 40], 0.075, p.yaw + 0.3);
       }
     } else if ((p.y ?? 0) < 0.1) {
-      soft(p.x + 0.26, p.z + 0.2, 0.82 * s, 0.64 * s, [58, 48, 36], 0.16, p.yaw);
-      soft(p.x - 0.16, p.z + 0.3, 0.46 * s, 0.32 * s, [38, 32, 26], 0.14, p.yaw + 0.4);
+      soft(p.x + 0.26, p.z + 0.2, 0.82 * s, 0.64 * s, [34, 42, 48], 0.17, p.yaw);
+      soft(p.x - 0.16, p.z + 0.3, 0.46 * s, 0.32 * s, [20, 26, 30], 0.16, p.yaw + 0.4);
     }
     // Lite stendamm/grus som sprids runt varje klunga.
     for (let i = 0; i < 2; i++) {
-      soft(p.x + (rnd() - 0.5) * spec.footprint[0] * 1.25, p.z + (rnd() - 0.5) * spec.footprint[1] * 1.25, 0.32 + rnd() * 0.3, 0.22 + rnd() * 0.2, [92, 80, 62], 0.06 + rnd() * 0.05, rnd() * Math.PI);
+      soft(p.x + (rnd() - 0.5) * spec.footprint[0] * 1.25, p.z + (rnd() - 0.5) * spec.footprint[1] * 1.25, 0.32 + rnd() * 0.3, 0.22 + rnd() * 0.2, [74, 80, 80], 0.06 + rnd() * 0.05, rnd() * Math.PI);
     }
   }
 
@@ -295,6 +296,6 @@ export function paintCompassGroundWear(
       [x - Math.cos(tangent) * len * 0.5, z - Math.sin(tangent) * len * 0.5],
       [x - Math.sin(tangent) * bend, z + Math.cos(tangent) * bend],
       [x + Math.cos(tangent) * len * 0.5, z + Math.sin(tangent) * len * 0.5],
-    ], 0.05 + rnd() * 0.075, rnd() < 0.55 ? '#231f1a' : '#f4ead4', 0.09 + rnd() * 0.1);
+    ], 0.05 + rnd() * 0.075, rnd() < 0.55 ? '#12181c' : '#c2c6c0', 0.09 + rnd() * 0.1);
   }
 }

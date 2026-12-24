@@ -2,9 +2,14 @@
  * Deklarativ layout för de riktiga CC0-utomhuspropsen på Hamnfront 01
  * (Quaternius via Poly Pizza). Hålls skilt från laddning/instansiering så att
  * placeringarna kan granskas och maskinellt kontrolleras separat.
+ *
+ * Palmen är borttagen ur layouten inför det mulna nordiska temat: de 15
+ * palmplaceringarna ersätts av procedurella vindböjda tallar/granar i
+ * `src/render/overcast-trees.ts` (ankare i `overcast-dressing-anchors.ts`).
+ * `public/models/props/palm-tree.glb` ligger kvar som dokumenterad reserv.
  */
 
-export type PropKind = 'crate' | 'trafficBarrier' | 'palm' | 'container' | 'barrel' | 'barrierLarge';
+export type PropKind = 'crate' | 'trafficBarrier' | 'container' | 'barrel' | 'barrierLarge';
 
 export interface PropSpec {
   file: string;
@@ -15,23 +20,26 @@ export interface PropSpec {
 export const PROP_SPECS: Record<PropKind, PropSpec> = {
   crate: { file: 'models/props/crate.glb', scale: 1.05 },
   trafficBarrier: { file: 'models/props/traffic-barrier.glb', scale: 1 },
-  palm: { file: 'models/props/palm-tree.glb', scale: 1.55 },
   container: { file: 'models/props/shipping-container.glb', scale: 1.25 },
   barrel: { file: 'models/props/barrel.glb', scale: 0.9 },
   barrierLarge: { file: 'models/props/barrier-large.glb', scale: 1 },
 };
 
-/** Färgjustering per materialnamn; texturerade atlaser lämnas orörda. */
+/**
+ * Färgjustering per materialnamn; texturerade atlaser lämnas orörda.
+ * Paletten är nedkyld och regnvåt så att Quaternius-propsen matchar det mulna
+ * nordiska temat (kalla grå, blöt trä, dämpad röd/ockra).
+ */
 export const PROP_LOOK: Record<string, { color: number; roughness: number; metalness: number }> = {
-  Wood: { color: 0x8a6338, roughness: 0.8, metalness: 0.02 },
-  DarkWood: { color: 0x573b24, roughness: 0.84, metalness: 0.02 },
-  Metal: { color: 0x626a72, roughness: 0.52, metalness: 0.55 },
-  Grey: { color: 0x7c848c, roughness: 0.64, metalness: 0.34 },
-  Red: { color: 0xa53b2b, roughness: 0.6, metalness: 0.28 },
-  'Grey.002': { color: 0x8c939c, roughness: 0.52, metalness: 0.42 },
-  'DarkGrey.001': { color: 0x3a4047, roughness: 0.58, metalness: 0.4 },
-  'Yellow.001': { color: 0xd9a441, roughness: 0.56, metalness: 0.28 },
-  'White.001': { color: 0xd8d2c4, roughness: 0.62, metalness: 0.16 },
+  Wood: { color: 0x6f5a45, roughness: 0.72, metalness: 0.02 },
+  DarkWood: { color: 0x46372a, roughness: 0.78, metalness: 0.02 },
+  Metal: { color: 0x626c73, roughness: 0.46, metalness: 0.58 },
+  Grey: { color: 0x6e777e, roughness: 0.58, metalness: 0.36 },
+  Red: { color: 0x843d33, roughness: 0.54, metalness: 0.28 },
+  'Grey.002': { color: 0x7a848c, roughness: 0.46, metalness: 0.44 },
+  'DarkGrey.001': { color: 0x343b42, roughness: 0.52, metalness: 0.42 },
+  'Yellow.001': { color: 0xa88943, roughness: 0.54, metalness: 0.26 },
+  'White.001': { color: 0xb4b2a9, roughness: 0.58, metalness: 0.14 },
 };
 
 export interface Placement {
@@ -42,28 +50,12 @@ export interface Placement {
 }
 
 /**
- * 73 placerade CC0-instanser. yaw 0 = modellens långsida längs X (containrar),
+ * 58 placerade CC0-instanser (15 palmplaceringar är borttagna och ersatta av
+ * procedurella nordiska träd). yaw 0 = modellens långsida längs X (containrar),
  * π/2 = längs Z. Koordinaterna är kontrollerade mot hamnkartans solida boxar,
  * waypoint-nätet och spawns (se QA-skriptet check-layout).
  */
 export const HARBOR_PROP_PLACEMENTS: readonly Placement[] = [
-  // --- Palmer: ramar in torget, kajen och hörnen -----------------------------
-  { kind: 'palm', x: -21.8, z: 12.2, yaw: 0.4 },
-  { kind: 'palm', x: 21.6, z: 12.0, yaw: 2.2 },
-  { kind: 'palm', x: -31.0, z: 46.0, yaw: 1.0 },
-  { kind: 'palm', x: 12.5, z: 46.0, yaw: 2.6 },
-  { kind: 'palm', x: -14.0, z: -46.0, yaw: 0.8 },
-  { kind: 'palm', x: 40.0, z: -46.0, yaw: 2.0 },
-  { kind: 'palm', x: -46.0, z: 26.0, yaw: 1.6 },
-  { kind: 'palm', x: 46.0, z: -33.0, yaw: 0.3 },
-  { kind: 'palm', x: -24.4, z: 18.4, yaw: 0.7 },
-  { kind: 'palm', x: 25.4, z: 16.2, yaw: 2.7 },
-  { kind: 'palm', x: 34.0, z: 42.3, yaw: 0.9 },
-  { kind: 'palm', x: -33.8, z: 42.4, yaw: 2.3 },
-  { kind: 'palm', x: 43.6, z: 43.4, yaw: 1.3 },
-  { kind: 'palm', x: -43.6, z: 43.8, yaw: 2.9 },
-  { kind: 'palm', x: -34.2, z: -40.2, yaw: 1.8 },
-
   // --- Sjöcontainrar: södra muren, östra muren, kajen och sydvästra hörnet ---
   { kind: 'container', x: 34.2, z: 46.45, yaw: 0 },
   { kind: 'container', x: -36.0, z: -46.4, yaw: 0 },

@@ -1,0 +1,190 @@
+GRÅBOX — overcast pass: git scope audit (working tree vs main)
+generated: 2026-12-24 13:59:12 +01:00
+branch: feat/map-nordic-overcast
+main HEAD: c7992d9
+git status --short:
+   M AGENTS.md
+   M HANDOFF.md
+   M README.md
+   M src/data/maps/harbor-01.ts
+   M src/data/maps/harbor-01/fx-anchors.ts
+   M src/data/maps/harbor-01/theme.ts
+   M src/render/asset-prop-layout.ts
+   M src/render/asset-props.ts
+   M src/render/atmosphere.ts
+   M src/render/compass-ground-wear.ts
+   M src/render/details.ts
+   M src/render/finish-materials.ts
+   M src/render/floor-art.ts
+   M src/render/floor-puddles.ts
+   M src/render/harbor-floor-dressing.ts
+   M src/render/harbor-floor-markings.ts
+   M src/render/harbor-floor-tools.ts
+   M src/render/harbor-floor.ts
+   M src/render/material-texture-upgrade.ts
+   M src/render/materials.ts
+   M src/render/renderer.ts
+   M src/render/sky-shader.ts
+   M src/render/textures.ts
+   M src/render/world-glints.ts
+   M src/render/world-life.ts
+   M src/render/world-smoke.ts
+   M tests/english-copy.test.ts
+   M vite.config.ts
+  ?? docs/qa/overcast-pass-build.log
+  ?? docs/qa/overcast-pass-perf-after.json
+  ?? docs/qa/overcast-pass-perf-before.json
+  ?? docs/qa/overcast-pass-qa.json
+  ?? docs/qa/overcast-pass-qa.log
+  ?? docs/qa/overcast-pass-shot-analysis.json
+  ?? docs/qa/overcast-pass-test.log
+  ?? docs/screenshots/72-overcast-before-01-spawn.png
+  ?? docs/screenshots/73-overcast-before-02-plaza.png
+  ?? docs/screenshots/74-overcast-before-03-quay-north.png
+  ?? docs/screenshots/75-overcast-before-04-quay-south.png
+  ?? docs/screenshots/76-overcast-after-01-spawn.png
+  ?? docs/screenshots/77-overcast-after-02-plaza.png
+  ?? docs/screenshots/78-overcast-after-03-fountain.png
+  ?? docs/screenshots/79-overcast-after-04-quay-north.png
+  ?? docs/screenshots/80-overcast-after-05-quay-south.png
+  ?? docs/screenshots/81-overcast-before-after-contact.png
+  ?? docs/screenshots/82-overcast-qa-hud.png
+  ?? src/data/maps/harbor-01/overcast-dressing-anchors.ts
+  ?? src/data/maps/harbor-01/overcast-lamp-anchors.ts
+  ?? src/render/overcast-backdrop-shipyard.ts
+  ?? src/render/overcast-backdrop-structures.ts
+  ?? src/render/overcast-backdrop.ts
+  ?? src/render/overcast-lamp-fixtures.ts
+  ?? src/render/overcast-lamp-glow.ts
+  ?? src/render/overcast-lamps.ts
+  ?? src/render/overcast-props-fixtures.ts
+  ?? src/render/overcast-props-quay.ts
+  ?? src/render/overcast-props-signs.ts
+  ?? src/render/overcast-props-textures.ts
+  ?? src/render/overcast-props.ts
+  ?? src/render/overcast-rain.ts
+  ?? src/render/overcast-trees.ts
+  ?? src/render/overcast-water.ts
+  ?? src/render/wet-floor.ts
+  ?? src/render/wet-material-maps.ts
+  ?? src/render/wet-materials.ts
+  ?? src/render/wet-weathering.ts
+  ?? tests/overcast-dressing.test.ts
+  ?? tests/overcast-lamps.test.ts
+  ?? tests/overcast-theme.test.ts
+
+--- git diff --stat main
+ AGENTS.md                              |   4 +-
+ HANDOFF.md                             |  80 ++++++++++-
+ README.md                              |  15 +-
+ src/data/maps/harbor-01.ts             |   4 +-
+ src/data/maps/harbor-01/fx-anchors.ts  |   8 +-
+ src/data/maps/harbor-01/theme.ts       | 108 ++++++++-------
+ src/render/asset-prop-layout.ts        |  52 +++----
+ src/render/asset-props.ts              |   6 +-
+ src/render/atmosphere.ts               | 107 ++++++++------
+ src/render/compass-ground-wear.ts      |  51 +++----
+ src/render/details.ts                  | 134 +++++++++++++++---
+ src/render/finish-materials.ts         |  88 ++++++++----
+ src/render/floor-art.ts                |   7 +-
+ src/render/floor-puddles.ts            | 107 ++++++++++----
+ src/render/harbor-floor-dressing.ts    |  27 ++--
+ src/render/harbor-floor-markings.ts    |  20 +--
+ src/render/harbor-floor-tools.ts       |  22 ++-
+ src/render/harbor-floor.ts             | 245 ++++++++++++++++++++-------------
+ src/render/material-texture-upgrade.ts | 185 ++++++++++++++++++++++---
+ src/render/materials.ts                | 190 ++++++++-----------------
+ src/render/renderer.ts                 |   8 +-
+ src/render/sky-shader.ts               |  48 +++++--
+ src/render/textures.ts                 | 146 ++++++++++++++------
+ src/render/world-glints.ts             |  11 +-
+ src/render/world-life.ts               |  29 +++-
+ src/render/world-smoke.ts              |   6 +-
+ tests/english-copy.test.ts             |  20 ++-
+ vite.config.ts                         |  10 +-
+ 28 files changed, 1147 insertions(+), 591 deletions(-)
+
+--- new untracked files (git ls-files --others --exclude-standard)
+docs/qa/overcast-pass-build.log
+docs/qa/overcast-pass-perf-after.json
+docs/qa/overcast-pass-perf-before.json
+docs/qa/overcast-pass-qa.json
+docs/qa/overcast-pass-qa.log
+docs/qa/overcast-pass-shot-analysis.json
+docs/qa/overcast-pass-test.log
+docs/screenshots/72-overcast-before-01-spawn.png
+docs/screenshots/73-overcast-before-02-plaza.png
+docs/screenshots/74-overcast-before-03-quay-north.png
+docs/screenshots/75-overcast-before-04-quay-south.png
+docs/screenshots/76-overcast-after-01-spawn.png
+docs/screenshots/77-overcast-after-02-plaza.png
+docs/screenshots/78-overcast-after-03-fountain.png
+docs/screenshots/79-overcast-after-04-quay-north.png
+docs/screenshots/80-overcast-after-05-quay-south.png
+docs/screenshots/81-overcast-before-after-contact.png
+docs/screenshots/82-overcast-qa-hud.png
+src/data/maps/harbor-01/overcast-dressing-anchors.ts
+src/data/maps/harbor-01/overcast-lamp-anchors.ts
+src/render/overcast-backdrop-shipyard.ts
+src/render/overcast-backdrop-structures.ts
+src/render/overcast-backdrop.ts
+src/render/overcast-lamp-fixtures.ts
+src/render/overcast-lamp-glow.ts
+src/render/overcast-lamps.ts
+src/render/overcast-props-fixtures.ts
+src/render/overcast-props-quay.ts
+src/render/overcast-props-signs.ts
+src/render/overcast-props-textures.ts
+src/render/overcast-props.ts
+src/render/overcast-rain.ts
+src/render/overcast-trees.ts
+src/render/overcast-water.ts
+src/render/wet-floor.ts
+src/render/wet-material-maps.ts
+src/render/wet-materials.ts
+src/render/wet-weathering.ts
+tests/overcast-dressing.test.ts
+tests/overcast-lamps.test.ts
+tests/overcast-theme.test.ts
+
+--- must be EMPTY: src/sim, src/audio, src/ui, src/core, public, index.html, package.json, package-lock.json, tools
+(empty — no changes)
+
+--- must be EMPTY: collision/spawn/waypoint map data modules
+(empty — no changes)
+
+--- data files that ARE changed (theme / visual anchors / subtitle only)
+src/data/maps/harbor-01.ts
+src/data/maps/harbor-01/fx-anchors.ts
+src/data/maps/harbor-01/theme.ts
+
+--- exact diff of src/data/maps/harbor-01.ts
+diff --git a/src/data/maps/harbor-01.ts b/src/data/maps/harbor-01.ts
+index 7aee6c0..e45bca4 100644
+--- a/src/data/maps/harbor-01.ts
++++ b/src/data/maps/harbor-01.ts
+@@ -15,7 +15,7 @@ import { waypoints } from './harbor-01/waypoints';
+ import { windowDressing } from './harbor-01/window-dress';
+ 
+ /**
+- * HAMNFRONT 01 — GRÅBOX Deathmatch i en svensk kuststad i sen eftermiddag.
++ * HAMNFRONT 01 — GRÅBOX Deathmatch i en mulen nordisk hamn i november.
+  *
+  * 96 × 96 m spelbar yta (100 × 100 m golv), fyra enterbara byggnader:
+  *  - Kajhotellet (NV): två våningar, lobby, loft och trappa.
+@@ -29,7 +29,7 @@ import { windowDressing } from './harbor-01/window-dress';
+ export const HARBOR_01: MapDefinition = {
+   id: 'harbor-01',
+   name: 'Harborfront 01',
+-  subtitle: 'GRÅBOX · coastal town in the afternoon light',
++  subtitle: 'GRÅBOX · north sea harbor in November overcast',
+   spawn: spawns[0]!,
+   theme: HARBOR_THEME,
+   boxes: [
+
+--- exact diff of src/data/maps/harbor-01/theme.ts (summary: theme values only)
+ src/data/maps/harbor-01/theme.ts | 108 ++++++++++++++++++++++-----------------
+ 1 file changed, 60 insertions(+), 48 deletions(-)
+
+--- sim purity (static): any Three/loud/DOM imports under src/sim?
+C:\Users\ade2_\Desktop\FPS spel\src\sim\types.ts:156 /** Detaljerad, skrivskyddad diagnostik för browser-QA (`window.__GRABOX__`). */

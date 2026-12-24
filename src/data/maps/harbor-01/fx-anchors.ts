@@ -70,9 +70,11 @@ export interface BuntingAnchor {
 }
 
 export const buntingAnchors: readonly BuntingAnchor[] = [
-  { id: 'bunt-plaza', from: [-11.2, 4.62, 26.6], to: [11.4, 4.62, 29.4], sag: 0.9, count: 32, colors: [0xff8a3c, 0xf5ead0, 0x3d8b8f] },
-  { id: 'bunt-quay', from: [-22.4, 5.12, -40.6], to: [22.4, 5.12, -40.6], sag: 1.4, count: 48, colors: [0xff8a3c, 0xf5ead0, 0xe7b13e] },
-  { id: 'bunt-hotel', from: [-38.8, 5.64, -22.56], to: [-20.2, 5.64, -22.56], sag: 0.42, count: 24, colors: [0xf5ead0, 0x3d8b8f, 0xff8a3c] },
+  // Blekta, regntunga vimplar i dämpad rost/off-white/sjöblått i stället för
+  // sommarfestens klara färger – de ska bara ge en aning färg mot gråvädret.
+  { id: 'bunt-plaza', from: [-11.2, 4.62, 26.6], to: [11.4, 4.62, 29.4], sag: 0.9, count: 32, colors: [0xa9653f, 0xcfc9bb, 0x3f6068] },
+  { id: 'bunt-quay', from: [-22.4, 5.12, -40.6], to: [22.4, 5.12, -40.6], sag: 1.4, count: 48, colors: [0xa9653f, 0xcfc9bb, 0xa8894a] },
+  { id: 'bunt-hotel', from: [-38.8, 5.64, -22.56], to: [-20.2, 5.64, -22.56], sag: 0.42, count: 24, colors: [0xcfc9bb, 0x3f6068, 0xa9653f] },
 ];
 
 export interface CableAnchor {

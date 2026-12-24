@@ -104,9 +104,9 @@ const SMOKE_FRAG = [
 ].join('\n');
 
 const TINT: Record<string, readonly [number, number, number, number]> = {
-  light: [0.55, 0.52, 0.47, 0.95],
-  dark: [0.03, 0.028, 0.026, 1.2],
-  steam: [0.72, 0.74, 0.76, 0.55],
+  light: [0.44, 0.47, 0.5, 0.82],
+  dark: [0.025, 0.028, 0.034, 1.05],
+  steam: [0.68, 0.72, 0.76, 0.5],
   fire: [0.2, 0.16, 0.12, 0.85],
 };
 

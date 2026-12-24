@@ -71,9 +71,13 @@ export class GameRenderer {
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    // Mulen nordisk hamn: rå, filmisk kontrast utan att skuggorna grötar ihop.
+    renderer.toneMappingExposure = 1.18;
     renderer.shadowMap.enabled = true;
-    // r188 removed PCFSoftShadowMap; PCF + a small shadow radius stays soft.
+    // three r188 har tagit bort PCFSoftShadowMap (varnar och faller tillbaka på
+    // PCF). Vi kör därför PCF + stor shadow.radius + låg shadow.intensity i
+    // atmosphere.ts, vilket ger mjuka, lågkontrastiga overcast-skuggor utan
+    // varningar.
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;

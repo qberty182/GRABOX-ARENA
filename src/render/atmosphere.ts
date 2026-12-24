@@ -4,9 +4,10 @@ import { paintDust, paintEquirect, paintGlow } from './details';
 import { SKY_FRAG, SKY_VERT } from './sky-shader';
 
 /**
- * Sky dome, dusk lighting, PMREM environment reflections, beacon halos, warm
- * practical point lights and drifting dust. Everything here is presentation
- * only and driven by MapDefinition.theme + the map's beacon boxes.
+ * Mulen nordisk hamnatmosfär: overcast gradient-himmel som smälter in i kall
+ * FogExp2, mjukt riktningsljus med låg skuggtäthet, PMREM från en mulen
+ * equirect-karta, varma natriumhalos/punktljus och långsamt drivande regndis.
+ * Allt här är ren presentation och styrs av MapDefinition.theme + beckonboxar.
  */
 
 export interface Atmosphere {
@@ -37,6 +38,11 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
       uHorizon: { value: new THREE.Color(theme.skyHorizon) },
       uSunColor: { value: new THREE.Color(theme.sunColor) },
       uSunDir: { value: sunDir.clone() },
+      // Ljusare blek dis + tunga molnundersidor; härleds ur temat så att en
+      // annan karta kan byta palett utan att röra shadern.
+      uHaze: { value: new THREE.Color(theme.skyHorizon).lerp(new THREE.Color(0xd3dade), 0.42) },
+      uCloudDark: { value: new THREE.Color(theme.skyTop).multiplyScalar(0.58) },
+      uTime: { value: 0 },
     },
     vertexShader: SKY_VERT,
     fragmentShader: SKY_FRAG,
@@ -45,37 +51,43 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
     depthTest: false,
     fog: false,
   });
-  const sky = new THREE.Mesh(track(new THREE.SphereGeometry(420, 32, 16)), track(skyMat));
+  const sky = new THREE.Mesh(track(new THREE.SphereGeometry(420, 48, 24)), track(skyMat));
   sky.renderOrder = -1000;
   sky.frustumCulled = false;
   scene.add(sky);
 
-  // --- Lights ---------------------------------------------------------------
-  // Himmel + varm marksstuds, låg gyllene sol med långa skuggor, en sval
-  // motljusfyllnad från nordost och en mjuk varm studs från sydväst.
-  const hemi = new THREE.HemisphereLight(theme.ambientColor, 0xb29068, theme.ambientIntensity);
+  // --- Lights (mjukt, kallt overcast-dagsljus) -------------------------------
+  // Himlen är den stora ljuskällan; marken underifrån är mörk våt betong. Den
+  // sneda "solen" är dämpad och diffus med mjuka, lågkontrastiga skuggor.
+  const hemi = new THREE.HemisphereLight(theme.ambientColor, 0x3b4248, theme.ambientIntensity);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(theme.sunColor, theme.sunIntensity);
-  sun.position.copy(sunDir).multiplyScalar(92);
+  sun.position.copy(sunDir).multiplyScalar(96);
   sun.target.position.set(0, 0, 0);
   sun.castShadow = true;
   const shadowSize = renderer.capabilities.maxTextureSize >= 4096 ? 4096 : 2048;
   sun.shadow.mapSize.set(shadowSize, shadowSize);
-  sun.shadow.camera.left = -62;
-  sun.shadow.camera.right = 62;
-  sun.shadow.camera.top = 62;
-  sun.shadow.camera.bottom = -62;
-  sun.shadow.camera.near = 10;
-  sun.shadow.camera.far = 240;
-  sun.shadow.bias = -0.00035;
-  sun.shadow.normalBias = 0.05;
-  sun.shadow.radius = 2.4;
+  // Bounds täcker hela 96 × 96 m-arenan + byggnadshöjder; near/far rymmer både
+  // höga fasader och gatumarken utan att klippa skuggor.
+  sun.shadow.camera.left = -64;
+  sun.shadow.camera.right = 64;
+  sun.shadow.camera.top = 64;
+  sun.shadow.camera.bottom = -64;
+  sun.shadow.camera.near = 12;
+  sun.shadow.camera.far = 250;
+  sun.shadow.bias = -0.00045;
+  sun.shadow.normalBias = 0.055;
+  sun.shadow.radius = 5.2;
+  // Mjuk, låg skuggtäthet: overcast-skuggor är svaga och aldrig svarta.
+  sun.shadow.intensity = 0.56;
   scene.add(sun, sun.target);
-  const fill = new THREE.DirectionalLight(0x9fbbeb, 0.5);
-  fill.position.set(28, 18, -24);
+  // Sval, svag himmelsfyllnad från nordost och en mycket dämpad varm studs från
+  // sydväst (sodiumljus som studsar tillbaka från den våta hamnen).
+  const fill = new THREE.DirectionalLight(0xa9c0d0, 0.42);
+  fill.position.set(30, 24, -32);
   scene.add(fill);
-  const bounce = new THREE.DirectionalLight(0xffc48c, 0.3);
-  bounce.position.set(-30, 9, 34);
+  const bounce = new THREE.DirectionalLight(0xcdb59a, 0.2);
+  bounce.position.set(-34, 8, 30);
   scene.add(bounce);
 
   // --- Environment (reflections for metal + wet floor) ----------------------
@@ -93,7 +105,8 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
     envTarget?.dispose();
     envTarget = next;
     scene.environment = next.texture;
-    scene.environmentIntensity = 0.72;
+    // Våt metall och pölar ska spegla den ljusa grå himlen tydligt.
+    scene.environmentIntensity = 0.9;
   };
   refreshEnvironment(renderer);
   const forgetEnvironment = (): void => {
@@ -109,9 +122,9 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
   const lampGlowMat = track(
     new THREE.SpriteMaterial({
       map: glowTex,
-      color: accent.clone().multiplyScalar(1.15),
+      color: accent.clone().multiplyScalar(1.2),
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.52,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       fog: false,
@@ -121,9 +134,9 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
   const windowGlowMat = track(
     new THREE.SpriteMaterial({
       map: glowTex,
-      color: new THREE.Color(0xffa15c),
+      color: new THREE.Color(0xff9d58),
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.4,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       fog: false,
@@ -170,8 +183,8 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
     if (!close) chosen.push(box);
   }
   for (const box of chosen) {
-    // Fysiskt avtagande (decay 2): ~70 cd ger en varm pool på marken under balken.
-    const p = new THREE.PointLight(0xffb67e, 18, 10, 2);
+    // Fysiskt avtagande (decay 2): en varm natriumpöl på marken under balken.
+    const p = new THREE.PointLight(0xffb066, 30, 14, 2);
     p.position.set(box.position[0], box.position[1] - 0.28, box.position[2]);
     scene.add(p);
   }
@@ -180,12 +193,12 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
     for (const p of windowCentroids) c.add(p);
     c.multiplyScalar(1 / windowCentroids.length);
     // Mjuk, vidare pool framför grinden (inte en brännhet punkt mitt på golvet).
-    const gate = new THREE.PointLight(0xffa565, 52, 20, 2);
+    const gate = new THREE.PointLight(0xffa45c, 60, 22, 2);
     gate.position.set(c.x, 2.7, c.z + 2.6);
     scene.add(gate);
   }
 
-  // --- Varma pooler under de nya gatlyktorna runt torget och södra gatan ----
+  // --- Varma pooler under gatlyktorna runt torget och södra gatan -----------
   const warmLamps = [
     'slamp-plaza-w-globe', 'slamp-plaza-e-globe',
     'slamp-south-w-globe', 'slamp-south-e-globe',
@@ -194,18 +207,18 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
   for (const id of warmLamps) {
     const box = map.boxes.find((b) => b.id === id);
     if (!box) continue;
-    const lampLight = new THREE.PointLight(0xffb26c, 17, 11.5, 2);
+    const lampLight = new THREE.PointLight(0xffb066, 24, 13.5, 2);
     lampLight.position.set(box.position[0], box.position[1] - 0.34, box.position[2]);
     scene.add(lampLight);
   }
 
-  // --- Sun glow + drifting dust --------------------------------------------
+  // --- Diffus ljusöppning + drivande regndis ---------------------------------
   const sunGlowMat = track(
     new THREE.SpriteMaterial({
       map: glowTex,
-      color: new THREE.Color(theme.sunColor).lerp(new THREE.Color(0xfff0d8), 0.35),
+      color: new THREE.Color(theme.sunColor).lerp(new THREE.Color(0xc9d2d8), 0.55),
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.22,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       fog: false,
@@ -214,11 +227,11 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
   );
   const sunGlow = new THREE.Sprite(sunGlowMat);
   sunGlow.position.copy(sunDir).multiplyScalar(340);
-  sunGlow.scale.set(88, 88, 1);
+  sunGlow.scale.set(150, 110, 1);
   sunGlow.renderOrder = -900;
   scene.add(sunGlow);
 
-  const DUST = 260;
+  const DUST = 300;
   const dustBase = new Float32Array(DUST * 3);
   const dustPhase = new Float32Array(DUST);
   const dustPos = new Float32Array(DUST * 3);
@@ -241,11 +254,11 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
   const dustMat = track(
     new THREE.PointsMaterial({
       map: dustTex,
-      color: 0xffd9b2,
-      size: 0.06,
+      color: 0xc4d0d8,
+      size: 0.05,
       sizeAttenuation: true,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.34,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       fog: true,
@@ -255,10 +268,12 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
   const dust = new THREE.Points(dustGeo, dustMat);
   dust.frustumCulled = false;
   dust.renderOrder = 5;
+  dust.name = 'drizzle-motes';
   scene.add(dust);
 
   let lastDustTime = -1;
   const update = (time: number): void => {
+    skyMat.uniforms.uTime!.value = time;
     for (const p of pulses) {
       const s = p.base * (1 + p.amp * Math.sin(time * p.rate + p.phase));
       p.sprite.scale.set(s, s, 1);
@@ -266,12 +281,14 @@ export function createAtmosphere(renderer: THREE.WebGLRenderer, scene: THREE.Sce
     if (Math.abs(time - lastDustTime) < 1 / 120) return;
     lastDustTime = time;
     for (let i = 0; i < DUST; i++) {
-      const ph = dustPhase[i];
-      dustPos[i * 3] = dustBase[i * 3] + Math.sin(time * 0.13 + ph) * 0.75;
-      dustPos[i * 3 + 1] = dustBase[i * 3 + 1] + Math.sin(time * 0.21 + ph * 1.7) * 0.42;
-      dustPos[i * 3 + 2] = dustBase[i * 3 + 2] + Math.cos(time * 0.11 + ph * 0.6) * 0.75;
+      const ph = dustPhase[i]!;
+      // Sakta fallande fuktdroppar som driver med vinden; omsluts mjukt i höjd.
+      const fall = (time * 0.34 + ph * 0.6) % 1;
+      dustPos[i * 3] = dustBase[i * 3]! + Math.sin(time * 0.13 + ph) * 0.75;
+      dustPos[i * 3 + 1] = dustBase[i * 3 + 1]! - fall * 0.7 + Math.sin(time * 0.21 + ph * 1.7) * 0.14;
+      dustPos[i * 3 + 2] = dustBase[i * 3 + 2]! + Math.cos(time * 0.11 + ph * 0.6) * 0.75;
     }
-    dustGeo.attributes.position.needsUpdate = true;
+    dustGeo.attributes.position!.needsUpdate = true;
   };
 
   return {

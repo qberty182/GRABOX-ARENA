@@ -8,9 +8,11 @@ import { HARBOR_PROP_PLACEMENTS, PROP_LOOK, PROP_SPECS, type PropKind } from './
 /**
  * GRÅBOX — riktiga CC0-utomhusprops på Hamnfront 01 (Quaternius via Poly Pizza).
  *
- * Sex GLB-typer laddas asynkront och placeras som rena dekorationer längs
+ * Fem GLB-typer laddas asynkront och placeras som rena dekorationer längs
  * kajmurar, gator, containrar och torgkanter – utanför botarnas waypoint-nät
- * och utan att ändra den solida kartkollisionen. Varje typ ritas som
+ * och utan att ändra den solida kartkollisionen. Palmen är ersatt av de
+ * procedurella nordiska träden i `overcast-trees.ts`; `palm-tree.glb` ligger
+ * kvar på disk som dokumenterad reserv. Varje typ ritas som
  * `InstancedMesh` per delmaterial (en draw call per mesh/material i stället för
  * en per kopia), vilket håller nere draw calls trots ett tätt gatuliv.
  * Placeringarna ligger i `asset-prop-layout.ts`.

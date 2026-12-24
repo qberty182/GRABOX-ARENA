@@ -14,8 +14,11 @@ export interface MarkTools {
   label(str: string, x: number, z: number, capM: number, color: string, alpha: number, rot?: number, tracking?: number): void;
 }
 
-export const CREAM = '#f2ead7';
-export const WARM = '#f08a3c';
+/** Blekta, nedkylda målarpigment för den regnvåta hamnen. */
+export const CREAM = '#d7d5c9';
+export const WARM = '#d99a5d';
+/** Global blekning (0–1) som läggs på alla målade gatumarkeringar. */
+export const MARK_FADE = 0.86;
 
 export function createMarkTools(
   mc: Ctx,
@@ -25,7 +28,7 @@ export function createMarkTools(
 ): MarkTools {
   const rect = (x0: number, z0: number, x1: number, z1: number, color: string, alpha: number): void => {
     mc.save();
-    mc.globalAlpha = alpha;
+    mc.globalAlpha = alpha * MARK_FADE;
     mc.fillStyle = color;
     mc.fillRect(px(x0), pz(z0), px(x1) - px(x0), pz(z1) - pz(z0));
     mc.restore();
@@ -33,7 +36,7 @@ export function createMarkTools(
   const line = (x0: number, z0: number, x1: number, z1: number, w: number, color: string, alpha: number, dash?: number[]): void => {
     mc.save();
     mc.strokeStyle = color;
-    mc.globalAlpha = alpha;
+    mc.globalAlpha = alpha * MARK_FADE;
     mc.lineWidth = w * ppm;
     mc.lineCap = 'butt';
     if (dash) mc.setLineDash(dash.map((d) => d * ppm));
@@ -50,13 +53,22 @@ export function createMarkTools(
     mc.rotate(rot);
     mc.font = `900 ${size}px "Bahnschrift","Arial Narrow","Franklin Gothic Medium","Segoe UI",sans-serif`;
     mc.fillStyle = color;
-    mc.globalAlpha = alpha;
     mc.textBaseline = 'middle';
     mc.textAlign = 'left';
     const chars = [...str];
     const gap = size * tracking;
     const widths = chars.map((ch) => mc.measureText(ch).width);
     let cx = -(widths.reduce((a, b) => a + b, 0) + gap * (chars.length - 1)) / 2;
+    // Mörk, kall skugga så att den blekta texten läses mot den våta asfalten.
+    mc.fillStyle = 'rgba(10,16,20,0.62)';
+    mc.globalAlpha = alpha * MARK_FADE * 0.62;
+    chars.forEach((ch, i) => {
+      mc.fillText(ch, cx + size * 0.025, size * 0.035);
+      cx += widths[i]! + gap;
+    });
+    mc.fillStyle = color;
+    mc.globalAlpha = alpha * MARK_FADE;
+    cx = -(widths.reduce((a, b) => a + b, 0) + gap * (chars.length - 1)) / 2;
     chars.forEach((ch, i) => {
       mc.fillText(ch, cx, 0);
       cx += widths[i]! + gap;

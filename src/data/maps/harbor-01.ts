@@ -15,7 +15,7 @@ import { waypoints } from './harbor-01/waypoints';
 import { windowDressing } from './harbor-01/window-dress';
 
 /**
- * HAMNFRONT 01 — GRÅBOX Deathmatch i en svensk kuststad i sen eftermiddag.
+ * HAMNFRONT 01 — GRÅBOX Deathmatch i en mulen nordisk hamn i november.
  *
  * 96 × 96 m spelbar yta (100 × 100 m golv), fyra enterbara byggnader:
  *  - Kajhotellet (NV): två våningar, lobby, loft och trappa.
@@ -29,7 +29,7 @@ import { windowDressing } from './harbor-01/window-dress';
 export const HARBOR_01: MapDefinition = {
   id: 'harbor-01',
   name: 'Harborfront 01',
-  subtitle: 'GRÅBOX · coastal town in the afternoon light',
+  subtitle: 'GRÅBOX · north sea harbor in November overcast',
   spawn: spawns[0]!,
   theme: HARBOR_THEME,
   boxes: [

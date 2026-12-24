@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { glintAnchors } from '../data/maps/harbor-01/fx-anchors';
 
 /**
- * Varmvit solglimmer i fönsterglasen: additiva punkter med korsformad
- * stjärnglans som långsamt andas och då och då blossar upp. En enda draw call,
- * helt shaderdriven, placerad strax framför fönstren i fx-anchors.
+ * Kallt, blekt himmelsglimmer i fönsterglasen: additiva punkter med korsformad
+ * glans som långsamt andas och då och då blossar upp. En enda draw call, helt
+ * shaderdriven, placerad strax framför fönstren i fx-anchors. I mulen dager är
+ * glansen dämpad och vitblå i stället för solgul.
  */
 
 export interface WorldGlints {
@@ -39,9 +40,9 @@ const GLINT_FRAG = [
   '  float halo = pow(smoothstep(0.5, 0.0, length(p)), 4.0);',
   '  float streak = max(0.0, 1.0 - abs(p.y) * 26.0) * max(0.0, 1.0 - abs(p.x) * 2.4)',
   '    + max(0.0, 1.0 - abs(p.x) * 26.0) * max(0.0, 1.0 - abs(p.y) * 2.4);',
-  '  float a = (halo * 0.34 + streak * 0.38) * (0.22 + vTw * 0.5) * vPower;',
+  '  float a = (halo * 0.34 + streak * 0.38) * (0.15 + vTw * 0.34) * vPower;',
   '  if (a < 0.002) discard;',
-  '  gl_FragColor = vec4(vec3(1.0, 0.87, 0.64), a);',
+  '  gl_FragColor = vec4(vec3(0.8, 0.88, 0.96), a);',
   '  #include <tonemapping_fragment>',
   '  #include <colorspace_fragment>',
   '}',
