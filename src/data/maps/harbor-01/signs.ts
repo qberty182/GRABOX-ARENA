@@ -28,7 +28,9 @@ export const signs: readonly MapSign[] = [
   },
   {
     id: 'sign-north-quay', text: 'NORTH QUAY', subtext: 'GRÅBOX · HARBORFRONT 01 · LOADING ZONE',
-    position: [-7.6, 4.25, -47.94], rotationY: 0, width: 6.6, height: 0.82, tone: 'stencil',
+    // Öppningen är fri; skylten sitter på den kvarvarande östra piren, ovanför
+    // elskåpen och under hero-rörskenan (y ≈ 4,7–5,7).
+    position: [39.6, 4.25, -47.94], rotationY: 0, width: 6.6, height: 0.82, tone: 'stencil',
   },
   {
     id: 'sign-south-wall', text: 'GRÅBOX', subtext: 'HARBORFRONT 01 · SOUTH PLAZA',

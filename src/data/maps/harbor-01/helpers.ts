@@ -4,6 +4,7 @@ export type Extra = {
   solid?: boolean;
   tone?: number;
   finish?: FinishKind;
+  invisible?: boolean;
 };
 
 export type Side = 'n' | 's' | 'e' | 'w';

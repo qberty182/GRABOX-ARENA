@@ -50,19 +50,20 @@ export interface OverWallHawser {
 }
 export const overWallHawsers: readonly OverWallHawser[] = [
   {
-    id: 'hawser-over-wall-e',
+    // Över västra piren (x ≈ −43,7) från pollaren mooring-w3 (x = −42).
+    id: 'hawser-over-wall-w',
     points: [
-      [6.08, 0.96, -47.22], [6.18, 1.55, -47.44], [6.24, 3.0, -47.64], [6.26, 4.6, -47.74],
-      [6.22, 6.15, -47.86], [6.26, 6.48, -48.02], [6.42, 6.52, -48.7], [6.68, 6.36, -49.3],
-      [6.98, 5.6, -49.9], [7.38, 3.6, -50.6], [7.9, 1.4, -51.4],
+      [-41.98, 0.96, -47.28], [-42.05, 1.55, -47.44], [-42.35, 2.4, -47.58], [-42.8, 3.6, -47.7],
+      [-43.3, 4.9, -47.8], [-43.62, 6.2, -47.9], [-43.75, 6.5, -48.12], [-43.9, 6.48, -48.72],
+      [-44.12, 6.16, -49.35], [-44.5, 5.2, -50.0], [-45.0, 2.8, -50.8], [-45.4, 1.0, -51.4],
     ],
   },
   {
     id: 'hawser-over-wall-ne',
     points: [
-      [42.05, 0.96, -47.25], [42.12, 1.7, -47.5], [42.16, 3.2, -47.66], [42.12, 4.9, -47.74],
-      [42.06, 6.2, -47.86], [42.1, 6.47, -48.02], [42.3, 6.52, -48.7], [42.55, 6.32, -49.35],
-      [42.9, 5.2, -50.0], [43.3, 2.8, -50.8], [43.7, 1.0, -51.4],
+      [42.02, 0.96, -47.28], [42.1, 1.55, -47.42], [42.45, 2.5, -47.56], [42.95, 3.7, -47.68],
+      [43.35, 4.9, -47.8], [43.62, 6.2, -47.9], [43.75, 6.5, -48.12], [43.92, 6.48, -48.72],
+      [44.14, 6.16, -49.35], [44.5, 5.2, -50.0], [45.0, 2.8, -50.8], [45.4, 1.0, -51.4],
     ],
   },
 ];
@@ -95,10 +96,11 @@ export interface CabinetAnchor {
 }
 
 export const electricalCabinets: readonly CabinetAnchor[] = [
-  { id: 'cab-north-east', x: 26.0, y: 2.0, z: -47.835, rotationY: 0, width: 0.72, height: 1.4, depth: 0.3 },
-  { id: 'cab-north-ce', x: 13.4, y: 2.0, z: -47.835, rotationY: 0, width: 0.68, height: 1.36, depth: 0.3 },
-  { id: 'cab-north-cw', x: -13.3, y: 2.0, z: -47.835, rotationY: 0, width: 0.68, height: 1.36, depth: 0.3 },
-  { id: 'cab-north-west', x: -32.4, y: 2.05, z: -47.835, rotationY: 0, width: 0.72, height: 1.36, depth: 0.3 },
+  // Norra skåpen sitter på pirstumparna (x ±32..±50), med baksidan mot z = −48,0.
+  { id: 'cab-north-east', x: 42.0, y: 2.0, z: -47.835, rotationY: 0, width: 0.72, height: 1.4, depth: 0.3 },
+  { id: 'cab-north-ce', x: 37.5, y: 2.0, z: -47.835, rotationY: 0, width: 0.68, height: 1.36, depth: 0.3 },
+  { id: 'cab-north-cw', x: -37.5, y: 2.0, z: -47.835, rotationY: 0, width: 0.68, height: 1.36, depth: 0.3 },
+  { id: 'cab-north-west', x: -42.0, y: 2.0, z: -47.835, rotationY: 0, width: 0.72, height: 1.4, depth: 0.3 },
   { id: 'cab-workshop', x: 32.1, y: 1.55, z: -21.666, rotationY: 0, width: 0.8, height: 1.1, depth: 0.3 },
   { id: 'cab-hotel-east', x: -19.666, y: 1.6, z: -24.5, rotationY: Math.PI / 2, width: 0.68, height: 1.2, depth: 0.3 },
 ];
@@ -115,7 +117,7 @@ export interface ConduitRun {
 }
 
 const RUN_SEGMENTS: readonly (readonly [number, number])[] = [
-  [-46.3, -30.7], [-29.3, -15.7], [-14.3, -0.7], [0.7, 14.3], [15.7, 29.3], [30.7, 46.3],
+  [-44.2, -34.6], [34.6, 44.2], // Mellan pilastrarna på pirstumparna (±33,9/±44,9).
 ];
 const PIPE_ROWS: readonly (readonly [number, number, 'steel' | 'copper'])[] = [
   [3.36, 0.042, 'steel'], [3.5, 0.036, 'steel'], [3.64, 0.034, 'copper'],
@@ -137,10 +139,10 @@ export interface ConduitDrop {
 }
 
 export const conduitDrops: readonly ConduitDrop[] = [
-  { id: 'drop-north-e', x: 13.72, z: -47.865, y0: 0.06, y1: 3.36, radius: 0.05 },
-  { id: 'drop-north-w', x: -13.66, z: -47.865, y0: 0.06, y1: 3.36, radius: 0.05 },
-  { id: 'drop-north-ne', x: 26.42, z: -47.865, y0: 0.06, y1: 3.36, radius: 0.05 },
-  { id: 'drop-cab-nw', x: -32.42, z: -47.865, y0: 2.72, y1: 3.36, radius: 0.04 },
+  { id: 'drop-north-nw', x: -41.56, z: -47.865, y0: 0.06, y1: 3.36, radius: 0.05 },
+  { id: 'drop-north-w', x: -37.08, z: -47.865, y0: 0.06, y1: 3.36, radius: 0.05 },
+  { id: 'drop-north-e', x: 37.92, z: -47.865, y0: 0.06, y1: 3.36, radius: 0.05 },
+  { id: 'drop-north-ne', x: 42.44, z: -47.865, y0: 0.06, y1: 3.36, radius: 0.05 },
   { id: 'drop-workshop', x: 32.86, z: -21.775, y0: 0.06, y1: 2.96, radius: 0.045 },
 ];
 
@@ -162,11 +164,11 @@ export interface DressingSignAnchor {
 export const dressingSigns: readonly DressingSignAnchor[] = [
   {
     id: 'sign-danger-north', text: 'DANGER · HIGH VOLTAGE', subtext: 'ISOLATE BEFORE SERVICE', tone: 'danger',
-    position: [26.0, 2.95, -47.935], rotationY: 0, width: 0.9, height: 0.34,
+    position: [42.0, 2.98, -47.935], rotationY: 0, width: 0.9, height: 0.34,
   },
   {
     id: 'sign-quay-edge', text: 'QUAY EDGE · NO ACCESS', subtext: 'AUTHORISED PERSONNEL ONLY', tone: 'quay',
-    position: [-8.9, 2.12, -47.94], rotationY: 0, width: 1.4, height: 0.42,
+    position: [46.3, 2.12, -47.94], rotationY: 0, width: 1.4, height: 0.42,
   },
   {
     id: 'sign-slippery-gate', text: 'SLIPPERY WHEN WET', subtext: 'CAUTION · WET DECK', tone: 'caution',
@@ -178,7 +180,7 @@ export const dressingSigns: readonly DressingSignAnchor[] = [
   },
   {
     id: 'sign-mooring-north', text: 'MOORING AREA · KEEP CLEAR', subtext: 'NORTH QUAY · BERTH 02', tone: 'notice',
-    position: [34.2, 2.15, -47.935], rotationY: 0, width: 1.6, height: 0.44,
+    position: [-46.25, 2.15, -47.935], rotationY: 0, width: 1.6, height: 0.44,
   },
   {
     id: 'sign-nosmoking-workshop', text: 'NO SMOKING · FLAMMABLE STORE', subtext: 'SHIPYARD WORKSHOP', tone: 'danger',
@@ -200,7 +202,7 @@ export const palletStacks: readonly PalletStackAnchor[] = [
   { id: 'pallets-east', x: 44.9, z: -47.05, yaw: 0.05, pallets: 3, crates: 0, tarp: true },
   { id: 'pallets-west', x: -44.9, z: -47.0, yaw: -0.04, pallets: 3, crates: 1, tarp: false },
   { id: 'pallets-mid', x: 8.3, z: -47.35, yaw: 0.03, pallets: 2, crates: 2, tarp: false },
-  { id: 'pallets-ne', x: 34.2, z: -47.25, yaw: -0.05, pallets: 2, crates: 0, tarp: true },
+  { id: 'pallets-ne', x: 34.2, z: -47.05, yaw: -0.05, pallets: 2, crates: 0, tarp: true },
 ];
 
 /** Ståltunnor (blå eller rostbruna) i klungor vid pallarna och kajhörnen. */
@@ -232,8 +234,8 @@ export interface LifebuoyAnchor {
   z: number;
 }
 export const lifebuoys: readonly LifebuoyAnchor[] = [
-  { id: 'buoy-north-w', x: -8.25, y: 2.15, z: -47.86 },
-  { id: 'buoy-north-e', x: 39.4, y: 2.15, z: -47.86 },
+  { id: 'buoy-north-w', x: -47.85, y: 2.15, z: -47.86 },
+  { id: 'buoy-north-e', x: 47.85, y: 2.15, z: -47.86 },
 ];
 
 /** Korta kättingräcken i kajens nordvästra och nordöstra hörn. */

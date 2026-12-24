@@ -46,13 +46,15 @@ export interface SodiumLampAnchor {
 
 /**
  * Åtta armaturer med var sin lokal PointLight (8 nya punktljus totalt):
- *  - fyra väggarmaturer på norra kajmuren (innervägg z = -48, höjd ~4.9 m),
+ *  - fyra kajarmaturer (kind 'quay-wall', höjd ~4.9 m): de yttre två på de
+ *    kvarvarande norra pirerna (x = ±33, z = -48) och de inre två på
+ *    quay-edge.ts lampstolpar vid x = ±11, z ≈ -48,08,
  *  - två stolplyktor i gatan norr om stadsporten (z = -25.6),
  *  - två fasadlyktor på kajhotellets södra fasad (z = -23).
  * Därtill två låga amberlyktor på kajens förtöjningspollare (inga punktljus).
  */
 export const sodiumLamps: readonly SodiumLampAnchor[] = [
-  // --- Norra kajmurens innervägg: fyra natriumarmaturer på gooseneck-arm --
+  // --- Kajen: två på kvarvarande pirer, två på quay-edge-stolparna ---------
   {
     id: 'sodium-quay-west-outer', kind: 'quay-wall',
     position: [-33, 4.97, -47.08], outward: [0, 1], arm: 0.88, armRise: 0.4,
@@ -142,16 +144,16 @@ export interface WarningBeaconAnchor {
  * från floodlightMasts nedan så positionerna alltid matchar stolptopparna.
  */
 export const warningBeacons: readonly WarningBeaconAnchor[] = [
-  // Hamnkranen (skyline-crane-beam, z = -55): röd fyr på kort stång i balkens
-  // östra ände, lyft över balkkanten så den syns från kajen och inte skyms.
+  // Hero-kran A (GLB, harbor-hero-anchors: x = -25, z = -66, yaw 0.14, skala
+  // 1.0; apex ≈ 28,6 m): röd fyr på kort stång vid kranens topp.
   {
-    id: 'warning-crane-beam', position: [23.2, 25.95, -54.8], mountY: 25.02, color: 0xff3d26,
+    id: 'warning-crane-beam', position: [-25, 29.1, -66], mountY: 28.6, color: 0xff3d26,
     rate: 0.5, phase: 0, size: 2.0, pulse: 'double', floor: 0.06,
   },
-  // Kranbommens spets (skyline-crane-boom, z = -55): varm orange-röd fyr på
-  // en kort stång ovanför bommen.
+  // Kran A:s bomspets (lokal x ≈ 32 → värld ≈ (6,7; 23,5; −70,5)): varm
+  // orange-röd fyr på en kort stång ovanför bommen.
   {
-    id: 'warning-crane-boom', position: [0.45, 22.6, -54.7], mountY: 21.88, color: 0xff5a2e,
+    id: 'warning-crane-boom', position: [6.7, 24.1, -70.5], mountY: 23.5, color: 0xff5a2e,
     rate: 0.62, phase: 0.3, size: 1.65, pulse: 'double', floor: 0.06,
   },
   // Fyrens takkant (skyline-lighthouse, z = -63, lykthus ~25.6 m): långsam röd

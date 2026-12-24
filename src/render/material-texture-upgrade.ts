@@ -18,6 +18,7 @@ import {
   type ColdGrade,
   type WetRoughnessRole,
 } from './wet-materials';
+import { FLOOR_ROUGHNESS_TUNING } from './wet-floor';
 
 /**
  * GRÅBOX — asynkron uppgradering från målade canvas-ytor till Poly Havens
@@ -265,7 +266,9 @@ export class SurfaceTextureUpgrade {
     map.needsUpdate = true;
 
     // Asfaltens mikrostruktur i roughness: multipliceras in i den målade
-    // pöl-kartan så att torr asfalt blir strävare och pölarna behåller sin glans.
+    // pöl-kartan med låg alfa (0.30). Den gamla 0.82 tryckte ihop kontrasten
+    // mellan mattorr asfalt och spegelblanka pölar; nu behålls den målade
+    // spänningen (torr ≈0.90, pöl ≈0.03–0.08) efter att asfalten lagts på.
     this.applyFloorRoughness(set);
 
     // Normalmap + starkare himmelsreflex: vattnet speglar den mulna himlen.
@@ -295,7 +298,7 @@ export class SurfaceTextureUpgrade {
     }
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    ctx.globalAlpha = 0.82;
+    ctx.globalAlpha = FLOOR_ROUGHNESS_TUNING.asphaltAlpha;
     ctx.fillStyle = pattern;
     ctx.fillRect(0, 0, rough.canvas.width, rough.canvas.height);
     ctx.restore();

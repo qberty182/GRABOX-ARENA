@@ -207,7 +207,8 @@ export function paintHarborFloor(theme: ArenaTheme, centerX: number, centerZ: nu
   // Blekta gula kantlinjer på ringvägen.
   line([[-46, 40.2], [46, 40.2]], 0.12, YELLOW, 0.5, [1.6, 1.3]);
   line([[-46, 46.4], [46, 46.4]], 0.12, YELLOW, 0.48, [1.6, 1.3]);
-  line([[-46.4, -46.8], [46.4, -46.8]], 0.14, YELLOW, 0.5, [1.6, 1.3]);
+  // Kajkantens gula linje är nu en blekt, hel linje i harbor-floor-markings
+  // (QUAY_EDGE_LINE) tillsammans med det slitna varningsbandet.
   line([[-40.4, -39.4], [-40.4, 39.2]], 0.12, YELLOW, 0.4, [1.6, 1.3]);
   line([[40.4, -39.4], [40.4, 39.2]], 0.12, YELLOW, 0.4, [1.6, 1.3]);
   // Kompassros i mitten, ovanpå stenringen.
@@ -218,7 +219,7 @@ export function paintHarborFloor(theme: ArenaTheme, centerX: number, centerZ: nu
   // Kajtext och pilar mot vattnet.
   text('NORTH QUAY', 0, -42.2, 0.9, CREAM, 0.86, 0.26);
   for (const x of [-12, 12]) {
-    for (const z of [-44.5, -46.1]) {
+    for (const z of [-44.2, -45.2]) {
       line([[x - 0.6, z + 0.3], [x, z - 0.25], [x + 0.6, z + 0.3]], 0.18, AMBER, 0.52);
     }
   }

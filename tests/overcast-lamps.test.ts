@@ -168,8 +168,8 @@ describe('Övercast-lampor — master och blinkfyrar', () => {
       expect(r, beacon.id).toBeGreaterThanOrEqual(0xff);
       expect(g, beacon.id).toBeLessThan(0xa8);
     }
-    // Kranen (z = -55) och fyren (z = -63) sitter högt och långt bort.
-    expect(warningBeacons.find((b) => b.id === 'warning-crane-beam')!.position[2]).toBeCloseTo(-55, 0);
+    // Hero-kran A (z = -66) och fyren (z = -63) sitter högt och långt bort.
+    expect(warningBeacons.find((b) => b.id === 'warning-crane-beam')!.position[2]).toBeCloseTo(-66, 0);
     expect(warningBeacons.find((b) => b.id === 'warning-crane-beam')!.position[1]).toBeGreaterThan(25.2);
     expect(warningBeacons.find((b) => b.id === 'warning-crane-boom')!.position[1]).toBeGreaterThan(22.3);
     // Fyren: fyrlinsen sitter på takkanten som vetter mot hamnen.

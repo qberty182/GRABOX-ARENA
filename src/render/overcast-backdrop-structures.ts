@@ -173,8 +173,10 @@ function addCrane(P: Parts, x: number, z: number, yaw: number, height: number, b
 }
 /** Sågtakslagerhus på norra sidan: glasade tandsidor med varma fönsterrader. */
 function addSawtooth(P: Parts): void {
-  const cx = -12;
-  const z = -85;
+  // Flyttat från mitten (x = −12) till den västra flanken så att den öppna
+  // kajens mittsektor (x −32..32) får fri sikt mot kranar, fartyg och hav.
+  const cx = -52;
+  const z = -86;
   const w = 22;
   const d = 12;
   const eave = 15.2;
@@ -190,8 +192,8 @@ function addSawtooth(P: Parts): void {
     const ang = Math.atan2(-rise, tw);
     P.box('roof', Math.hypot(tw, rise) + 0.2, 0.3, d + 0.6, x0 + tw / 2, eave + rise / 2, z, 0, 0, ang);
   }
-  P.box('steel', 1.5, 1.2, 1.5, -18.6, eave + rise + 0.5, z - 2.4);
-  P.box('steel', 1.9, 0.2, 1.9, -18.6, eave + rise + 1.15, z - 2.4);
+  P.box('steel', 1.5, 1.2, 1.5, cx - 6.6, eave + rise + 0.5, z - 2.4);
+  P.box('steel', 1.9, 0.2, 1.9, cx - 6.6, eave + rise + 1.15, z - 2.4);
 }
 /** Sadeltakslagerhus i nordöst med gavel mot torget och två rader varma fönster. */
 function addGableWarehouse(P: Parts): void {
@@ -288,4 +290,3 @@ export function populateBackdrop(P: Parts): void {
   addChimneys(P);
   addShip(P);
 }
-

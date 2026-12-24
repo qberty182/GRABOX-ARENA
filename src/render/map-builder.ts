@@ -105,6 +105,7 @@ export function buildMap(renderer: THREE.WebGLRenderer, map: MapDefinition): Bui
   const mergedGeometries: THREE.BufferGeometry[] = [];
 
   for (const box of map.boxes) {
+    if (box.invisible) continue;
     const choice = chooseMaterial(lib, box);
     const key = `${choice.material.uuid}|${choice.cast ? 'c' : '-'}${choice.receive ? 'r' : '-'}`;
     let batch = batches.get(key);

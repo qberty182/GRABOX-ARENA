@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { HARBOR_01 } from '../src/data/maps/harbor-01';
 import type { MapBox } from '../src/data/types';
 import { buildSolids, findSupport, playerOverlaps, type PlayerDims } from '../src/sim/collision';
-import { rayWorld } from '../src/sim/raycast';
+import { hitscan, rayWorld } from '../src/sim/raycast';
 import type { PlayerController } from '../src/sim/player';
 import { cleanupEvents, create, DT, input } from './sim-helpers';
 
@@ -41,11 +41,13 @@ describe('HAMNFRONT 01 — kartdata', () => {
         expect(Number.isFinite(value), `${box.id} icke-finita värden`).toBe(true);
       }
       for (const extent of box.size) expect(extent, `${box.id} storlek`).toBeGreaterThan(0);
-      expect(box.position[1] - box.size[1] / 2).toBeGreaterThanOrEqual(-0.51);
       if (box.id.startsWith('skyline-')) {
+        // Kuliss i vattnet (vågbrytare, delfiner) når ned till havsytan (y = -0.6).
+        expect(box.position[1] - box.size[1] / 2).toBeGreaterThanOrEqual(-0.61);
         skyline++;
         expect(box.solid, `${box.id} ska vara kuliss`).toBe(false);
       } else {
+        expect(box.position[1] - box.size[1] / 2).toBeGreaterThanOrEqual(-0.51);
         expect(Math.abs(box.position[0]) - box.size[0] / 2).toBeLessThanOrEqual(50.1);
         expect(Math.abs(box.position[2]) - box.size[2] / 2).toBeLessThanOrEqual(50.1);
       }
@@ -211,6 +213,14 @@ describe('HAMNFRONT 01 — navigering och öppningar', () => {
       expect(below, `${w.name}: väggen under fönstret ska stoppa`).not.toBeNull();
       expect(below!.surface).toBe('concrete');
     }
+  });
+
+  it('osynliga wall-n stoppar rörelse men släpper igenom skott (inga svävande decals över vattnet)', () => {
+    expect(playerOverlaps({ x: 0, y: 0, z: -48.2 }, solids)).toBe(true);
+    const overSea = hitscan({ x: 0, y: 2.0, z: -44 }, { x: 0, y: 0, z: -1 }, solids, [], 25);
+    expect(overSea.world).toBeNull();
+    const pier = hitscan({ x: -41, y: 2.0, z: -44 }, { x: 0, y: 0, z: -1 }, solids, [], 25);
+    expect(pier.world?.solidId).toBe('quay-pier-nw');
   });
 });
 

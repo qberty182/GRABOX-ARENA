@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { MapDefinition } from '../data/types';
 import { createHarborContactShadows } from './harbor-authored-shadows';
+import { createHarborHeroProps } from './harbor-hero-props';
 import { createOvercastBackdrop } from './overcast-backdrop';
 import { createOvercastLamps } from './overcast-lamps';
 import { createOvercastProps } from './overcast-props';
@@ -82,6 +83,7 @@ export function createWorldLife(scene: THREE.Scene, map: MapDefinition): WorldLi
   const overcastWater = createOvercastWater(scene, map);
   const overcastTrees = createNordicTrees(scene, map);
   const overcastBackdrop = createOvercastBackdrop(scene, map);
+  const harborHero = createHarborHeroProps(scene, map);
 
   // --- Kontaktskuggor: kärna + mjuk penumbra/patina, två instansierade lager --
   // (befintliga fordon/möbler + nya Blenderprops + patina kring kompassrosen).
@@ -153,6 +155,7 @@ export function createWorldLife(scene: THREE.Scene, map: MapDefinition): WorldLi
     overcastWater.update(time);
     overcastTrees.update(time);
     overcastBackdrop.update(time);
+    harborHero.update(time);
     if (Math.abs(time - lastBirdTime) >= 1 / 60) {
       lastBirdTime = time;
       updateBirds(time);
@@ -174,6 +177,7 @@ export function createWorldLife(scene: THREE.Scene, map: MapDefinition): WorldLi
       overcastWater.dispose();
       overcastTrees.dispose();
       overcastBackdrop.dispose();
+      harborHero.dispose();
       group.removeFromParent();
       group.clear();
       shadows.dispose();

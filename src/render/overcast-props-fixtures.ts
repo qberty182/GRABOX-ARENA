@@ -179,10 +179,21 @@ export function buildConduits(batch: PropBatch, runs: readonly ConduitRun[], dro
       pushProp(batch, 'iron', clamp);
     }
   }
-  for (const x of [-28.9, -13.9, 1.0, 16.3, 31.6, 45.2]) {
-    const box = boxGeo(0.18, 0.24, 0.11);
-    placeGeo(box, x, 3.14, -47.84);
-    pushProp(batch, 'steel', box);
+  // Kopplingsdosor härleds ur de faktiska rörsträckorna (en dosa per
+  // sträcka och fästpunkt) – inga hårdkodade x som kan bli hängande i luften
+  // när kajmuren öppnas.
+  const boxed = new Set<string>();
+  for (const run of runs) {
+    if (run.material !== 'steel') continue;
+    const key = `${run.x0}:${run.x1}`;
+    if (boxed.has(key)) continue;
+    boxed.add(key);
+    const len = run.x1 - run.x0;
+    for (const t of [0.06, 0.5, 0.94]) {
+      const box = boxGeo(0.18, 0.24, 0.11);
+      placeGeo(box, run.x0 + len * t, run.y - 0.22, run.z - 0.005);
+      pushProp(batch, 'steel', box);
+    }
   }
   for (const drop of drops) {
     const len = drop.y1 - drop.y0;

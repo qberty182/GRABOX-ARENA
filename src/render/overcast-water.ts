@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { MapDefinition } from '../data/types';
 import { puddleRipples } from '../data/maps/harbor-01/overcast-dressing-anchors';
+import { PUDDLE_FRAG } from './overcast-puddle-fx';
 
 /**
  * Mörkt, lätt krusat hav norr om kajen, en regnig fontändamm och diskreta pöl-ringar.
@@ -14,7 +15,7 @@ export interface OvercastWater {
   dispose(): void;
 }
 
-const WATER_VERT = [
+export const WATER_VERT = [
   'varying vec3 vWorld;',
   'varying vec3 vView;',
   'varying vec2 vUv;',
@@ -138,43 +139,6 @@ const PARK_FRAG = [
   '}',
 ].join('\n');
 
-const PUDDLE_FRAG = [
-  'uniform float uTime;',
-  'uniform vec3 uSky; uniform vec3 uDark;',
-  'varying vec2 vUv; varying vec3 vWorld; varying vec3 vView;',
-  '#include <common>',
-  '#include <fog_pars_fragment>',
-  'float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
-  'float vnoise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y); }',
-  'float raindrops(vec2 p, float t) {',
-  '  float acc = 0.0;',
-  '  for (int l = 0; l < 2; l++) {',
-  '    vec2 q = p * (2.3 + float(l) * 1.5) + vec2(float(l) * 2.3, float(l) * 1.1);',
-  '    vec2 c = floor(q); vec2 f = fract(q);',
-  '    float h = hash21(c + float(l) * 5.3);',
-  '    vec2 center = vec2(hash21(c + 1.7), hash21(c + 4.1)) * 0.6 + 0.2;',
-  '    float phase = fract(t * (0.55 + 0.3 * h) + h * 5.0);',
-  '    float r = phase * 0.46;',
-  '    float d = length(f - center);',
-  '    acc += (smoothstep(0.05, 0.0, abs(d - r)) + 0.5 * smoothstep(0.034, 0.0, abs(d - r * 0.58))) * pow(1.0 - phase, 1.8);',
-  '  }',
-  '  return acc;',
-  '}',
-  'void main() {',
-  '  float r = length(vUv * 2.0 - 1.0);',
-  '  float edge = 1.0 - smoothstep(0.5, 1.0, r);',
-  '  if (edge <= 0.002) discard;',
-  '  float n = vnoise(vWorld.xz * 1.6 + vec2(uTime * 0.1, 0.0));',
-  '  float rip = raindrops(vWorld.xz, uTime);',
-  '  vec3 col = mix(uDark, uSky, 0.3 + 0.24 * n) + vec3(0.72, 0.8, 0.85) * rip * 0.38;',
-  '  float alpha = edge * (0.2 + 0.12 * n + rip * 0.32);',
-  '  gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.56));',
-  '  #include <tonemapping_fragment>',
-  '  #include <colorspace_fragment>',
-  '  #include <fog_fragment>',
-  '}',
-].join('\n');
-
 /** Delade fog-uniformer + tidsstyrning för en ShaderMaterial-plan. */
 function shaderMaterial(fragmentShader: string, extra: Record<string, { value: unknown }>, transparent = false): THREE.ShaderMaterial {
   const uniforms = THREE.UniformsUtils.merge([
@@ -192,6 +156,28 @@ function shaderMaterial(fragmentShader: string, extra: Record<string, { value: u
     toneMapped: true,
   });
 }
+
+/** Lokala regnrings-överlägg för v2-pölarna (samma x/z som i floor-puddles, något mindre radie). */
+export interface PuddleRippleOverlay {
+  readonly id: string;
+  readonly x: number;
+  readonly z: number;
+  readonly radiusX: number;
+  readonly radiusZ: number;
+}
+
+export const QUAY_RIPPLE_OVERLAYS: readonly PuddleRippleOverlay[] = [
+  { id: 'ripple-quay-nw', x: -18.8, z: -38.4, radiusX: 2.65, radiusZ: 1.12 },
+  { id: 'ripple-quay-ne', x: 18.4, z: -38.0, radiusX: 2.5, radiusZ: 1.08 },
+  { id: 'ripple-approach-w', x: -12.8, z: -34.6, radiusX: 2.3, radiusZ: 0.96 },
+  { id: 'ripple-approach-e', x: 13.2, z: -34.4, radiusX: 2.22, radiusZ: 0.92 },
+  { id: 'ripple-quay-w', x: -16.2, z: -42.9, radiusX: 2.45, radiusZ: 0.8 },
+  { id: 'ripple-quay-e', x: 16.8, z: -42.8, radiusX: 2.2, radiusZ: 0.76 },
+  { id: 'ripple-approach-c', x: 0.0, z: -36.0, radiusX: 2.38, radiusZ: 0.92 },
+  { id: 'ripple-plaza-w', x: -17.2, z: 21.6, radiusX: 2.3, radiusZ: 0.88 },
+  { id: 'ripple-plaza-e2', x: 17.4, z: 20.8, radiusX: 2.2, radiusZ: 0.84 },
+  { id: 'ripple-plaza-c2', x: 0.5, z: 25.4, radiusX: 2.38, radiusZ: 0.88 },
+];
 
 export function createOvercastWater(scene: THREE.Scene, map: MapDefinition): OvercastWater {
   const group = new THREE.Group();
@@ -244,9 +230,9 @@ export function createOvercastWater(scene: THREE.Scene, map: MapDefinition): Ove
   pool.renderOrder = 1;
   pool.matrixAutoUpdate = false;
   group.add(pool);
-  // --- Diskreta regnrings-plan på tre stora våta partier ----------------------
+  // --- Regnrings-plan: tre ankare + lokala v2-pölar på kaj, torg och start -----
   const puddleGeos: THREE.BufferGeometry[] = [];
-  for (const p of puddleRipples) {
+  for (const p of [...puddleRipples, ...QUAY_RIPPLE_OVERLAYS]) {
     const geo = new THREE.PlaneGeometry(1, 1);
     geo.rotateX(-Math.PI / 2);
     geo.scale(p.radiusX * 2, 1, p.radiusZ * 2);
@@ -261,8 +247,9 @@ export function createOvercastWater(scene: THREE.Scene, map: MapDefinition): Ove
     const puddleMat = shaderMaterial(
       PUDDLE_FRAG,
       {
-        uSky: { value: skyLow.clone().multiplyScalar(0.56) },
-        uDark: { value: new THREE.Color(0x12181c) },
+        uSky: { value: skyLow.clone().multiplyScalar(0.68) },
+        uDark: { value: new THREE.Color(0x0b1115) },
+        uWarm: { value: warm.clone() },
       },
       true,
     );

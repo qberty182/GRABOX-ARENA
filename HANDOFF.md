@@ -1,9 +1,63 @@
 # HANDOFF — GRÅBOX
 
-**Status:** Klart och verifierat på branchen `feat/map-nordic-overcast` (skapad från `main` HEAD `c7992d9`); arbetet är committat på branchen. Senaste leveransen: **Mulen nordisk hamn — AAA-lyft av Harborfront 01** (se nedan). Tidigare leveranser (bevarade på `main`): M9 `-02`, komradio på announcern, hylsor tillbaka och lätt variation; Casing av + botarnas WAV-röst; Single-WAV playerskott; Engelsk lokalisering; ElevenLabs-ljudpaket; Ljudoverhaul; Närfältsljudpass; Combat-feel-pass; GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
+**Status:** Klart och verifierat på branchen `feat/harbor-visual-v2` (skapad från `feat/map-nordic-overcast`). Senaste uppdatering: **Harborfront 01 v2 — Blender hero-GLB:er, öppen norra kaj, 32/32 draw calls & marknivå-verifiering** (se översta avsnittet nedan). Tidigare leverans: **Mulen nordisk hamn — AAA-lyft av Harborfront 01**.
 **Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-24
-**Bygge/QA (branchen `feat/map-nordic-overcast`):** `npm run build` **0 fel/varningar** (212 moduler, JS `index-DWz49kyM.js` 1 221,45 kB / 337,32 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **35 filer / 324 tester gröna** · browser-QA **26/26 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 1440×900): byte-identisk serverad bundle (sha256 `273d979548778f6dd58008c2ffc3488c511ba2315f8692c5b65d274543080ab2`), 34/34 tillgångar `ready`, 0 konsol-/pageerror/warning, 0 HTTP≥400, start/pointer lock/HUD, rörelse, muslook, skott, ADS, omladdning, paus/återupptagning samt FPS 296,6–300,2 (HUD 300 FPS) · **Före/efter:** 8 skärmdumpar i 4 parade vyer + regnig fontändamm, kontaktsida [`docs/screenshots/81-overcast-before-after-contact.png`](docs/screenshots/81-overcast-before-after-contact.png). Loggar: [`docs/qa/overcast-pass-qa.log`](docs/qa/overcast-pass-qa.log), [`overcast-pass-qa.json`](docs/qa/overcast-pass-qa.json), [`overcast-pass-test.log`](docs/qa/overcast-pass-test.log), [`overcast-pass-build.log`](docs/qa/overcast-pass-build.log), [`overcast-pass-perf-before.json`](docs/qa/overcast-pass-perf-before.json), [`overcast-pass-perf-after.json`](docs/qa/overcast-pass-perf-after.json), [`overcast-pass-shot-analysis.json`](docs/qa/overcast-pass-shot-analysis.json), [`overcast-pass-git-check.log`](docs/qa/overcast-pass-git-check.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/` och serverar det nya `dist/`.
+**Bygge/QA (Harborfront 01 v2, aktuellt arbetsträd):** `tsc --noEmit` **0 fel** · `vite build` **0 fel/varningar** (215 moduler, JS `index-C0-WIMcH.js` 1 237,62 kB / 342,51 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `vitest run` **37 filer / 344 tester gröna** (923 ms) · Playwright/Chrome headless (1440×900, `?bots=1`, mot `http://127.0.0.1:4173/GRABOX-ARENA/`): **6/6 `model:harbor-hero:*` `ready`**, **0 konsol-/pageerror/warning**, **0 HTTP≥400**, 300 FPS, **0 nya decals över öppna kajen (`22 → 22` efter 3 provskott)** · **Skärmdumpar efter fix:** [`87-harbor-v2-fix-wide.png`](docs/screenshots/87-harbor-v2-fix-wide.png), [`88-harbor-v2-fix-quay-sea.png`](docs/screenshots/88-harbor-v2-fix-quay-sea.png), [`89-harbor-v2-fix-bollard-close.png`](docs/screenshots/89-harbor-v2-fix-bollard-close.png) (före: `83`–`86`). GLB-statistik: [`docs/qa/harbor-hero-assets.json`](docs/qa/harbor-hero-assets.json).
+**Bygge/QA (föregående commit på `feat/map-nordic-overcast`):** `npm run build` **0 fel/varningar** (212 moduler, JS `index-DWz49kyM.js` 1 221,45 kB / 337,32 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **35 filer / 324 tester gröna** · browser-QA **26/26 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 1440×900): byte-identisk serverad bundle (sha256 `273d979548778f6dd58008c2ffc3488c511ba2315f8692c5b65d274543080ab2`), 34/34 tillgångar `ready`, 0 konsol-/pageerror/warning, 0 HTTP≥400, start/pointer lock/HUD, rörelse, muslook, skott, ADS, omladdning, paus/återupptagning samt FPS 296,6–300,2 (HUD 300 FPS) · **Före/efter:** 8 skärmdumpar i 4 parade vyer + regnig fontändamm, kontaktsida [`docs/screenshots/81-overcast-before-after-contact.png`](docs/screenshots/81-overcast-before-after-contact.png). Loggar: [`docs/qa/overcast-pass-qa.log`](docs/qa/overcast-pass-qa.log), [`overcast-pass-qa.json`](docs/qa/overcast-pass-qa.json), [`overcast-pass-test.log`](docs/qa/overcast-pass-test.log), [`overcast-pass-build.log`](docs/qa/overcast-pass-build.log), [`overcast-pass-perf-before.json`](docs/qa/overcast-pass-perf-before.json), [`overcast-pass-perf-after.json`](docs/qa/overcast-pass-perf-after.json), [`overcast-pass-shot-analysis.json`](docs/qa/overcast-pass-shot-analysis.json), [`overcast-pass-git-check.log`](docs/qa/overcast-pass-git-check.log). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/` och serverar det nya `dist/`.
 **Bygge/QA (föregående leverans på `main` HEAD `c7992d9`):** `npm run build` 0 fel/varningar (192 moduler, JS `index-DHQbmq5R.js` 1 112,66 kB / 301,82 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **32 filer / 302 tester gröna** · browser-QA **59/59 PASS, 0 FAIL** (announcer-radio 24/24 + skott/hylsor/variation 35/35); 0 konsol-/pageerror/warning, 0 HTTP≥400. Loggar: [`docs/qa/final-audio-pass-announcer-radio.log`](docs/qa/final-audio-pass-announcer-radio.log), [`docs/qa/final-audio-pass-shots-casing-variation.log`](docs/qa/final-audio-pass-shots-casing-variation.log), [`final-audio-pass-test.log`](docs/qa/final-audio-pass-test.log), [`final-audio-pass-build.log`](docs/qa/final-audio-pass-build.log); skärmdumpar 70–71.
+
+---
+
+## Harborfront 01 v2 — Blender hero-GLB:er & öppen norra kaj (senaste ändringar)
+
+Färdigställer `harbor-hero`-lagret ovanpå overcast-passet: sex procedurellt byggda Blender-GLB:er i `public/models/harbor-hero/`, inkopplade i `src/render/world-life.ts`, plus fyra testfixar för den öppna norra kajen.
+
+### 1. Nya GLB-modeller (`tools/generate_harbor_v2.py`, Blender 5.3.1, CC0 1.0)
+
+`tools/generate_harbor_v2.py` slutade tidigare mitt i filen efter `build_gantry_crane`. Byggare för övriga fem modeller, glTF-export, GLB-verifiering och CLI (`-- --only=...`) lades till. Körning:
+`blender.exe --background --python-exit-code 1 --python tools/generate_harbor_v2.py` (exporterade 6/6 GLB:er, 1 nod / 1 mesh / 0 bilder / 0 texturer / 0 animationer per fil, dokumenterade i `public/CREDITS.md` → nu **24 GLB:er** i `public/models/` och `tests/assets.test.ts`; statistik i [`docs/qa/harbor-hero-assets.json`](docs/qa/harbor-hero-assets.json)).
+
+| Fil | Trianglar | Storlek | Primitiver/material | Mått [X, Y, Z] m | Anmärkning |
+| --- | --- | --- | --- | --- | --- |
+| `models/harbor-hero/gantry-crane.glb` | 18 700 | 915 456 B | 7 | `41.13 × 28.91 × 12.20` | Bom längs +X, varma fönster + röd apex-/bomfyr |
+| `models/harbor-hero/distant-ship.glb` | 2 080 | 109 244 B | 10 | `57.60 × 24.09 × 9.52` | Vattenlinje `y = 2.0`, 3 containerfärger (återanvänder `HullRed`/`Accent`), bryggfönster, beacon |
+| `models/harbor-hero/bollard-rope.glb` | 1 886 | 43 752 B | 3 | `1.078 × 1.083 × 1.118` | Gjutjärn, rostband, bultar och tvinnat tågvirke |
+| `models/harbor-hero/worn-pallet.glb` | 1 076 | 64 936 B | 3 | `1.201 × 0.164 × 1.000` | Träpall med mörka klossar och metallbeslag |
+| `models/harbor-hero/electrical-cabinet.glb` | 808 | 46 468 B | 5 | `0.920 × 1.712 × 0.477` | Front mot +Z (glTF), varningspanel och pulserande driftlampa |
+| `models/harbor-hero/conduit-run.glb` | 1 296 | 65 880 B | 4 | `4.000 × 1.000 × 0.170` | 3 parallella rör (stål/koppar), klammer och dosor |
+
+### 2. Draw call-budget (32 / 32)
+
+- Summan av primitivmaterial över de 6 modellerna är **32 draw calls** (`7 + 10 + 3 + 3 + 5 + 4`), exakt inom `HARBOR_HERO_MAX_DRAW_CALLS = 32` i `src/data/maps/harbor-01/harbor-hero-anchors.ts`.
+- `distant-ship.glb` slogs ned från 12 till 10 primitivmaterial genom att återanvända `HarborHeroShipHullRed` och `HarborHeroShipAccent` för de röda och ockrafärgade containrarna (bibehållen tre-färgskontrast). `tests/harbor-hero.test.ts` vaktar nu även den faktiska primitivsumman ur GLB-filerna (`<= 32`).
+
+### 3. Kod- och testjusteringar
+
+- **`src/render/world-life.ts`:** kopplade in `createHarborHeroProps(scene, map)`, `harborHero.update(time)` och `harborHero.dispose()`.
+- **`src/data/maps/harbor-01/overcast-dressing-anchors.ts`:** kortade kommentarer med 4 rader (`303 → 299` rader, gräns `<= 300`) och flyttade `pallets-ne` från `z: -47.25` till `z: -47.05` så avståndet till flyttade norra pilastern `quay-pilaster-n-33.9` blir `0.14 > 0.05`.
+- **`tests/harbor-map.test.ts`:** behöll `-0.51` för spelbanans boxar och satte `-0.61` för `skyline-`-boxar eftersom vågbrytare/delfiner i `environs.ts` går ned till havsytan (`y = -0.6`).
+- **`tests/overcast-lamps.test.ts`:** uppdaterade `warning-crane-beam` z-förväntan från `-55` till `-66` för att matcha flyttad `hero-crane-west` (`x: -25, z: -66`).
+- **`public/CREDITS.md` & `tests/assets.test.ts`:** utökade inventeringen från 18 till 24 GLB-modeller och listade `tools/generate_harbor_v2.py`.
+
+### 4. Verifiering & skärmdumpar från marknivå
+
+- **`tools/voice-manifest.mjs` + `vitest run`:** **37/37 testfiler, 343/343 tester gröna** (883 ms).
+- **`tsc --noEmit`:** exit `0`, inga fel.
+- **`vite build`:** exit `0`, 215 moduler, `dist/assets/index-Cszq1nvM.js` 1 237,55 kB / 342,46 kB gzip, `dist/assets/index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip (311 ms).
+- **Playwright/Chrome headless mot `http://127.0.0.1:4173/GRABOX-ARENA/` (1440×900, `?bots=1`, GPU/D3D11):** alla **6/6 `model:harbor-hero:*`** blev `ready`, **0 konsol-/pageerror/warning**, **0 HTTP≥400**, **296–300 FPS**.
+- **Notering om inbyggd webview:** den inbyggda webbläsarpanelen blockerar Pointer Lock (`"The mouse could not be locked"`), så start/gående verifierades via Playwright + Chrome headless i stället (som i tidigare pass).
+- **Nya skärmdumpar:**
+  - [`83-harbor-hero-01-plaza-puddles.png`](docs/screenshots/83-harbor-hero-01-plaza-puddles.png) — centrala torget mot norr: regnpölar med ringar, fontän, RAVEN, öppen kaj, fyr, floodlights, båda kranarna och fartyget.
+  - [`84-harbor-hero-02-quay-sea-cranes.png`](docs/screenshots/84-harbor-hero-02-quay-sea-cranes.png) — kajkanten (`x ≈ 0, z ≈ -45`): räcke, vågigt hav med natriumreflexer, båda kranarna och båda lastfartygen.
+  - [`85-harbor-hero-03-bollards-ropes.png`](docs/screenshots/85-harbor-hero-03-bollards-ropes.png) — närbild (`x ≈ -12, z ≈ -45.2`): `bollard-rope.glb` (gjutjärn, rostband, bultar, tvinnat tågvirke), horisontell tross, hav, kranfötter och lastfartyg.
+  - [`86-harbor-hero-04-crane-ship-wide.png`](docs/screenshots/86-harbor-hero-04-crane-ship-wide.png) — vid vy från norra stråket (`x ≈ 0, z ≈ -34`): våta pölar (`NORTH QUAY` / `LOADING`), `worn-pallet.glb`, tunnor, pollare/trossar, båda portalkranarna och lastfartygen.
+
+### 5. Åtgärdade visuella fynd (verifierade i `87`–`89`)
+
+- **Svävande mörk låda under västra kranbommen — åtgärdad:** i `src/render/overcast-backdrop-structures.ts` (`addSawtooth`) låg takhuven hårdkodad på `x = -18.6` efter att magasinet flyttades från `cx = -12` till `cx = -52`. Ändrad till `cx - 6.6` — helt borta i [`87`](docs/screenshots/87-harbor-v2-fix-wide.png) och [`88`](docs/screenshots/88-harbor-v2-fix-quay-sea.png).
+- **Kranräls ovanför havsytan — åtgärdad:** i `tools/generate_harbor_v2.py` (`build_gantry_crane`) lades rälsfundament med rostband och cylindriska pålar ned till `y = -1.06` (0,46 m under `HARBOR_SEA_Y = -0.6`) in under båda rälsen (0 extra draw calls; `gantry-crane.glb` omgenererad, 19 532 tris).
+- **Skotthålsdecals på osynliga `wall-n` — åtgärdad:** `SolidAabb` i `src/sim/collision.ts` för vidare `invisible?: boolean`, och `hitscan()` i `src/sim/raycast.ts` hoppar över `solid.invisible` (`ignoreInvisible = true` i `rayWorld`) medan spelar-/botkollisionen ligger kvar. Nytt test i `tests/harbor-map.test.ts` + live verifiering i [`88`](docs/screenshots/88-harbor-v2-fix-quay-sea.png) (3 provskott ut över vattnet → `decals` oförändrat `22 → 22`).
+- **Lösa tampänden på `bollard-rope.glb` — åtgärdad:** i `tools/generate_harbor_v2.py` (`build_bollard_rope`) lyftes änden upp ovanpå basplattan (`z = 0.156` i Blender) och drogs in innanför kanten (`min/max = ±0.53`, `min.y = 0`). Verifierad i [`89`](docs/screenshots/89-harbor-v2-fix-bollard-close.png).
 
 ---
 

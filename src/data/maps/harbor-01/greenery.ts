@@ -120,12 +120,14 @@ export const greenery: MapBox[] = [
   decor('ivy-wall-s2', 20.8, 2.9, 47.93, 2.4, 4.6, 0.09, 'foliage', { tone: 0.48 }),
   decor('ivy-wall-s3', -36.6, 2.6, 47.93, 2.2, 4.0, 0.09, 'foliage', { tone: 0.56 }),
   decor('ivy-wall-s4', 39.4, 2.6, 47.93, 2.0, 3.8, 0.09, 'foliage', { tone: 0.52 }),
-  decor('ivy-wall-n1', -26.0, 2.8, -47.93, 2.4, 4.2, 0.09, 'foliage', { tone: 0.5 }),
-  decor('ivy-wall-n2', 36.8, 2.9, -47.93, 2.6, 4.4, 0.09, 'foliage', { tone: 0.54 }),
-  decor('ivy-wall-n3', 19.6, 2.5, -47.93, 1.8, 3.2, 0.09, 'foliage', { tone: 0.58 }),
-  decor('ivy-wall-n4', -42.6, 2.6, -47.93, 2.0, 3.6, 0.09, 'foliage', { tone: 0.52 }),
-  decor('ivy-wall-n5', -18.2, 2.7, -47.93, 2.0, 3.8, 0.09, 'foliage', { tone: 0.54 }),
-  decor('ivy-wall-n6', 22.4, 2.4, -47.93, 1.6, 2.6, 0.09, 'foliage', { tone: 0.58 }),
+  // Norra murgrönan är flyttad till de kvarvarande pirerna (x -50..-32 och
+  // 32..50) och väntar på rätt sida om skyltar, elskåp och konduktörer.
+  decor('ivy-wall-n1', -39.7, 2.8, -47.93, 2.4, 4.2, 0.09, 'foliage', { tone: 0.5 }),
+  decor('ivy-wall-n2', 35.25, 2.8, -47.93, 1.7, 4.0, 0.09, 'foliage', { tone: 0.54 }),
+  decor('ivy-wall-n3', -35.7, 2.5, -47.93, 1.8, 3.2, 0.09, 'foliage', { tone: 0.58 }),
+  decor('ivy-wall-n4', -43.4, 2.6, -47.93, 2.0, 3.6, 0.09, 'foliage', { tone: 0.52 }),
+  decor('ivy-wall-n5', -47.0, 4.25, -47.93, 2.0, 1.8, 0.09, 'foliage', { tone: 0.54 }),
+  decor('ivy-wall-n6', 46.0, 4.1, -47.93, 1.6, 2.0, 0.09, 'foliage', { tone: 0.58 }),
 
   // --- Murlampor och blomsterlådor längs ringmurarna -------------------------
   ...perimeterLamp('wl-wall-e1', 'e', 12.5, 3.6),
@@ -134,8 +136,8 @@ export const greenery: MapBox[] = [
   ...perimeterLamp('wl-wall-w2', 'w', -16.5, 3.6),
   ...perimeterLamp('wl-wall-s1', 's', -17.0, 3.8),
   ...perimeterLamp('wl-wall-s2', 's', 17.4, 3.8),
-  ...perimeterLamp('wl-wall-n1', 'n', -12.3, 3.9),
-  ...perimeterLamp('wl-wall-n2', 'n', 8.6, 3.9),
+  ...perimeterLamp('wl-wall-n1', 'n', -43.3, 3.9),
+  ...perimeterLamp('wl-wall-n2', 'n', 43.3, 3.9),
   ...wallTrough('trough-s-w', 's', -18.6, 2.9, 'wood'),
   ...wallTrough('trough-s-e', 's', 18.6, 2.9, 'wood'),
   ...wallTrough('trough-s-w2', 's', -31.0, 2.9, 'teal'),
@@ -143,8 +145,8 @@ export const greenery: MapBox[] = [
   ...wallTrough('trough-e-2', 'e', 26.4, 2.8, 'ochre'),
   ...wallTrough('trough-w-1', 'w', 10.8, 2.8, 'teal'),
   ...wallTrough('trough-w-2', 'w', 22.4, 2.8, 'wood'),
-  ...wallTrough('trough-n-1', 'n', -11.4, 2.9, 'teal'),
-  ...wallTrough('trough-n-2', 'n', 11.6, 2.9, 'wood'),
+  ...wallTrough('trough-n-1', 'n', -35.8, 2.82, 'teal'),
+  ...wallTrough('trough-n-2', 'n', 35.8, 2.82, 'wood'),
 
   // Låga buskar vid socklarna (dekor, utan kollision).
   ...[[-28.6, 37.3], [-23.2, 37.3], [16.6, 42.2], [-17.4, 42.4]].flatMap(([x, z], i): MapBox[] => [

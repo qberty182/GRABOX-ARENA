@@ -11,13 +11,64 @@ import { paintWetRoughness } from './wet-materials';
  *  - våta stråk där regnvattnet rinner (söderporten → kompassrosen → fontänen
  *    → norra kajen samt längs rännstenarna),
  *  - en kall, fuktig slöja och stora regnfläckar i färgkartan,
- *  - en roughnesskarta där torr asfalt ligger matt (≈0,62) medan stråk, kanter
- *    och pölar är blanka (≈0,35 → 0,08).
+ *  - en roughnesskarta där torr asfalt ligger matt (slutligt ≈0,90), våta
+ *    zoner/stråk är blanka (≈0,22–0,38) och pölar spegelblanka (≈0,03–0,08).
  *
  * Byggnadsfötternas rektanglar matchar kajhotellet, varvsverkstaden,
  * strandpaviljongen och lotsutkiken i kartdatan (ungefärliga ytterkanter).
  * Allt är deterministiskt via mulberry.
  */
+
+/**
+ * Kalibrerad roughness-kontrast för hamngolvet (0–1, lägre = blankare).
+ * Målet efter korn- och asfaltmultiplikatorn: torr asfalt 0.86–0.95, våta
+ * zoner/stråk 0.22–0.38 och pölarnas mitt 0.03–0.08. Den gamla basen (torr
+ * 0.78, korn 0.5, asfalt 0.82) gjorde hela golvet halvblankt och plattade ut
+ * skillnaden mellan mattorr asfalt och spegelblanka pölar.
+ */
+export const FLOOR_ROUGHNESS_TUNING = {
+  /** Målad torr asfalt före korn- och asfaltmultiplikatorn. */
+  dryPainted: 0.95,
+  /** Målad våt bas i den tilebara kartan. */
+  wetPainted: 0.36,
+  coverage: 0.46,
+  streak: 0.08,
+  /** Kornmultiplikatorns alfa och medelvärde (makeGrainTile ≈ 0.84). */
+  grainAlpha: 0.22,
+  grainMean: 0.84,
+  /** Asfaltstexturens multiplikations-alfa i material-texture-upgrade.ts. */
+  asphaltAlpha: 0.3,
+  asphaltMean: 0.95,
+  /** Förväntade slutvärden i den sammansatta roughness-kartan. */
+  dryRange: [0.86, 0.95],
+  wetRange: [0.22, 0.38],
+  puddleRange: [0.03, 0.08],
+} as const;
+
+/** Uppskattad slutlig golv-roughness efter korn- och asfaltmultiplikatorerna. */
+export function finalFloorRoughness(painted: number): number {
+  const t = FLOOR_ROUGHNESS_TUNING;
+  return painted * (1 - t.grainAlpha + t.grainAlpha * t.grainMean) * (1 - t.asphaltAlpha + t.asphaltAlpha * t.asphaltMean);
+}
+
+/**
+ * Mörka fuktzoner längs murar och byggnadsfötter i färgkartan. v2: kallare,
+ * starkare och med en extra tät kontaktzon (≈0.85–1.0 m) närmast väggen.
+ */
+export const FLOOR_SPLASH_TUNING = {
+  dampRgb: [12, 19, 26] as const,
+  wetRgb: [17, 25, 32] as const,
+  wall: [
+    { alpha: 0.52, reach: 5.6 },
+    { alpha: 0.34, reach: 2.8 },
+    { alpha: 0.5, reach: 1.0 },
+  ],
+  building: [
+    { alpha: 0.48, spread: 3.9 },
+    { alpha: 0.36, spread: 1.7 },
+    { alpha: 0.5, spread: 0.85 },
+  ],
+} as const;
 
 type Pt = readonly [number, number];
 type RGB = readonly [number, number, number];
@@ -179,12 +230,10 @@ export function paintWetFloorColor(
   ppm: number,
   rnd: () => number,
 ): void {
-  const damp: RGB = [18, 26, 33];
-  const wet: RGB = [20, 29, 36];
-  wallDamp(ctx, px, pz, damp, 0.42, 5.2);
-  wallDamp(ctx, px, pz, damp, 0.24, 2.4);
-  buildingDamp(ctx, px, pz, damp, 0.36, 3.6);
-  buildingDamp(ctx, px, pz, damp, 0.28, 1.5);
+  const damp: RGB = FLOOR_SPLASH_TUNING.dampRgb;
+  const wet: RGB = FLOOR_SPLASH_TUNING.wetRgb;
+  for (const band of FLOOR_SPLASH_TUNING.wall) wallDamp(ctx, px, pz, damp, band.alpha, band.reach);
+  for (const band of FLOOR_SPLASH_TUNING.building) buildingDamp(ctx, px, pz, damp, band.alpha, band.spread);
   // Stora, mjuka fuktfläckar över torget och gatorna.
   for (let i = 0; i < 30; i++) {
     soft(ctx, px, pz, ppm, (rnd() * 2 - 1) * 43, (rnd() * 2 - 1) * 43, 1.6 + rnd() * 3.2, 0.9 + rnd() * 2.1, wet, 0.1 + rnd() * 0.12, rnd() * Math.PI);
@@ -210,8 +259,9 @@ export function paintWetFloorRoughness(
   theme: ArenaTheme,
 ): void {
   const rnd = mulberry(731);
-  // --- 1. Tilebar bas: torr asfalt ≈ 0,78, genomblöta partier ≈ 0,40 --------
-  const baseTile = paintWetRoughness({ seed: 1201, dry: 0.78, wet: 0.4, coverage: 0.54, streak: 0.08, size: 256 });
+  const R = FLOOR_ROUGHNESS_TUNING;
+  // --- 1. Tilebar bas: torr asfalt ≈ 0,95, genomblöta partier ≈ 0,36 --------
+  const baseTile = paintWetRoughness({ seed: 1201, dry: R.dryPainted, wet: R.wetPainted, coverage: R.coverage, streak: R.streak, size: 256 });
   const tiles = 4;
   const tilePx = roughPx / tiles;
   for (let ty = 0; ty < tiles; ty++) {
@@ -219,23 +269,25 @@ export function paintWetFloorRoughness(
       rctx.drawImage(baseTile, tx * tilePx, ty * tilePx, tilePx, tilePx);
     }
   }
-  // --- 2. Fuktzoner längs murar och byggnadsfötter (blankare) ---------------
-  wallDamp(rctx, rx, rz, [58, 58, 58], 0.78, 5.4);
-  wallDamp(rctx, rx, rz, [66, 66, 66], 0.6, 2.5);
-  buildingDamp(rctx, rx, rz, [72, 72, 72], 0.72, 3.8);
-  buildingDamp(rctx, rx, rz, [86, 86, 86], 0.5, 1.5);
+  // --- 2. Fuktzoner längs murar och byggnadsfötter (blankare, v2: tätare) ----
+  wallDamp(rctx, rx, rz, [56, 56, 56], 0.82, 5.6);
+  wallDamp(rctx, rx, rz, [60, 60, 60], 0.64, 2.8);
+  wallDamp(rctx, rx, rz, [56, 56, 56], 0.8, 1.1);
+  buildingDamp(rctx, rx, rz, [66, 66, 66], 0.78, 3.9);
+  buildingDamp(rctx, rx, rz, [74, 74, 74], 0.6, 1.7);
+  buildingDamp(rctx, rx, rz, [58, 58, 58], 0.8, 0.9);
   // --- 3. Våta stråk ---------------------------------------------------------
-  for (const t of TRAILS) trail(rctx, rx, rz, rppm, t, [80, 80, 80], mulberry(731 + Math.round(t.pts[0]![0] * 13 + t.pts[0]![1] * 7)), 1);
+  for (const t of TRAILS) trail(rctx, rx, rz, rppm, t, [76, 76, 76], mulberry(731 + Math.round(t.pts[0]![0] * 13 + t.pts[0]![1] * 7)), 3.2);
   // Stora, halvblöta fält.
   for (let i = 0; i < 24; i++) {
-    soft(rctx, rx, rz, rppm, (rnd() * 2 - 1) * 43, (rnd() * 2 - 1) * 43, 1.5 + rnd() * 3.0, 0.8 + rnd() * 1.8, [92, 92, 92], 0.34 + rnd() * 0.24, rnd() * Math.PI);
+    soft(rctx, rx, rz, rppm, (rnd() * 2 - 1) * 43, (rnd() * 2 - 1) * 43, 1.5 + rnd() * 3.0, 0.8 + rnd() * 1.8, [90, 90, 90], 0.32 + rnd() * 0.24, rnd() * Math.PI);
   }
   // --- 4. Pölarna (mycket låg roughness) ------------------------------------
   paintPuddles(rctx, rx, rz, rppm, theme, mulberry(77), true, 150);
   // --- 5. Asfaltkorn som multipel så torr yta blir sträv och pölarna behåller glansen.
   rctx.save();
   rctx.globalCompositeOperation = 'multiply';
-  rctx.globalAlpha = 0.5;
+  rctx.globalAlpha = R.grainAlpha;
   rctx.fillStyle = rctx.createPattern(makeGrainTile(128, 53), 'repeat') ?? '#ccc';
   rctx.fillRect(0, 0, roughPx, roughPx);
   rctx.restore();

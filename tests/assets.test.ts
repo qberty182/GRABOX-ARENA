@@ -152,11 +152,17 @@ describe('Tillgångar i public/ och CREDITS.md', () => {
     expect(onDisk.sort()).toEqual(files.map((file) => file.split('/').pop()!).sort());
   });
 
-  it('har 18 GLB-modeller (3 vapenreserver, 3 sikten, 2 karaktärer, 6 CC0-props, 4 Blender-hamnprops) dokumenterade i CREDITS', () => {
+  it('har 24 GLB-modeller (3 vapenreserver, 3 sikten, 2 karaktärer, 6 CC0-props, 4 Blender-hamnprops, 6 harbor-hero) dokumenterade i CREDITS', () => {
     const models = walk(join(PUBLIC, 'models')).filter((file) => file.endsWith('.glb'));
     const expectedPaths = [
       'models/characters/pistol.glb',
       'models/characters/swat.glb',
+      'models/harbor-hero/bollard-rope.glb',
+      'models/harbor-hero/conduit-run.glb',
+      'models/harbor-hero/distant-ship.glb',
+      'models/harbor-hero/electrical-cabinet.glb',
+      'models/harbor-hero/gantry-crane.glb',
+      'models/harbor-hero/worn-pallet.glb',
       'models/props/barrel.glb',
       'models/props/barrier-large.glb',
       'models/props/crate.glb',
@@ -188,7 +194,7 @@ describe('Tillgångar i public/ och CREDITS.md', () => {
     }
     const expectedNames = ['swat.glb', 'pistol.glb', 'carbine-assault-rifle.glb', 'smg-submachine-gun.glb', 'marksman-sniper-rifle.glb'];
     for (const name of expectedNames) expect(models.some((file) => file.endsWith(name))).toBe(true);
-    for (const source of ['tools/blender_weapon_sights.py', 'tools/generate_harbor_props.py']) {
+    for (const source of ['tools/blender_weapon_sights.py', 'tools/generate_harbor_props.py', 'tools/generate_harbor_v2.py']) {
       expect(CREDITS).toContain(source);
     }
   });
