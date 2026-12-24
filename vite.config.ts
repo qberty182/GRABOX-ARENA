@@ -20,9 +20,11 @@ export default defineConfig({
     target: 'es2022',
     sourcemap: true,
     // Three.js + GLTFLoader, the armed viewmodel rigs, combat FX and the
-    // expanded harbor world land around ~1.0 MB minified. One cached game
-    // chunk is fine for this prototype; keep headroom so the advisory limit
-    // flags only unexpected growth beyond the current budget.
-    chunkSizeWarningLimit: 1200,
+    // expanded harbor world land around ~1.0 MB minified. The overcast pass
+    // (procedural lamps, props, water, backdrop, trees, wet-material shaders
+    // and extra canvas textures) adds roughly another 110–130 kB. One cached
+    // game chunk is still fine for this prototype; 1400 keeps headroom so the
+    // advisory limit only flags unexpected growth beyond the current budget.
+    chunkSizeWarningLimit: 1400,
   },
 });

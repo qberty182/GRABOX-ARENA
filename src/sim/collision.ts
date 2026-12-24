@@ -13,6 +13,8 @@ export interface SolidAabb {
   /** Maximum corner [x, y, z] in world meters. */
   readonly max: readonly [number, number, number];
   readonly surface: SurfaceKind;
+  /** Osynlig kollisionsgräns (stoppar rörelse, släpper igenom skott/decals). */
+  readonly invisible?: boolean;
 }
 
 /** The player is a vertical box: `radius` half-width, `height` tall, feet at `position`. */
@@ -67,6 +69,7 @@ export function buildSolids(boxes: readonly MapBox[]): SolidAabb[] {
       min: [x - w / 2, y - h / 2, z - d / 2],
       max: [x + w / 2, y + h / 2, z + d / 2],
       surface: box.surface,
+      ...(box.invisible ? { invisible: true } : {}),
     });
   }
   return solids;

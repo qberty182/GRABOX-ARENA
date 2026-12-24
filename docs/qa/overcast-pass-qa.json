@@ -1,0 +1,242 @@
+{
+  "at": "2026-12-24T12:54:13.797Z",
+  "base": "http://127.0.0.1:4173/GRABOX-ARENA/",
+  "bundle": "index-DWz49kyM.js",
+  "bundleBytes": 1221458,
+  "bundleSha256": "273d979548778f6dd58008c2ffc3488c511ba2315f8692c5b65d274543080ab2",
+  "passed": 26,
+  "failed": 0,
+  "total": 26,
+  "measured": {
+    "fps": [
+      {
+        "seconds": 3,
+        "frames": 901,
+        "fps": 300.2
+      },
+      {
+        "seconds": 3,
+        "frames": 890,
+        "fps": 296.6
+      },
+      {
+        "seconds": 3,
+        "frames": 901,
+        "fps": 300.2
+      }
+    ],
+    "hudFps": "300 FPS"
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "badHttp": [],
+  "requests": 75,
+  "checks": [
+    {
+      "name": "preview serves dist/index.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "served JS is byte-identical to dist",
+      "pass": true,
+      "detail": {
+        "bundle": "index-DWz49kyM.js",
+        "bytes": 1221458,
+        "sha256": "273d979548778f6dd58008c2ffc3488c511ba2315f8692c5b65d274543080ab2"
+      }
+    },
+    {
+      "name": "served CSS is byte-identical to dist",
+      "pass": true,
+      "detail": {
+        "css": "index-BplyqgFI.css"
+      }
+    },
+    {
+      "name": "preview document 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "document title",
+      "pass": true,
+      "detail": "GRÅBOX — Deathmatch · Harborfront 01"
+    },
+    {
+      "name": "menu renders Harborfront 01 in menu phase (no old afternoon copy)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "textures, models and props ready before start",
+      "pass": true,
+      "detail": {
+        "total": 34,
+        "bad": []
+      }
+    },
+    {
+      "name": "start: playing + pointer lock + HUD visible",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "locked": true,
+        "hudVisible": true
+      }
+    },
+    {
+      "name": "all tracked assets ready after the start gesture (incl. audio)",
+      "pass": true,
+      "detail": {
+        "total": 34,
+        "badAssets": []
+      }
+    },
+    {
+      "name": "textures / props / bots / sounds reported ready",
+      "pass": true,
+      "detail": {
+        "textures": 5,
+        "models": 14,
+        "sounds": 15
+      }
+    },
+    {
+      "name": "frame rate stays healthy in the overcast scene",
+      "pass": true,
+      "detail": {
+        "fps": [
+          {
+            "seconds": 3,
+            "frames": 901,
+            "fps": 300.2
+          },
+          {
+            "seconds": 3,
+            "frames": 890,
+            "fps": 296.6
+          },
+          {
+            "seconds": 3,
+            "frames": 901,
+            "fps": 300.2
+          }
+        ],
+        "hudFps": "300 FPS"
+      }
+    },
+    {
+      "name": "W moves the player forward (z decreases)",
+      "pass": true,
+      "detail": {
+        "from": 37,
+        "to": 32.4
+      }
+    },
+    {
+      "name": "mouse look turns the camera",
+      "pass": true,
+      "detail": {
+        "yawFrom": 0,
+        "yawTo": -0.66
+      }
+    },
+    {
+      "name": "firing consumes ammo and records a shot",
+      "pass": true,
+      "detail": {
+        "ammoBefore": 30,
+        "ammoAfter": 28,
+        "weapon": "carbine"
+      }
+    },
+    {
+      "name": "viewmodel + effects diagnostics respond",
+      "pass": true,
+      "detail": {
+        "viewState": "idle",
+        "casings": 2,
+        "decals": 26
+      }
+    },
+    {
+      "name": "right mouse aims down sights",
+      "pass": true,
+      "detail": {
+        "ads": true,
+        "adsProgress": 1
+      }
+    },
+    {
+      "name": "R starts a reload",
+      "pass": true,
+      "detail": {
+        "reloading": true,
+        "reloadStage": "reach",
+        "ammo": 26,
+        "ammoBeforeReload": 26
+      }
+    },
+    {
+      "name": "reload completes and refills the magazine",
+      "pass": true,
+      "detail": {
+        "ammo": 30,
+        "reserve": 116,
+        "reloading": false
+      }
+    },
+    {
+      "name": "Escape pauses the match (pointer lock released)",
+      "pass": true,
+      "detail": {
+        "phase": "paused",
+        "locked": false
+      }
+    },
+    {
+      "name": "Resume returns to the same match with pointer lock",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "locked": true,
+        "hp": 100
+      }
+    },
+    {
+      "name": "announcer diagnostics present (unchanged audio path)",
+      "pass": true,
+      "detail": {
+        "volume": 0.8,
+        "fallback": "silent"
+      }
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no console warnings",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no HTTP >= 400",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no visible render-error alert",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

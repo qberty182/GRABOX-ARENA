@@ -94,11 +94,12 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
   const c = makeCanvas(S, S);
   const ctx = ctx2d(c);
   const rnd = mulberry(kind.length * 97 + kind.charCodeAt(0) * 13 + 7);
-  ctx.fillStyle = '#e6e2d8';
+  // Övercast: mönstren är neutralt kalla (färgen kommer ändå från temats finishColors).
+  ctx.fillStyle = '#e1e4e1';
   ctx.fillRect(0, 0, S, S);
 
   if (kind === 'brick') {
-    ctx.fillStyle = '#f2ede2';
+    ctx.fillStyle = '#d5d9d5';
     ctx.fillRect(0, 0, S, S);
     const bh = 40;
     const bw = 92;
@@ -108,7 +109,7 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
         const x = col * bw + offset + 4;
         const y = row * bh + 4;
         const tone = 180 + Math.floor(rnd() * 48);
-        ctx.fillStyle = `rgb(${tone},${tone - 8},${tone - 16})`;
+        ctx.fillStyle = `rgb(${tone - 4},${tone - 2},${tone - 6})`;
         ctx.fillRect(x, y, bw - 7, bh - 7);
         ctx.fillStyle = 'rgba(255,255,255,0.14)';
         ctx.fillRect(x, y, bw - 7, 3);
@@ -116,9 +117,10 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
         ctx.fillRect(x, y + bh - 10, bw - 7, 3);
       }
     }
-    speckle(ctx, rnd, 380, S, S, 'rgba(255,250,240,0.3)', 'rgba(50,35,25,0.24)');
+    blotches(ctx, rnd, 10, S, S, 'rgba(38,46,48,A)', 0.24, 110);
+    speckle(ctx, rnd, 380, S, S, 'rgba(236,240,236,0.3)', 'rgba(32,36,38,0.28)');
   } else if (kind === 'stone') {
-    ctx.fillStyle = '#efeae0';
+    ctx.fillStyle = '#d7dad7';
     ctx.fillRect(0, 0, S, S);
     const rows = [0, 104, 212, 332, 432, 512];
     for (let r = 0; r < rows.length - 1; r++) {
@@ -130,27 +132,27 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
         const x1 = Math.min(S, cols[k + 1]!);
         if (x1 <= x0) continue;
         const tone = 198 + Math.floor(rnd() * 38);
-        ctx.fillStyle = `rgb(${tone},${tone - 5},${tone - 12})`;
+        ctx.fillStyle = `rgb(${tone - 3},${tone - 2},${tone - 5})`;
         ctx.fillRect(x0 + 2, y0 + 2, x1 - x0 - 4, y1 - y0 - 4);
         ctx.fillStyle = 'rgba(255,255,255,0.16)';
         ctx.fillRect(x0 + 2, y0 + 2, x1 - x0 - 4, 3);
-        ctx.fillStyle = 'rgba(45,38,30,0.2)';
+        ctx.fillStyle = 'rgba(34,42,46,0.24)';
         ctx.fillRect(x0 + 2, y1 - 6, x1 - x0 - 4, 4);
       }
     }
-    blotches(ctx, rnd, 14, S, S, 'rgba(60,50,40,A)', 0.16, 110);
-    speckle(ctx, rnd, 520, S, S, 'rgba(255,250,236,0.26)', 'rgba(40,34,28,0.26)');
+    blotches(ctx, rnd, 16, S, S, 'rgba(44,54,58,A)', 0.22, 120);
+    speckle(ctx, rnd, 520, S, S, 'rgba(238,242,240,0.26)', 'rgba(28,34,38,0.28)');
   } else if (kind === 'plaster') {
-    ctx.fillStyle = '#f4f0e7';
+    ctx.fillStyle = '#e7e9e6';
     ctx.fillRect(0, 0, S, S);
-    blotches(ctx, rnd, 18, S, S, 'rgba(84,72,58,A)', 0.13, 150);
-    blotches(ctx, rnd, 12, S, S, 'rgba(255,255,255,A)', 0.22, 120);
-    for (let i = 0; i < 10; i++) {
+    blotches(ctx, rnd, 20, S, S, 'rgba(52,62,66,A)', 0.18, 150);
+    blotches(ctx, rnd, 10, S, S, 'rgba(255,255,255,A)', 0.18, 120);
+    for (let i = 0; i < 15; i++) {
       const x = rnd() * S;
       const len = 90 + rnd() * 240;
       const g = ctx.createLinearGradient(0, 0, 0, len);
-      g.addColorStop(0, 'rgba(70,58,44,0.14)');
-      g.addColorStop(1, 'rgba(70,58,44,0)');
+      g.addColorStop(0, i % 4 === 0 ? 'rgba(118,76,44,0.16)' : 'rgba(40,50,54,0.18)');
+      g.addColorStop(1, 'rgba(40,50,54,0)');
       ctx.fillStyle = g;
       ctx.fillRect(x, rnd() * 200, 6 + rnd() * 16, len);
     }
@@ -160,17 +162,17 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
     ctx.fillRect(0, 0, S, S);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
-    speckle(ctx, rnd, 260, S, S, 'rgba(255,255,248,0.24)', 'rgba(40,34,28,0.16)');
+    speckle(ctx, rnd, 260, S, S, 'rgba(240,244,242,0.24)', 'rgba(28,34,38,0.2)');
   } else if (kind === 'wood') {
-    ctx.fillStyle = '#e2d7c2';
+    ctx.fillStyle = '#d6d3c9';
     ctx.fillRect(0, 0, S, S);
     const planks = 6;
     const pw = S / planks;
     for (let p = 0; p < planks; p++) {
       const tone = 200 + Math.floor(rnd() * 34);
-      ctx.fillStyle = `rgb(${tone},${tone - 12},${tone - 26})`;
+      ctx.fillStyle = `rgb(${tone - 5},${tone - 3},${tone - 8})`;
       ctx.fillRect(p * pw + 1, 0, pw - 2, S);
-      ctx.strokeStyle = 'rgba(56,38,22,0.6)';
+      ctx.strokeStyle = 'rgba(30,28,24,0.62)';
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.moveTo(p * pw + 1, 0);
@@ -178,7 +180,7 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
       ctx.stroke();
       for (let g = 0; g < 16; g++) {
         const gx = p * pw + 8 + rnd() * (pw - 16);
-        ctx.strokeStyle = `rgba(70,48,28,${0.1 + rnd() * 0.18})`;
+        ctx.strokeStyle = `rgba(40,36,30,${0.1 + rnd() * 0.2})`;
         ctx.lineWidth = 1 + rnd() * 1.5;
         ctx.beginPath();
         ctx.moveTo(gx, 0);
@@ -195,9 +197,10 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
         ctx.fill();
       }
     }
-    speckle(ctx, rnd, 240, S, S, 'rgba(255,244,220,0.24)', 'rgba(42,28,16,0.26)');
+    blotches(ctx, rnd, 10, S, S, 'rgba(28,36,38,A)', 0.24, 110);
+    speckle(ctx, rnd, 240, S, S, 'rgba(236,238,234,0.24)', 'rgba(24,26,24,0.28)');
   } else if (kind === 'shingle' || kind === 'copper') {
-    ctx.fillStyle = '#dedbd2';
+    ctx.fillStyle = '#d2d6d4';
     ctx.fillRect(0, 0, S, S);
     const rows = kind === 'shingle' ? 8 : 6;
     const rh = S / rows;
@@ -208,7 +211,7 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
         const cw = S / cols;
         const x = c * cw + (kind === 'shingle' ? (r % 2) * (cw / 2) : 0);
         const tone = 204 + Math.floor(rnd() * 38);
-        ctx.fillStyle = `rgb(${tone},${tone},${tone})`;
+        ctx.fillStyle = `rgb(${tone - 4},${tone - 2},${tone - 3})`;
         ctx.fillRect(x + 1, y + 1, cw - 2, rh - 2);
         ctx.fillStyle = 'rgba(0,0,0,0.24)';
         ctx.fillRect(x + 1, y + rh - 7, cw - 2, 6);
@@ -224,16 +227,16 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
         }
       }
     }
-    speckle(ctx, rnd, 300, S, S, 'rgba(255,255,255,0.2)', 'rgba(30,30,32,0.22)');
+    speckle(ctx, rnd, 300, S, S, 'rgba(240,244,244,0.2)', 'rgba(20,24,28,0.26)');
   } else if (kind === 'corrugated') {
     const bands = 18;
     const bw = S / bands;
     for (let i = 0; i < bands; i++) {
       const g = ctx.createLinearGradient(i * bw, 0, (i + 1) * bw, 0);
-      g.addColorStop(0, '#b5b7b8');
-      g.addColorStop(0.42, '#efefec');
-      g.addColorStop(0.62, '#f7f6f2');
-      g.addColorStop(1, '#a9abad');
+      g.addColorStop(0, '#a7b0b5');
+      g.addColorStop(0.42, '#e4eaec');
+      g.addColorStop(0.62, '#eef2f3');
+      g.addColorStop(1, '#98a2a8');
       ctx.fillStyle = g;
       ctx.fillRect(i * bw, 0, bw + 1, S);
     }
@@ -244,7 +247,19 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
       ctx.fillStyle = 'rgba(255,255,255,0.35)';
       ctx.fillRect(0, y + 6, S, 3);
     }
-    blotches(ctx, rnd, 8, S, S, 'rgba(40,34,28,A)', 0.22, 90);
+    blotches(ctx, rnd, 10, S, S, 'rgba(24,32,36,A)', 0.3, 100);
+    blotches(ctx, rnd, 7, S, S, 'rgba(134,80,44,A)', 0.2, 80);
+    // Rost- och regnränder som rinner ned från skarvarna.
+    for (let i = 0; i < 10; i++) {
+      const x = rnd() * S;
+      const y = rnd() < 0.5 ? 76 : 246;
+      const len = 50 + rnd() * 130;
+      const g = ctx.createLinearGradient(0, y, 0, y + len);
+      g.addColorStop(0, i % 3 === 0 ? 'rgba(128,74,40,0.34)' : 'rgba(18,26,30,0.32)');
+      g.addColorStop(1, 'rgba(18,26,30,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, 3 + rnd() * 7, len);
+    }
   } else if (kind === 'foliage') {
     ctx.fillStyle = '#5f8740';
     ctx.fillRect(0, 0, S, S);
@@ -293,5 +308,20 @@ export function paintFinishPattern(kind: FinishPattern): HTMLCanvasElement {
     ctx.globalCompositeOperation = 'source-over';
     blotches(ctx, rnd, 8, S, S, 'rgba(40,36,30,A)', 0.2, 80);
   }
+  // Övercast: kall fukt, sot och regnränder på alla mönster. Nyanserna är
+  // avsiktligt mörka och lågmälda; färgen tintas sedan av temats finishColors.
+  blotches(ctx, rnd, 12, S, S, 'rgba(30,38,42,A)', 0.2, 130);
+  blotches(ctx, rnd, 6, S, S, 'rgba(112,70,42,A)', 0.1, 70);
+  for (let i = 0; i < 9; i++) {
+    const x = rnd() * S;
+    const y = rnd() * 180;
+    const len = 110 + rnd() * 230;
+    const g = ctx.createLinearGradient(0, y, 0, y + len);
+    g.addColorStop(0, 'rgba(24,32,36,0.16)');
+    g.addColorStop(1, 'rgba(24,32,36,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y, 5 + rnd() * 13, len);
+  }
+  speckle(ctx, rnd, 150, S, S, 'rgba(240,244,242,0.16)', 'rgba(20,24,26,0.2)');
   return c;
 }

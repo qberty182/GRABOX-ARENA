@@ -41,6 +41,24 @@ const COPY_SCOPES = [
   'src/render/renderer.ts',
   'src/render/paint-kit.ts',
   'src/render/viewmodel-sights.ts',
+  // Mulen nordisk hamn: nya skyltar, bakgrundstext, vatten- och ljuskällor.
+  'src/render/sky-shader.ts',
+  'src/render/overcast-lamps.ts',
+  'src/render/overcast-lamp-fixtures.ts',
+  'src/render/overcast-lamp-glow.ts',
+  'src/render/overcast-rain.ts',
+  'src/render/overcast-props.ts',
+  'src/render/overcast-props-fixtures.ts',
+  'src/render/overcast-props-quay.ts',
+  'src/render/overcast-props-signs.ts',
+  'src/render/overcast-props-textures.ts',
+  'src/render/overcast-water.ts',
+  'src/render/overcast-trees.ts',
+  'src/render/overcast-backdrop.ts',
+  'src/render/overcast-backdrop-structures.ts',
+  'src/render/overcast-backdrop-shipyard.ts',
+  'src/render/world-glints.ts',
+  'src/render/world-smoke.ts',
 ] as const;
 
 interface CopyLiteral {
@@ -236,7 +254,7 @@ describe('English-only player copy', () => {
 
   it('keeps map names and painted signage in English', () => {
     expect(HARBOR_01.name).toBe('Harborfront 01');
-    expect(HARBOR_01.subtitle).toBe('GRÅBOX · coastal town in the afternoon light');
+    expect(HARBOR_01.subtitle).toBe('GRÅBOX · north sea harbor in November overcast');
     expect(ARENA_01.name).toBe('Arena 01');
     expect(ARENA_01.subtitle).toBe('GRÅBOX · Swedish industrial training ground at dusk');
     const harborSigns = HARBOR_01.signs ?? [];

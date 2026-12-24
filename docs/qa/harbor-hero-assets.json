@@ -1,0 +1,217 @@
+{
+  "generator": "tools/generate_harbor_v2.py",
+  "assets": [
+    {
+      "file": "gantry-crane.glb",
+      "bytes": 945440,
+      "sha256": "644f706bad426964",
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 7,
+      "materials": [
+        "HarborHeroCraneSteel",
+        "HarborHeroCraneDark",
+        "HarborHeroCraneAccent",
+        "HarborHeroCraneRust",
+        "HarborHeroCraneCable",
+        "HarborHeroCraneWarm",
+        "HarborHeroCraneBeacon"
+      ],
+      "triangles": 19532,
+      "vertices": 34262,
+      "images": 0,
+      "textures": 0,
+      "animations": 0,
+      "min": [
+        -8.92,
+        -1.06,
+        -6.2
+      ],
+      "max": [
+        32.21,
+        28.91,
+        6.2
+      ],
+      "size": [
+        41.13,
+        29.97,
+        12.4
+      ]
+    },
+    {
+      "file": "distant-ship.glb",
+      "bytes": 109244,
+      "sha256": "89bb4b7dabacd0df",
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 10,
+      "materials": [
+        "HarborHeroShipHull",
+        "HarborHeroShipHullRed",
+        "HarborHeroShipDeck",
+        "HarborHeroShipSuper",
+        "HarborHeroShipTrim",
+        "HarborHeroShipDark",
+        "HarborHeroShipAccent",
+        "HarborHeroShipWindow",
+        "HarborHeroShipBeacon",
+        "HarborHeroShipContainerB"
+      ],
+      "triangles": 2080,
+      "vertices": 3692,
+      "images": 0,
+      "textures": 0,
+      "animations": 0,
+      "min": [
+        -28.6,
+        0,
+        -4.76
+      ],
+      "max": [
+        29,
+        24.09,
+        4.76
+      ],
+      "size": [
+        57.6,
+        24.09,
+        9.52
+      ]
+    },
+    {
+      "file": "bollard-rope.glb",
+      "bytes": 43748,
+      "sha256": "41501fdc47abd9c8",
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 3,
+      "materials": [
+        "HarborHeroBollardIron",
+        "HarborHeroBollardRust",
+        "HarborHeroBollardRope"
+      ],
+      "triangles": 1886,
+      "vertices": 1240,
+      "images": 0,
+      "textures": 0,
+      "animations": 0,
+      "min": [
+        -0.53,
+        0,
+        -0.53
+      ],
+      "max": [
+        0.53,
+        1.08,
+        0.53
+      ],
+      "size": [
+        1.06,
+        1.08,
+        1.06
+      ]
+    },
+    {
+      "file": "worn-pallet.glb",
+      "bytes": 64936,
+      "sha256": "41b445b87d222a7b",
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 3,
+      "materials": [
+        "HarborHeroPalletWood",
+        "HarborHeroPalletWoodDark",
+        "HarborHeroPalletMetal"
+      ],
+      "triangles": 1076,
+      "vertices": 2328,
+      "images": 0,
+      "textures": 0,
+      "animations": 0,
+      "min": [
+        -0.6,
+        0,
+        -0.5
+      ],
+      "max": [
+        0.6,
+        0.164,
+        0.5
+      ],
+      "size": [
+        1.201,
+        0.164,
+        1.0
+      ]
+    },
+    {
+      "file": "electrical-cabinet.glb",
+      "bytes": 46468,
+      "sha256": "ebb8021645adec8b",
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 5,
+      "materials": [
+        "HarborHeroCabinetSteel",
+        "HarborHeroCabinetDark",
+        "HarborHeroCabinetDoor",
+        "HarborHeroCabinetHazard",
+        "HarborHeroCabinetLamp"
+      ],
+      "triangles": 808,
+      "vertices": 1570,
+      "images": 0,
+      "textures": 0,
+      "animations": 0,
+      "min": [
+        -0.46,
+        0,
+        -0.215
+      ],
+      "max": [
+        0.46,
+        1.712,
+        0.262
+      ],
+      "size": [
+        0.92,
+        1.712,
+        0.477
+      ]
+    },
+    {
+      "file": "conduit-run.glb",
+      "bytes": 65880,
+      "sha256": "6697c42d390d7f1d",
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 4,
+      "materials": [
+        "HarborHeroConduitSteel",
+        "HarborHeroConduitCopper",
+        "HarborHeroConduitDark",
+        "HarborHeroConduitBox"
+      ],
+      "triangles": 1296,
+      "vertices": 2280,
+      "images": 0,
+      "textures": 0,
+      "animations": 0,
+      "min": [
+        -2,
+        -0.5,
+        0
+      ],
+      "max": [
+        2,
+        0.5,
+        0.17
+      ],
+      "size": [
+        4,
+        1.0,
+        0.17
+      ]
+    }
+  ]
+}

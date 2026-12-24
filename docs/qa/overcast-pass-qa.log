@@ -1,0 +1,31 @@
+GRÅBOX overcast pass — browser QA against http://127.0.0.1:4173/GRABOX-ARENA/
+at 2026-12-24T12:54:13.797Z; bundle index-DWz49kyM.js (1221458 bytes, sha256 273d979548778f6dd58008c2ffc3488c511ba2315f8692c5b65d274543080ab2)
+requests observed: 75; console errors 0; warnings 0; page errors 0; HTTP>=400 0
+PASS preview serves dist/index.html :: null
+PASS served JS is byte-identical to dist :: {"bundle":"index-DWz49kyM.js","bytes":1221458,"sha256":"273d979548778f6dd58008c2ffc3488c511ba2315f8692c5b65d274543080ab2"}
+PASS served CSS is byte-identical to dist :: {"css":"index-BplyqgFI.css"}
+PASS preview document 200 :: 200
+PASS document title :: "GRÅBOX — Deathmatch · Harborfront 01"
+PASS menu renders Harborfront 01 in menu phase (no old afternoon copy) :: null
+PASS textures, models and props ready before start :: {"total":34,"bad":[]}
+PASS start: playing + pointer lock + HUD visible :: {"phase":"playing","locked":true,"hudVisible":true}
+PASS all tracked assets ready after the start gesture (incl. audio) :: {"total":34,"badAssets":[]}
+PASS textures / props / bots / sounds reported ready :: {"textures":5,"models":14,"sounds":15}
+PASS frame rate stays healthy in the overcast scene :: {"fps":[{"seconds":3,"frames":901,"fps":300.2},{"seconds":3,"frames":890,"fps":296.6},{"seconds":3,"frames":901,"fps":300.2}],"hudFps":"300 FPS"}
+PASS W moves the player forward (z decreases) :: {"from":37,"to":32.4}
+PASS mouse look turns the camera :: {"yawFrom":0,"yawTo":-0.66}
+PASS firing consumes ammo and records a shot :: {"ammoBefore":30,"ammoAfter":28,"weapon":"carbine"}
+PASS viewmodel + effects diagnostics respond :: {"viewState":"idle","casings":2,"decals":26}
+PASS right mouse aims down sights :: {"ads":true,"adsProgress":1}
+PASS R starts a reload :: {"reloading":true,"reloadStage":"reach","ammo":26,"ammoBeforeReload":26}
+PASS reload completes and refills the magazine :: {"ammo":30,"reserve":116,"reloading":false}
+PASS Escape pauses the match (pointer lock released) :: {"phase":"paused","locked":false}
+PASS Resume returns to the same match with pointer lock :: {"phase":"playing","locked":true,"hp":100}
+PASS announcer diagnostics present (unchanged audio path) :: {"volume":0.8,"fallback":"silent"}
+PASS no console errors :: []
+PASS no console warnings :: []
+PASS no page errors :: []
+PASS no HTTP >= 400 :: []
+PASS no visible render-error alert :: null
+
+RESULT: 26/26 PASS, 0 FAIL

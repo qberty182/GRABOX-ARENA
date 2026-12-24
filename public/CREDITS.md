@@ -18,7 +18,7 @@ Detaljerade bearbetningsanteckningar finns i
 [`../docs/credits-audio.md`](../docs/credits-audio.md) och
 [`../docs/credits-textures.md`](../docs/credits-textures.md).
 
-## 1. 3D-modeller — `public/models/` (18 st, CC0 1.0)
+## 1. 3D-modeller — `public/models/` (24 st, CC0 1.0)
 
 De externa modellerna är skapade av **Quaternius** (https://quaternius.com/) och
 hämtade från **Poly Pizza** via `https://static.poly.pizza/<resurs-id>.glb`.
@@ -66,6 +66,12 @@ nedladdade meshar. De genereras om med skripten i `tools/` (se `HANDOFF.md`);
 | `models/props/harbor/supply-crate.glb` | Detaljerad trälåda | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_props.py` | CC0 1.0 |
 | `models/props/harbor/cable-drum.glb` | Kabeltrumma | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_props.py` | CC0 1.0 |
 | `models/props/harbor/scrap-pile.glb` | Skrot- och bråtehög | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_props.py` | CC0 1.0 |
+| `models/harbor-hero/gantry-crane.glb` | Portalkran (hero) | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_v2.py` | CC0 1.0 |
+| `models/harbor-hero/distant-ship.glb` | Kustlastfartyg (hero) | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_v2.py` | CC0 1.0 |
+| `models/harbor-hero/bollard-rope.glb` | Gjutjärnspollare med tross | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_v2.py` | CC0 1.0 |
+| `models/harbor-hero/worn-pallet.glb` | Sliten träpall | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_v2.py` | CC0 1.0 |
+| `models/harbor-hero/electrical-cabinet.glb` | Elskåp med driftlampa | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_v2.py` | CC0 1.0 |
+| `models/harbor-hero/conduit-run.glb` | Konduktörssträcka (4 m) | GRÅBOX (Blender 5.3.1) | `tools/generate_harbor_v2.py` | CC0 1.0 |
 
 **Bearbetning av Blender-modellerna:** geometrin byggs med bmesh/primitiver,
 fasas med bevels och exporteras som glTF 2.0 (GLB) med PBR-material och utan

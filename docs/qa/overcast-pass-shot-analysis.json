@@ -1,0 +1,211 @@
+{
+  "pairs": [
+    {
+      "view": "spawn",
+      "beforeFile": "before-01-spawn-north.png",
+      "afterFile": "after-01-spawn-north.png",
+      "before": {
+        "sky": {
+          "meanRGB": [
+            85,
+            115,
+            160
+          ],
+          "blueMinusRed": 75.1,
+          "meanSaturation": 0.489,
+          "meanLuminance": 112.0,
+          "p95Luminance": 166.7
+        },
+        "environment": {
+          "warmPixelRatio": 0.426,
+          "meanSaturation": 0.338,
+          "meanLuminance": 117.2
+        },
+        "globalMeanSaturation": 0.354
+      },
+      "after": {
+        "sky": {
+          "meanRGB": [
+            87,
+            98,
+            109
+          ],
+          "blueMinusRed": 23.0,
+          "meanSaturation": 0.217,
+          "meanLuminance": 96.6,
+          "p95Luminance": 130.2
+        },
+        "environment": {
+          "warmPixelRatio": 0.0462,
+          "meanSaturation": 0.24,
+          "meanLuminance": 80.6
+        },
+        "globalMeanSaturation": 0.233
+      }
+    },
+    {
+      "view": "plaza",
+      "beforeFile": "before-02-plaza-north.png",
+      "afterFile": "after-02-plaza-north.png",
+      "before": {
+        "sky": {
+          "meanRGB": [
+            82,
+            115,
+            161
+          ],
+          "blueMinusRed": 78.2,
+          "meanSaturation": 0.503,
+          "meanLuminance": 111.3,
+          "p95Luminance": 165.5
+        },
+        "environment": {
+          "warmPixelRatio": 0.4402,
+          "meanSaturation": 0.267,
+          "meanLuminance": 142.4
+        },
+        "globalMeanSaturation": 0.321
+      },
+      "after": {
+        "sky": {
+          "meanRGB": [
+            86,
+            98,
+            109
+          ],
+          "blueMinusRed": 23.2,
+          "meanSaturation": 0.22,
+          "meanLuminance": 96.0,
+          "p95Luminance": 128.1
+        },
+        "environment": {
+          "warmPixelRatio": 0.0158,
+          "meanSaturation": 0.204,
+          "meanLuminance": 89.2
+        },
+        "globalMeanSaturation": 0.221
+      }
+    },
+    {
+      "view": "quay-north",
+      "beforeFile": "before-03-quay-north.png",
+      "afterFile": "after-04-quay-north.png",
+      "before": {
+        "sky": {
+          "meanRGB": [
+            78,
+            89,
+            110
+          ],
+          "blueMinusRed": 31.4,
+          "meanSaturation": 0.552,
+          "meanLuminance": 88.5,
+          "p95Luminance": 173.0
+        },
+        "environment": {
+          "warmPixelRatio": 0.7114,
+          "meanSaturation": 0.293,
+          "meanLuminance": 131.4
+        },
+        "globalMeanSaturation": 0.359
+      },
+      "after": {
+        "sky": {
+          "meanRGB": [
+            66,
+            72,
+            79
+          ],
+          "blueMinusRed": 13.2,
+          "meanSaturation": 0.214,
+          "meanLuminance": 71.5,
+          "p95Luminance": 116.0
+        },
+        "environment": {
+          "warmPixelRatio": 0.1308,
+          "meanSaturation": 0.181,
+          "meanLuminance": 80.8
+        },
+        "globalMeanSaturation": 0.219
+      }
+    },
+    {
+      "view": "quay-south",
+      "beforeFile": "before-04-quay-south.png",
+      "afterFile": "after-05-quay-south.png",
+      "before": {
+        "sky": {
+          "meanRGB": [
+            79,
+            116,
+            163
+          ],
+          "blueMinusRed": 84.4,
+          "meanSaturation": 0.546,
+          "meanLuminance": 111.7,
+          "p95Luminance": 185.9
+        },
+        "environment": {
+          "warmPixelRatio": 0.3742,
+          "meanSaturation": 0.261,
+          "meanLuminance": 123.3
+        },
+        "globalMeanSaturation": 0.337
+      },
+      "after": {
+        "sky": {
+          "meanRGB": [
+            100,
+            110,
+            120
+          ],
+          "blueMinusRed": 20.0,
+          "meanSaturation": 0.175,
+          "meanLuminance": 108.4,
+          "p95Luminance": 148.4
+        },
+        "environment": {
+          "warmPixelRatio": 0.0062,
+          "meanSaturation": 0.171,
+          "meanLuminance": 82.8
+        },
+        "globalMeanSaturation": 0.189
+      }
+    }
+  ],
+  "summary": {
+    "views": 4,
+    "skySaturation": [
+      0.5225,
+      0.2065
+    ],
+    "skyBlueMinusRed": [
+      67.275,
+      19.85
+    ],
+    "skyMeanRGB": [
+      [
+        81,
+        109,
+        148
+      ],
+      [
+        85,
+        94,
+        104
+      ]
+    ],
+    "environmentWarmRatio": [
+      0.4879,
+      0.0498
+    ],
+    "globalSaturation": [
+      0.3427,
+      0.2155
+    ],
+    "environmentLuminance": [
+      128.575,
+      83.35
+    ]
+  }
+}

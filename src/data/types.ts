@@ -79,6 +79,12 @@ export interface MapBox {
   surface: SurfaceKind;
   /** Defaults to true. Set false for purely visual boxes. */
   solid?: boolean;
+  /**
+   * Collision-only box: stays solid for the simulation (and bots/raycasts) but
+   * is skipped by the map builder, so no mesh is drawn for it. Used for the
+   * hidden north-quay boundary behind the open railing.
+   */
+  invisible?: boolean;
   /** Optional 0..1 brightness variation used by the presenter. */
   tone?: number;
   /** Optional presentation finish (texture/material); never affects collision. */

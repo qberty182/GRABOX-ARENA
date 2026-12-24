@@ -8,6 +8,20 @@ import { paintSign } from './signs';
 import { SurfaceTextureUpgrade } from './material-texture-upgrade';
 import { SURFACE_TEXTURE_TILE } from './surface-textures';
 import { paintConcrete, paintDarkPanels, paintGrate, paintHazard, paintMetal } from './textures';
+import {
+  WetMapCache,
+  finishBaseColor,
+  finishMaterialParams,
+  finishPalette,
+  surfaceMaterialParams,
+} from './wet-material-maps';
+import {
+  FINISH_WET_WEATHERING,
+  SURFACE_WET_ROLE,
+  SURFACE_WET_WEATHERING,
+  WET_ROUGHNESS_SPAN,
+  applyWetWeathering,
+} from './wet-materials';
 
 /** World metres covered by one texture tile, per surface (matches the CC0 maps). */
 export const SURFACE_TILE: Record<SurfaceKind, number> = {
@@ -29,6 +43,11 @@ export function toneBucket(tone: number | undefined): number {
  * Owns every GPU material and procedural texture. Materials are keyed by
  * surface + tone bucket so the map builder can merge all boxes that share a
  * material into a single draw call.
+ *
+ * Övercast: varje världsmaterial får en våt-roughnesskarta (blanka partier
+ * mot matta) och patchas med fuktrand/grime/rost via wet-materials. Fasadernas
+ * parametrar bor i wet-material-maps.ts så att den här filen förblir en tunn
+ * fabrik.
  */
 export class MaterialLibrary {
   private readonly theme: ArenaTheme;
@@ -46,6 +65,7 @@ export class MaterialLibrary {
   private readonly window: THREE.CanvasTexture;
   private readonly finishCanvases = new Map<FinishPattern, HTMLCanvasElement>();
   private readonly finishMaps = new Map<FinishPattern, THREE.CanvasTexture>();
+  private readonly wet: WetMapCache;
   private readonly upgrade: SurfaceTextureUpgrade;
 
   constructor(theme: ArenaTheme, maxAnisotropy: number) {
@@ -58,9 +78,10 @@ export class MaterialLibrary {
     this.hazard = this.tile(paintHazard(), true);
     this.crate = this.tile(paintCrate(), false);
     this.window = this.tile(paintWindow(), false);
+    this.wet = new WetMapCache(this.aniso);
     // Riktiga CC0-ytkartor laddas asynkront av uppgraderingsmodulen; de målade
     // reservtexturerna ovan används under första bildrutorna och vid laddfel.
-    this.upgrade = new SurfaceTextureUpgrade(this.aniso, () => this.owned);
+    this.upgrade = new SurfaceTextureUpgrade(this.aniso, () => this.owned, (role) => this.wet.canvas(role));
   }
 
   private tile(canvas: HTMLCanvasElement, repeat: boolean): THREE.CanvasTexture {
@@ -93,56 +114,18 @@ export class MaterialLibrary {
     const cached = this.materials.get(key);
     if (cached) return cached as THREE.MeshStandardMaterial;
     const factor = 0.74 + bucket * 0.52;
-    let mat: THREE.MeshStandardMaterial;
-    if (surface === 'concrete') {
-      mat = new THREE.MeshStandardMaterial({
-        map: this.concrete,
-        bumpMap: this.concrete,
-        bumpScale: 0.9,
-        roughness: 0.93,
-        metalness: 0.0,
-        color: this.tint(this.theme.surfaces.concrete, factor),
-      });
-    } else if (surface === 'dark') {
-      mat = new THREE.MeshStandardMaterial({
-        map: this.dark,
-        bumpMap: this.dark,
-        bumpScale: 0.7,
-        roughness: 0.6,
-        metalness: 0.42,
-        color: this.tint(this.theme.surfaces.dark, factor),
-      });
-    } else if (surface === 'metal') {
-      mat = new THREE.MeshStandardMaterial({
-        map: this.metal,
-        bumpMap: this.metal,
-        bumpScale: 0.5,
-        roughness: 0.36,
-        metalness: 0.72,
-        envMapIntensity: 1.1,
-        color: this.tint(this.theme.surfaces.metal, factor),
-      });
-    } else if (surface === 'grate') {
-      mat = new THREE.MeshStandardMaterial({
-        map: this.grate,
-        bumpMap: this.grate,
-        bumpScale: 1.2,
-        roughness: 0.5,
-        metalness: 0.62,
-        color: this.tint(this.theme.surfaces.grate, factor),
-      });
-    } else {
-      mat = new THREE.MeshStandardMaterial({
-        map: this.hazard,
-        bumpMap: this.hazard,
-        bumpScale: 0.35,
-        roughness: 0.66,
-        metalness: 0.08,
-        color: this.tint(0xffffff, factor),
-      });
-    }
+    const map = surface === 'concrete' ? this.concrete
+      : surface === 'dark' ? this.dark
+        : surface === 'metal' ? this.metal
+          : surface === 'grate' ? this.grate
+            : this.hazard;
+    const wetMap = this.wet.texture(SURFACE_WET_ROLE[surface], SURFACE_TILE[surface]);
+    const mat = new THREE.MeshStandardMaterial(
+      surfaceMaterialParams(surface, this.tint(this.theme.surfaces[surface], factor), map, wetMap),
+    );
     mat.name = `surface:${key}`;
     mat.userData.surface = surface;
+    applyWetWeathering(mat, SURFACE_WET_WEATHERING[surface]);
     return this.remember(key, mat);
   }
 
@@ -157,12 +140,14 @@ export class MaterialLibrary {
       map: this.crate,
       bumpMap: this.crate,
       bumpScale: 0.6,
-      roughness: 0.56,
+      roughnessMap: this.wet.texture('crate', WET_ROUGHNESS_SPAN.crate),
+      roughness: 0.72,
       metalness: 0.28,
-      envMapIntensity: 0.9,
+      envMapIntensity: 1.2,
       color: this.tint(0xffffff, factor),
     });
     mat.name = `crate:${bucket}`;
+    applyWetWeathering(mat, { damp: 0.86, dampHeight: 1.1, rust: 0.24, grime: 0.42, seed: 5.6 });
     return this.remember(key, mat);
   }
 
@@ -198,90 +183,22 @@ export class MaterialLibrary {
     const key = `finish|${finish}|${bucket}`;
     const cached = this.materials.get(key);
     if (cached) return cached;
-    const palette: Partial<Record<FinishKind, number>> = {
-      plaster: 0xf0c88c, brick: 0xb65a42, stone: 0xd9cfba, trimStone: 0xc7bda8,
-      wood: 0xb98a58, slate: 0x3d4652, roofMetal: 0x7a5b4c, copper: 0x5f9b8e,
-      tile: 0xb9573f, iron: 0x374248, bronze: 0x8d6b41, glass: 0x9fc5d9,
-      bark: 0x70533d, foliage: 0x6f9b50, awningRed: 0xc84f3f, awningTeal: 0x3d8b8f,
-      awningOchre: 0xd9a448, containerRed: 0xb34533, containerTeal: 0x2f7c82,
-      containerOchre: 0xc9913a, containerBlue: 0x396d9a, water: 0x4d9fc4,
-      white: 0xf1ece0, teal: 0x3e8a8c, red: 0xb54435, ochre: 0xd49a3f, flag: 0xf2cf5a,
-      ...this.theme.finishColors,
-    };
+    const palette = finishPalette(this.theme);
     const raw = palette[finish] ?? 0xd8cfc0;
     const factor = 0.86 + bucket * 0.3;
-    let color = new THREE.Color(raw).multiplyScalar(factor);
-    if (finish === 'foliage') color = new THREE.Color(raw).lerp(new THREE.Color(0xffffff), 0.6).multiplyScalar(factor);
-    if (finish === 'bark') color = new THREE.Color(raw).lerp(new THREE.Color(0xffffff), 0.35).multiplyScalar(factor);
+    const color = finishBaseColor(finish, raw, factor);
     const pattern = finishPattern(finish);
     const map = pattern ? this.finishTexture(pattern) : null;
-    const params: THREE.MeshStandardMaterialParameters = {
-      color,
-      roughness: 0.9,
-      metalness: 0,
-      envMapIntensity: 0.85,
-    };
-    if (map) {
-      params.map = map;
-      params.bumpMap = map;
-      params.bumpScale = 0.55;
-    }
-    if (finish === 'wood' || finish === 'bark') {
-      params.roughness = 0.86;
-      params.bumpScale = 0.6;
-    } else if (finish === 'brick' || finish === 'stone' || finish === 'trimStone' || finish === 'plaster') {
-      params.roughness = 0.94;
-      params.bumpScale = 0.65;
-    } else if (finish === 'slate' || finish === 'tile') {
-      params.roughness = 0.82;
-      params.metalness = 0.06;
-    } else if (finish === 'roofMetal' || finish === 'containerRed' || finish === 'containerTeal' || finish === 'containerOchre' || finish === 'containerBlue') {
-      params.roughness = 0.6;
-      params.metalness = 0.32;
-      params.envMapIntensity = 1.0;
-    } else if (finish === 'copper') {
-      params.roughness = 0.52;
-      params.metalness = 0.58;
-      params.envMapIntensity = 1.1;
-    } else if (finish === 'iron' || finish === 'bronze') {
-      params.roughness = finish === 'bronze' ? 0.4 : 0.52;
-      params.metalness = finish === 'bronze' ? 0.72 : 0.6;
-      params.envMapIntensity = 1.1;
-    } else if (finish === 'foliage') {
-      params.roughness = 0.98;
-      params.bumpScale = 0.8;
-    } else if (finish === 'awningRed' || finish === 'awningTeal' || finish === 'awningOchre') {
-      params.roughness = 0.88;
-      params.side = THREE.DoubleSide;
-    } else if (finish === 'flag') {
-      params.roughness = 0.82;
-      params.side = THREE.DoubleSide;
-    } else if (finish === 'glass') {
-      params.roughness = 0.1;
-      params.metalness = 0.35;
-      params.transparent = true;
-      params.opacity = 0.58;
-      params.depthWrite = false;
-      params.envMapIntensity = 1.7;
-    } else if (finish === 'water') {
-      params.roughness = 0.1;
-      params.metalness = 0.55;
-      params.envMapIntensity = 1.8;
-    } else if (finish === 'white' || finish === 'teal' || finish === 'red' || finish === 'ochre') {
-      params.roughness = 0.82;
-      params.metalness = 0.04;
-    } else if (finish === 'bark') {
-      params.roughness = 0.95;
-      params.metalness = 0;
-    }
-    const mat = new THREE.MeshStandardMaterial(params);
+    const mat = new THREE.MeshStandardMaterial(finishMaterialParams(finish, color, map, this.wet));
     mat.name = `finish:${key}`;
     mat.userData.finish = finish;
     if (finish === 'roofMetal') mat.userData.realTint = factor;
+    const weathering = FINISH_WET_WEATHERING[finish];
+    if (weathering) applyWetWeathering(mat, weathering);
     return this.remember(key, mat);
   }
 
-  /** Warm lit gate panes and cabin windows. */
+  /** Warm lit gate panes and cabin windows (amber glow against the cold grey). */
   getWindow(): THREE.MeshBasicMaterial {
     const cached = this.materials.get('window');
     if (cached) return cached as THREE.MeshBasicMaterial;
@@ -290,7 +207,7 @@ export class MaterialLibrary {
     return this.remember('window', mat);
   }
 
-  /** Painted concrete floor using the procedural floor art + puddle roughness map. */
+  /** Painted ground: cold wet asphalt/stone art + puddle roughness map. */
   getFloor(centerX: number, centerZ: number, width: number, depth: number, mapId = ''): THREE.MeshStandardMaterial {
     const cached = this.materials.get('floor');
     if (cached) return cached as THREE.MeshStandardMaterial;
@@ -298,7 +215,6 @@ export class MaterialLibrary {
       ? paintHarborFloor(this.theme, centerX, centerZ, width, depth)
       : paintFloor(this.theme, centerX, centerZ, width, depth);
     const map = this.tile(this.floorArt.color, false);
-    this.upgrade.bindFloor({ canvas: this.floorArt.color, map, widthMetres: width });
     map.wrapS = THREE.ClampToEdgeWrapping;
     map.wrapT = THREE.ClampToEdgeWrapping;
     const rough = new THREE.CanvasTexture(this.floorArt.roughness);
@@ -313,13 +229,24 @@ export class MaterialLibrary {
       map,
       roughnessMap: rough,
       roughness: 1.0,
-      metalness: 0.08,
-      color: new THREE.Color(1.04, 1.0, 0.94),
-      envMapIntensity: 1.35,
+      metalness: 0.06,
+      // Kall, lätt nedtonad yta: marken är redan målad i kall asfalt/sten.
+      color: new THREE.Color(0.96, 1.0, 1.05),
+      // Pölar och våt asfalt ska spegla den mulna himlen (PMREM-env).
+      envMapIntensity: 1.9,
     });
     mat.name = 'floor';
     mat.userData.floor = true;
-    return this.remember('floor', mat);
+    this.remember('floor', mat);
+    // Asfaltens normal-/roughnesskarta appliceras asynkront när de laddats.
+    this.upgrade.bindFloor({
+      canvas: this.floorArt.color,
+      map,
+      widthMetres: width,
+      material: mat,
+      roughness: { canvas: this.floorArt.roughness, texture: rough },
+    });
+    return mat;
   }
 
   /** Unique unlit material for one sign plate. */
@@ -341,6 +268,7 @@ export class MaterialLibrary {
 
   dispose(): void {
     this.upgrade.dispose();
+    this.wet.dispose();
     for (const mat of this.owned) mat.dispose();
     this.owned.length = 0;
     this.materials.clear();

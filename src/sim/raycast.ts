@@ -115,10 +115,12 @@ export function rayWorld(
   solids: readonly SolidAabb[],
   maxDistance: number,
   ignoreIds?: ReadonlySet<string>,
+  ignoreInvisible = false,
 ): RayHit | null {
   let best: RayHit | null = null;
   for (const solid of solids) {
     if (ignoreIds?.has(solid.id)) continue;
+    if (ignoreInvisible && solid.invisible) continue;
     const t = rayAabb(
       origin, dir,
       solid.min[0], solid.min[1], solid.min[2],
@@ -189,7 +191,7 @@ export function hitscan(
   maxDistance: number,
   excludeId?: string,
 ): HitscanOutcome {
-  const world = rayWorld(origin, dir, solids, maxDistance);
+  const world = rayWorld(origin, dir, solids, maxDistance, undefined, true);
   const target = rayTargets(origin, dir, targets, world ? world.distance : maxDistance, excludeId);
   if (target) {
     return {

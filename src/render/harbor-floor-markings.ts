@@ -1,4 +1,146 @@
-import { CREAM, type MarkTools } from './harbor-floor-tools';
+import { mulberry } from './paint-kit';
+import { CREAM, MARK_FADE, type MarkTools } from './harbor-floor-tools';
+
+/**
+ * v2: ett brett, hårt slitet varningsband (gul/svart diagonalt) längs den öppna
+ * norra kajkanten, strax söder om pollarna (z ≈ −47.4). Bandet ligger på
+ * z −46.62…−46.02, x −32…32, och bryts upp av medvetna gap, avflagnade fält
+ * och repor innan den globala slitagerundan i harbor-floor biter ännu hårdare.
+ */
+export const QUAY_HAZARD_BAND = {
+  x0: -32,
+  x1: 32,
+  z0: -46.62,
+  z1: -46.02,
+  yellow: '#c7a34b',
+  black: '#1b1c1b',
+  yellowAlpha: 0.82,
+  blackAlpha: 0.88,
+  period: 0.98,
+  stripeWidth: 0.44,
+  /** Toppen ligger `slant` meter öster om botten: tydligt diagonala ränder. */
+  slant: 0.52,
+  /** Sju målade sektioner med slitna gap emellan (meter). */
+  sections: [
+    [-31.9, -23.8],
+    [-22.8, -14.6],
+    [-13.6, -5.2],
+    [-4.2, 4.6],
+    [5.6, 13.8],
+    [14.8, 23.2],
+    [24.2, 31.9],
+  ],
+} as const;
+
+/** Tunn, blekt gul hel linje precis innanför bandet (z ≈ −46.75). */
+export const QUAY_EDGE_LINE = {
+  z: -46.75,
+  x0: -46.2,
+  x1: 46.2,
+  width: 0.1,
+  alpha: 0.5,
+} as const;
+
+/** En svart diagonal i bandet: toppen ligger `slant` meter öster om botten. */
+export interface QuayHazardStripe {
+  readonly section: number;
+  readonly topLeftX: number;
+  readonly topRightX: number;
+  readonly bottomLeftX: number;
+  readonly bottomRightX: number;
+}
+
+/** Ren geometri för bandets svarta diagonaler (testas i wet-surface-v2). */
+export function quayHazardStripes(): QuayHazardStripe[] {
+  const b = QUAY_HAZARD_BAND;
+  const out: QuayHazardStripe[] = [];
+  b.sections.forEach(([x0, x1], section) => {
+    for (let sx = x0 - b.slant - b.stripeWidth; sx < x1 + 0.01; sx += b.period) {
+      out.push({
+        section,
+        topLeftX: sx + b.slant,
+        topRightX: sx + b.stripeWidth + b.slant,
+        bottomLeftX: sx,
+        bottomRightX: sx + b.stripeWidth,
+      });
+    }
+  });
+  return out;
+}
+
+/** Målar det slitna gula/svarta varningsbandet + den solida kantlinjen. */
+export function paintQuayHazardBand(t: MarkTools, rnd: () => number = mulberry(521)): void {
+  const { mc, px, pz, ppm, line } = t;
+  const b = QUAY_HAZARD_BAND;
+  const z0 = pz(b.z0);
+  const z1 = pz(b.z1);
+  const bandH = z1 - z0;
+  const bandM = b.z1 - b.z0;
+  // Solid, faded edge line. No dash: the wear pass breaks it up naturally.
+  line(QUAY_EDGE_LINE.x0, QUAY_EDGE_LINE.z, QUAY_EDGE_LINE.x1, QUAY_EDGE_LINE.z, QUAY_EDGE_LINE.width, b.yellow, QUAY_EDGE_LINE.alpha);
+  const stripes = quayHazardStripes();
+  b.sections.forEach(([x0, x1], section) => {
+    mc.save();
+    mc.beginPath();
+    mc.rect(px(x0), z0, (x1 - x0) * ppm, bandH);
+    mc.clip();
+    // Aged traffic yellow base.
+    mc.globalAlpha = b.yellowAlpha * MARK_FADE;
+    mc.fillStyle = b.yellow;
+    mc.fillRect(px(x0), z0, (x1 - x0) * ppm, bandH);
+    // Black diagonal stripes (same pure geometry as quayHazardStripes()).
+    mc.globalAlpha = b.blackAlpha * MARK_FADE;
+    mc.fillStyle = b.black;
+    for (const s of stripes) {
+      if (s.section !== section) continue;
+      mc.beginPath();
+      mc.moveTo(px(s.topLeftX), z0);
+      mc.lineTo(px(s.topRightX), z0);
+      mc.lineTo(px(s.bottomRightX), z1);
+      mc.lineTo(px(s.bottomLeftX), z1);
+      mc.closePath();
+      mc.fill();
+    }
+    // Scuffed-through patches: remove paint so the wet timber/ground shows.
+    mc.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 4; i++) {
+      const cx = x0 + 0.4 + rnd() * Math.max(0.2, x1 - x0 - 0.8);
+      const cz = b.z0 + 0.08 + rnd() * (bandM - 0.16);
+      const rxM = 0.18 + rnd() * 0.36;
+      const rzM = 0.07 + rnd() * 0.13;
+      mc.save();
+      mc.translate(px(cx), pz(cz));
+      mc.rotate((rnd() - 0.5) * 0.5);
+      mc.scale(rxM * ppm, rzM * ppm);
+      const g = mc.createRadialGradient(0, 0, 0.1, 0, 0, 1);
+      g.addColorStop(0, `rgba(0,0,0,${(0.5 + rnd() * 0.35).toFixed(2)})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      mc.fillStyle = g;
+      mc.beginPath();
+      mc.arc(0, 0, 1, 0, Math.PI * 2);
+      mc.fill();
+      mc.restore();
+    }
+    // A scuffed gutter along the lower edge where boots and tyres cut in.
+    mc.strokeStyle = 'rgba(0,0,0,0.55)';
+    mc.lineWidth = 2.2;
+    mc.beginPath();
+    mc.moveTo(px(x0), pz(b.z1 - 0.035));
+    mc.lineTo(px(x1), pz(b.z1 - 0.035));
+    mc.stroke();
+    for (let i = 0; i < 5; i++) {
+      const sx = x0 + 0.3 + rnd() * Math.max(0.2, x1 - x0 - 0.6);
+      const sz = b.z0 + 0.03 + rnd() * (bandM - 0.06);
+      mc.strokeStyle = `rgba(0,0,0,${(0.3 + rnd() * 0.45).toFixed(2)})`;
+      mc.lineWidth = 1 + rnd() * 3;
+      mc.beginPath();
+      mc.moveTo(px(sx), pz(sz));
+      mc.lineTo(px(sx + (rnd() - 0.5) * 1.5), pz(sz + (rnd() - 0.5) * 0.38));
+      mc.stroke();
+    }
+    mc.restore();
+  });
+}
 
 /**
  * Målade trafik- och platsmarkeringar: zebraövergångar över samtliga ringvägar,
@@ -86,8 +228,8 @@ export function paintHarborMarkings(t: MarkTools): void {
   mc.beginPath();
   mc.rect(px(27.4), pz(-21.5), (36.8 - 27.4) * ppm, 1.2 * ppm);
   mc.clip();
-  mc.fillStyle = '#e7b03e';
-  mc.globalAlpha = 0.55;
+  mc.fillStyle = '#c9ad6d';
+  mc.globalAlpha = 0.46;
   mc.fillRect(px(27.4), pz(-21.5), 9.4 * ppm, 1.2 * ppm);
   mc.fillStyle = '#25231f';
   for (let sx = px(27.4) - 2.2 * ppm; sx < px(36.8) + 2 * ppm; sx += 1.3 * ppm) {
@@ -110,20 +252,20 @@ export function paintHarborMarkings(t: MarkTools): void {
     mc.save();
     mc.translate(px(0), pz(cz));
     const g = mc.createRadialGradient(0, 0, 0, 0, 0, R * ppm);
-    g.addColorStop(0, 'rgba(246,234,208,0.28)');
-    g.addColorStop(0.8, 'rgba(228,212,180,0.16)');
-    g.addColorStop(1, 'rgba(228,212,180,0)');
+    g.addColorStop(0, 'rgba(212,210,198,0.2)');
+    g.addColorStop(0.8, 'rgba(192,194,188,0.11)');
+    g.addColorStop(1, 'rgba(192,194,188,0)');
     mc.fillStyle = g;
     mc.beginPath();
     mc.arc(0, 0, R * ppm, 0, Math.PI * 2);
     mc.fill();
-    mc.strokeStyle = 'rgba(74,62,46,0.46)';
+    mc.strokeStyle = 'rgba(22,30,36,0.62)';
     mc.lineWidth = 0.18 * ppm;
     mc.beginPath();
     mc.arc(0, 0, R * ppm, 0, Math.PI * 2);
     mc.stroke();
     for (const rr of [0.55, 1.2, 2.05]) {
-      mc.strokeStyle = 'rgba(86,70,48,0.34)';
+      mc.strokeStyle = 'rgba(26,34,40,0.46)';
       mc.lineWidth = rr === 2.05 ? 2.6 : 1.8;
       mc.beginPath();
       mc.arc(0, 0, rr * ppm, 0, Math.PI * 2);
@@ -135,7 +277,7 @@ export function paintHarborMarkings(t: MarkTools): void {
       const w = long ? 0.34 : 0.26;
       mc.save();
       mc.rotate((i / 8) * Math.PI * 2 - Math.PI / 2);
-      mc.fillStyle = long ? (i === 0 ? 'rgba(240,138,60,0.78)' : 'rgba(88,72,50,0.58)') : 'rgba(242,234,215,0.66)';
+      mc.fillStyle = long ? (i === 0 ? 'rgba(214,144,80,0.76)' : 'rgba(38,44,48,0.62)') : 'rgba(214,212,198,0.62)';
       mc.beginPath();
       mc.moveTo(0, -rad * ppm);
       mc.lineTo(w * ppm, 0);
@@ -144,15 +286,18 @@ export function paintHarborMarkings(t: MarkTools): void {
       mc.fill();
       mc.restore();
     }
-    mc.fillStyle = 'rgba(240,138,60,0.8)';
+    mc.fillStyle = 'rgba(214,144,80,0.8)';
     mc.beginPath();
     mc.arc(0, 0, 0.36 * ppm, 0, Math.PI * 2);
     mc.fill();
-    mc.fillStyle = 'rgba(248,240,222,0.96)';
+    mc.fillStyle = 'rgba(224,222,210,0.92)';
     mc.beginPath();
     mc.arc(0, 0, 0.2 * ppm, 0, Math.PI * 2);
     mc.fill();
     mc.restore();
     label('N', 0, cz - 2.95, 0.42, CREAM, 0.8, 0, 0.3);
   }
+
+  // --- 6. Slitet varningsband längs den öppna norra kajkanten (v2) -----------
+  paintQuayHazardBand(t, mulberry(521));
 }
