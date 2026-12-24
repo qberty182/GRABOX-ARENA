@@ -60,9 +60,9 @@ describe('Tillgångar i public/ och CREDITS.md', () => {
     }
   });
 
-  it('har 35 unika ljudfiler (26 CC0 + 9 ElevenLabs-drytagningar) som alla är dokumenterade och spelbara format', () => {
+  it('har 29 laddade ljudfiler (26 CC0 + 3 valda ElevenLabs-tagningar) som alla är dokumenterade och spelbara format', () => {
     const files = [...new Set(Object.values(SAMPLE_FILES).flat())];
-    expect(files).toHaveLength(35);
+    expect(files).toHaveLength(29);
     for (const file of files) {
       expect(file).toMatch(/^audio\/(weapons|reload|feedback|footsteps|ambient)\/.+\.(wav|ogg|mp3)$/);
       const full = publicFile(file);
@@ -78,19 +78,32 @@ describe('Tillgångar i public/ och CREDITS.md', () => {
       expect(SAMPLE_FILES[key]?.length ?? 0).toBeGreaterThan(0);
     }
     expect(SAMPLE_FILES['ambient:gull']).toHaveLength(4);
+    const lockedTake = { carbine: 1, smg: 2, marksman: 1 } as const;
     for (const id of ['carbine', 'smg', 'marksman'] as const) {
       const takes = SAMPLE_FILES[`shot:${id}`] ?? [];
-      expect(takes).toEqual([1, 2, 3].map((take) => `audio/weapons/${id}-dry-0${take}.wav`));
+      // En fast tagning per vapen: VK-72/RX-7 -01, M9 -02 (vald för kropp/punch).
+      expect(takes).toEqual([`audio/weapons/${id}-dry-0${lockedTake[id]}.wav`]);
     }
   });
 
-  it('har inga oanvända ljudfiler kvar i public/audio (gamla Tabasco-reserver är borta)', () => {
+  it('har bara de valda tagningarna laddade; de sex övriga ligger parkerade och gamla reserver är borta', () => {
     const loaded = new Set(Object.values(SAMPLE_FILES).flat());
     const onDisk = walk(join(PUBLIC, 'audio'))
       .filter((file) => !relative(join(PUBLIC, 'audio'), file).replaceAll('\\', '/').startsWith('voice/'))
       .map((file) => relative(PUBLIC, file).replaceAll('\\', '/'))
       .sort();
-    expect(onDisk).toEqual([...loaded].sort());
+    // De sex parkerade reservtagningarna finns kvar på disk för framtida bruk
+    // men laddas inte: VK-72/RX-7 använder -01, M9 använder -02.
+    const parked = [
+      'audio/weapons/carbine-dry-02.wav', 'audio/weapons/carbine-dry-03.wav',
+      'audio/weapons/smg-dry-01.wav', 'audio/weapons/smg-dry-03.wav',
+      'audio/weapons/marksman-dry-02.wav', 'audio/weapons/marksman-dry-03.wav',
+    ];
+    for (const file of parked) expect(existsSync(publicFile(file)), file).toBe(true);
+    expect(parked.filter((file) => loaded.has(file))).toEqual([]);
+    expect(onDisk).toEqual([...loaded, ...parked].sort());
+    expect(loaded.size).toBe(29);
+    expect(onDisk).toHaveLength(35);
     for (const legacy of ['audio/weapons/carbine-shot.wav', 'audio/weapons/smg-shot.wav', 'audio/weapons/marksman-shot.wav']) {
       expect(onDisk).not.toContain(legacy);
     }

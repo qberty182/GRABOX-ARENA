@@ -95,6 +95,8 @@ export interface AnnouncerVoice {
   readonly kind: 'file' | 'radio';
   readonly gain: GainNode | null;
   readonly source: AudioBufferSourceNode | null;
+  /** Squelch-/klickkällor som hör till en filröst (stoppas tillsammans med den). */
+  readonly extras?: readonly AudioBufferSourceNode[];
 }
 
 export interface AnnouncerDeckDeps {

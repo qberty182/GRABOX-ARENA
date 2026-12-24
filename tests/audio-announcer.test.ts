@@ -19,6 +19,12 @@ import {
   type AnnouncerOptions,
 } from '../src/audio/announcer';
 import type { VoiceBus } from '../src/audio/bus';
+import {
+  fillSquelch, RADIO_COMPRESSOR, RADIO_HIGHPASS_HZ, RADIO_LOWPASS_HZ,
+  RADIO_SHAPER_DRIVE, RADIO_SQUELCH_END_LEAD_S, RADIO_SQUELCH_END_PEAK,
+  RADIO_SQUELCH_END_S, RADIO_SQUELCH_START_PEAK, RADIO_SQUELCH_START_S,
+  radioShaperCurve,
+} from '../src/audio/announcer-radio';
 
 /**
  * GRÅBOX — announcer: prioritetskö, cooldown, triggers, manifest/fallback och
@@ -121,6 +127,35 @@ class FakeFilter extends FakeNode {
   readonly gain = new FakeParam();
 }
 
+class FakeShaper extends FakeNode {
+  curve: Float32Array | null = null;
+  oversample = 'none';
+}
+
+class FakeCompressor extends FakeNode {
+  readonly threshold = new FakeParam();
+  readonly knee = new FakeParam();
+  readonly ratio = new FakeParam();
+  readonly attack = new FakeParam();
+  readonly release = new FakeParam();
+}
+
+class FakeBuffer {
+  readonly duration: number;
+  readonly sampleRate: number;
+  readonly numberOfChannels: number;
+  readonly data: Float32Array;
+  constructor(channels: number, length: number, sampleRate: number) {
+    this.numberOfChannels = channels;
+    this.sampleRate = sampleRate;
+    this.duration = length / sampleRate;
+    this.data = new Float32Array(length);
+  }
+  getChannelData(channel = 0): Float32Array {
+    return channel === 0 ? this.data : new Float32Array(1);
+  }
+}
+
 class FakeContext {
   state: 'running' | 'suspended' | 'closed' = 'running';
   readonly sampleRate = 48000;
@@ -128,6 +163,9 @@ class FakeContext {
   readonly gains: FakeGain[] = [];
   readonly oscillators: FakeOscillator[] = [];
   readonly filters: FakeFilter[] = [];
+  readonly shapers: FakeShaper[] = [];
+  readonly compressors: FakeCompressor[] = [];
+  readonly buffers: FakeBuffer[] = [];
   readonly decodeCalls: number[] = [];
   decodeGate: { promise: Promise<void>; resolve: () => void } | null = null;
   private readonly clock: FakeClock;
@@ -162,6 +200,24 @@ class FakeContext {
     const filter = new FakeFilter();
     this.filters.push(filter);
     return filter;
+  }
+
+  createWaveShaper(): FakeShaper {
+    const shaper = new FakeShaper();
+    this.shapers.push(shaper);
+    return shaper;
+  }
+
+  createDynamicsCompressor(): FakeCompressor {
+    const compressor = new FakeCompressor();
+    this.compressors.push(compressor);
+    return compressor;
+  }
+
+  createBuffer(channels: number, length: number, sampleRate: number): FakeBuffer {
+    const buffer = new FakeBuffer(channels, length, sampleRate);
+    this.buffers.push(buffer);
+    return buffer;
   }
 
   async decodeAudioData(raw: ArrayBuffer): Promise<AudioBuffer> {
@@ -1283,7 +1339,7 @@ describe('manifest, dekodning och fallback', () => {
     expect(h.server.requests.filter((request) => request === ANNOUNCER_MANIFEST)).toHaveLength(1);
     expect(h.fileRequests()).toHaveLength(2);
     expect(h.ctx.gains).toHaveLength(1); // bara kanalen
-    expect(h.ctx.gains[0]!.targets).toContain(h.master); // kanalen → bus.master (riggens röstkanal)
+    expect(h.ctx.gains[0]!.targets).toContain(h.ctx.filters[0]); // kanalen → radio-högpass
     expect(h.ctx.decodeCalls).toHaveLength(2);
 
     expect(h.announcer.request('match-start')).toBe(true);
@@ -1316,6 +1372,175 @@ describe('manifest, dekodning och fallback', () => {
   });
 });
 
+// ================================================================ radio effect
+
+describe('militär radioeffekt på announcer-kanalen', () => {
+  interface SquelchSource extends FakeSource {
+    buffer: { __graboxSquelch: 'start' | 'end' };
+  }
+  const squelchSources = (h: Harness): SquelchSource[] =>
+    h.ctx.sources.filter((source) => {
+      const kind = (source.buffer as { __graboxSquelch?: 'start' | 'end' } | null)?.__graboxSquelch;
+      return kind === 'start' || kind === 'end';
+    }) as SquelchSource[];
+
+  it('bygger högpass → lågpass → mjuk WaveShaper → kompressor → bus.master på röstkanalen', async () => {
+    const h = await createHarness();
+    expect(h.ctx.filters).toHaveLength(2);
+    const highpass = h.ctx.filters[0]!;
+    const lowpass = h.ctx.filters[1]!;
+    expect(highpass.type).toBe('highpass');
+    expect(highpass.frequency.value).toBe(RADIO_HIGHPASS_HZ);
+    expect(highpass.Q.value).toBeCloseTo(0.707, 9);
+    expect(lowpass.type).toBe('lowpass');
+    expect(lowpass.frequency.value).toBe(RADIO_LOWPASS_HZ);
+    expect(lowpass.Q.value).toBeCloseTo(0.707, 9);
+    expect(h.ctx.shapers).toHaveLength(1);
+    expect(h.ctx.compressors).toHaveLength(1);
+    const shaper = h.ctx.shapers[0]!;
+    const compressor = h.ctx.compressors[0]!;
+    const channel = h.ctx.gains[0]!;
+    // Hela kedjan i ordning; inget annat hänger på kanalen.
+    expect(channel.targets).toEqual([highpass]);
+    expect(highpass.targets).toEqual([lowpass]);
+    expect(lowpass.targets).toEqual([shaper]);
+    expect(shaper.targets).toEqual([compressor]);
+    expect(compressor.targets).toEqual([h.master]);
+
+    // Mjuk, symmetrisk och monoton tanh-kurva med enhetsförstärkning vid ±1.
+    const curve = shaper.curve;
+    expect(curve).not.toBeNull();
+    expect(curve!.length).toBeGreaterThan(1000);
+    expect(curve![0]).toBeCloseTo(-1, 6);
+    expect(curve![curve!.length - 1]).toBeCloseTo(1, 6);
+    expect(curve![Math.floor(curve!.length / 2)]).toBeCloseTo(0, 6);
+    for (let i = 1; i < curve!.length; i += 1) expect(curve![i]!).toBeGreaterThanOrEqual(curve![i - 1]!);
+    // Lätt mättnad: lutningen i mitten är bara ~1,6× (inte hård dist).
+    const mid = Math.floor(curve!.length / 2);
+    const dx = 2 / (curve!.length - 1);
+    const centerSlope = (curve![mid + 1]! - curve![mid - 1]!) / (2 * dx);
+    expect(centerSlope).toBeCloseTo(RADIO_SHAPER_DRIVE / Math.tanh(RADIO_SHAPER_DRIVE), 2);
+    expect(centerSlope).toBeGreaterThan(1.3);
+    expect(centerSlope).toBeLessThan(1.9);
+    expect(shaper.oversample).toBe('2x');
+
+    expect(compressor.threshold.value).toBe(RADIO_COMPRESSOR.thresholdDb);
+    expect(compressor.knee.value).toBe(RADIO_COMPRESSOR.kneeDb);
+    expect(compressor.ratio.value).toBe(RADIO_COMPRESSOR.ratio);
+    expect(compressor.attack.value).toBe(RADIO_COMPRESSOR.attackSeconds);
+    expect(compressor.release.value).toBe(RADIO_COMPRESSOR.releaseSeconds);
+
+    // Volymreglaget är fortfarande kanalens gain; duckningen ligger kvar på
+    // `duck`-noden och announcern fadear fortfarande via line-gainen.
+    expect(channel.gain.value).toBe(ANNOUNCER_DEFAULT_VOLUME);
+    expect(h.announcer.request('victory')).toBe(true);
+    expect(channel.gain.value).toBe(ANNOUNCER_DEFAULT_VOLUME);
+    expect(h.duck).toEqual([true]);
+  });
+
+  it('lägger en kort squelch vid start och slut (samma line-gain, inga oscillatorer)', async () => {
+    const h = await createHarness();
+    expect(h.announcer.request('victory')).toBe(true);
+    expect(h.voiceSources()).toHaveLength(1);
+    expect(h.voiceSources()[0]!.starts[0]).toBe(0);
+
+    const clips = squelchSources(h);
+    expect(clips).toHaveLength(2);
+    const start = clips.find((clip) => clip.buffer.__graboxSquelch === 'start')!;
+    const end = clips.find((clip) => clip.buffer.__graboxSquelch === 'end')!;
+    expect(start.starts[0]).toBeCloseTo(0, 9);
+    expect(end.starts[0]).toBeCloseTo(VOICE_MS / 1000 - RADIO_SQUELCH_END_LEAD_S, 9);
+
+    const lineGain = h.ctx.gains[1]!;
+    expect(lineGain.gain.value).toBe(ANNOUNCER_FILE_GAIN);
+    expect(start.targets).toEqual([lineGain]);
+    expect(end.targets).toEqual([lineGain]);
+    expect(lineGain.targets).toEqual([h.ctx.gains[0]!]);
+    // Squelchen är ren brusblip: 0 oscillatorer, inga extra gain-noder.
+    expect(h.ctx.oscillators).toHaveLength(0);
+    expect(h.ctx.gains).toHaveLength(2);
+
+    const startBuf = h.ctx.buffers[0]!;
+    const endBuf = h.ctx.buffers[1]!;
+    expect(startBuf.duration).toBeCloseTo(RADIO_SQUELCH_START_S, 9);
+    expect(endBuf.duration).toBeCloseTo(RADIO_SQUELCH_END_S, 9);
+    const peak = (buffer: FakeBuffer): number => buffer.data.reduce((max, value) => Math.max(max, Math.abs(value)), 0);
+    expect(peak(startBuf)).toBeCloseTo(RADIO_SQUELCH_START_PEAK, 6);
+    expect(peak(endBuf)).toBeCloseTo(RADIO_SQUELCH_END_PEAK, 6);
+    expect(Math.abs(startBuf.data[0]!)).toBe(0);
+    expect(Math.abs(startBuf.data[startBuf.data.length - 1]!)).toBeLessThan(1e-5);
+    expect(Math.abs(endBuf.data[endBuf.data.length - 1]!)).toBeLessThan(1e-5);
+
+    // Filens egen längd styr fortfarande sluttimern: squelchen förlänger inte rösten.
+    endVoice(h);
+    expect(h.announcer.debug().current).toBeNull();
+    expect(h.duck).toEqual([true, false]);
+  });
+
+  it('fadar ut och stoppar squelchen tillsammans med rösten; volym 0 tystar allt', async () => {
+    const h = await createHarness();
+    expect(h.announcer.request('low-ammo')).toBe(true);
+    h.clock.advance(100);
+    expect(h.announcer.request('killstreak-3')).toBe(true); // 55 > 25 → preempt
+    expect(h.announcer.debug().state).toBe('fading');
+    const fading = squelchSources(h);
+    expect(fading).toHaveLength(2);
+    const fadeEnd = (100 + ANNOUNCER_FADE_MS) / 1000;
+    for (const clip of fading) {
+      expect(clip.stops.length).toBeGreaterThan(0);
+      expect(clip.stops[0]).toBeCloseTo(fadeEnd + 0.02, 6);
+    }
+
+    h.clock.advance(ANNOUNCER_FADE_MS);
+    nextAfterGap(h);
+    expect(h.announcer.debug().current).toBe('killstreak-3');
+    const active = squelchSources(h).slice(-2);
+    h.announcer.setVolume(0);
+    expect(h.announcer.debug().ducked).toBe(false);
+    expect(h.announcer.debug().speaking).toBe(false);
+    for (const clip of active) expect(clip.stops.length).toBeGreaterThan(0);
+    expect(h.ctx.gains[0]!.gain.value).toBe(0);
+    expect(h.ctx.filters[0]!.frequency.value).toBe(RADIO_HIGHPASS_HZ); // kedjan står kvar
+  });
+});
+
+describe('announcer-radio helpers', () => {
+  it('fillSquelch är deterministisk, peak-normaliserad och tyst i ändarna', () => {
+    const sr = 48000;
+    const a = new Float32Array(Math.round(sr * RADIO_SQUELCH_START_S));
+    const b = new Float32Array(a.length);
+    fillSquelch(a, sr, 'start');
+    fillSquelch(b, sr, 'start');
+    expect(Array.from(a)).toEqual(Array.from(b));
+    expect(Math.abs(a[0]!)).toBe(0);
+    expect(Math.max(...a.map(Math.abs))).toBeCloseTo(RADIO_SQUELCH_START_PEAK, 6);
+    expect(Math.abs(a[a.length - 1]!)).toBeLessThan(1e-5);
+
+    const end = new Float32Array(Math.round(sr * RADIO_SQUELCH_END_S));
+    fillSquelch(end, sr, 'end');
+    expect(Math.max(...end.map(Math.abs))).toBeCloseTo(RADIO_SQUELCH_END_PEAK, 6);
+    expect(Math.abs(end[end.length - 1]!)).toBeLessThan(1e-5);
+    // Dålig sample rate / tom buffert får aldrig kasta eller ge NaN.
+    expect(() => fillSquelch(new Float32Array(0), Number.NaN, 'end')).not.toThrow();
+  });
+
+  it('radioShaperCurve är symmetrisk, monoton och enhetsnormaliserad', () => {
+    const curve = radioShaperCurve();
+    expect(curve.length).toBe(2049);
+    expect(curve[0]).toBeCloseTo(-1, 9);
+    expect(curve[curve.length - 1]).toBeCloseTo(1, 9);
+    expect(curve[1024]).toBe(0);
+    for (let i = 1; i < curve.length; i += 1) expect(curve[i]!).toBeGreaterThanOrEqual(curve[i - 1]!);
+    for (const x of [0, 0.1, 0.25, 0.5, 0.75, 1]) {
+      // x = −1..1 mappas till index 0..2048 (2048 steg över 2049 punkter).
+      const index = Math.round((x + 1) * 1024);
+      const exactX = index / 1024 - 1;
+      const expected = Math.tanh(RADIO_SHAPER_DRIVE * exactX) / Math.tanh(RADIO_SHAPER_DRIVE);
+      expect(curve[index]).toBeCloseTo(expected, 6); // Float32-kurva
+    }
+  });
+});
+
 // ================================================================ volume, duck, hold, lifecycle
 
 describe('volym, duck, onHold och livscykel', () => {
@@ -1324,7 +1549,7 @@ describe('volym, duck, onHold och livscykel', () => {
     expect(h.announcer.volume).toBe(ANNOUNCER_DEFAULT_VOLUME);
     const channel = h.ctx.gains[0]!;
     expect(channel.gain.value).toBe(0.8);
-    expect(channel.targets).toContain(h.master);
+    expect(channel.targets).toContain(h.ctx.filters[0]);
 
     h.announcer.setVolume(0.35);
     expect(h.announcer.volume).toBe(0.35);
@@ -1619,7 +1844,8 @@ describe('volym, duck, onHold och livscykel', () => {
     expect(d.silent).toEqual(['killstreak-3', 'low-ammo']);
     expect(d.lastLine).toBe('match-start');
     expect(h.duck).toEqual([true, false]);
-    expect(h.ctx.sources).toHaveLength(1); // endast filkällan
+    expect(h.voiceSources()).toHaveLength(1); // endast filkällan
+    expect(h.ctx.sources).toHaveLength(3); // röst + start-/slut-squelch
     expect(h.ctx.oscillators).toHaveLength(0);
     expect(h.holds).toEqual([VOICE_MS + ANNOUNCER_HOLD_MARGIN_MS]); // inget onHold för tysta
   });

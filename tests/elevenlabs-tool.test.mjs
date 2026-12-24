@@ -88,20 +88,24 @@ describe('ElevenLabs-spec ↔ announcer', () => {
 describe('torra vapen-SFX: spec, filer och mätvärden', () => {
   const weapons = ['carbine', 'smg', 'marksman'];
 
-  it('har tre tagningar per vapen som matchar SHOT_SOURCES och en fullständig SFX-uppsättning', () => {
+  it('har tre tagningar per vapen i specen men låser VK-72/RX-7 till -01 och M9 till -02', () => {
+    const lockedTake = { carbine: 1, smg: 2, marksman: 1 };
     expect(SFX_TAKES).toHaveLength(9);
     for (const weapon of weapons) {
       const takes = SFX_TAKES.filter((take) => take.weapon === weapon);
       expect(takes).toHaveLength(3);
       const source = SHOT_SOURCES[`shot:${weapon}`];
-      expect(source.files).toEqual(takes.map((take) => take.file.replace(/^public\//, '')));
+      // En fast tagning per vapen: M9 byttes till -02 (kropp/punch), övriga
+      // stannar på -01. Alla tre tagningarna finns kvar i specen/på disk.
+      expect(source.files).toEqual([takes[lockedTake[weapon] - 1].file.replace(/^public\//, '')]);
+      expect(source.files).toEqual([`audio/weapons/${weapon}-dry-0${lockedTake[weapon]}.wav`]);
       expect(source.character).toBe('dry');
       expect(source.leadIn).toBe(0);
       expect(source.peak).toBe(SHOT_SOURCES[`shot:${weapon}`].peak);
       expect(SFX_TARGET_RMS_DB[weapon]).toBeLessThan(-10);
     }
     expect(Object.keys(SFX_TARGET_RMS_DB).sort()).toEqual([...weapons].sort());
-    expect([...new Set(Object.values(SAMPLE_FILES).flat())]).toHaveLength(35);
+    expect([...new Set(Object.values(SAMPLE_FILES).flat())]).toHaveLength(29);
     for (const take of SFX_TAKES) {
       expect(take.prompt).toMatch(/dry/i);
       expect(take.prompt).toMatch(/no reverb/i);

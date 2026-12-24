@@ -1,0 +1,18 @@
+
+ RUN  v5.1.2 C:/Users/ade2_/Desktop/FPS spel
+
+····························································································································stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons, fixed take, light variation, casing on) > carbine: one WAV at t0, gated casing later, light pitch window, no debug log
+SHOT_TRACE {"weapon":"carbine","file":"audio/weapons/carbine-dry-01.wav","shotAt":10.002,"bufferSources":3,"oscillators":4,"eqFilters":["highpass@80Hz","lowshelf@180Hz","peaking@2300Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/carbine-dry-01.wav","when":0,"offset":0,"duration":0.5,"rate":1.0084},{"kind":"bufferSource","file":"noise-buffer","when":0.27,"offset":0.2115,"duration":0,"rate":1},{"kind":"oscillator","file":null,"type":"sine","freq":3280.1756,"when":0.27},{"kind":"oscillator","file":null,"type":"triangle","freq":7610.0074,"when":0.272},{"kind":"oscillator","file":null,"type":"sine","freq":12333.4603,"when":0.273},{"kind":"bufferSource","file":"noise-buffer","when":0.33,"offset":0.2244,"duration":0,"rate":1},{"kind":"oscillator","file":null,"type":"sine","freq":3411.3826,"when":0.33}],"consoleLogs":[]}
+
+······stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons, fixed take, light variation, casing on) > smg: one WAV at t0, gated casing later, light pitch window, no debug log
+SHOT_TRACE {"weapon":"smg","file":"audio/weapons/smg-dry-02.wav","shotAt":10.002,"bufferSources":3,"oscillators":4,"eqFilters":["highpass@110Hz","lowshelf@195Hz","peaking@2600Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/smg-dry-02.wav","when":0,"offset":0,"duration":0.374,"rate":1.0084},{"kind":"bufferSource","file":"noise-buffer","when":0.232,"offset":1.0299,"duration":0,"rate":1},{"kind":"oscillator","file":null,"type":"sine","freq":4390.3889,"when":0.232},{"kind":"oscillator","file":null,"type":"triangle","freq":10185.7022,"when":0.234},{"kind":"oscillator","file":null,"type":"sine","freq":16000,"when":0.235},{"kind":"bufferSource","file":"noise-buffer","when":0.277,"offset":0.5329,"duration":0,"rate":1},{"kind":"oscillator","file":null,"type":"sine","freq":4566.0044,"when":0.277}],"consoleLogs":[]}
+
+stdout | tests/audio-shot-trace.test.ts > CombatAudio player-shot trace (3 weapons, fixed take, light variation, casing on) > marksman: one WAV at t0, gated casing later, light pitch window, no debug log
+SHOT_TRACE {"weapon":"marksman","file":"audio/weapons/marksman-dry-01.wav","shotAt":10.002,"bufferSources":3,"oscillators":5,"eqFilters":["highpass@48Hz","lowshelf@150Hz","peaking@2100Hz"],"nodes":[{"kind":"bufferSource","file":"audio/weapons/marksman-dry-01.wav","when":0,"offset":0,"duration":0.66,"rate":1.0084},{"kind":"bufferSource","file":"noise-buffer","when":0.33,"offset":0.1796,"duration":0,"rate":1},{"kind":"oscillator","file":null,"type":"sine","freq":2321.355,"when":0.33},{"kind":"oscillator","file":null,"type":"triangle","freq":179.6527,"when":0.33},{"kind":"oscillator","file":null,"type":"triangle","freq":5385.5437,"when":0.332},{"kind":"oscillator","file":null,"type":"sine","freq":8728.295,"when":0.333},{"kind":"bufferSource","file":"noise-buffer","when":0.412,"offset":0.7923,"duration":0,"rate":1},{"kind":"oscillator","file":null,"type":"sine","freq":2414.2092,"when":0.412}],"consoleLogs":[]}
+
+············································································································································································
+
+ Test Files  32 passed (32)
+      Tests  302 passed (302)
+   Start at  12:59:20
+   Duration  1.25s (transform 57%, tests 30%, import 11%, worker 2%)

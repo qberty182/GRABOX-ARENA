@@ -1,10 +1,156 @@
 # HANDOFF — GRÅBOX
 
-**Status:** Klart och verifierat på branchen `fix/casing-off-bot-wavs` (skapad från `fix/single-wav-player-shots`). Senaste leveransen: **Casing av + botarnas ElevenLabs-WAV-röst** (se nedan). Tidigare leveranser: Single-WAV playerskott, Engelsk lokalisering, ElevenLabs-ljudpaket, Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
+**Status:** Klart och verifierat i arbetsträdet (ocommittat) ovanpå branchen `fix/casing-off-bot-wavs` (HEAD `9b3f9c4`). Senaste leveransen: **M9 `-02`, komradio på announcern, hylsor tillbaka och lätt variation** (se nedan). Den bygger på den temporära ljudlåsningen (fast `-01`-WAV per vapen, nollad variation, F12-logg) som också ligger ocommittad i samma arbetsträd. Tidigare leveranser: Casing av + botarnas WAV-röst, Single-WAV playerskott, Engelsk lokalisering, ElevenLabs-ljudpaket, Ljudoverhaul, Närfältsljudpass, Combat-feel-pass, GitHub Pages-deploy och visuellt lyft med Blender-pipeline.
 **Projekt:** GRÅBOX · **GitHub:** [qberty182/GRABOX-ARENA](https://github.com/qberty182/GRABOX-ARENA) · **Datum:** 2026-12-24
-**Bygge/QA:** `npm run build` 0 fel/varningar (191 moduler, JS `index-CjyYfwe9.js` 1 110,02 kB / 300,75 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **32 filer / 299 tester gröna** · fokuserad WebAudio-/browser-QA **143/143 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 2 sessioner): 9/9 accepterade spelarskott = 1 WAV + 0 oscillatorer/brus/fördröjda noder per P-taggad skottgrupp (1400 ms fönster; casing av), 12/12 giltiga riktiga `bot:fired` = 1 WAV + 0 oscillatorer/brus + lowpass + lägre gain + reverb + StereoPanner (3 botar/2 vapen, pan −0,5/−0,42/+0,5); 35/35 sample-tillgångar `ready`, 0 konsol-/pageerror/warning, 0 misslyckade anrop, 0 HTTP≥400; byte-identisk serverad bundle. Loggar: [`docs/qa/casing-off-bot-wav-qa.log`](docs/qa/casing-off-bot-wav-qa.log), [`casing-off-bot-wav-qa.json`](docs/qa/casing-off-bot-wav-qa.json), [`casing-off-bot-wav-test.log`](docs/qa/casing-off-bot-wav-test.log), [`casing-off-bot-wav-build.log`](docs/qa/casing-off-bot-wav-build.log); skärmdump [`69-casing-off-bot-wav-hud.png`](docs/screenshots/69-casing-off-bot-wav-hud.png). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
+**Bygge/QA (arbetsträdet):** `npm run build` 0 fel/varningar (192 moduler, JS `index-DHQbmq5R.js` 1 112,66 kB / 301,82 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **32 filer / 302 tester gröna** · browser-QA **59/59 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU): **24/24** för announcer-radion (kedja, squelch, volym, duck) + **35/35** för skott/hylsor/variation (19 spelarskott, 13 hylsgrupper, 33 bot-events); 0 konsol-/pageerror/warning, 0 HTTP≥400; serverad JS byte-identisk med `dist/` (sha256 `396dff57b0962ceec1e82930bbc26dd8f3303b84249b3befbba798e881ff8bac`). Loggar: [`docs/qa/final-audio-pass-announcer-radio.log`](docs/qa/final-audio-pass-announcer-radio.log), [`docs/qa/final-audio-pass-shots-casing-variation.log`](docs/qa/final-audio-pass-shots-casing-variation.log), [`final-audio-pass-test.log`](docs/qa/final-audio-pass-test.log), [`final-audio-pass-build.log`](docs/qa/final-audio-pass-build.log); skärmdumpar [`70-announcer-radio.png`](docs/screenshots/70-announcer-radio.png) och [`71-shots-casing-variation.png`](docs/screenshots/71-shots-casing-variation.png). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
 
-## Casing av + botarnas ElevenLabs-WAV-röst (senaste leveransen)
+**Bygge/QA (föregående leverans, HEAD `9b3f9c4`):** `npm run build` 0 fel/varningar (191 moduler, JS `index-CjyYfwe9.js` 1 110,02 kB / 300,75 kB gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip) · `npm test` **32 filer / 299 tester gröna** · fokuserad WebAudio-/browser-QA **143/143 PASS, 0 FAIL** mot previewn (`http://127.0.0.1:4173/GRABOX-ARENA/`, Chrome headless/GPU, 2 sessioner): 9/9 accepterade spelarskott = 1 WAV + 0 oscillatorer/brus/fördröjda noder per P-taggad skottgrupp (1400 ms fönster; casing av), 12/12 giltiga riktiga `bot:fired` = 1 WAV + 0 oscillatorer/brus + lowpass + lägre gain + reverb + StereoPanner (3 botar/2 vapen, pan −0,5/−0,42/+0,5); 35/35 sample-tillgångar `ready`, 0 konsol-/pageerror/warning, 0 misslyckade anrop, 0 HTTP≥400; byte-identisk serverad bundle. Loggar: [`docs/qa/casing-off-bot-wav-qa.log`](docs/qa/casing-off-bot-wav-qa.log), [`casing-off-bot-wav-qa.json`](docs/qa/casing-off-bot-wav-qa.json), [`casing-off-bot-wav-test.log`](docs/qa/casing-off-bot-wav-test.log), [`casing-off-bot-wav-build.log`](docs/qa/casing-off-bot-wav-build.log); skärmdump [`69-casing-off-bot-wav-hud.png`](docs/screenshots/69-casing-off-bot-wav-hud.png). Preview körs på `http://127.0.0.1:4173/GRABOX-ARENA/`.
+
+## M9 `-02`, komradio, hylsor tillbaka & lätt variation (senaste leveransen)
+
+Ocommittat arbetsträd ovanpå HEAD `9b3f9c4` (branchen `fix/casing-off-bot-wavs`).
+Passet avslutar den temporära ljudlåsningen: M9 byter till `smg-dry-02.wav`,
+hylsljudet och en lätt pitch-/gainvariation är tillbaka, felsökningsloggen är
+borttagen och announcer-rösten får en militär komradio-kedja. `src/sim/`,
+`src/data/`, rendering, UI och de nio röst-MP3:erna är orörda; inget commit eller
+push är gjort. Den tidigare låsningen (fast `-01`-WAV per vapen, nollad variation
+och `logFile`-loggen) ligger också kvar som ocommittade ändringar i samma träd.
+
+### 1. M9 → `smg-dry-02.wav` (VK-72 och RX-7 kvar på `-01`)
+
+- `SHOT_SOURCES['shot:smg'].files` är nu `['audio/weapons/smg-dry-02.wav']`.
+  `shot:carbine` och `shot:marksman` är oförändrade (`-dry-01.wav`). Valet gäller
+  både spelarens närfältsröst och botarnas avståndsröst. Fortfarande **en** fast
+  tagning per vapen: **29 laddade filer** (26 CC0 + 3 ElevenLabs), **35 på disk**
+  (sex parkerade: `carbine -02/-03`, `marksman -02/-03`, `smg -01/-03`).
+- **Varför `-02`:** uppmätt på originalfilerna (stereo 44,1 kHz; bandenergi som
+  andel av total effekt, båda kanalerna; attack = högsta 5 ms-RMS).
+
+| Tagning | Längd | 60–150 Hz | 500–2 kHz | >2 kHz | Attack | 0–50 ms RMS | Karaktär |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `smg-dry-01.wav` | 0,533 s | 0,7 % | 0,3 % | 1,0 % | 30 ms | −9,0 dBFS | 98,4 % < 60 Hz – nästan bara sub, lite mid |
+| `smg-dry-02.wav` | 0,374 s | **38,6 %** | 21,2 % | **25,3 %** | **0 ms** | **−7,2 dBFS** | hårdast attack, tydligast low-mid-kropp/punch |
+| `smg-dry-03.wav` | 0,738 s | 2,6 % | 82,1 % | 5,9 % | 10 ms | −8,5 dBFS | längre, men mitttung (centroid 977 Hz) och tunn i lågkroppen |
+
+  `-02` valdes för att den har mest kropp i 60–150 Hz, hårdast attack och högst
+  RMS i de första 50 ms; `-03` är längre men har nästan ingen lågkropp (2,6 %
+  mot 38,6 %). **Inte avlyssnat** – valet bygger på dessa mätningar. `-01`/`-03`
+  ligger kvar på disk som parkerade reserver; inga filer är tillagda eller
+  borttagna, så CREDITS är oförändrad. `SAMPLE_PEAKS` är fortsatt 0,92 för M9.
+
+### 2. Komradio på announcer-rösten (`src/audio/announcer-radio.ts`)
+
+- Ny liten, isolerad modul (ingen DOM, inga filer). Announcer-kanalen är nu:
+  `channel` (röstvolym) → **högpass 450 Hz (Q 0,707)** → **lågpass 3200 Hz
+  (Q 0,707)** → **WaveShaper** (symmetrisk tanh, drive 1,45, 2 049 punkter,
+  2× oversampling, enhetsnormaliserad vid ±1) → **kompressor** (tröskel −22 dB,
+  knee 18 dB, 3:1, attack 5 ms, release 160 ms) → `bus.master` (`mix.voice`) →
+  befintlig limiter. Kedjan byggs en gång per AudioContext och bara på
+  announcer-kanalen; mp3-filerna, vapenljuden, mastern och limitern är orörda.
+  Saknas en Web Audio-nod faller kanalen tillbaka till torr koppling.
+- **Squelch:** två korta, deterministiska brusblipar bakas in i var sin
+  `AudioBuffer` i `announcer-radio.ts` (ingen GainNode, inga oscillatorer) och
+  spelas genom samma line-gain + radio-kedja. Öppningsklicken är 38 ms (topp
+  0,09) vid replikens start; stängningsblipen är 78 ms (topp 0,07) och startar
+  85 ms innan filen tar slut, så filens längd/sluttimern är oförändrad och ingen
+  svans klipps. Källkoden märker buffertarna med `__graboxSquelch` för QA.
+  Squelch-källorna stoppas tillsammans med rösten vid fade/cancel/volym 0.
+- **Volym och duckning oförändrade:** `channel`-gainen är fortfarande
+  röstvolymen (0–1, standard 0,8) och uppdateras av reglaget via
+  `Announcer.setVolume`; announcer-kanalen går fortfarande direkt till limitern
+  och duckningen sker på den separata `duck`-noden (`0,72` ↔ `1,0`) för övriga
+  röster. Ingen ändring i kö, cooldown, duck- eller hold-logiken.
+- **Nivå:** offline-mätning i Chrome (`OfflineAudioContext`, alla nio riktiga
+  MP3:er, line gain 0,9 + kanal 0,8, jämfört med torr kanal): före limitern
+  **+3,48 dB RMS** (spann +2,04…+4,42) och **+1,98 dB topp**; genom den
+  befintliga limitern (−15 dBFS, 8:1) **+1,47 dB RMS** och **+0,50 dB topp**,
+  **0 klippta samples**. Kedjan är alltså något större/närvarande efter
+  kompressorns automatiska make-up; vill man ha exakt gammal nivå är
+  `ANNOUNCER_FILE_GAIN` (0,9) skruven. Underlag:
+  [`docs/qa/final-audio-pass-radio-calibration.json`](docs/qa/final-audio-pass-radio-calibration.json).
+- Kod: `announcer-audio.ts` bygger kedjan i `attach`, lägger squelch-källorna i
+  `startFile` och tar hand om dem i `fadeOut`/`stopVoice`/`detach`;
+  `announcer-types.ts` har `extras` på `AnnouncerVoice`; `announcer.ts` har
+  uppdaterad moduldokumentation. `force`-flaggan i `casing.ts` och den
+  fristående radio-fallbacken (`'radio'`) är oförändrade.
+
+### 3. Hylsljud tillbaka, lätt variation, debug-loggen borta
+
+- `src/audio/casing.ts`: `ENABLE_CASING_AUDIO = true` igen och ny
+  **`CASING_LEVEL_TRIM = 0.72`** (≈ −2,85 dB) som skalas på alla hylslager.
+  Kalibrerad toppsumma för karbin utan gate: 0,1692 → **0,121824**; värsta fall
+  med hyls-gatens maxgain (1,08) är **< 0,21** före limitern (skottens
+  samplegain är 0,52–0,86). Fördröjning (0,16–0,34 s), recept, 2 brus + 4/4/5
+  oscillatorer, marksmannens låga "clack" och den egna 150 ms-gaten (skippar
+  automateld) är oförändrade. Hylsor schemaläggs bara för spelarens skott och
+  bara när WAV:en faktiskt spelades; botar har fortfarande aldrig hylsor.
+- `src/audio/variation.ts`: låsningen är ersatt med en lätt, naturlig variation.
+
+| Kanal | Cooldown | detune | gainSpread | duckGain | duckDetune |
+| --- | --- | --- | --- | --- | --- |
+| `playerShot` | 110 ms | ±18 cents | ±4 % | 0,90 | 0,50 |
+| `botShot` | 130 ms | ±18 cents | ±4 % | 0,90 | 0,50 |
+| `hit` | 110 ms | ±12 cents | ±5 % | 0,88 | 0,50 |
+| `casing` | 150 ms | ±20 cents | ±8 % | – (skip) | – (skip) |
+
+  Friska skott roller ±18 cents / 0,96–1,04 gain; automateldens retriggers är
+  kvar i cooldown och spelas lägre (×0,90, halva detune-fönstret) men aldrig
+  tysta ("casing" skippas som förut). Den gamla fullstyrkan (±30 / ±6 %, duck
+  ×0,84/0,86, hit ±15 / ±7 %) står kvar som referens i modulkommentaren.
+  Cooldown-gränserna och `CombatGate`-API:t är oförändrade.
+- `src/audio/sample-bank.ts`: `SamplePlayOptions.logFile` och
+  `console.log('[GRÅBOX] Player shot WAV: …')` är borttagna; `near-field.ts`
+  skickar inte längre flaggan. Inga `console.*`-anrop finns kvar i `src/audio/`.
+  Ett statiskt test i `audio-shot-trace.test.ts` vaktar mot återfall.
+- `combat-audio.ts`, `near-field.ts`, `near-field-profile.ts` m.fl. har bara
+  kommentarer uppdaterade för de nya värdena; spelar- och botvägarna använder
+  fortsatt bara de inspelade WAV:erna (ingen gammal syntes tillbaka).
+
+### 4. Tester och verifiering
+
+- **Uppdaterade tester:** `audio-feel` (ljus variation, duck-fönster, casing
+  skip), `audio-combat` (nya gate-värden, hylsa på, bot-duck ×0,90),
+  `audio-voice` (flaggan på, trim 0,72, mjuka toppsummor), `audio-shot-trace`
+  (fast tagning, +18-cent-/duck-variation, 2 brus + 4/4/5 fördröjda hylsnoder,
+  inga console-loggar; ny statisk vakt), `audio-bot-shot` (M9 `-02`),
+  `audio-nearfield` (fast tagning per vapen), `assets` (valda tagningar + sex
+  parkerade), `audio-announcer` (radio-kedja, squelch, fade/volym, rena
+  hjälpfunktioner) och `elevenlabs-tool` (M9 `-02`). **+6 tester** mot den
+  tillfälliga låsningen: 5 i announcer-testet + 1 statisk debug-logg-vakt.
+- `npm test`: **32 filer / 302 tester gröna**. `npm run build`: **0
+  fel/varningar**, 192 moduler, JS `index-DHQbmq5R.js` 1 112,66 kB / 301,82 kB
+  gzip, CSS `index-BplyqgFI.css` 68,72 kB / 14,94 kB gzip. Loggar:
+  [`docs/qa/final-audio-pass-test.log`](docs/qa/final-audio-pass-test.log),
+  [`final-audio-pass-build.log`](docs/qa/final-audio-pass-build.log).
+- **Browser-QA (Playwright + Chrome headless/GPU mot previewn, oberoende
+  Web Audio-instrumentering): 59/59 PASS, 0 FAIL.**
+  - **Announcer-radio 24/24:** riktig röstkälla `audio/voice/match-start.mp3`;
+    kedjan i grafen är source → line-gain 0,9 → kanalgain 0,8 → högpass 450 Hz
+    → lågpass 3200 Hz → WaveShaper (2 049 punkter, −1/0/+1, 2×) → kompressor
+    (−22/18/3:1/5 ms/160 ms) → `mix.voice` 1,0 → limiter (−15 dB) → destination;
+    varje filstart fick en 38 ms startblip vid samma tid och en 78 ms slutblip
+    85 ms före filslut; squelchen gick genom samma kedja; duck-noden (utanför
+    announcerkedjan) rampad 0,72 ↔ 1,0; röstvolymreglaget satt till 0,4 i paus
+    → `getAnnouncer().volume`/`getSettings().announcerVolume` 0,4 och
+    kanalgainens automation 0,4; 0 konsol-/pageerror/warning, 0 HTTP≥400.
+  - **Skott/hylsor/variation 35/35:** 19 `weapon:fired` (karbin 7, SMG 9,
+    marksman 3) – varje event exakt 1 WAV, offset 0; **karbin/RX-7 `-01`, M9
+    `smg-dry-02.wav`**; 19 distinkta rates inom ±18 cents (0,9921–1,0097);
+    gate-gain 0,870–1,022, både duckade (<0,945; 10 st) och friska (≥0,955;
+    9 st), aldrig under 0,85; **13 hylsgrupper** (2 brus + 4/4/5 partialer,
+    övriga skott skippade), alla oscillatorstarter 0,185–0,389 s efter skottet,
+    första kontakt 0,163–0,341 s, högsta hyls-envelope 0,0484 mot spelarens
+    lägsta samplegain 0,524; 33 `bot:fired` = 1 WAV + 0 oscillatorer; 29
+    laddade ljudfiler hämtade (M9 `-02`; inga parkerade/gamla), 9 röstfiler +
+    manifest, 38 dekoder; `[GRÅBOX] Player shot WAV` förekommer inte i konsolen
+    eller bundlen; serverad JS byte-identisk med `dist/`.
+- **Inte verifierat:** lyssning (nodnivå + offline-render/virtuell ljudenhet);
+  radioeffekten och den mjuka variationen är mätta, inte subjektivt bedömda.
+  `?bots=1` användes som i tidigare QA; botarna kan påverka samtidiga ljud, men
+  alla P-/B-taggade grupper verifierades var för sig. Preview: `npm run preview`
+  på `http://127.0.0.1:4173/GRABOX-ARENA/` (serverar nya `dist/`).
+
+## Casing av + botarnas ElevenLabs-WAV-röst (föregående leverans)
 
 Branchen `fix/casing-off-bot-wavs` (från `fix/single-wav-player-shots`). Två
 ändringar: det syntetiska hylsljudet är avstängt, och botarnas vapenskott är

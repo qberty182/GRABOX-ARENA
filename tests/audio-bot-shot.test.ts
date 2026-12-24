@@ -59,7 +59,8 @@ describe('CombatAudio bot-shot graph (3 weapons)', () => {
       const source = rig.ctx.sources[0]!;
       const file = SAMPLE_FILES[`shot:${weaponId}`]![0]!;
       expect((source.buffer as { tag?: string }).tag).toBe(file);
-      expect(file).toBe(`audio/weapons/${weaponId}-dry-01.wav`);
+      // En fast tagning per vapen: VK-72/RX-7 -01, M9 -02.
+      expect(file).toBe(`audio/weapons/${weaponId}-dry-0${{ carbine: 1, smg: 2, marksman: 1 }[weaponId]}.wav`);
       expect(source.starts[0]).toEqual({ when: CLOCK + 0.002, offset: 0, duration: 0.5 });
       expect(source.playbackRate.value).toBe(1);
 

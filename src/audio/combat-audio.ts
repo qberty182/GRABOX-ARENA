@@ -13,11 +13,17 @@ import { CombatGate } from './variation';
  * The player's shot is handed to `NearFieldVoice`: exactly one recorded
  * ElevenLabs WAV through a dry hip↔ADS EQ chain, behind the master/limiter.
  * The old synthetic attack/mech layers and the synth fallback are gone from
- * this path, so one shot can never sound like two tracks. Synthetic casing
- * audio is off (`ENABLE_CASING_AUDIO = false`): `weapon:fired` schedules no
- * delayed clink, noise burst or oscillator of any kind.
+ * this path, so one shot can never sound like two tracks. A played shot also
+ * schedules the softer synthetic casing clink (`ENABLE_CASING_AUDIO = true`,
+ * `CASING_LEVEL_TRIM` 0.72) 0.16–0.34 s later; the clink voice is rate-limited
+ * by its own 150 ms gate so automatic fire never stacks it.
  *
- * Bot shots use the same nine recorded ElevenLabs dry WAVs as the player, but
+ * Every weapon is locked to a single fixed take (VK-72/RX-7 `-01`, M9 `-02`;
+ * see `SHOT_SOURCES`). `variation.ts` adds only a light ±18-cent / ±4 % window
+ * (ducked retriggers ×0.90 gain and half the detune window) so repeated shots
+ * stay recognisably the same weapon without sounding mechanically identical.
+ *
+ * Bot shots use the same recorded ElevenLabs dry WAVs as the player, but
  * with the distant-voice treatment: low gain (1/(1 + d/18) below 0.62), a
  * distance lowpass, a reverb send and a stable per-bot stereo pan. There is no
  * synthetic fallback: a missing sample group is silent. Bot shots never
@@ -27,14 +33,14 @@ import { CombatGate } from './variation';
  * Audit trail (see `near-field-profile.ts`, `mix.ts`):
  *   player shot      one ElevenLabs WAV source, no oscillators/noise layers at
  *                    the shot; ADS level ×0.87–0.89, presence peak 2.1–2.6 kHz;
- *                    gate still ducks every automatic retrigger ×0.84
+ *                    light gate variation: ±18 cents / ±4 % gain, ducked ×0.90
  *   bot shot         one recorded WAV (no synth fallback if missing), ×0.97 trim,
  *                    distance lowpass/reverb, per-bot pan ±0.30–0.50
- *   hit body         ×0.94 trim → ≤ 1.006× old; ducked ≤ 0.825×
- *   hit headshot     ×0.90 trim → ≤ 0.963× old sample (ducked ≤ 0.790×),
- *                    plus the bright ping (layer sum 0.354 × gate gain); the
+ *   hit body         ×0.94 trim (unity gate gain while the lock is on)
+ *   hit headshot     ×0.90 trim, rate ×1.14, plus the bright ping
+ *                    (layer sum 0.354 × gate gain); the
  *                    `hit` sample group is ×2.78 so it cuts through the shot
- *   casing           OFF: no delayed nodes at all (voice kept behind the flag)
+ *   casing           ON: gated brass clink ×0.72 trim, 0.16–0.34 s after the shot
  *   kill sample      unchanged (0.82 × level; headshot only shifts rate)
  * `mix.ts` master gain (0.78) and limiter settings are untouched; browser QA
  * checks the actual node triggers per shot.
@@ -99,9 +105,8 @@ export class CombatAudio {
 
   /**
    * Player shot: one gate roll feeds the single-WAV near-field voice (hip↔ADS
-   * EQ, no synthetic layers). The casing is off by default; when
-   * `ENABLE_CASING_AUDIO` is flipped on, a played WAV also schedules the old
-   * gated clink. A missing WAV group is completely silent.
+   * EQ, no synthetic layers). A played WAV also schedules the gated, softer
+   * casing clink. A missing WAV group is completely silent.
    */
   playerShot(bus: VoiceBus, weaponId: WeaponId, nowMs: number, adsProgress = 0): void {
     const variation = this.gate.next('playerShot', nowMs);
@@ -127,6 +132,7 @@ export class CombatAudio {
     const variation = this.gate.next('botShot', now);
     // Same weapon character, 1/(1 + d/18) falloff on top of a 0.62 base: a
     // point-blank bot is still quieter than the player; far ones barely there.
+    // Light gate gain on top; distance still drives the level, lowpass and pan.
     const gain = (BOT_BASE_GAIN / (1 + dist / BOT_DISTANCE_SCALE)) * BOT_TRIM * variation.gain;
     const muffle = Math.min(0.85, dist / 90);
     this.samples.play(bus, `shot:${weaponId}`, {
@@ -152,7 +158,7 @@ export class CombatAudio {
     if (headshot) playHeadshotPing(bus, { detuneCents: variation.detuneCents, gain: variation.gain });
   }
 
-  /** Optional casing clink (only reachable when ENABLE_CASING_AUDIO is true). */
+  /** Casing clink (gated by ENABLE_CASING_AUDIO; its own 150 ms cooldown skips). */
   private casing(bus: VoiceBus, weaponId: WeaponId, nowMs: number): void {
     const variation = this.gate.next('casing', nowMs);
     if (variation.skipped || !(variation.gain > 0)) return;

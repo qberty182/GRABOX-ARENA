@@ -5,9 +5,10 @@ import { centsToRate, randomUnit } from './variation';
 /**
  * GRÅBOX — brass casing clink (synthesised, no binary assets).
  *
- * OFF BY DEFAULT: `ENABLE_CASING_AUDIO` is false, so `CombatAudio` never
- * schedules the clink and direct `playCasingClink` calls return without making
- * a node. The voice is kept intact behind the flag for an easy opt-in later.
+ * ON: `ENABLE_CASING_AUDIO` is true, so `CombatAudio` schedules the clink after
+ * a played player shot. `CASING_LEVEL_TRIM` keeps the whole voice at about
+ * −2,85 dB so it sits under the shot instead of competing with it; flip the
+ * flag to false to silence the voice again without removing it.
  *
  * A fired case lands on the concrete a beat after the shot: a tiny bright
  * contact tick, a few inharmonic brass partials that ring for ~0.06–0.13 s and
@@ -18,19 +19,22 @@ import { centsToRate, randomUnit } from './variation';
  *              short low "clack" underneath
  * The whole voice is scheduled on the audio clock via `at` (seconds after
  * `ctx.currentTime`), so the landing delay is sample-accurate. Gain stays well
- * under the shot voices: at the gate's maximum gain (1.13) the sum of all layer
- * peaks is ≤ 0.29 before the limiter, compared with 0.70–0.86 for the shot
- * sample levels. Casing clinks are gated by `CombatGate` so automatic fire
- * never stacks them. Never throws: a missing bus/context or broken node simply
- * means silence.
+ * under the shot voices: after `CASING_LEVEL_TRIM` (0.72) and the gate's
+ * maximum casing gain (1.08) the sum of all layer peaks is ≤ 0.20 before the
+ * limiter, compared with 0.70–0.86 for the shot sample levels. Casing clinks
+ * are gated by `CombatGate` so automatic fire never stacks them. Never throws:
+ * a missing bus/context or broken node simply means silence.
  */
 
 /**
  * Master switch for the synthetic casing clink. Off: no delayed noise or
- * oscillator nodes are created after a shot. Flip to true to re-enable the
- * old brass sound; `CombatAudio` already has the gated call site ready.
+ * oscillator nodes are created after a shot. On: the gated clink below plays
+ * at the softer `CASING_LEVEL_TRIM` level.
  */
-export const ENABLE_CASING_AUDIO: boolean = false;
+export const ENABLE_CASING_AUDIO: boolean = true;
+
+/** Softer overall level (−2,85 dB) so the brass sits under the weapon shot. */
+export const CASING_LEVEL_TRIM = 0.72;
 
 /** Delay window after the shot for the case to land, in seconds. */
 export const CASING_DELAY_MIN_S = 0.16;
@@ -92,7 +96,7 @@ export function playCasingClink(bus: VoiceBus, weaponId: WeaponId, options: Casi
     const trim = clamp(Number.isFinite(options.gain) ? (options.gain ?? 1) : 1, 0, 1.25);
     const at = clamp(Number.isFinite(options.at) ? (options.at ?? 0) : 0.2, 0, 0.6);
     const f = recipe.freq * pitch;
-    const g = recipe.level * trim;
+    const g = recipe.level * trim * CASING_LEVEL_TRIM;
     const decay = recipe.decay;
     const bounce = at + recipe.bounce;
     // 1. Contact tick: the brass mouth meeting the ground.

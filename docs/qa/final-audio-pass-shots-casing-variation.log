@@ -1,0 +1,37 @@
+PASS preview index points at the built bundle :: {"jsName":"index-DHQbmq5R.js"}
+PASS served JS is byte-identical to dist/ and contains no debug-log string :: {"same":true,"hasDebugLog":false,"bytes":1112664}
+PASS preview document 200 :: 200
+PASS all tracked assets ready; 15 audio groups ready (no pending/failed) :: {"total":35,"audioGroups":15,"notReady":[]}
+PASS announcer match-start finished before shooting
+PASS carbine: selected :: "carbine"
+PASS smg: selected :: "smg"
+PASS marksman: selected :: "marksman"
+PASS player fired plenty of shots per weapon (hold + 2 taps) :: {"carbine":7,"smg":9,"marksman":3}
+PASS every weapon:fired event started exactly one recorded WAV :: {"events":19,"bad":[]}
+PASS locked take per weapon: VK-72 -01, M9 smg-dry-02.wav, RX-7 -01 :: {"examples":["audio/weapons/carbine-dry-01.wav"],"wrong":[]}
+PASS every player WAV starts at offset 0 (attack → end)
+PASS light variation: every playback rate sits inside ±18 cents :: {"min":0.9906237721443176,"max":1.0091261863708496,"window":[0.989656656415207,1.0104514464867638],"distinct":19}
+PASS variation is audible but not extreme: ≥3 distinct rates, none equal to 1 across all shots :: {"distinct":["0.990624","0.991479","0.996977","0.998590","0.998691","0.999812","0.999947","1.000029","1.000257","1.000470","1.000884","1.000887","1.001041","1.001734","1.003450","1.003544","1.004745","1.005302","1.009126"]}
+PASS carbine: at least 2 distinct playback rates across its shots :: {"shots":7,"rates":["0.991479","0.998691","0.999947","1.000470","1.000887","1.001041","1.005302"]}
+PASS smg: at least 2 distinct playback rates across its shots :: {"shots":9,"rates":["0.990624","0.998590","0.999812","1.000029","1.000884","1.001734","1.003450","1.004745","1.009126"]}
+PASS marksman: at least 2 distinct playback rates across its shots :: {"shots":3,"rates":["0.996977","1.000257","1.003544"]}
+PASS light gain variation: gate gain inside 0.864–1.04, ducked (<0.945) and fresh (≥0.955) shots both present :: {"min":0.8713941984179497,"max":1.0240132392684687,"good":19,"total":19,"ducked":10,"fresh":9}
+PASS ducked rapid shots stay clearly audible (never below 0.85) :: {"min":0.8713941984179497}
+PASS casing is back: each emitted group = 2 noise layers + 4/4/5 brass partials; others are skipped :: {"emittedGroups":13,"perWeapon":{"carbine":5,"smg":5,"marksman":3}}
+PASS every weapon emits at least one casing group :: {"carbine":7,"smg":9,"marksman":3}
+PASS casing is delayed: all oscillator starts are 0.16–0.45 s after their shot (none at t0) :: {"min":0.177,"max":0.4227,"tones":55}
+PASS each casing group's first contact lands inside the 0.16–0.34 s delay window (plus 2 ms scheduling) :: [{"weaponId":"carbine","rel":0.236,"osc":4,"synth":2},{"weaponId":"carbine","rel":0.216,"osc":4,"synth":2},{"weaponId":"carbine","rel":0.2511,"osc":4,"synth":2},{"weaponId":"carbine","rel":0.2369,"osc":4,"synth":2},{"weaponId":"carbine","rel":0.2197,"osc":4,"synth":2},{"weaponId":"smg","rel":0.1937,"osc":4,"synth":2},{"weaponId":"smg","rel":0.1972,"osc":4,"synth":2},{"weaponId":"smg","rel":0.216,"osc":4,"synth":2},{"weaponId":"smg","rel":0.177,"osc":4,"synth":2},{"weaponId":"smg","rel":0.177,"os
+PASS casing is softer: every casing layer peak ≤ 0.06, below every player sample gain (≥ 0.5) :: {"casingPeakMax":0.04931168106663322,"sampleLevelMin":0.5245793074476057,"casingLayers":81}
+PASS bot shots remain one recorded WAV each, 0 oscillators (12 bot events) :: [{"id":"B1","weaponId":"carbine","botId":"bot-korpen","distance":25.545858233993272,"starts":[{"path":"audio/weapons/carbine-dry-01.wav","kind":"decoded","rate":1.0058039426803589,"when":1.482,"synthDur":null}],"oscCount":0},{"id":"B2","weaponId":"carbine","botId":"bot-korpen","distance":35.536667201175646,"starts":[{"path":"audio/weapons/carbine-dry-01.wav","kind":"decoded","rate":0.9972599148750305,"when":1.5726666666666667,"synthDur":null}],"oscCount":0},{"id":"B3","weaponId":"carbine","botId
+PASS preview fetched exactly the 29 loaded audio files (no parked takes, no legacy shot WAVs) :: {"fetched":29,"expected":29,"extra":[],"missing":[]}
+PASS M9 now fetches smg-dry-02.wav; smg-dry-01/03 and carbine/marksman -02/-03 are not requested :: ["audio/weapons/carbine-dry-01.wav","audio/weapons/smg-dry-02.wav","audio/weapons/marksman-dry-01.wav","audio/weapons/empty-click.wav"]
+PASS all audio responses are 200/ok and the bucket has 9 voice files + manifest :: {"audioRequests":39,"voiceFiles":9}
+PASS all loaded samples + 9 voice MP3s were decoded (≥38 files) :: {"decoded":38}
+PASS temporary [GRÅBOX] Player shot WAV debug log is gone :: []
+PASS no console errors :: []
+PASS no console warnings :: []
+PASS no page errors :: []
+PASS no HTTP >= 400 :: []
+PASS trace instrumentation reported no internal errors :: {"traceErrors":[],"fetchErrors":[]}
+
+SUMMARY 35/35 PASS

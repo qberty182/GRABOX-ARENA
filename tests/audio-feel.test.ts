@@ -14,10 +14,13 @@ import {
 import { WEAPONS } from '../src/data/weapons';
 
 /**
- * GRÅBOX — audio feel: the controlled variation + cooldown gate (constants,
- * deterministic rolls, duck vs skip, rapid fire, bad input). Pure Node tests:
- * no DOM, no AudioContext, no fetch. The casing delay and sample-rate helpers
- * are covered in `audio-mix.test.ts`; the voice wiring in `audio-voice.test.ts`.
+ * GRÅBOX — audio feel: the variation + cooldown gate (constants, deterministic
+ * rolls, duck vs skip, rapid fire, bad input). LIGHT VARIATION: every weapon
+ * still plays its one fixed recorded take, while the gate adds a small natural
+ * pitch/gain window (±18 cents, ±4 % for shots); automatic-fire retriggers are
+ * ducked (×0.90 gain, half the detune window). Casing clinks are skipped inside
+ * their cooldown. Pure Node tests: no DOM, no AudioContext, no fetch. The casing
+ * delay and sample-rate helpers are covered in `audio-mix.test.ts`.
  */
 
 const CHANNELS: readonly CombatChannel[] = ['playerShot', 'botShot', 'hit', 'casing'];
@@ -56,25 +59,28 @@ describe('pitch conversion', () => {
     }
   });
 
-  it('keeps the tuned windows inside the requested controlled ranges', () => {
-    // [channel, detune min/max cents, gain-spread min/max] from the requested ranges.
-    const windows: ReadonlyArray<readonly [CombatChannel, number, number, number, number]> = [
-      ['playerShot', 25, 35, 0.05, 0.07],
-      ['botShot', 25, 35, 0.05, 0.07],
-      ['hit', 10, 20, 0.05, 0.08],
-      ['casing', 50, 80, 0.1, 0.15],
-    ];
-    for (const [channel, detuneMin, detuneMax, gainMin, gainMax] of windows) {
+  it('keeps the restored variation light: at most ±20 cents and a subtle gain spread', () => {
+    for (const channel of CHANNELS) {
       const profile = VARIATION[channel];
-      expect(profile.detuneCents).toBeGreaterThanOrEqual(detuneMin);
-      expect(profile.detuneCents).toBeLessThanOrEqual(detuneMax);
-      expect(profile.gainSpread).toBeGreaterThanOrEqual(gainMin);
-      expect(profile.gainSpread).toBeLessThanOrEqual(gainMax);
+      expect(profile.detuneCents).toBeGreaterThan(0);
+      expect(profile.detuneCents).toBeLessThanOrEqual(20);
+      expect(profile.gainSpread).toBeGreaterThan(0);
+      expect(profile.gainSpread).toBeLessThanOrEqual(0.08);
       expect(profile.cooldownMs).toBeGreaterThan(0);
-      expect(profile.duckGain).toBeLessThanOrEqual(1);
-      expect(profile.duckDetune).toBeLessThanOrEqual(1);
       expect(profile.skip).toBe(channel === 'casing');
+      if (channel !== 'casing') {
+        // Ducked retriggers sit back a little but stay clearly audible.
+        expect(profile.duckGain).toBeGreaterThanOrEqual(0.85);
+        expect(profile.duckGain).toBeLessThan(1);
+        expect(profile.duckDetune).toBeGreaterThan(0);
+        expect(profile.duckDetune).toBeLessThan(1);
+      }
     }
+    // De valda, lugna värdena (inte den gamla fullstyrkan ±30 / ±6 %).
+    expect(VARIATION.playerShot).toMatchObject({ detuneCents: 18, gainSpread: 0.04, duckGain: 0.9, duckDetune: 0.5 });
+    expect(VARIATION.botShot).toMatchObject({ detuneCents: 18, gainSpread: 0.04, duckGain: 0.9, duckDetune: 0.5 });
+    expect(VARIATION.hit).toMatchObject({ detuneCents: 12, gainSpread: 0.05, duckGain: 0.88, duckDetune: 0.5 });
+    expect(VARIATION.casing).toMatchObject({ detuneCents: 20, gainSpread: 0.08, skip: true });
   });
 
   it('ties the cooldowns to the real weapon cadences', () => {
@@ -85,7 +91,7 @@ describe('pitch conversion', () => {
     // Automatic carbine + SMG retriggers always land inside the shot window…
     expect(carbineMs).toBeLessThan(playerShot.cooldownMs);
     expect(smgMs).toBeLessThan(playerShot.cooldownMs);
-    // …while spaced marksman shots stay outside it and keep the full spread.
+    // …while spaced marksman shots stay outside it (fresh; the light gate still rolls).
     expect(marksmanMs).toBeGreaterThan(playerShot.cooldownMs);
     expect(VARIATION.hit.cooldownMs).toBe(playerShot.cooldownMs);
     // Casing: every marksman shot, every 2nd carbine shot, every 3rd SMG shot.
@@ -98,24 +104,24 @@ describe('pitch conversion', () => {
 });
 
 describe('CombatGate deterministic variation', () => {
-  it('hits the exact window edges with RNG 0 and 1 (fixed rng)', () => {
-    const expectRoll = (actual: CombatVariation, detuneCents: number, gain: number, ducked = false, skipped = false): void => {
-      expect(actual.detuneCents).toBeCloseTo(detuneCents, 12);
-      expect(actual.rate).toBe(centsToRate(detuneCents));
-      expect(actual.gain).toBeCloseTo(gain, 12);
-      expect(actual.ducked).toBe(ducked);
-      expect(actual.skipped).toBe(skipped);
-    };
+  it('reaches the profile edges for RNG 0 and 1, with matching playback rate and gain', () => {
     const low = new CombatGate(() => 0);
     const high = new CombatGate(() => 1);
-    expectRoll(low.next('playerShot', 0), -30, 0.94);
-    expectRoll(high.next('playerShot', 0), 30, 1.06);
-    expectRoll(low.next('botShot', 0), -30, 0.94);
-    expectRoll(high.next('botShot', 0), 30, 1.06);
-    expectRoll(low.next('hit', 0), -15, 0.93);
-    expectRoll(high.next('hit', 0), 15, 1.07);
-    expectRoll(low.next('casing', 0), -65, 0.87);
-    expectRoll(high.next('casing', 0), 65, 1.13);
+    for (const channel of CHANNELS) {
+      const profile = VARIATION[channel];
+      const cold = low.next(channel, 0);
+      expect(cold.detuneCents).toBe(-profile.detuneCents);
+      expect(cold.rate).toBe(centsToRate(-profile.detuneCents));
+      expect(cold.gain).toBeCloseTo(1 - profile.gainSpread, 12);
+      expect(cold.ducked).toBe(false);
+      expect(cold.skipped).toBe(false);
+      const hot = high.next(channel, 0);
+      expect(hot.detuneCents).toBe(profile.detuneCents);
+      expect(hot.rate).toBe(centsToRate(profile.detuneCents));
+      expect(hot.gain).toBeCloseTo(1 + profile.gainSpread, 12);
+      expect(hot.ducked).toBe(false);
+      expect(hot.skipped).toBe(false);
+    }
   });
 
   it('is reproducible: two gates with the same fixed rng return the same rolls', () => {
@@ -125,13 +131,16 @@ describe('CombatGate deterministic variation', () => {
     const firstA = a.next('playerShot', 0);
     const firstB = b.next('playerShot', 0);
     expect(firstA).toEqual(firstB);
-    expect(firstA.detuneCents).toBeCloseTo(-15, 12);
-    expect(firstA.gain).toBeCloseTo(1.03, 12);
-    expect(firstA.rate).toBe(centsToRate(firstA.detuneCents));
+    // RNG 0.25 → (0.5−1)×18 = −9 cents; 0.75 → 1 + 0.5×0.04 = 1.02.
+    expect(firstA.detuneCents).toBeCloseTo(-9, 12);
+    expect(firstA.gain).toBeCloseTo(1.02, 12);
+    expect(firstA.rate).toBe(centsToRate(-9));
     expect(a.next('playerShot', 500)).toEqual(b.next('playerShot', 500));
     const spaced = a.next('playerShot', 1000);
-    expect(spaced.detuneCents).toBeCloseTo(6, 12);
-    expect(spaced.gain).toBeCloseTo(1.036, 12);
+    // Tredje paret i sekvensen: 0.6 → (1.2−1)×18 = +3,6 cents; 0.8 → 1,024.
+    expect(spaced.detuneCents).toBeCloseTo(3.6, 12);
+    expect(spaced.gain).toBeCloseTo(1.024, 12);
+    expect(spaced.rate).toBe(centsToRate(3.6));
     expect(spaced.ducked).toBe(false);
     expect(firstA.ducked).toBe(false);
   });
@@ -154,11 +163,9 @@ describe('CombatGate deterministic variation', () => {
     }
   });
 
-  it('narrows detune and guarantees a lower gain when ducked', () => {
+  it('keeps ducked triggers audible at the softer ducked gain and half the detune window', () => {
     for (const channel of ['playerShot', 'botShot', 'hit'] as const) {
       const profile = VARIATION[channel];
-      let minFresh = Infinity;
-      let maxDucked = -Infinity;
       for (let i = 0; i < 101; i += 1) {
         const rng = () => i / 100;
         const fresh = new CombatGate(rng).next(channel, 1000);
@@ -167,26 +174,34 @@ describe('CombatGate deterministic variation', () => {
         const ducked = duckGate.next(channel, 1001);
         expect(ducked.ducked).toBe(true);
         expect(ducked.skipped).toBe(false);
-        expect(Math.abs(ducked.detuneCents)).toBeLessThanOrEqual(profile.detuneCents * profile.duckDetune + 1e-9);
+        expect(ducked.gain).toBeGreaterThan(0.8);
+        expect(ducked.gain).toBeLessThanOrEqual(fresh.gain);
         expect(Math.abs(ducked.detuneCents)).toBeLessThanOrEqual(Math.abs(fresh.detuneCents) + 1e-9);
-        expect(ducked.gain).toBeGreaterThanOrEqual((1 - profile.gainSpread) * profile.duckGain - 1e-9);
-        expect(ducked.gain).toBeLessThanOrEqual((1 + profile.gainSpread) * profile.duckGain + 1e-9);
-        minFresh = Math.min(minFresh, fresh.gain);
-        maxDucked = Math.max(maxDucked, ducked.gain);
+        expect(Math.abs(ducked.detuneCents)).toBeLessThanOrEqual(profile.detuneCents * profile.duckDetune + 1e-9);
+        expect(ducked.rate).toBe(centsToRate(ducked.detuneCents));
+        expect(fresh.rate).toBe(centsToRate(fresh.detuneCents));
+        expect(fresh.gain).toBeGreaterThanOrEqual(1 - profile.gainSpread - 1e-9);
+        expect(fresh.gain).toBeLessThanOrEqual(1 + profile.gainSpread + 1e-9);
       }
-      // Worst-case loud ducked trigger is still quieter than the quietest fresh one.
-      expect(maxDucked).toBeLessThan(minFresh);
     }
   });
 
   it('skips casing inside its cooldown instead of ducking it', () => {
     const gate = new CombatGate(() => 1);
-    expect(gate.next('casing', 0).skipped).toBe(false);
+    const fresh = gate.next('casing', 0);
+    expect(fresh.skipped).toBe(false);
+    expect(fresh.ducked).toBe(false);
+    expect(fresh.detuneCents).toBe(20);
+    expect(fresh.gain).toBeCloseTo(1.08, 12);
     const skipped = gate.next('casing', 100);
     expect(skipped).toEqual({ detuneCents: 0, rate: 1, gain: 0, ducked: true, skipped: true });
     expect(gate.next('casing', 149).skipped).toBe(true);
     // A skipped attempt never extends the cooldown: 150 ms after the last emitted clink is fresh.
-    expect(gate.next('casing', 150)).toEqual({ detuneCents: 65, rate: centsToRate(65), gain: 1.13, ducked: false, skipped: false });
+    const again = gate.next('casing', 150);
+    expect(again.skipped).toBe(false);
+    expect(again.ducked).toBe(false);
+    expect(again.detuneCents).toBe(20);
+    expect(again.gain).toBeCloseTo(1.08, 12);
     expect(gate.next('casing', 250).skipped).toBe(true);
     expect(gate.next('casing', 300).skipped).toBe(false);
     expect(gate.lastTriggerAt('casing')).toBe(300);
@@ -226,24 +241,38 @@ describe('CombatGate deterministic variation', () => {
 });
 
 describe('rapid fire vs spaced shots', () => {
-  it('reduces the summed gain of a burst and keeps every shot sounding', () => {
+  it('plays rapid bursts at the ducked gain while spaced shots stay fresh', () => {
     const rapid = new CombatGate(() => 0.5);
-    const rapidGains = [0, 65, 130, 195, 260, 325, 390, 455].map((t) => rapid.next('playerShot', t).gain);
+    const rapidRolls = [0, 65, 130, 195, 260, 325, 390, 455].map((t) => rapid.next('playerShot', t));
+    const rapidGains = rapidRolls.map((roll) => roll.gain);
     const spaced = new CombatGate(() => 0.5);
-    const spacedGains = [0, 250, 500, 750, 1000, 1250, 1500, 1750].map((t) => spaced.next('playerShot', t).gain);
-    expect(rapidGains[0]).toBe(1);
-    for (const gain of rapidGains.slice(1)) expect(gain).toBeCloseTo(0.84, 12);
+    const spacedRolls = [0, 250, 500, 750, 1000, 1250, 1500, 1750].map((t) => spaced.next('playerShot', t));
+    const spacedGains = spacedRolls.map((roll) => roll.gain);
+    expect(rapidRolls[0]?.ducked).toBe(false);
+    for (const roll of rapidRolls.slice(1)) {
+      expect(roll.ducked).toBe(true);
+      expect(roll.detuneCents).toBe(0);
+      expect(roll.rate).toBe(1);
+      expect(roll.gain).toBeCloseTo(0.9, 12);
+    }
     expect(rapidGains.every((gain) => gain > 0)).toBe(true);
-    for (const gain of spacedGains) expect(gain).toBe(1);
+    for (const roll of spacedRolls) {
+      expect(roll.ducked).toBe(false);
+      expect(roll.detuneCents).toBe(0);
+      expect(roll.rate).toBe(1);
+      expect(roll.gain).toBeCloseTo(1, 12);
+    }
     const sum = (values: number[]): number => values.reduce((total, value) => total + value, 0);
-    expect(sum(rapidGains)).toBeLessThan(sum(spacedGains));
-    expect(sum(rapidGains)).toBeCloseTo(1 + 7 * 0.84, 12);
+    // Första skottet är friskt (1,0), resten duckade (0,90): märkbart men lätt.
+    expect(sum(rapidGains)).toBeCloseTo(1 + 7 * 0.9, 12);
     expect(sum(spacedGains)).toBe(8);
+    expect(sum(rapidGains)).toBeLessThan(sum(spacedGains));
+    expect(sum(rapidGains)).toBeGreaterThan(7); // aldrig tyst eller halverad
 
     const hits = new CombatGate(() => 0.5);
     const hitGains = [0, 65, 130, 195].map((t) => hits.next('hit', t).gain);
-    expect(hitGains[0]).toBe(1);
-    expect(hitGains.slice(1).every((gain) => Math.abs(gain - 0.82) < 1e-12)).toBe(true);
+    expect(hitGains[0]).toBeCloseTo(1, 12);
+    for (const gain of hitGains.slice(1)) expect(gain).toBeCloseTo(0.88, 12);
   });
 
   it('keeps every automatic carbine/SMG retrigger ducked but marksman fresh', () => {
@@ -263,9 +292,9 @@ describe('bad input never leaks NaN/Infinity', () => {
     const nan = new CombatGate(() => Number.NaN);
     expect(nan.next('playerShot', 0)).toEqual({ detuneCents: 0, rate: 1, gain: 1, ducked: false, skipped: false });
     const positive = new CombatGate(() => 99);
-    expect(positive.next('playerShot', 0).detuneCents).toBe(30);
+    expect(positive.next('playerShot', 0).detuneCents).toBe(VARIATION.playerShot.detuneCents);
     const negative = new CombatGate(() => -99);
-    expect(negative.next('playerShot', 0).detuneCents).toBe(-30);
+    expect(negative.next('playerShot', 0).detuneCents).toBe(-VARIATION.playerShot.detuneCents);
     const throwing = new CombatGate(() => { throw new Error('rng down'); });
     expect(throwing.next('hit', 0)).toEqual({ detuneCents: 0, rate: 1, gain: 1, ducked: false, skipped: false });
     expect(randomUnit(() => Number.POSITIVE_INFINITY)).toBe(0.5);
@@ -278,7 +307,8 @@ describe('bad input never leaks NaN/Infinity', () => {
       const variation = gate.next('playerShot', bad);
       expect(allFinite(variation)).toBe(true);
       expect(variation.ducked).toBe(false);
-      expect(variation.detuneCents).toBeCloseTo(-15, 12);
+      expect(variation.detuneCents).toBeCloseTo(-9, 12); // rng 0.25 → (0.5−1)×18
+      expect(variation.gain).toBeCloseTo(0.98, 12); // 1 + (0.5−1)×0.04
       expect(gate.lastTriggerAt('playerShot')).toBe(Number.NEGATIVE_INFINITY);
       expect(gate.next('playerShot', 0).ducked).toBe(false);
     }

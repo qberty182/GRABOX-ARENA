@@ -18,9 +18,12 @@ import { sampleWindow } from './sample-window';
  * Allt som styr vilka filer spelarens närfältsröst och botarnas avståndsröst
  * använder bor i `SHOT_SOURCES`.
  *   1. Lägg filen i `public/audio/weapons/` (dokumentera nya filer i CREDITS.md).
- *   2. Ändra `files` (relativt `public/`). Flera tagningar = flera sökvägar; en
- *      väljs slumpmässigt per skott. `.wav`, `.mp3` och `.ogg` avkodas av
- *      `decodeAudioData` och räknas alla av 35-filinventeringen i tests/assets.test.ts.
+ *   2. Ändra `files` (relativt `public/`). En sökväg = fast ljud varje skott;
+ *      flera sökvägar = en väljs slumpmässigt per skott. Varje vapen är nu låst
+ *      till en fast tagning (VK-72/RX-7 `-01`, M9 `-02`) så tonhöjden/gainet
+ *      varierar mjukt men själva inspelningen är alltid densamma. `.wav`,
+ *      `.mp3` och `.ogg` avkodas av `decodeAudioData` och räknas alla av
+ *      filinventeringen i tests/assets.test.ts.
  *   3. Sätt `character`: 'close-mic'/'dry' → spelar från attacken till filens slut
  *      med mjuka fades (≤ 2 ms in, ≤ 60 ms ut); attack, kropp och svans klipps
  *      aldrig bort. Inbakad tystnad före attacken hoppas över med `leadIn` (s);
@@ -34,7 +37,7 @@ export type ShotCharacter = 'dry' | 'close-mic' | 'roomy';
 export type ShotKey = 'shot:carbine' | 'shot:smg' | 'shot:marksman';
 
 export interface ShotSource {
-  /** Tagningar relativt `public/`; flera filer väljs slumpmässigt per skott. */
+  /** Tagningar relativt `public/`; en fil = fast ljud varje skott, flera = slumpval. */
   readonly files: readonly string[];
   /** Hur källan spelas i närfält (se rutan ovan). */
   readonly character: ShotCharacter;
@@ -47,22 +50,28 @@ export interface ShotSource {
 }
 
 export const SHOT_SOURCES: Readonly<Record<ShotKey, ShotSource>> = {
-  // Tre torra ElevenLabs-tagningar per vapen (`tools/fetch-elevenlabs.mjs`,
+  // En fast tagning per vapen: VK-72 och RX-7 stannar på `-01`; M9 blev
+  // `smg-dry-02.wav` (mest lågkropp/punch av SMG-tagningarna, se HANDOFF.md).
+  // Övriga `-02`/`-03` ligger kvar på disk som parkerade reserver
+  // (dokumenterade i CREDITS.md) men laddas inte förrän de läggs till i `files`.
+  //
+  // Tagningarna är torra ElevenLabs-tagningar (`tools/fetch-elevenlabs.mjs`,
   // eleven_text_to_sound_v3, wav_44100). Toolen trimmar bort tystnad, RMS-matchar
   // till -16/-14/-15 dBFS (samma som de gamla proven) med mjuk peak-limiter och
   // låter varje fil börja vid attacken → `character: 'dry'`, `leadIn: 0`.
-  // Endast de nio torra tagningarna laddas; de gamla CC0-reserverna är borttagna
-  // och inga syntetiska skottlager blandas in (se docs/credits-audio.md).
+  // De gamla CC0-reserverna är borttagna och inga syntetiska skottlager blandas
+  // in (se docs/credits-audio.md). Ljudvariationen sker i `variation.ts`
+  // (mjuk detune/gain), inte genom att byta tagning.
   'shot:carbine': {
-    files: ['audio/weapons/carbine-dry-01.wav', 'audio/weapons/carbine-dry-02.wav', 'audio/weapons/carbine-dry-03.wav'],
+    files: ['audio/weapons/carbine-dry-01.wav'],
     character: 'dry', leadIn: 0, peak: 0.92,
   },
   'shot:smg': {
-    files: ['audio/weapons/smg-dry-01.wav', 'audio/weapons/smg-dry-02.wav', 'audio/weapons/smg-dry-03.wav'],
+    files: ['audio/weapons/smg-dry-02.wav'],
     character: 'dry', leadIn: 0, peak: 0.92,
   },
   'shot:marksman': {
-    files: ['audio/weapons/marksman-dry-01.wav', 'audio/weapons/marksman-dry-02.wav', 'audio/weapons/marksman-dry-03.wav'],
+    files: ['audio/weapons/marksman-dry-01.wav'],
     character: 'dry', leadIn: 0, peak: 0.94,
   },
 };
@@ -262,7 +271,8 @@ export class SampleBank {
     if (!list || list.length === 0) return false;
     const ctx = bus.ctx;
     try {
-      // Flera tagningar: välj en slumpmässigt. Utelämnad/NaN playFor = hela filen.
+      // Flera tagningar: välj en slumpmässigt. Skottgrupperna har en fil, så
+      // index blir alltid 0. Utelämnad/NaN playFor = hela filen.
       const buffer = list[Math.min(list.length - 1, Math.floor(Math.random() * list.length))];
       if (!buffer) return false;
       const clip = sampleWindow(buffer.duration, options);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { VoiceBus } from '../src/audio/bus';
 import {
+  CASING_LEVEL_TRIM,
   CASING_DELAY_MAX_S,
   CASING_DELAY_MIN_S,
   ENABLE_CASING_AUDIO,
@@ -12,8 +13,8 @@ import type { WeaponId } from '../src/data/weapons';
 
 /**
  * GRÅBOX — audio feel, voice level: a tiny in-memory WebAudio recorder checks
- * the casing voice (kept behind its default-off flag), hitmarker and headshot
- * ping. No DOM, no real AudioContext. CombatAudio's gate/sample orchestration
+ * the casing voice (on again, at the softer CASING_LEVEL_TRIM), hitmarker and
+ * headshot ping. No DOM, no real AudioContext. CombatAudio's gate/sample orchestration
  * lives in `audio-combat.test.ts`; bot WAV routing lives in
  * `audio-bot-shot.test.ts`.
  */
@@ -141,14 +142,17 @@ describe('casing clink voice', () => {
   const at = 0.22;
   const landing = CLOCK + 0.002 + at;
 
-  it('is off at runtime: the default flag is false and an unforced call makes no node', () => {
-    expect(ENABLE_CASING_AUDIO).toBe(false);
+  it('is on at runtime: the default flag is true and an unforced call builds the clink', () => {
+    expect(ENABLE_CASING_AUDIO).toBe(true);
+    expect(CASING_LEVEL_TRIM).toBe(0.72);
     for (const weaponId of ['carbine', 'smg', 'marksman'] as const) {
       const rig = makeRig();
       playCasingClink(rig.bus, weaponId, { at, gain: 1, detuneCents: 0 });
-      expect(rig.ctx.oscillators).toHaveLength(0);
-      expect(rig.ctx.sources).toHaveLength(0);
-      expect(rig.ctx.gains).toHaveLength(0);
+      // 2 bruslager + 4/4/5 tonslag; inga noder när flaggan är av (se force-testet).
+      expect(rig.ctx.sources).toHaveLength(2);
+      expect(rig.ctx.oscillators).toHaveLength(weaponId === 'marksman' ? 5 : 4);
+      // 6/7 envelope-gains (plus 6/7 reverb-sändningar, en per lager).
+      expect(rig.ctx.gains.filter((gain) => gain.gain.ramps.length > 0)).toHaveLength(weaponId === 'marksman' ? 7 : 6);
     }
   });
 
@@ -198,13 +202,15 @@ describe('casing clink voice', () => {
     const rate = centsToRate(65);
     expect(frequencies(detuned.ctx)[0]).toBeCloseTo(3250 * rate, 9);
     expect(peakSum(detuned)).toBeGreaterThan(peakSum(plain));
-    expect(peakSum(plain)).toBeCloseTo(0.1692, 9);
+    // Den mjuka trimmen: 0,1692 × 0,72 = 0,121824 (≈ −2,85 dB).
+    expect(peakSum(plain)).toBeCloseTo(0.121824, 9);
+    expect(peakSum(plain)).toBeCloseTo(0.1692 * CASING_LEVEL_TRIM, 9);
     for (const weaponId of ['carbine', 'smg', 'marksman'] as const) {
       const loud = makeRig();
       playCasingClink(loud.bus, weaponId, { at, gain: 1.13, detuneCents: 65, force: true });
-      // Worst-case sum of layer peaks stays under 0.30 (shot samples are 0.70–0.86).
+      // Worst-case sum of layer peaks stays under 0.21 (shot samples are 0.70–0.86).
       expect(peakSum(loud)).toBeGreaterThan(0);
-      expect(peakSum(loud)).toBeLessThan(0.3);
+      expect(peakSum(loud)).toBeLessThan(0.21);
     }
     // Every envelope reaches the master bus; the carbine has 2 noise + 4 tone layers.
     const envelopes = plain.ctx.gains.filter((gain) => gain.gain.ramps.length > 0);

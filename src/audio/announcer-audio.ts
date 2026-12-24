@@ -1,5 +1,9 @@
 import { noiseHit, toneHit, type VoiceBus } from './bus';
 import {
+  createRadioChain, RADIO_SQUELCH_END_LEAD_S, radioSquelchBuffer,
+  type RadioChain,
+} from './announcer-radio';
+import {
   ANNOUNCER_LINES, ANNOUNCER_LINE_IDS, ANNOUNCER_MANIFEST, ANNOUNCER_VOICE_DIR,
   mapManifestFiles, type AnnouncerLineId,
 } from './announcer-lines';
@@ -11,9 +15,13 @@ import {
 
 /**
  * GRÅBOX — announcer voice deck: ljudhalvan av announcern. Äger kanalen
- * (GainNode → `bus.master`, riggens röstkanal), manifest-/rådata-/dekodcachen
- * och rösterna: fil = BufferSource → per-line gain (0.9) → channel; radio =
- * kort torr squelch (noiseHit/toneHit, wet 0) via temporär gain → channel.
+ * (GainNode → radiofilter → WaveShaper → kompressor → `bus.master`, riggens
+ * röstkanal), manifest-/rådata-/dekodcachen och rösterna: fil = BufferSource →
+ * per-line gain (0.9) → channel, plus en kort squelch-blip i början och slutet
+ * som går genom samma line-gain/radio-kedja; radio = kort torr squelch
+ * (noiseHit/toneHit, wet 0) via temporär gain → channel. Radio-kedjan är
+ * `announcer-radio.ts`: högpass 450 Hz + lågpass 3200 Hz, mjuk tanh-saturation
+ * och en lätt kompressor — bara på announcer-kanalen, mp3-filerna är orörda.
  * Manifestet hämtas exakt en gång; bara listade `<id>.(mp3|wav|ogg)`-filer
  * hämtas/dekodas, och rådata cachas så en ny AudioContext kan dekoda om utan
  * nya nätverksturer. `onUpdate` får Announcer att pumpa kön. Ingen spelstate/DOM.
@@ -32,6 +40,8 @@ export class AnnouncerVoiceDeck {
   private bus: VoiceBus | null = null;
   private ctx: AudioContext | null = null;
   private channel: GainNode | null = null;
+  private radio: RadioChain | null = null;
+  private squelch: { start: AudioBuffer | null; end: AudioBuffer | null } | null = null;
   private attachGen = 0;
   private decodeGen = -1;
   private manifestValue: AnnouncerManifestState = 'idle';
@@ -61,16 +71,33 @@ export class AnnouncerVoiceDeck {
     this.detach(false);
     this.attachGen += 1;
     let channel: GainNode | null = null;
+    let radio: RadioChain | null = null;
     try {
       channel = bus.ctx.createGain();
       channel.gain.value = volume;
-      channel.connect(bus.master);
-    } catch { disconnectNode(channel); channel = null; }
+      radio = createRadioChain(bus.ctx);
+      if (radio) {
+        channel.connect(radio.input);
+        radio.output.connect(bus.master);
+      } else {
+        // Ingen radio-kedja tillgänglig: spela rösten torrt men hörbart.
+        channel.connect(bus.master);
+      }
+    } catch {
+      for (const node of radio?.nodes ?? []) disconnectNode(node);
+      disconnectNode(channel);
+      channel = null;
+      radio = null;
+    }
     this.channel = channel;
+    this.radio = channel ? radio : null;
     this.ctx = channel ? bus.ctx : null;
     this.bus = channel ? bus : null;
     this.preparedValue = false;
     if (!channel) return;
+    this.squelch = radio
+      ? { start: radioSquelchBuffer(bus.ctx, 'start'), end: radioSquelchBuffer(bus.ctx, 'end') }
+      : null;
     if (this.manifestValue === 'idle') {
       this.manifestValue = 'loading';
       void this.loadManifest();
@@ -82,8 +109,12 @@ export class AnnouncerVoiceDeck {
   /** Koppla loss kanalen. `clearBus=false` behåller bus/ctx tills attach skriver över. */
   detach(clearBus: boolean): void {
     const channel = this.channel;
+    const radio = this.radio;
     this.channel = null;
+    this.radio = null;
+    this.squelch = null;
     disconnectNode(channel);
+    for (const node of radio?.nodes ?? []) disconnectNode(node);
     if (clearBus) {
       this.bus = null;
       this.ctx = null;
@@ -208,7 +239,12 @@ export class AnnouncerVoiceDeck {
     }
   }
 
-  /** Filröst: BufferSource → per-line gain (0.9) → channel. */
+  /**
+   * Filröst: BufferSource + squelch-källor → per-line gain (0.9) → channel →
+   * radio-kedjan. Squelchen ligger i samma gain så fade/preempt tystar den med
+   * rösten; slutet på filen kapas aldrig (stängningsblipen börjar strax innan
+   * filens sista sample). Durationen är fortfarande filens längd.
+   */
   startFile(lineId: AnnouncerLineId): AnnouncerVoice | null {
     const ctx = this.ctx;
     const channel = this.channel;
@@ -216,6 +252,7 @@ export class AnnouncerVoiceDeck {
     if (!ctx || !channel || !buffer) return null;
     let gain: GainNode | null = null;
     let source: AudioBufferSourceNode | null = null;
+    let extras: AudioBufferSourceNode[] = [];
     try {
       source = ctx.createBufferSource();
       source.buffer = buffer;
@@ -223,14 +260,41 @@ export class AnnouncerVoiceDeck {
       gain.gain.value = ANNOUNCER_FILE_GAIN;
       source.connect(gain);
       gain.connect(channel);
-      source.start(Number.isFinite(ctx.currentTime) ? ctx.currentTime : 0);
+      const at = Number.isFinite(ctx.currentTime) ? ctx.currentTime : 0;
       const seconds = Number.isFinite(buffer.duration) && buffer.duration > 0 ? buffer.duration : 0;
-      return { lineId, priority: ANNOUNCER_LINES[lineId].priority, durationMs: Math.round(seconds * 1000), kind: 'file', gain, source };
+      extras = this.startSquelch(ctx, gain, at, seconds);
+      source.start(at);
+      return {
+        lineId, priority: ANNOUNCER_LINES[lineId].priority, durationMs: Math.round(seconds * 1000),
+        kind: 'file', gain, source, extras,
+      };
     } catch {
+      for (const extra of extras) disconnectNode(extra);
       disconnectNode(gain);
       disconnectNode(source);
       return null;
     }
+  }
+
+  /** En öppningsklick vid replikstart och en stängningsblip strax före filslut. */
+  private startSquelch(ctx: AudioContext, dest: GainNode, at: number, durationSeconds: number): AudioBufferSourceNode[] {
+    const out: AudioBufferSourceNode[] = [];
+    const buffers = this.squelch;
+    if (!buffers) return out;
+    const start = (buffer: AudioBuffer | null, when: number): void => {
+      if (!buffer) return;
+      try {
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(dest);
+        src.start(when);
+        out.push(src);
+      } catch { /* en tappad squelch får aldrig tysta rösten */ }
+    };
+    start(buffers.start, at);
+    const endAt = at + Math.max(0.02, durationSeconds - RADIO_SQUELCH_END_LEAD_S);
+    start(buffers.end, endAt);
+    return out;
   }
 
   /** Radio-fallback: kort diskret squelch (två dämpade brus-/tonslag, wet 0) via kanalen. */
@@ -256,14 +320,17 @@ export class AnnouncerVoiceDeck {
   /** Kort fade ut: line-gain → 0 och source.stop vid fade-slut. Aldrig överlapp. */
   fadeOut(voice: AnnouncerVoice, fadeMs: number): void {
     try {
+      const end = (this.ctx?.currentTime ?? 0) + fadeMs / 1000;
       if (voice.gain && this.ctx) {
         const now = this.ctx.currentTime;
-        const end = now + fadeMs / 1000;
         const param = voice.gain.gain;
         param.cancelScheduledValues(now);
         param.setValueAtTime(param.value, now);
         param.linearRampToValueAtTime(0, end);
         voice.source?.stop(end + 0.02);
+        for (const extra of voice.extras ?? []) {
+          try { extra.stop(end + 0.02); } catch { /* redan slut */ }
+        }
       } else {
         voice.source?.stop();
       }
@@ -278,6 +345,12 @@ export class AnnouncerVoiceDeck {
       if (voice.source) {
         if (stopSource) voice.source.stop();
         disconnectNode(voice.source);
+      }
+      for (const extra of voice.extras ?? []) {
+        if (stopSource) {
+          try { extra.stop(); } catch { /* redan slut */ }
+        }
+        disconnectNode(extra);
       }
     } catch { /* ignorera */ }
     disconnectNode(voice.gain);

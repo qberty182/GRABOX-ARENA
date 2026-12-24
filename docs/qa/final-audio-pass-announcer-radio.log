@@ -1,0 +1,26 @@
+PASS preview document 200 :: 200
+PASS announcer prepared with 9 loaded voice lines and silent fallback :: {"prepared":true,"available":9,"manifest":"ready","fallback":"silent"}
+PASS match-start was spoken and finished :: {"played":["match-start"],"speaking":false,"current":null}
+PASS duck flag was true while the line spoke and false afterwards :: {"speakingSamples":18,"duckedSamples":18,"finalDucked":false}
+PASS default announcer volume is 80% in settings and on the announcer :: {"volume":0.8,"setting":0.8}
+PASS a decoded ElevenLabs voice source started (match-start) :: {"path":"audio/voice/match-start.mp3","when":0.232,"dur":1.9968958333333333}
+PASS voice chain is source → line gain → channel gain → HP → LP → shaper → compressor → mix.voice → limiter → destination :: {"kinds":["source","gain","gain","biquad","biquad","shaper","comp","gain","comp","destination"],"nodes":10,"edges":9}
+PASS line gain 0.9 and announcer channel gain 0.8 (volume setting) :: {"line":0.8999999761581421,"channel":0.800000011920929}
+PASS bandpass: highpass 450 Hz + lowpass 3200 Hz (Q 0.707) :: {"hp":["highpass",450,0.7070000171661377],"lp":["lowpass",3200,0.7070000171661377]}
+PASS soft WaveShaper: 2049-point tanh curve, ±1 edges, 0 centre, 2x oversampling :: {"curveLength":2049,"first":-1,"last":1,"mid":0,"oversample":"2x"}
+PASS subtle compressor: -22 dB threshold, 18 dB knee, 3:1, 5 ms attack, 160 ms release :: {"threshold":-22,"knee":18,"ratio":3,"attack":0.004999999888241291,"release":0.1599999964237213}
+PASS announcer channel still bypasses master/duck and feeds the unchanged limiter (threshold -15 dB) :: {"mixVoice":1,"limiterThreshold":-15}
+PASS every voice start has a 38 ms start blip and a 78 ms end blip (scheduled 85 ms before the file ends) :: [{"path":"audio/voice/match-start.mp3","start":true,"end":true,"startWhen":0.232,"endWhen":2.1438958333333336,"endExpected":2.1439}]
+PASS squelch buffers are synthetic noise bursts (38 ms + 78 ms), not files :: [0.55,2,0.038,0.078,3.2,4.1]
+PASS the squelch goes through the same radio chain (gain/shaper/compressor present) :: ["source","gain","gain","biquad","biquad","shaper","comp","gain","comp","destination"]
+PASS duck node (separate from the announcer chain) ramps to 0.72 while speaking and back to 1.0 :: {"duckNodes":["gain#3"],"targets":[0.72,1]}
+PASS Escape pauses the match for the volume check :: true
+PASS announcer volume slider (0.4) still drives the radio channel gain and is read back by settings :: {"before":0.8,"after":{"volume":0.4,"setting":0.4,"events":[{"method":"cancelScheduledValues","value":null},{"method":"setTargetAtTime","value":0.4}],"ducked":false,"speaking":false},"node":"gain#7"}
+PASS paused announcer is silent and releases the duck :: {"ducked":false,"speaking":false}
+PASS no console errors :: []
+PASS no console warnings :: []
+PASS no page errors :: []
+PASS no HTTP >= 400 :: []
+PASS trace instrumentation reported no internal errors :: []
+
+SUMMARY 24/24 PASS

@@ -12,8 +12,9 @@ import { centsToRate } from '../src/audio/variation';
  * `audio-nearfield-voice.test.ts` and `audio-bot-shot.test.ts`, the exact
  * per-shot trace in `audio-shot-trace.test.ts`, voices in `audio-voice.test.ts`),
  * so these tests read like the signal flow: one gate roll → one dry player WAV
- * OR one distance-damped, panned bot WAV; no casing at all; ping only for
- * headshots; cooldown duck/skip, bot window.
+ * (light ±18-cent / ±4 % variation, ducked retriggers ×0.90) plus a gated,
+ * softer casing clink; one distance-damped, panned bot WAV without casing;
+ * ping only for headshots; bot window and casings' own 150 ms gate.
  */
 
 const voices = vi.hoisted(() => ({
@@ -48,6 +49,18 @@ vi.mock('../src/audio/sfx-feedback', () => ({
 
 const BUS = {} as VoiceBus;
 
+interface ShotOptions {
+  gain: number;
+  detuneCents: number;
+  adsProgress?: number;
+}
+
+/** Options of the most recent near-field player shot call. */
+function lastShot(): ShotOptions {
+  const calls = voices.nearFieldPlay.mock.calls as Array<[VoiceBus, string, ShotOptions]>;
+  return calls[calls.length - 1]![2];
+}
+
 interface BankCall {
   key: string;
   options: SamplePlayOptions;
@@ -66,58 +79,73 @@ function fakeBank(result: boolean): { bank: SampleBank; calls: BankCall[] } {
 beforeEach(() => {
   vi.clearAllMocks();
   voices.nearFieldResult = true;
+  voices.casingDelaySeconds.mockReturnValue(0.23);
 });
 
 describe('CombatAudio player shots', () => {
-  it('hands the shot to the dry near-field voice with ADS progress and schedules no casing audio', () => {
+  it('hands the shot to the dry near-field voice with ADS progress and schedules the softer casing clink', () => {
     const { bank } = fakeBank(true);
     const combat = new CombatAudio(bank, () => 0.5);
     combat.playerShot(BUS, 'carbine', 0, 0.42);
     expect(voices.nearFieldPlay).toHaveBeenCalledTimes(1);
     expect(voices.nearFieldPlay).toHaveBeenCalledWith(BUS, 'carbine', { gain: 1, detuneCents: 0, adsProgress: 0.42 });
-    expect(ENABLE_CASING_AUDIO).toBe(false);
-    expect(voices.casingDelaySeconds).not.toHaveBeenCalled();
-    expect(voices.playCasingClink).not.toHaveBeenCalled();
+    expect(ENABLE_CASING_AUDIO).toBe(true);
+    // RNG 0.5 → casing detune 0 / gain 1; the mocked delay is 0.23 s.
+    expect(voices.casingDelaySeconds).toHaveBeenCalledTimes(1);
+    expect(voices.playCasingClink).toHaveBeenCalledWith(BUS, 'carbine', { at: 0.23, detuneCents: 0, gain: 1 });
   });
 
-  it('rolls the gate once per shot: fresh values, then ducked gain and narrower detune', () => {
+  it('adds the light ±18-cent / ±4 % window and ducks a 50 ms retrigger to ×0.90 / half detune', () => {
     const { bank } = fakeBank(true);
     const combat = new CombatAudio(bank, () => 1);
     combat.playerShot(BUS, 'marksman', 0, 0);
-    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'marksman', { gain: 1.06, detuneCents: 30, adsProgress: 0 });
-    // 50 ms later: inside the 110 ms window → gain ×0.84, detune ×0.35 (10.5 cents).
+    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'marksman', { gain: 1.04, detuneCents: 18, adsProgress: 0 });
+    // Fresh casing: +20 cents / ×1.08, delay from the injected rng (mocked 0.23 s).
+    expect(voices.playCasingClink).toHaveBeenLastCalledWith(BUS, 'marksman', { at: 0.23, detuneCents: 20, gain: 1.08 });
+    expect(voices.casingDelaySeconds).toHaveBeenCalledTimes(1);
+
+    // 50 ms later the shot is inside the 110 ms window: ×0.90 gain and half detune.
     combat.playerShot(BUS, 'marksman', 50, 0.8);
-    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'marksman', { gain: 1.06 * 0.84, detuneCents: 10.5, adsProgress: 0.8 });
-    // Casing is disabled, so no second gate roll or delayed node is scheduled.
-    expect(voices.casingDelaySeconds).not.toHaveBeenCalled();
-    expect(voices.playCasingClink).not.toHaveBeenCalled();
+    expect(lastShot()).toMatchObject({ adsProgress: 0.8, detuneCents: 9 });
+    expect(lastShot().gain).toBeCloseTo(0.936, 12);
+    // The casing gate (150 ms) skips the retrigger: no second clink/delay roll.
+    expect(voices.playCasingClink).toHaveBeenCalledTimes(1);
+    expect(voices.casingDelaySeconds).toHaveBeenCalledTimes(1);
   });
 
-  it('ducks rapid player shots and never schedules delayed casing audio', () => {
+  it('ducks rapid player shots gently (×0.90) and rate-limits casing to every third carbine shot', () => {
     const { bank } = fakeBank(true);
     const combat = new CombatAudio(bank, () => 0.5);
     for (const t of [0, 65, 130, 195, 260, 325, 390]) combat.playerShot(BUS, 'carbine', t);
-    const calls = voices.nearFieldPlay.mock.calls as Array<[VoiceBus, string, { gain: number }]>;
+    const calls = voices.nearFieldPlay.mock.calls as Array<[VoiceBus, string, ShotOptions]>;
     const gains = calls.map((call) => call[2].gain);
     expect(gains[0]).toBeCloseTo(1, 12);
-    for (const gain of gains.slice(1)) expect(gain).toBeCloseTo(0.84, 12);
-    for (const gain of gains) expect(gain).toBeGreaterThan(0); // every shot still sounds
+    for (const gain of gains.slice(1)) expect(gain).toBeCloseTo(0.9, 12);
+    for (const gain of gains) expect(gain).toBeGreaterThan(0.85); // every shot still sounds
+    for (const call of calls) expect(call[2].detuneCents).toBe(0); // rng 0.5 → no pitch offset
     expect(voices.nearFieldPlay).toHaveBeenCalledTimes(7);
-    expect(voices.casingDelaySeconds).not.toHaveBeenCalled();
-    expect(voices.playCasingClink).not.toHaveBeenCalled();
+    // Casing has its own 150 ms gate: emitted at t = 0, 195 and 390 only.
+    expect(voices.casingDelaySeconds).toHaveBeenCalledTimes(3);
+    expect(voices.playCasingClink).toHaveBeenCalledTimes(3);
+    for (const call of voices.playCasingClink.mock.calls) {
+      expect(call[2]).toEqual({ at: 0.23, detuneCents: 0, gain: 1 });
+    }
   });
 
-  it('clears the cooldowns and the bot window on reset for a new pass', () => {
+  it('restores a fresh shot and its casing after reset()', () => {
     const { bank } = fakeBank(true);
     const combat = new CombatAudio(bank, () => 0.5);
     combat.playerShot(BUS, 'carbine', 0);
     combat.playerShot(BUS, 'carbine', 30);
-    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'carbine', { gain: 0.84, detuneCents: 0, adsProgress: 0 });
-    expect(voices.playCasingClink).not.toHaveBeenCalled();
+    expect(lastShot().gain).toBeCloseTo(0.9, 12);
+    expect(voices.playCasingClink).toHaveBeenCalledTimes(1);
+
     combat.reset();
     combat.playerShot(BUS, 'carbine', 40);
-    expect(voices.nearFieldPlay).toHaveBeenLastCalledWith(BUS, 'carbine', { gain: 1, detuneCents: 0, adsProgress: 0 });
-    expect(voices.playCasingClink).not.toHaveBeenCalled();
+    expect(lastShot().gain).toBeCloseTo(1, 12);
+    expect(lastShot().detuneCents).toBe(0);
+    expect(voices.playCasingClink).toHaveBeenCalledTimes(2);
+    expect(voices.casingDelaySeconds).toHaveBeenCalledTimes(2);
   });
 
   it('is completely silent (no casing either) when the shot WAV group is missing', () => {
@@ -132,28 +160,32 @@ describe('CombatAudio player shots', () => {
 });
 
 describe('CombatAudio hit feedback', () => {
-  it('keeps the CC0 sample primary, lifts headshots and layers the ping', () => {
+  it('keeps the CC0 sample primary, lifts headshots and layers the ping with the gated variation', () => {
     const { bank, calls } = fakeBank(true);
     const combat = new CombatAudio(bank, () => 1);
     combat.hit(BUS, true, 0);
-    // rng 1 → +15 cents, +7 % gain; headshot sample trim 0.9, pitch lift ×1.14.
-    const freshRate = centsToRate(15);
+    // Fresh hit: +12 cents, ×1.05 gain → sample trim 0.9, pitch lift ×1.14.
     expect(calls[0]?.key).toBe('hit');
-    expect(calls[0]?.options.gain).toBeCloseTo(1.05 * 0.9 * 1.07, 12);
-    expect(calls[0]?.options.rate).toBeCloseTo(1.14 * freshRate, 12);
+    expect(calls[0]?.options.gain).toBeCloseTo(1.05 * 0.9 * 1.05, 12);
+    expect(calls[0]?.options.rate).toBeCloseTo(1.14 * centsToRate(12), 12);
     expect(calls[0]?.options.rateJitter).toBe(0);
     expect(calls[0]?.options.wet).toBe(0.16);
     expect(voices.playHitmarker).not.toHaveBeenCalled();
-    expect(voices.playHeadshotPing).toHaveBeenCalledWith(BUS, { detuneCents: 15, gain: 1.07 });
-    // 50 ms later: inside the 110 ms window → gain ×0.82, detune width ×0.4 (6 cents).
+    const pingCalls = voices.playHeadshotPing.mock.calls as Array<[VoiceBus, { detuneCents: number; gain: number }]>;
+    expect(pingCalls[0]?.[1].detuneCents).toBe(12);
+    expect(pingCalls[0]?.[1].gain).toBeCloseTo(1.05, 12);
+
+    // 50 ms later the trigger is ducked: half detune (+6 cents), gain ×0.88.
     combat.hit(BUS, true, 50);
-    expect(calls[1]?.options.gain).toBeCloseTo(1.05 * 0.9 * 1.07 * 0.82, 12);
+    expect(calls[1]?.options.gain).toBeCloseTo(1.05 * 0.9 * 1.05 * 0.88, 12);
     expect(calls[1]?.options.rate).toBeCloseTo(1.14 * centsToRate(6), 12);
-    expect(voices.playHeadshotPing).toHaveBeenLastCalledWith(BUS, { detuneCents: 6, gain: 1.07 * 0.82 });
-    // Body hit at 500 ms (fresh): no ping, body trim 0.94, no 1.14 lift.
+    expect(pingCalls[1]?.[1].detuneCents).toBe(6);
+    expect(pingCalls[1]?.[1].gain).toBeCloseTo(1.05 * 0.88, 12);
+
+    // Body hit at 500 ms (fresh): no ping, body trim 0.94, no 1.14 lift, fresh +12 cents.
     combat.hit(BUS, false, 500);
-    expect(calls[2]?.options.gain).toBeCloseTo(0.9 * 0.94 * 1.07, 12);
-    expect(calls[2]?.options.rate).toBeCloseTo(freshRate, 12);
+    expect(calls[2]?.options.gain).toBeCloseTo(0.9 * 0.94 * 1.05, 12);
+    expect(calls[2]?.options.rate).toBeCloseTo(centsToRate(12), 12);
     expect(voices.playHeadshotPing).toHaveBeenCalledTimes(2);
   });
 
@@ -161,12 +193,20 @@ describe('CombatAudio hit feedback', () => {
     const { bank } = fakeBank(false);
     const combat = new CombatAudio(bank, () => 1);
     combat.hit(BUS, false, 0);
+    const markerCalls = voices.playHitmarker.mock.calls as Array<[VoiceBus, boolean, { detuneCents: number; gain: number }]>;
     // The CC0 `hit` group is boosted ×2.78; the synth fallback matches it.
-    expect(voices.playHitmarker).toHaveBeenCalledWith(BUS, false, { detuneCents: 15, gain: 0.94 * 1.07 * 2.78 });
+    expect(markerCalls[0]?.[1]).toBe(false);
+    expect(markerCalls[0]?.[2].detuneCents).toBe(12);
+    expect(markerCalls[0]?.[2].gain).toBeCloseTo(0.94 * 2.78 * 1.05, 12);
     expect(voices.playHeadshotPing).not.toHaveBeenCalled();
-    combat.hit(BUS, true, 500);
-    expect(voices.playHitmarker).toHaveBeenLastCalledWith(BUS, true, { detuneCents: 15, gain: 0.9 * 1.07 * 2.78 });
-    expect(voices.playHeadshotPing).toHaveBeenCalledWith(BUS, { detuneCents: 15, gain: 1.07 });
+
+    combat.hit(BUS, true, 500); // fresh again: 500 ms after the body hit
+    expect(markerCalls[1]?.[1]).toBe(true);
+    expect(markerCalls[1]?.[2].detuneCents).toBe(12);
+    expect(markerCalls[1]?.[2].gain).toBeCloseTo(0.9 * 2.78 * 1.05, 12);
+    const ping = (voices.playHeadshotPing.mock.calls as Array<[VoiceBus, { detuneCents: number; gain: number }]>) [0]!;
+    expect(ping[1].detuneCents).toBe(12);
+    expect(ping[1].gain).toBeCloseTo(1.05, 12);
   });
 
   it('keeps the CC0 hit boost and the synth fallback boost in sync', () => {
@@ -184,7 +224,7 @@ describe('CombatAudio bot shots', () => {
     combat.botShot(BUS, 'smg', 18, 0, 'bot-blixten');
     const base = (0.62 / (1 + 18 / 18)) * 0.97;
     expect(calls[0]?.key).toBe('shot:smg');
-    expect(calls[0]?.options.gain).toBeCloseTo(base, 12);
+    expect(calls[0]?.options.gain).toBeCloseTo(base, 12); // rng 0.5 → fresh gate gain 1
     expect(calls[0]?.options.rate).toBe(1);
     expect(calls[0]?.options.rateJitter).toBe(0);
     expect(calls[0]?.options.muffle).toBeCloseTo(0.2, 12);
@@ -192,8 +232,12 @@ describe('CombatAudio bot shots', () => {
     expect(calls[0]?.options.pan).toBe(0.5); // bot-blixten's stable right-hand slot
     expect(voices.casingDelaySeconds).not.toHaveBeenCalled();
     expect(voices.playCasingClink).not.toHaveBeenCalled();
-    combat.botShot(BUS, 'smg', 18, 50, 'bot-blixten'); // inside the bot window and 130 ms gate cooldown → ×0.86
-    expect(calls[1]?.options.gain).toBeCloseTo(base * 0.86, 12);
+
+    // Inside the bot window and the 130 ms gate cooldown: the retrigger is
+    // ducked ×0.90 (still audible) and never schedules casing.
+    combat.botShot(BUS, 'smg', 18, 50, 'bot-blixten');
+    expect(calls[1]?.options.gain).toBeCloseTo(base * 0.9, 12);
+    expect(calls[1]?.options.rate).toBe(1);
     for (let i = 0; i < 12; i += 1) combat.botShot(BUS, 'smg', 18, 50, 'bot-blixten');
     // The sliding window already held 2 reports; 8 more fit, the remaining 4 are dropped.
     expect(calls.length).toBe(10);
@@ -238,8 +282,9 @@ describe('CombatAudio bot shots', () => {
     const botCall = calls.find((call) => call.key === 'shot:carbine');
     expect(botCall?.options.pan).toBe(-0.5);
     expect(voices.nearFieldPlay).toHaveBeenCalledWith(BUS, 'carbine', { gain: 1, detuneCents: 0, adsProgress: 0 });
-    // Bad timestamps count as fresh: one headshot ping, and still no casing audio.
-    expect(voices.playCasingClink).not.toHaveBeenCalled();
+    // Bad timestamps count as fresh: one headshot ping, and the casing clink was still scheduled.
     expect(voices.playHeadshotPing).toHaveBeenCalledTimes(1);
+    expect(voices.playCasingClink).toHaveBeenCalledTimes(1);
+    expect(voices.playCasingClink).toHaveBeenCalledWith(BUS, 'carbine', { at: 0.23, detuneCents: 0, gain: 1 });
   });
 });

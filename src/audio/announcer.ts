@@ -24,10 +24,13 @@ import {
  *  - `announcer-queue.ts`   – prioritetskö, cooldown-gate, HUD-läsning och
  *    `AnnouncerMatchTracker` (streak, strikt ledning, final-60).
  *  - `announcer-audio.ts`   – röstkanal, manifest/rådata/dekod, fil- och
- *    radio-röster, fade. Allt ljud går via kanalen → `bus.master`. Endast
- *    manifestets filer hämtas (inga 404:or); saknad/oläsbar fil → vald
- *    `fallback`: radiosquelch eller tystnad. Spelets AudioManager använder
- *    `'silent'`, den fristående modulens standard är `'radio'`.
+ *    radio-röster, fade. Allt ljud går via kanalen → radio-kedjan → `bus.master`.
+ *    `announcer-radio.ts` ger den militära komradio-karaktären (högpass 450 Hz +
+ *    lågpass 3200 Hz, mjuk tanh-saturation, lätt kompressor) och en kort
+ *    squelch-blip i början/slutet av varje filreplik. Endast manifestets filer
+ *    hämtas (inga 404:or); saknad/oläsbar fil → vald `fallback`: radiosquelch
+ *    eller tystnad. Spelets AudioManager använder `'silent'`, den fristående
+ *    modulens standard är `'radio'`.
  *  - `announcer-playback.ts` – en röst i taget, gap, preemption, duck/hold.
  *
  * Den här filen översätter bara triggers till `AnnouncerPlayback.request()` och

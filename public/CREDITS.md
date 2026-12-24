@@ -9,9 +9,9 @@ tack. **Undantag:** nio engelska announcer-röster och nio torra vapen-SFX är
 genererade med ElevenLabs (2026-12-23) och är **inte CC0**; de listas separat i
 avsnitt 2 med källa, röst/modell och användningsvillkor.
 Syntetiska WebAudio-röster används för vapenhantering, hopp/landning,
-skada/död, respawn, fanfarer och ambiens. Vapenskott (spelare och botar) är helt
-WAV-baserade och blir tysta om en fil inte kan laddas; den syntetiska hylsklangen
-är avstängd som standard (`ENABLE_CASING_AUDIO = false`).
+skada/död, respawn, fanfarer, ambiens och hylsklang. Vapenskott (spelare och
+botar) är helt WAV-baserade och blir tysta om en fil inte kan laddas;
+hylsklangen är på igen (`ENABLE_CASING_AUDIO = true`) men spelar mjukare.
 
 Detaljerade bearbetningsanteckningar finns i
 [`../docs/credits-models.md`](../docs/credits-models.md),
@@ -89,10 +89,12 @@ mantel-/slutstyckescykler använder huvudvyn den ledade modulära riggen i
 dokumenterade CC0-tillgångar/reserv och kan bytas in igen om en framtida källa
 har animerbara delar.
 
-## 2. Ljudeffekter — `public/audio/` (35 laddade filer: 26 CC0 + 9 ElevenLabs; plus 9 röster)
+## 2. Ljudeffekter — `public/audio/` (29 laddade filer: 26 CC0 + 3 ElevenLabs; 35 på disk; plus 9 röster)
 
-`sample-bank.ts` laddar 35 filer: 26 CC0-ljud och nio ElevenLabs-genererade
-vapenskott. Dessutom finns nio ElevenLabs-röster i `public/audio/voice/`.
+`sample-bank.ts` laddar 29 filer: 26 CC0-ljud och tre valda ElevenLabs-genererade
+vapenskott (en fast tagning per vapen). Alla nio vapenskott ligger kvar på disk;
+sex av dem är parkerade reserver som inte laddas. Dessutom finns nio
+ElevenLabs-röster i `public/audio/voice/`.
 ElevenLabs-filerna är AI-genererade och omfattas **inte** av CC0-förklaringen;
 de krediteras i slutet av detta avsnitt. Fullständig spårbarhet och bearbetning:
 [`../docs/credits-audio.md`](../docs/credits-audio.md).
@@ -106,6 +108,12 @@ ElevenLabs (https://elevenlabs.io), genererade på användarens konto via
 följer ElevenLabs villkor för kontots plan (gratisplan vid genereringen).
 Promptar: `tools/elevenlabs-spec.mjs`; mätvärden:
 `docs/qa/elevenlabs-pack-generation.json`.
+
+**Aktiv tagning per vapen:** VK-72 `carbine-dry-01.wav`, M9
+`smg-dry-02.wav`, RX-7 `marksman-dry-01.wav` (`SHOT_SOURCES` i
+`src/audio/sample-bank.ts`). Övriga sex tagningar är parkerade på disk och
+laddas inte. M9-valet (`-02`) gjordes för att den har starkast low-mid-kropp
+(60–150 Hz) och hårdast attack; se `docs/credits-audio.md`.
 
 | Lokal fil | Vapen | Bearbetning |
 | --- | --- | --- |
@@ -165,24 +173,28 @@ konverterade 24→16-bit PCM, normaliserade till 0,78 och fade:ade.
 omdöpta. De spelas glest (en mås var 6–15:e sekund, ibland med ett kort svar)
 och lågt ovanpå vind-/havsbädden via `src/audio/ambient-gulls.ts`.
 
-**Uppspelning:** `src/audio/sample-bank.ts` hämtar alla 35 filer asynkront.
+**Uppspelning:** `src/audio/sample-bank.ts` hämtar de 29 laddade filerna asynkront.
 Först efter CTA-klicket (Spela/Spela igen) skapas AudioContext och filerna
 dekodas. Skott, omladdningar, tomklick, hitmarker, kill-confirm, fotsteg och
 måsar spelas från proven med distansdämpning, slumpad
 tonhöjds-/nivåvariation och samma reverb/master/limiter som tidigare. Spelarens
-egna VK-72/M9/RX-7-skott använder de tre torra ElevenLabs-tagningarna per vapen
-(en väljs slumpmässigt): hela den trimmade filen från attacken (`'dry'`,
-`leadIn: 0`) med mjuka 1,5/50 ms-fades, genom en subtil hip↔ADS-EQ. Endast
-den ena WAV-tagningen spelas; syntetiska attack-/mekaniklager och synth-fallback
-för playerskott är borttagna. Den syntetiska hylsklangen är avstängd som standard
-(`ENABLE_CASING_AUDIO = false`): inga fördröjda hyls-/brus-/oscillatornoder
-skapas efter ett skott, men rösten finns kvar i `casing.ts` för framtida opt-in.
+egna VK-72/M9/RX-7-skott använder sin fasta tagning (VK-72/RX-7 `-01`, M9
+`-02`): hela den trimmade filen från attacken (`'dry'`, `leadIn: 0`) med mjuka
+1,5/50 ms-fades, genom en subtil hip↔ADS-EQ. Endast den ena WAV-tagningen
+spelas; syntetiska attack-/mekaniklager och synth-fallback för playerskott är
+borttagna. En lätt pitch-/gainvariation (±18 cents / ±4 %, duckade retriggers
+×0,90) läggs på av `variation.ts`. Hylsklangen är på igen
+(`ENABLE_CASING_AUDIO = true`) och mjukare (`CASING_LEVEL_TRIM = 0,72`): 2 brus
++ 4/4/5 mässingspartialer 0,16–0,34 s efter skottet, med egen 150 ms-gate.
 Fientliga skott spelar samma WAV-bibliotek, en tagning per skott, med lägre gain
 (`0.62/(1 + d/18)`), lowpass-muffle, reverb och stabil per-bot-stereopan. Det
 finns ingen synth-fallback för botar heller; saknas WAV-gruppen blir skottet
 tyst. Taktiska röst-callouts är nio engelska MP3:er i
 `public/audio/voice/` (manifest + `docs/voice-lines.md`); saknas en fil blir
-spelet tyst (`fallback: 'silent'`) och inga saknade filer efterfrågas.
+spelet tyst (`fallback: 'silent'`) och inga saknade filer efterfrågas. Rösten
+går genom komradio-kedjan i `announcer-radio.ts` (högpass 450 Hz → lågpass
+3200 Hz → mjuk WaveShaper → kompressor) med korta squelch-blipar vid start/slut;
+volymreglaget och duckningen är oförändrade.
 Bearbetningen beskrivs i `docs/credits-audio.md`. Syntetiska röster används för
 vapenhantering (tomklick, omladdning, vapenbyte), hopp/landning, skada/död,
 respawn, start-/slutfanfarer och ambiens – inte för vapenskott.

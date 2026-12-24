@@ -1,0 +1,164 @@
+[
+  {
+    "line": "match-start",
+    "duration": 1.997,
+    "dry": {
+      "rmsDb": -21.32,
+      "peakDb": -4.63,
+      "peak": 0.5866,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -17.52,
+      "peakDb": -2.22,
+      "peak": 0.7743,
+      "clipped": 0
+    },
+    "deltaRms": 3.8,
+    "deltaPeak": 2.41
+  },
+  {
+    "line": "lead-taken",
+    "duration": 1.161,
+    "dry": {
+      "rmsDb": -21.32,
+      "peakDb": -3.67,
+      "peak": 0.6552,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -17.26,
+      "peakDb": -1.77,
+      "peak": 0.816,
+      "clipped": 0
+    },
+    "deltaRms": 4.06,
+    "deltaPeak": 1.9
+  },
+  {
+    "line": "lead-lost",
+    "duration": 1.3,
+    "dry": {
+      "rmsDb": -17.06,
+      "peakDb": -4.09,
+      "peak": 0.6242,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -13.84,
+      "peakDb": -2.62,
+      "peak": 0.7396,
+      "clipped": 0
+    },
+    "deltaRms": 3.22,
+    "deltaPeak": 1.47
+  },
+  {
+    "line": "killstreak-3",
+    "duration": 1.486,
+    "dry": {
+      "rmsDb": -20.51,
+      "peakDb": -4.27,
+      "peak": 0.6116,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -16.09,
+      "peakDb": -2.3,
+      "peak": 0.7673,
+      "clipped": 0
+    },
+    "deltaRms": 4.42,
+    "deltaPeak": 1.97
+  },
+  {
+    "line": "killstreak-5",
+    "duration": 2.879,
+    "dry": {
+      "rmsDb": -22.13,
+      "peakDb": -4.49,
+      "peak": 0.5961,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -18.2,
+      "peakDb": -1.69,
+      "peak": 0.8228,
+      "clipped": 0
+    },
+    "deltaRms": 3.93,
+    "deltaPeak": 2.8
+  },
+  {
+    "line": "final-60",
+    "duration": 1.532,
+    "dry": {
+      "rmsDb": -21.71,
+      "peakDb": -5.07,
+      "peak": 0.5577,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -17.93,
+      "peakDb": -2.42,
+      "peak": 0.7573,
+      "clipped": 0
+    },
+    "deltaRms": 3.78,
+    "deltaPeak": 2.65
+  },
+  {
+    "line": "low-ammo",
+    "duration": 1.672,
+    "dry": {
+      "rmsDb": -19.4,
+      "peakDb": -4.51,
+      "peak": 0.5953,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -15.54,
+      "peakDb": -2.44,
+      "peak": 0.7547,
+      "clipped": 0
+    },
+    "deltaRms": 3.86,
+    "deltaPeak": 2.07
+  },
+  {
+    "line": "victory",
+    "duration": 0.789,
+    "dry": {
+      "rmsDb": -21.99,
+      "peakDb": -3.3,
+      "peak": 0.6838,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -19.78,
+      "peakDb": -2.41,
+      "peak": 0.7574,
+      "clipped": 0
+    },
+    "deltaRms": 2.21,
+    "deltaPeak": 0.89
+  },
+  {
+    "line": "defeat",
+    "duration": 0.789,
+    "dry": {
+      "rmsDb": -23.34,
+      "peakDb": -4.17,
+      "peak": 0.6185,
+      "clipped": 0
+    },
+    "radio": {
+      "rmsDb": -21.31,
+      "peakDb": -2.55,
+      "peak": 0.7459,
+      "clipped": 0
+    },
+    "deltaRms": 2.03,
+    "deltaPeak": 1.62
+  }
+]

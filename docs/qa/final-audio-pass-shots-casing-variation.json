@@ -1,0 +1,976 @@
+{
+  "checks": [
+    {
+      "name": "preview index points at the built bundle",
+      "pass": true,
+      "detail": {
+        "jsName": "index-DHQbmq5R.js"
+      }
+    },
+    {
+      "name": "served JS is byte-identical to dist/ and contains no debug-log string",
+      "pass": true,
+      "detail": {
+        "same": true,
+        "hasDebugLog": false,
+        "bytes": 1112664
+      }
+    },
+    {
+      "name": "preview document 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "all tracked assets ready; 15 audio groups ready (no pending/failed)",
+      "pass": true,
+      "detail": {
+        "total": 35,
+        "audioGroups": 15,
+        "notReady": []
+      }
+    },
+    {
+      "name": "announcer match-start finished before shooting",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "carbine: selected",
+      "pass": true,
+      "detail": "carbine"
+    },
+    {
+      "name": "smg: selected",
+      "pass": true,
+      "detail": "smg"
+    },
+    {
+      "name": "marksman: selected",
+      "pass": true,
+      "detail": "marksman"
+    },
+    {
+      "name": "player fired plenty of shots per weapon (hold + 2 taps)",
+      "pass": true,
+      "detail": {
+        "carbine": 7,
+        "smg": 9,
+        "marksman": 3
+      }
+    },
+    {
+      "name": "every weapon:fired event started exactly one recorded WAV",
+      "pass": true,
+      "detail": {
+        "events": 19,
+        "bad": []
+      }
+    },
+    {
+      "name": "locked take per weapon: VK-72 -01, M9 smg-dry-02.wav, RX-7 -01",
+      "pass": true,
+      "detail": {
+        "examples": [
+          "audio/weapons/carbine-dry-01.wav"
+        ],
+        "wrong": []
+      }
+    },
+    {
+      "name": "every player WAV starts at offset 0 (attack → end)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "light variation: every playback rate sits inside ±18 cents",
+      "pass": true,
+      "detail": {
+        "min": 0.9906237721443176,
+        "max": 1.0091261863708496,
+        "window": [
+          0.989656656415207,
+          1.0104514464867638
+        ],
+        "distinct": 19
+      }
+    },
+    {
+      "name": "variation is audible but not extreme: ≥3 distinct rates, none equal to 1 across all shots",
+      "pass": true,
+      "detail": {
+        "distinct": [
+          "0.990624",
+          "0.991479",
+          "0.996977",
+          "0.998590",
+          "0.998691",
+          "0.999812",
+          "0.999947",
+          "1.000029",
+          "1.000257",
+          "1.000470",
+          "1.000884",
+          "1.000887",
+          "1.001041",
+          "1.001734",
+          "1.003450",
+          "1.003544",
+          "1.004745",
+          "1.005302",
+          "1.009126"
+        ]
+      }
+    },
+    {
+      "name": "carbine: at least 2 distinct playback rates across its shots",
+      "pass": true,
+      "detail": {
+        "shots": 7,
+        "rates": [
+          "0.991479",
+          "0.998691",
+          "0.999947",
+          "1.000470",
+          "1.000887",
+          "1.001041",
+          "1.005302"
+        ]
+      }
+    },
+    {
+      "name": "smg: at least 2 distinct playback rates across its shots",
+      "pass": true,
+      "detail": {
+        "shots": 9,
+        "rates": [
+          "0.990624",
+          "0.998590",
+          "0.999812",
+          "1.000029",
+          "1.000884",
+          "1.001734",
+          "1.003450",
+          "1.004745",
+          "1.009126"
+        ]
+      }
+    },
+    {
+      "name": "marksman: at least 2 distinct playback rates across its shots",
+      "pass": true,
+      "detail": {
+        "shots": 3,
+        "rates": [
+          "0.996977",
+          "1.000257",
+          "1.003544"
+        ]
+      }
+    },
+    {
+      "name": "light gain variation: gate gain inside 0.864–1.04, ducked (<0.945) and fresh (≥0.955) shots both present",
+      "pass": true,
+      "detail": {
+        "min": 0.8713941984179497,
+        "max": 1.0240132392684687,
+        "good": 19,
+        "total": 19,
+        "ducked": 10,
+        "fresh": 9
+      }
+    },
+    {
+      "name": "ducked rapid shots stay clearly audible (never below 0.85)",
+      "pass": true,
+      "detail": {
+        "min": 0.8713941984179497
+      }
+    },
+    {
+      "name": "casing is back: each emitted group = 2 noise layers + 4/4/5 brass partials; others are skipped",
+      "pass": true,
+      "detail": {
+        "emittedGroups": 13,
+        "perWeapon": {
+          "carbine": 5,
+          "smg": 5,
+          "marksman": 3
+        }
+      }
+    },
+    {
+      "name": "every weapon emits at least one casing group",
+      "pass": true,
+      "detail": {
+        "carbine": 7,
+        "smg": 9,
+        "marksman": 3
+      }
+    },
+    {
+      "name": "casing is delayed: all oscillator starts are 0.16–0.45 s after their shot (none at t0)",
+      "pass": true,
+      "detail": {
+        "min": 0.177,
+        "max": 0.4227,
+        "tones": 55
+      }
+    },
+    {
+      "name": "each casing group's first contact lands inside the 0.16–0.34 s delay window (plus 2 ms scheduling)",
+      "pass": true,
+      "detail": [
+        {
+          "weaponId": "carbine",
+          "rel": 0.236,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "carbine",
+          "rel": 0.216,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "carbine",
+          "rel": 0.2511,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "carbine",
+          "rel": 0.2369,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "carbine",
+          "rel": 0.2197,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "smg",
+          "rel": 0.1937,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "smg",
+          "rel": 0.1972,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "smg",
+          "rel": 0.216,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "smg",
+          "rel": 0.177,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "smg",
+          "rel": 0.177,
+          "osc": 4,
+          "synth": 2
+        },
+        {
+          "weaponId": "marksman",
+          "rel": 0.2422,
+          "osc": 5,
+          "synth": 2
+        },
+        {
+          "weaponId": "marksman",
+          "rel": 0.3327,
+          "osc": 5,
+          "synth": 2
+        },
+        {
+          "weaponId": "marksman",
+          "rel": 0.2944,
+          "osc": 5,
+          "synth": 2
+        }
+      ]
+    },
+    {
+      "name": "casing is softer: every casing layer peak ≤ 0.06, below every player sample gain (≥ 0.5)",
+      "pass": true,
+      "detail": {
+        "casingPeakMax": 0.04931168106663322,
+        "sampleLevelMin": 0.5245793074476057,
+        "casingLayers": 81
+      }
+    },
+    {
+      "name": "bot shots remain one recorded WAV each, 0 oscillators (12 bot events)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "B1",
+          "weaponId": "carbine",
+          "botId": "bot-korpen",
+          "distance": 25.545858233993272,
+          "starts": [
+            {
+              "path": "audio/weapons/carbine-dry-01.wav",
+              "kind": "decoded",
+              "rate": 1.0058039426803589,
+              "when": 1.482,
+              "synthDur": null
+            }
+          ],
+          "oscCount": 0
+        },
+        {
+          "id": "B2",
+          "weaponId": "carbine",
+          "botId": "bot-korpen",
+          "distance": 35.536667201175646,
+          "starts": [
+            {
+              "path": "audio/weapons/carbine-dry-01.wav",
+              "kind": "decoded",
+              "rate": 0.9972599148750305,
+              "when": 1.5726666666666667,
+              "synthDur": null
+            }
+          ],
+          "oscCount": 0
+        },
+        {
+          "id": "B3",
+          "weaponId": "carbine",
+          "botId": "bot-korpen",
+          "distance": 41.55749068273637,
+          "starts": [
+            {
+              "path": "audio/weapons/carbine-dry-01.wav",
+              "kind": "decoded",
+              "rate": 0.9979916214942932,
+              "when": 1.6766666666666667,
+              "synthDur": null
+            }
+          ],
+          "oscCount": 0
+        }
+      ]
+    },
+    {
+      "name": "preview fetched exactly the 29 loaded audio files (no parked takes, no legacy shot WAVs)",
+      "pass": true,
+      "detail": {
+        "fetched": 29,
+        "expected": 29,
+        "extra": [],
+        "missing": []
+      }
+    },
+    {
+      "name": "M9 now fetches smg-dry-02.wav; smg-dry-01/03 and carbine/marksman -02/-03 are not requested",
+      "pass": true,
+      "detail": [
+        "audio/weapons/carbine-dry-01.wav",
+        "audio/weapons/smg-dry-02.wav",
+        "audio/weapons/marksman-dry-01.wav",
+        "audio/weapons/empty-click.wav"
+      ]
+    },
+    {
+      "name": "all audio responses are 200/ok and the bucket has 9 voice files + manifest",
+      "pass": true,
+      "detail": {
+        "audioRequests": 39,
+        "voiceFiles": 9
+      }
+    },
+    {
+      "name": "all loaded samples + 9 voice MP3s were decoded (≥38 files)",
+      "pass": true,
+      "detail": {
+        "decoded": 38
+      }
+    },
+    {
+      "name": "temporary [GRÅBOX] Player shot WAV debug log is gone",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no console warnings",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no HTTP >= 400",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "trace instrumentation reported no internal errors",
+      "pass": true,
+      "detail": {
+        "traceErrors": [],
+        "fetchErrors": []
+      }
+    }
+  ],
+  "details": {
+    "bundle": {
+      "jsName": "index-DHQbmq5R.js",
+      "liveBytes": 1112664,
+      "localBytes": 1112664,
+      "same": true,
+      "hasDebugLog": false
+    },
+    "shots": [
+      {
+        "weaponId": "carbine",
+        "file": "audio/weapons/carbine-dry-01.wav",
+        "rate": 1.005302,
+        "gateGain": 0.9931,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.236,
+          0.238,
+          0.239,
+          0.296
+        ],
+        "oscPeaks": [
+          0.0397,
+          0.0199,
+          0.0099,
+          0.0166
+        ]
+      },
+      {
+        "weaponId": "carbine",
+        "file": "audio/weapons/carbine-dry-01.wav",
+        "rate": 1.001041,
+        "gateGain": 0.885,
+        "casingOsc": 0,
+        "casingSynth": 0,
+        "casingRel": [],
+        "oscPeaks": []
+      },
+      {
+        "weaponId": "carbine",
+        "file": "audio/weapons/carbine-dry-01.wav",
+        "rate": 1.00047,
+        "gateGain": 0.8715,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.216,
+          0.218,
+          0.219,
+          0.276
+        ],
+        "oscPeaks": [
+          0.0381,
+          0.019,
+          0.0095,
+          0.0159
+        ]
+      },
+      {
+        "weaponId": "carbine",
+        "file": "audio/weapons/carbine-dry-01.wav",
+        "rate": 0.999947,
+        "gateGain": 0.9054,
+        "casingOsc": 0,
+        "casingSynth": 0,
+        "casingRel": [],
+        "oscPeaks": []
+      },
+      {
+        "weaponId": "carbine",
+        "file": "audio/weapons/carbine-dry-01.wav",
+        "rate": 0.998691,
+        "gateGain": 0.9247,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.2511,
+          0.2531,
+          0.2541,
+          0.3111
+        ],
+        "oscPeaks": [
+          0.0415,
+          0.0208,
+          0.0104,
+          0.0173
+        ]
+      },
+      {
+        "weaponId": "carbine",
+        "file": "audio/weapons/carbine-dry-01.wav",
+        "rate": 0.991479,
+        "gateGain": 0.9731,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.2369,
+          0.2389,
+          0.2399,
+          0.2969
+        ],
+        "oscPeaks": [
+          0.0402,
+          0.0201,
+          0.0101,
+          0.0168
+        ]
+      },
+      {
+        "weaponId": "carbine",
+        "file": "audio/weapons/carbine-dry-01.wav",
+        "rate": 1.000887,
+        "gateGain": 1.0011,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.2197,
+          0.2217,
+          0.2227,
+          0.2797
+        ],
+        "oscPeaks": [
+          0.0413,
+          0.0207,
+          0.0103,
+          0.0172
+        ]
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 1.004745,
+        "gateGain": 1.024,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.1937,
+          0.1957,
+          0.1967,
+          0.2387
+        ],
+        "oscPeaks": [
+          0.0309,
+          0.0154,
+          0.0077,
+          0.0129
+        ]
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 1.00345,
+        "gateGain": 0.8958,
+        "casingOsc": 0,
+        "casingSynth": 0,
+        "casingRel": [],
+        "oscPeaks": []
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 1.000029,
+        "gateGain": 0.8844,
+        "casingOsc": 0,
+        "casingSynth": 0,
+        "casingRel": [],
+        "oscPeaks": []
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 0.999812,
+        "gateGain": 0.9157,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.1972,
+          0.1992,
+          0.2002,
+          0.2422
+        ],
+        "oscPeaks": [
+          0.0301,
+          0.015,
+          0.0075,
+          0.0125
+        ]
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 1.000884,
+        "gateGain": 0.8814,
+        "casingOsc": 0,
+        "casingSynth": 0,
+        "casingRel": [],
+        "oscPeaks": []
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 1.001734,
+        "gateGain": 0.9109,
+        "casingOsc": 0,
+        "casingSynth": 0,
+        "casingRel": [],
+        "oscPeaks": []
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 0.99859,
+        "gateGain": 0.8714,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.216,
+          0.218,
+          0.219,
+          0.261
+        ],
+        "oscPeaks": [
+          0.0306,
+          0.0153,
+          0.0077,
+          0.0128
+        ]
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 1.009126,
+        "gateGain": 0.999,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.177,
+          0.179,
+          0.18,
+          0.222
+        ],
+        "oscPeaks": [
+          0.032,
+          0.016,
+          0.008,
+          0.0133
+        ]
+      },
+      {
+        "weaponId": "smg",
+        "file": "audio/weapons/smg-dry-02.wav",
+        "rate": 0.990624,
+        "gateGain": 0.9983,
+        "casingOsc": 4,
+        "casingSynth": 2,
+        "casingRel": [
+          0.177,
+          0.179,
+          0.18,
+          0.222
+        ],
+        "oscPeaks": [
+          0.0287,
+          0.0144,
+          0.0072,
+          0.012
+        ]
+      },
+      {
+        "weaponId": "marksman",
+        "file": "audio/weapons/marksman-dry-01.wav",
+        "rate": 0.996977,
+        "gateGain": 0.9902,
+        "casingOsc": 5,
+        "casingSynth": 2,
+        "casingRel": [
+          0.2422,
+          0.2442,
+          0.2452,
+          0.3242,
+          0.2422
+        ],
+        "oscPeaks": [
+          0.0475,
+          0.0238,
+          0.0119,
+          0.0198,
+          0.0396
+        ]
+      },
+      {
+        "weaponId": "marksman",
+        "file": "audio/weapons/marksman-dry-01.wav",
+        "rate": 1.003544,
+        "gateGain": 0.9625,
+        "casingOsc": 5,
+        "casingSynth": 2,
+        "casingRel": [
+          0.3327,
+          0.3374,
+          0.341,
+          0.4227,
+          0.3407
+        ],
+        "oscPeaks": [
+          0.0493,
+          0.0247,
+          0.0123,
+          0.0205,
+          0.0411
+        ]
+      },
+      {
+        "weaponId": "marksman",
+        "file": "audio/weapons/marksman-dry-01.wav",
+        "rate": 1.000257,
+        "gateGain": 0.9686,
+        "casingOsc": 5,
+        "casingSynth": 2,
+        "casingRel": [
+          0.2944,
+          0.2964,
+          0.3001,
+          0.3817,
+          0.3024
+        ],
+        "oscPeaks": [
+          0.0439,
+          0.022,
+          0.011,
+          0.0183,
+          0.0366
+        ]
+      }
+    ],
+    "botEvents": [
+      {
+        "id": "B1",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 25.545858233993272,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 1.0058039426803589,
+            "when": 1.482,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B2",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 35.536667201175646,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 0.9972599148750305,
+            "when": 1.5726666666666667,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B3",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 41.55749068273637,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 0.9979916214942932,
+            "when": 1.6766666666666667,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B4",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 27.977829275660593,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 1.003448486328125,
+            "when": 1.7726666666666666,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B5",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 26.091500163881033,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 0.9987902045249939,
+            "when": 1.874,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B9",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 78.45305919991426,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 0.9972590804100037,
+            "when": 3.0126666666666666,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B11",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 35.9725806691112,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 1.0018572807312012,
+            "when": 3.114,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B13",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 40.510340120899244,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 1.00337815284729,
+            "when": 3.2126666666666663,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B26",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 41.27950172713527,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 0.9900863170623779,
+            "when": 8.594000000000001,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B29",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 38.78204042399012,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 1.0072455406188965,
+            "when": 9.082,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B30",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 67.26880802836533,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 1.004745364189148,
+            "when": 9.183333333333334,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      },
+      {
+        "id": "B31",
+        "weaponId": "carbine",
+        "botId": "bot-korpen",
+        "distance": 81.69736924037049,
+        "starts": [
+          {
+            "path": "audio/weapons/carbine-dry-01.wav",
+            "kind": "decoded",
+            "rate": 1.003382682800293,
+            "when": 9.282,
+            "synthDur": null
+          }
+        ],
+        "oscCount": 0
+      }
+    ],
+    "decoded": 38,
+    "audioFetches": 39
+  },
+  "errors": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "badHttp": [],
+    "debugLogs": []
+  }
+}

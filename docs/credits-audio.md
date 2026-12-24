@@ -15,11 +15,20 @@ Den tidigare CC0-uppsättningen av vapenskott (tre oladdade reserver) har tagits
 bort ur `public/audio/weapons/`; eftersom filerna inte längre finns krediteras de
 inte heller i tabellerna nedan.
 
+**Aktuell laddning (2026-12-24):** av de nio vapenskotten laddas bara en fast
+tagning per vapen: VK-72 `carbine-dry-01.wav`, M9 `smg-dry-02.wav` och RX-7
+`marksman-dry-01.wav`. Övriga sex ligger kvar på disk som parkerade reserver
+(`carbine -02/-03`, `marksman -02/-03`, `smg -01/-03`). M9 `-02` valdes för att
+den har mest low-mid-kropp (60–150 Hz: 38,6 % av effekten, mot 2,6 % för `-03`)
+och hårdast attack (topp vid 0 ms, −7,2 dBFS RMS i de första 50 ms); `-03` är
+längre (0,74 s) men mitttung (82 % i 500–2 000 Hz). Valet bygger på mätningar,
+inte lyssning.
+
 ## Vapen — skott (aktiva: ElevenLabs-tagningar)
 
-De aktiva skotten är **nio torra närfältsljud** genererade med ElevenLabs Sound
-Effects (`eleven_text_to_sound_v3`, `wav_44100`) — tre tagningar per vapen. Alla
-ligger i `public/audio/weapons/`:
+Det finns **nio torra närfältsljud** genererade med ElevenLabs Sound Effects
+(`eleven_text_to_sound_v3`, `wav_44100`) — tre tagningar per vapen på disk; en
+fast tagning per vapen laddas. Alla ligger i `public/audio/weapons/`:
 
 | Vapen | Filer | Källa |
 | --- | --- | --- |
@@ -73,18 +82,20 @@ den valda ElevenLabs-tagningen. De tidigare syntetiska attack-/mekaniklagren
 (crack, mid-snap, lågmid-punch, chest-LP, kroppstoner och mekanik-tick) är
 borttagna, liksom synth-fallbacken för playerskott. Det gör att ett skott inte
 längre låter som två samtidiga spår. Den syntetiska hylsklangen i `casing.ts` är
-avstängd som standard (`ENABLE_CASING_AUDIO: boolean = false`): en spelarskott
-schemalägger inga fördröjda hyls-/brus-/oscillatornoder. Rösten finns kvar
-bakom flaggan för framtida opt-in. Inspektion av noderna per skott finns i
-`tests/audio-shot-trace.test.ts`; browser-QA-loggen för den avstängda hylsan
-finns i `docs/qa/casing-off-bot-wav-qa.log`.
+**på igen** (`ENABLE_CASING_AUDIO = true`) med `CASING_LEVEL_TRIM = 0.72`
+(≈ −2,85 dB): 0,16–0,34 s efter skottet spelas 2 bruslager + 4/4/5
+mässingspartialer, skyddade av hylsans egen 150 ms-gate (automateld skippas).
+Spelarens hylsa schemaläggs bara om WAV:en faktiskt spelades; botar har aldrig
+hylsor. Inspektion av noderna per skott finns i `tests/audio-shot-trace.test.ts`.
 
 Den ena WAV:en går genom en ren EQ- och nivåkedja: highpass (80/110/48 Hz) →
 low shelf (+2,0/+1,2/+2,8 dB i hip) → presence-peak (2,1–2,6 kHz, under
 headshot-pingets 3,35/5,03 kHz) → nivåtrim → befintlig master/limiter. Hipfire
 är fylligare; ADS sänker low shelf, lyfter presence och trimmar nivån något.
-Ingen reverb-sändning används för spelarens skott. `variation.ts`
-(detune/gain/cooldown), automateld-duckningen och master/limiter är oförändrade.
+Ingen reverb-sändning används för spelarens skott. `variation.ts` ger en lätt
+naturlig variation: skott ±18 cents / ±4 % (duckade retriggers ×0,90 och halva
+detune-fönstret), hit ±12 / ±5 % och hylsor ±20 / ±8 %; cooldown är
+110/130/150 ms. Master/limiter är oförändrade.
 Fientliga botar använder samma nio WAV:er: en tagning per skott med lägre gain
 (`0.62/(1 + d/18) * 0.97 * gate`), lowpass-muffle, reverb och en stabil
 per-bot-`StereoPanner` (vänster/höger i rosterordning). Det finns ingen
@@ -193,6 +204,11 @@ uppdaterar det automatiskt.
   `VOICE_DUCK_GAIN = 0,72` (ca −2,85 dB). Announcern och fanfarerna ligger
   utanför duck-noden. `MASTER_GAIN = 0,78` och limiterns inställningar
   (tröskel −15 dBFS, 8:1, 3 ms attack, 6 dB knee, 0,16 s release) är oförändrade.
+  Rösten passerar sedan komradio-kedjan i `announcer-radio.ts`: högpass 450 Hz
+  → lågpass 3200 Hz → mjuk WaveShaper (tanh, drive 1,45, 2×) → kompressor
+  (−22 dB/18 dB/3:1/5 ms/160 ms), plus en 38 ms startblip och en 78 ms
+  slutblip som börjar 85 ms före filslut. Volymen är kvar på kanalens gain före
+  kedjan och duckningen är oförändrad.
 - **Kö & cooldown:** en röst i taget, prioritetskö (högst först, FIFO inom
   samma prioritet), TTL per replik och cooldowngrupper: `lead` 12 s för
   `lead-taken`/`lead-lost`, `low-ammo` 30 s. En strikt högre prioritet fadear
@@ -210,10 +226,10 @@ uppdaterar det automatiskt.
 
 ## Mappning i spelet
 
-- Vapenskott: `carbine` → `carbine-dry-01/02/03.wav`, `smg` → `smg-dry-01/02/03.wav`, `marksman` → `marksman-dry-01/02/03.wav` (via `SHOT_SOURCES` i `sample-bank.ts`; en av tre tagningar väljs slumpmässigt per skott). Spelarens egna skott spelar endast den valda tagningen från attacken (`'dry'`, `leadIn: 0`) genom EQ-kedjan; inga syntetiska skottlager eller synth-fallback. Fientliga skott spelar samma inspelade tagningar (en per skott) med lägre gain, avstånds-lowpass, reverb och per-bot-stereopan; ingen synth-fallback.
+- Vapenskott: `carbine` → `carbine-dry-01.wav`, `smg` → `smg-dry-02.wav`, `marksman` → `marksman-dry-01.wav` (fast tagning per vapen via `SHOT_SOURCES` i `sample-bank.ts`; övriga sex `-dry-0N` är parkerade). Spelarens egna skott spelar endast den valda tagningen från attacken (`'dry'`, `leadIn: 0`) genom EQ-kedjan; inga syntetiska skottlager eller synth-fallback. Fientliga skott spelar samma fasta tagning per vapen (en per skott) med lägre gain, avstånds-lowpass, reverb och per-bot-stereopan; ingen synth-fallback.
 - Omladdning: `carbine` → `carbine-reload.wav`, `smg` → `smg-reload.wav`, `marksman` → `marksman-reload.ogg`; avslutande klick `reload-end.wav`.
 - Tomt magasin: `empty-click.wav`. Träff: `hitmarker.ogg` (högre tonhöjd för headshot). Kill: `kill-confirm.ogg`.
 - Fotsteg: `concrete`/`hazard` → concrete, `dark` → wood, `metal`/`grate` → metal. Slumpmässig variation i fil, tonhöjd och nivå.
 - Fiskmåsar: `ambient-gulls.ts` spelar en slumpad av de fyra `gull-*.wav`-proven lågt ovanpå vind-/havsbädden, en mås var 6–15:e sekund och ibland med ett kort svar. Tystnar i paus/meny/slutskärm och kräver att ljudkontexten redan är upplåst av CTA-klicket.
-- Syntetiska röster i `src/audio/synth.ts`, `sfx-weapons.ts` och `sfx-feedback.ts` används för vapenhantering (tomklick, omladdning, byte), jump/land, skada/död, respawn, start-/slutfanfarer och ambiens. Vapenskott (både spelare och botar) är helt WAV-baserade; saknad provgrupp ger tystnad. Hylsklangen i `casing.ts` är avstängd som standard (`ENABLE_CASING_AUDIO = false`) och skapar inga noder.
-- Taktiska röster: `announcer-lines.ts` mappar de nio line-id:na mot engelska `audio/voice/<line-id>.mp3` via manifestet. `announcer.ts` äger kö/cooldown/duck/fallback och egen kanal; `audio.ts` skickar bara rena matchfakta (start/slut, HUD:ens ledning och tid, streak, ammo). Se [`voice-lines.md`](voice-lines.md).
+- Syntetiska röster i `src/audio/synth.ts`, `sfx-weapons.ts` och `sfx-feedback.ts` används för vapenhantering (tomklick, omladdning, byte), jump/land, skada/död, respawn, start-/slutfanfarer och ambiens. Vapenskott (både spelare och botar) är helt WAV-baserade; saknad provgrupp ger tystnad. Hylsklangen i `casing.ts` är på (`ENABLE_CASING_AUDIO = true`, `CASING_LEVEL_TRIM = 0.72`) och spelas 0,16–0,34 s efter spelarskottet med egen 150 ms-gate.
+- Taktiska röster: `announcer-lines.ts` mappar de nio line-id:na mot engelska `audio/voice/<line-id>.mp3` via manifestet. `announcer.ts` äger kö/cooldown/duck/fallback och egen kanal; `announcer-radio.ts` äger komradio-kedjan och squelch-bliparna; `audio.ts` skickar bara rena matchfakta (start/slut, HUD:ens ledning och tid, streak, ammo). Se [`voice-lines.md`](voice-lines.md).

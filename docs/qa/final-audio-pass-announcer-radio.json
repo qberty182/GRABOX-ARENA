@@ -1,0 +1,254 @@
+{
+  "checks": [
+    {
+      "name": "preview document 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "announcer prepared with 9 loaded voice lines and silent fallback",
+      "pass": true,
+      "detail": {
+        "prepared": true,
+        "available": 9,
+        "manifest": "ready",
+        "fallback": "silent"
+      }
+    },
+    {
+      "name": "match-start was spoken and finished",
+      "pass": true,
+      "detail": {
+        "played": [
+          "match-start"
+        ],
+        "speaking": false,
+        "current": null
+      }
+    },
+    {
+      "name": "duck flag was true while the line spoke and false afterwards",
+      "pass": true,
+      "detail": {
+        "speakingSamples": 18,
+        "duckedSamples": 18,
+        "finalDucked": false
+      }
+    },
+    {
+      "name": "default announcer volume is 80% in settings and on the announcer",
+      "pass": true,
+      "detail": {
+        "volume": 0.8,
+        "setting": 0.8
+      }
+    },
+    {
+      "name": "a decoded ElevenLabs voice source started (match-start)",
+      "pass": true,
+      "detail": {
+        "path": "audio/voice/match-start.mp3",
+        "when": 0.232,
+        "dur": 1.9968958333333333
+      }
+    },
+    {
+      "name": "voice chain is source → line gain → channel gain → HP → LP → shaper → compressor → mix.voice → limiter → destination",
+      "pass": true,
+      "detail": {
+        "kinds": [
+          "source",
+          "gain",
+          "gain",
+          "biquad",
+          "biquad",
+          "shaper",
+          "comp",
+          "gain",
+          "comp",
+          "destination"
+        ],
+        "nodes": 10,
+        "edges": 9
+      }
+    },
+    {
+      "name": "line gain 0.9 and announcer channel gain 0.8 (volume setting)",
+      "pass": true,
+      "detail": {
+        "line": 0.8999999761581421,
+        "channel": 0.800000011920929
+      }
+    },
+    {
+      "name": "bandpass: highpass 450 Hz + lowpass 3200 Hz (Q 0.707)",
+      "pass": true,
+      "detail": {
+        "hp": [
+          "highpass",
+          450,
+          0.7070000171661377
+        ],
+        "lp": [
+          "lowpass",
+          3200,
+          0.7070000171661377
+        ]
+      }
+    },
+    {
+      "name": "soft WaveShaper: 2049-point tanh curve, ±1 edges, 0 centre, 2x oversampling",
+      "pass": true,
+      "detail": {
+        "curveLength": 2049,
+        "first": -1,
+        "last": 1,
+        "mid": 0,
+        "oversample": "2x"
+      }
+    },
+    {
+      "name": "subtle compressor: -22 dB threshold, 18 dB knee, 3:1, 5 ms attack, 160 ms release",
+      "pass": true,
+      "detail": {
+        "threshold": -22,
+        "knee": 18,
+        "ratio": 3,
+        "attack": 0.004999999888241291,
+        "release": 0.1599999964237213
+      }
+    },
+    {
+      "name": "announcer channel still bypasses master/duck and feeds the unchanged limiter (threshold -15 dB)",
+      "pass": true,
+      "detail": {
+        "mixVoice": 1,
+        "limiterThreshold": -15
+      }
+    },
+    {
+      "name": "every voice start has a 38 ms start blip and a 78 ms end blip (scheduled 85 ms before the file ends)",
+      "pass": true,
+      "detail": [
+        {
+          "path": "audio/voice/match-start.mp3",
+          "start": true,
+          "end": true,
+          "startWhen": 0.232,
+          "endWhen": 2.1438958333333336,
+          "endExpected": 2.1439
+        }
+      ]
+    },
+    {
+      "name": "squelch buffers are synthetic noise bursts (38 ms + 78 ms), not files",
+      "pass": true,
+      "detail": [
+        0.55,
+        2,
+        0.038,
+        0.078,
+        3.2,
+        4.1
+      ]
+    },
+    {
+      "name": "the squelch goes through the same radio chain (gain/shaper/compressor present)",
+      "pass": true,
+      "detail": [
+        "source",
+        "gain",
+        "gain",
+        "biquad",
+        "biquad",
+        "shaper",
+        "comp",
+        "gain",
+        "comp",
+        "destination"
+      ]
+    },
+    {
+      "name": "duck node (separate from the announcer chain) ramps to 0.72 while speaking and back to 1.0",
+      "pass": true,
+      "detail": {
+        "duckNodes": [
+          "gain#3"
+        ],
+        "targets": [
+          0.72,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Escape pauses the match for the volume check",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "announcer volume slider (0.4) still drives the radio channel gain and is read back by settings",
+      "pass": true,
+      "detail": {
+        "before": 0.8,
+        "after": {
+          "volume": 0.4,
+          "setting": 0.4,
+          "events": [
+            {
+              "method": "cancelScheduledValues",
+              "value": null
+            },
+            {
+              "method": "setTargetAtTime",
+              "value": 0.4
+            }
+          ],
+          "ducked": false,
+          "speaking": false
+        },
+        "node": "gain#7"
+      }
+    },
+    {
+      "name": "paused announcer is silent and releases the duck",
+      "pass": true,
+      "detail": {
+        "ducked": false,
+        "speaking": false
+      }
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no console warnings",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no HTTP >= 400",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "trace instrumentation reported no internal errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "badHttp": [],
+    "traceErrors": []
+  }
+}

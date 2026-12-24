@@ -43,18 +43,19 @@ const LEGACY: Record<WeaponId, { highpassHz: number; hipLowShelfDb: number }> = 
 };
 
 describe('swappable shot configuration', () => {
-  it('uses three dry ElevenLabs takes per weapon and keeps 35 unique files', () => {
+  it('locks each weapon to one fixed dry take (VK-72/RX-7 -01, M9 -02) and keeps 29 loaded files', () => {
+    const lockedTake = { carbine: 1, smg: 2, marksman: 1 } as const;
     for (const id of SHOTS) {
       const key = `shot:${id}` as ShotKey;
       const source = SHOT_SOURCES[key];
-      // Central config → SAMPLE_FILES: an array of takes (a new file is added there).
+      // Central config → SAMPLE_FILES: exakt en fil = inget slumpval.
       expect(SAMPLE_FILES[key]).toBe(source.files);
       expect(Array.isArray(SAMPLE_FILES[key])).toBe(true);
-      expect(source.files).toHaveLength(3);
-      expect(new Set(source.files).size).toBe(3);
-      for (let take = 1; take <= 3; take += 1) {
-        const wanted = `audio/weapons/${id}-dry-0${take}.wav`;
-        expect(source.files).toContain(wanted);
+      expect(source.files).toHaveLength(1);
+      expect(source.files[0]).toBe(`audio/weapons/${id}-dry-0${lockedTake[id]}.wav`);
+      // De övriga två tagningarna är parkerade reserver på disk och laddas inte.
+      for (const take of [1, 2, 3].filter((candidate) => candidate !== lockedTake[id])) {
+        expect(Object.values(SAMPLE_FILES).flat()).not.toContain(`audio/weapons/${id}-dry-0${take}.wav`);
       }
       expect(source.files.every((file) => /^audio\/weapons\/.+\.wav$/.test(file))).toBe(true);
       expect(source.character).toBe('dry');
@@ -77,9 +78,9 @@ describe('swappable shot configuration', () => {
     expect(shotKey('nope')).toBe('shot:carbine');
     expect(sampleCharacter('step:concrete')).toBeUndefined();
     expect(sampleCharacter('nope')).toBeUndefined();
-    // Every other group is untouched: 26 CC0 + 9 ElevenLabs = 35 unique files.
+    // Every other group is untouched: 26 CC0 + 3 valda ElevenLabs-tagningar = 29 unika filer.
     expect(Object.keys(SHOT_SOURCES).sort()).toEqual(['shot:carbine', 'shot:marksman', 'shot:smg']);
-    expect([...new Set(Object.values(SAMPLE_FILES).flat())]).toHaveLength(35);
+    expect([...new Set(Object.values(SAMPLE_FILES).flat())]).toHaveLength(29);
     for (const key of [
       'shot:carbine', 'shot:smg', 'shot:marksman', 'reload:carbine', 'reload:smg', 'reload:marksman',
       'reload-end', 'empty', 'hit', 'kill', 'step:concrete', 'step:dark', 'step:metal', 'step:grate', 'ambient:gull',

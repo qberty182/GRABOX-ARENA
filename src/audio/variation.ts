@@ -6,22 +6,27 @@
  * playback-rate factor is 2^(cents/1200). Every output is clamped and a
  * non-finite clock or RNG sample falls back to a safe value.
  *
- * Fresh trigger → inside cooldown (constants below, documented in VARIATION):
+ * Light, natural variation: every weapon plays one fixed recorded take (see
+ * `SHOT_SOURCES`), and the gate adds only a small pitch/gain spread on top so
+ * repeated shots do not sound mechanically identical without turning into a
+ * different weapon. The old full-strength tuned windows are kept below as a
+ * comment for reference.
+ *
+ *   playerShot  ±18 cents, gain ±4 %  → ducked ×0.90 gain, detune ×0.50  (110 ms)
+ *   botShot     ±18 cents, gain ±4 %  → ducked ×0.90 gain, detune ×0.50  (130 ms)
+ *   hit         ±12 cents, gain ±5 %  → ducked ×0.88 gain, detune ×0.50  (110 ms)
+ *   casing      ±20 cents, gain ±8 %  → SKIPPED inside cooldown           (150 ms)
+ *
+ * Historical full-strength profile (superseded):
  *   playerShot  ±30 cents, gain ±6 %  → ducked ×0.84 gain, detune ×0.35  (110 ms)
  *   botShot     ±30 cents, gain ±6 %  → ducked ×0.86 gain, detune ×0.35  (130 ms)
  *   hit         ±15 cents, gain ±7 %  → ducked ×0.82 gain, detune ×0.40  (110 ms)
  *   casing      ±65 cents, gain ±13 % → SKIPPED inside cooldown          (150 ms)
- *               (only used if ENABLE_CASING_AUDIO in casing.ts is flipped on)
  *
- * Ducked channels still sound every trigger, but their loudest possible gain
- * stays below the quietest fresh trigger: 1.06 × 0.84 = 0.890 < 0.94 (shots)
- * and 1.07 × 0.82 = 0.877 < 0.93 (hits). Casing is rate-limited on emission,
- * so a skipped attempt never extends its cooldown.
- *
- * Typical fire cadence: SMG 65 ms, carbine 93–100 ms, marksman 231 ms. The
- * 110 ms shot/hit window therefore ducks every automatic carbine/SMG retrigger
- * while spaced marksman shots keep the full spread. If optional casing audio is
- * enabled, it lands every second shot for carbine and every third for the SMG.
+ * Ducked channels still sound every trigger, and casing is rate-limited on
+ * emission (a skipped attempt never extends its cooldown). The 110 ms
+ * shot/hit window still marks every automatic carbine/SMG retrigger as ducked
+ * while spaced marksman shots stay fresh.
  */
 
 export type CombatChannel = 'playerShot' | 'botShot' | 'hit' | 'casing';
@@ -33,20 +38,25 @@ export interface VariationProfile {
   detuneCents: number;
   /** Maximum relative gain change (±) on a fresh trigger. */
   gainSpread: number;
-  /** Gain multiplier applied inside the cooldown (0 when `skip` is set). */
+  /** Gain multiplier applied inside the cooldown. */
   duckGain: number;
-  /** Fraction of the detune window kept inside the cooldown (0 when `skip` is set). */
+  /** Fraction of the detune window kept inside the cooldown. */
   duckDetune: number;
   /** When true the channel is skipped (not ducked) inside the cooldown. */
   skip: boolean;
 }
 
-/** All tuned windows in one place. Edit here, not at the call sites. */
+/**
+ * All windows in one place. Edit here, not at the call sites. Keep the shot
+ * spread modest (±15–20 cents, ≤ ±5 % gain): the locked take is the weapon's
+ * identity, the gate only adds a little life. The old full-strength values are
+ * in the module comment above if the stronger 2026-12 feel is ever wanted back.
+ */
 export const VARIATION: Readonly<Record<CombatChannel, VariationProfile>> = {
-  playerShot: { cooldownMs: 110, detuneCents: 30, gainSpread: 0.06, duckGain: 0.84, duckDetune: 0.35, skip: false },
-  botShot: { cooldownMs: 130, detuneCents: 30, gainSpread: 0.06, duckGain: 0.86, duckDetune: 0.35, skip: false },
-  hit: { cooldownMs: 110, detuneCents: 15, gainSpread: 0.07, duckGain: 0.82, duckDetune: 0.4, skip: false },
-  casing: { cooldownMs: 150, detuneCents: 65, gainSpread: 0.13, duckGain: 0, duckDetune: 0, skip: true },
+  playerShot: { cooldownMs: 110, detuneCents: 18, gainSpread: 0.04, duckGain: 0.9, duckDetune: 0.5, skip: false },
+  botShot: { cooldownMs: 130, detuneCents: 18, gainSpread: 0.04, duckGain: 0.9, duckDetune: 0.5, skip: false },
+  hit: { cooldownMs: 110, detuneCents: 12, gainSpread: 0.05, duckGain: 0.88, duckDetune: 0.5, skip: false },
+  casing: { cooldownMs: 150, detuneCents: 20, gainSpread: 0.08, duckGain: 0, duckDetune: 0, skip: true },
 };
 
 /** One octave either way: the widest rate `centsToRate` can return. */
@@ -144,7 +154,9 @@ export class CombatGate {
       return { detuneCents: 0, rate: 1, gain: 0, ducked: true, skipped: true };
     }
     const detuneWidth = inside ? profile.detuneCents * profile.duckDetune : profile.detuneCents;
-    const detuneCents = clampFinite((randomUnit(this.rng) * 2 - 1) * detuneWidth, -MAX_ABS_DETUNE_CENTS, MAX_ABS_DETUNE_CENTS);
+    const rolledDetune = (randomUnit(this.rng) * 2 - 1) * detuneWidth;
+    // RNG 0.5 ger detune 0; normalisera -0 → 0 så noll alltid är exakt 0.
+    const detuneCents = rolledDetune === 0 ? 0 : clampFinite(rolledDetune, -MAX_ABS_DETUNE_CENTS, MAX_ABS_DETUNE_CENTS);
     const rolledGain = 1 + (randomUnit(this.rng) * 2 - 1) * profile.gainSpread;
     const gain = clampFinite(inside ? rolledGain * profile.duckGain : rolledGain, 0, MAX_GAIN);
     if (now !== null && now > last) this.lastAtMs[channel] = now;

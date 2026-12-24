@@ -16,20 +16,23 @@ import { centsToRate } from './variation';
  *   → HP → low shelf → presence peak → aim trim → master.
  * No synthetic crack/body/punch/tail layer, no mechanical tick and no synth
  * fallback are added here: those old layers made the recorded take sound like
- * two shots at once. Synthetic casing audio is disabled in `casing.ts`
- * (`ENABLE_CASING_AUDIO = false`), so a player shot creates only this one
+ * two shots at once. The casing clink is scheduled separately after the shot
+ * (`casing.ts`), so at shot time the player voice is still only this one
  * source. No reverb send is used for the player. Bots use the same recorded
  * takes through the distance-damped, reverb-fed path in `CombatAudio.botShot`.
  *
- * The combat gate still owns pitch/gain and automatic-fire ducking: its gain
- * scales the one sample and its detune lands exactly once on the sample rate.
+ * The combat gate supplies a light, natural gain/detune window from
+ * `variation.ts` (±18 cents, ±4 % gain; automatic-fire retriggers ducked to
+ * ×0.90 gain and half the detune window). Every shot still plays the same
+ * fixed take for its weapon; the old ducked values can be edited in
+ * `variation.ts` without touching this voice.
  * `adsProgress` comes from the pure `weapon:fired` payload and only blends
  * EQ/level. If the WAV group is missing the shot is silent (never a synth
  * overlay); there is no synthetic shot fallback anywhere.
  */
 
 export interface PlayerShotOptions {
-  /** Controlled gain from `CombatGate` (fresh 0.94–1.06; ducked ×0.84). */
+  /** Controlled gain from `CombatGate` (fresh 0.96–1.04; ducked ×0.90). */
   gain?: number;
   /** Controlled detune in cents from `CombatGate`. */
   detuneCents?: number;
